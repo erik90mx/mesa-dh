@@ -1,0 +1,56 @@
+[
+  {
+    "id": "witherwild",
+    "name": "El Bosque Voraz",
+    "nameEn": "The Witherwild",
+    "text": "Un ejército arrancó un ojo a la diosa búho que gobernaba las estaciones. Desde entonces es primavera sin fin, y el bosque crece hasta comerse los pueblos.",
+    "cover": "/assets/placeholders/campaign/high-fantasy-2.webp",
+    "official": true,
+    "guide": "Marco oficial The Witherwild. Tono: aventurero, épico, inquietante y con humor de cuento. Temas: choque de culturas, el fin contra los medios, el duelo, la gente contra la naturaleza, la transformación. Fanewick: tierra salvaje de bosques torcidos y ciénagas, habitada por los wickling, gente dura que sigue reglas extrañas para vivir en paz con las Divinidades Tenues, dioses menores que hacen pequeños milagros o pierden a los viajeros; ahí el saber es la riqueza y se paga con él. Haven: nación rica tras murallas hechas con el cuerpo de Shun'Aush, el Ofidio de Granito, dios al que mataron; su polvo despertó el Mal de la Serpiente, que convierte a la gente en piedra. Solo lo cura una flor roja, el velo de la dama carmesí: una entre diez mil. Para cosecharla, el archimago Phylax arrancó el Ojo Segador de Nikta, la Gran Búho, Pastora de las Estaciones; sin él, Nikta solo ve con el Ojo Sembrador y todo crece sin freno: animales enormes, árboles que cazan, enredaderas que estrangulan. Haven ocupa las ciénagas y las cultiva con mano de obra wickling; hay rebeldes, soldados con remordimientos y enfermos que no tienen tiempo. Nadie es malvado sin razón. La gran pregunta: devolver el ojo salva Fanewick y condena a los enfermos de Haven. Todas las clases, ascendencias y comunidades existen; los fungril, los cuernos y las flores crecen de más."
+  },
+  {
+    "id": "heroica",
+    "name": "Caminos y leyendas",
+    "nameEn": "",
+    "text": "Fantasía luminosa: caminos largos, pueblos con problemas raros, ruinas que todavía respiran y amigos que se ganan a pulso.",
+    "cover": "/assets/placeholders/campaign/high-fantasy-1.webp",
+    "official": false,
+    "guide": "Tono: aventura con corazón, asombro y humor. Los personajes pueden cambiar las cosas y la gente lo recuerda. Peligros reales, pero la bondad funciona. Magia visible y antigua, culturas mezcladas, criaturas con motivos. Evita el reino genérico: cada lugar tiene una costumbre que no existe en otro."
+  },
+  {
+    "id": "oscura",
+    "name": "La última lámpara",
+    "nameEn": "",
+    "text": "Fantasía oscura: noches largas, tratos que se pagan caro y una luz pequeña que vale la pena cuidar.",
+    "cover": "/assets/placeholders/campaign/dark-fantasy-1.webp",
+    "official": false,
+    "guide": "Tono: sombrío, tenso y melancólico, con destellos de ternura. Los recursos escasean, la autoridad está podrida y los monstruos tienen razones. Las victorias cuestan y dejan marca. El horror se sugiere más de lo que se muestra. Siempre hay algo que proteger."
+  },
+  {
+    "id": "intriga",
+    "name": "Máscaras y mareas",
+    "nameEn": "",
+    "text": "Intriga en una ciudad de canales: familias, gremios y secretos. Se pelea poco y se arriesga todo en una conversación.",
+    "cover": "/assets/placeholders/campaign/mystery-1.webp",
+    "official": false,
+    "guide": "Tono: elegante, astuto, con peligro bajo la cortesía. Ciudad portuaria de canales, facciones con deudas cruzadas, fiestas, chantajes, pistas que encajan. Misterios justos: cada verdad con al menos dos caminos para hallarla. Los combates son breves y con consecuencias sociales."
+  },
+  {
+    "id": "piratas",
+    "name": "Mar sin mapa",
+    "nameEn": "",
+    "text": "Un barco viejo, una tripulación peor y un archipiélago que cambia de lugar cada luna llena.",
+    "cover": "/assets/placeholders/campaign/steampunk-1.webp",
+    "official": false,
+    "guide": "Tono: aventura marina, descarada y rápida, con momentos de asombro. Islas que se mueven, corrientes con voluntad, puertos con sus propias leyes, tesoros que piden algo a cambio. El barco es un personaje más: tiene nombre, mañas y daños. La tripulación importa."
+  },
+  {
+    "id": "libre",
+    "name": "Tu propia idea",
+    "nameEn": "",
+    "text": "Cuéntame qué quieres jugar y preparo el mundo a partir de eso.",
+    "cover": "/assets/placeholders/campaign/custom-1.webp",
+    "official": false,
+    "guide": "Sin marco previo: la idea del grupo manda en todo. Respétala al pie de la letra y complétala con detalles que la hagan única."
+  }
+]

@@ -1,0 +1,97 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--toque);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--bosque);
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  transition:
+    background-color var(--tiempo-toque) ease,
+    transform var(--tiempo-toque) ease,
+    opacity var(--tiempo-toque) ease;
+}
+
+.boton svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--musgo);
+}
+
+.boton:active:not(:disabled) {
+  background: var(--musgo);
+  transform: scale(0.98);
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton--principal {
+  border-color: var(--esperanza);
+  background: var(--esperanza);
+  color: var(--tinta);
+}
+
+.boton--principal:hover:not(:disabled),
+.boton--principal:active:not(:disabled) {
+  background: var(--dado-esperanza-1);
+}
+
+.boton--secundario {
+  border-color: var(--linea-fuerte);
+  background: var(--bosque);
+  color: var(--hueso);
+}
+
+.boton--discreto {
+  border-color: var(--transparente);
+  background: var(--transparente);
+  color: var(--niebla);
+}
+
+.boton--discreto:hover:not(:disabled),
+.boton--discreto:active:not(:disabled) {
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.boton--peligro {
+  border-color: var(--sangre);
+  background: var(--sangre-hondo);
+  color: var(--hueso);
+}
+
+.boton--peligro:hover:not(:disabled),
+.boton--peligro:active:not(:disabled) {
+  background: var(--sangre);
+  color: var(--tinta);
+}
+
+.boton__texto {
+  display: inline-block;
+}
+
+.boton__cargando {
+  animation: boton-girar var(--tiempo-dado) linear infinite;
+}
+
+@keyframes boton-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+fuentes/
+datos/
+.env*
+!despliegue/.env.ejemplo
+despliegue/.env
+despliegue/compose.casa.yml
+*.log
+.vite/
+test-results/
+src/web/motor/*.gen.*

@@ -1,0 +1,59 @@
+# Mesa de Dualidad
+
+Mesa de rol en español con DJ de IA, **compatible con Daggerheart™**. Creas tu personaje, juntas a tu grupo y el DJ narra; las reglas, los dados y el daño los lleva el programa, no el modelo.
+
+Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master): misma dirección, misma cuenta, y en el inicio eliges qué jugar.
+
+> *English:* a Spanish-language virtual table with an AI game master, compatible with Daggerheart™. It runs next to an Open Game Master server, shares its accounts and reuses its parts as a git submodule. Unofficial fan project; see [NOTICE.md](NOTICE.md).
+
+## Qué trae
+
+- Creación de personaje guiada: 13 clases, 26 subclases, ascendencias, comunidades y cartas de dominio, niveles 1 a 10.
+- Tiradas de dualidad con dados 3D: Esperanza dorada, Miedo violeta.
+- Combate, descansos, cuentas regresivas, movimientos de muerte y subida de nivel, resueltos por un motor de reglas con pruebas.
+- DJ que pide tiradas, mueve adversarios, lleva notas y recuerda la partida.
+- Voz del DJ, retratos propios y varias personas en la misma mesa.
+- Pensado para el teléfono; también en computadora.
+
+## Qué necesitas
+
+- Un **Open Game Master** funcionando (probado con 0.50.1). De ahí salen las cuentas y las ilustraciones.
+- **Docker**, o Node 24 si lo corres sin contenedor.
+- Un modelo con API compatible con OpenAI que sepa usar herramientas. Probado con DeepSeek V4.1 Flash en Ollama Cloud.
+- Un proxy que ponga ambos en la misma dirección. Hay un ejemplo para Caddy en `despliegue/caddy.caddyfile`.
+- Opcional: un servidor de voz compatible con Kokoro.
+
+## Instalar
+
+```bash
+git clone https://github.com/erik90mx/mesa-dualidad.git
+cd mesa-dualidad
+npm ci
+npm run motor                          # trae la parte de Open Game Master que se reutiliza
+npm run build
+cp despliegue/.env.ejemplo despliegue/.env   # y pon ahí tu modelo y tu clave
+docker compose -f despliegue/compose.yml up -d --build
+```
+
+Queda en `http://127.0.0.1:3006/dualidad/`. Falta que tu proxy mande `/dualidad*` ahí y lo demás a Open Game Master. El detalle, con el selector del inicio, está en [docs/OPERACION.md](docs/OPERACION.md).
+
+Para verlo sin cuenta ni modelo, con partidas de muestra: `npm run maqueta`.
+
+## Cómo está hecho
+
+| Carpeta | Qué es |
+|---|---|
+| `motor/` | Open Game Master, como submódulo y solo con los archivos que se usan: ventanas, dados 3D, recorte de retratos, voz y cliente de IA |
+| `src/puertos/` | Lo poco que conecta esas piezas con este juego |
+| `src/engine/` | Reglas, sin red ni disco |
+| `src/gm/` | El DJ: contexto, herramientas, turnos y memoria |
+| `src/server/`, `src/web/` | Servidor (Hono, SQLite) y página (React) |
+| `content/` | Reglas y textos del juego, con otra licencia |
+
+Más en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Las pruebas: `npm run check && npm run lint && npm test`.
+
+## Licencias
+
+El programa es MIT. Las reglas y textos de `content/` son del Daggerheart System Reference Document, © Critical Role, LLC., bajo la licencia [DPCGL](https://darringtonpress.com/license), traducidos y convertidos a datos. Todos los créditos están en [NOTICE.md](NOTICE.md).
+
+Proyecto de aficionados, sin fines de lucro. No es oficial ni lo respaldan Darrington Press o Critical Role.

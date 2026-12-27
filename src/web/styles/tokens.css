@@ -1,0 +1,144 @@
+/* Variables del sistema de diseño. Solo aquí viven los valores crudos. */
+
+@font-face {
+  font-family: 'Grenze';
+  src: url('/fonts/grenze.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Color base */
+  --noche: #0c1718;
+  --bosque: #13262a;
+  --musgo: #1d383d;
+  --linea: #2a4b50;
+  --linea-fuerte: #5a8087;
+  --hueso: #eef3ea;
+  --niebla: #a9c0bf;
+  --esperanza: #f2c14e;
+  --esperanza-hondo: #4a3812;
+  --tinta: #241a05;
+  --miedo: #b88cff;
+  --miedo-hondo: #35215c;
+  --sangre: #ff7f6e;
+  --sangre-hondo: #5a211b;
+  --estres: #74c7e3;
+  --acero: #c3d0d2;
+  --brote: #7fd1a0;
+  --brote-hondo: #1d4030;
+  --transparente: transparent;
+  --velo: rgb(0 0 0 / 0.55);
+  --sombra-hoja: 0 -12px 40px rgb(0 0 0 / 0.45);
+  --sombra-nudo: 0 0 0 3px var(--noche);
+
+  /* Dominios */
+  --dominio-arcana: #5b3fa0;
+  --dominio-blade: #8f2f2a;
+  --dominio-bone: #5d6766;
+  --dominio-codex: #24588f;
+  --dominio-dread: #5a1f3d;
+  --dominio-grace: #a03a72;
+  --dominio-midnight: #2c2f4a;
+  --dominio-sage: #2f6f4a;
+  --dominio-splendor: #8a6512;
+  --dominio-valor: #a3501f;
+
+  /* Tres tonos del dodecaedro */
+  --dado-esperanza-1: #ffe3a1;
+  --dado-esperanza-2: #f2c14e;
+  --dado-esperanza-3: #b47f1f;
+  --dado-esperanza-4: #6f4a12;
+  --dado-miedo-1: #dcc7ff;
+  --dado-miedo-2: #b88cff;
+  --dado-miedo-3: #7650b3;
+  --dado-miedo-4: #4f3180;
+  --dado-neutro-1: #e7efef;
+  --dado-neutro-2: #c3d0d2;
+  --dado-neutro-3: #7f9598;
+  --dado-neutro-4: #536669;
+
+  /* Letra */
+  --fuente-titulo: 'Grenze', Georgia, 'Times New Roman', serif;
+  --fuente-texto: 'Ysabeau Office', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tam-13: 0.8125rem;
+  --tam-15: 0.9375rem;
+  --tam-17: 1.0625rem;
+  --tam-20: 1.25rem;
+  --tam-26: 1.625rem;
+  --tam-34: 2.125rem;
+  --tam-46: 2.875rem;
+  --tam-64: 4rem;
+  --tam-cronica: 1.0625rem;
+  --interlinea-cronica: 1.62;
+  --renglon: 68ch;
+
+  /* Espacio y tacto */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --espacio-12: 48px;
+  --orilla: 16px;
+  --toque: 44px;
+  --toque-sep: 8px;
+
+  /* Forma */
+  --bisel-panel: 16px 3px 16px 3px;
+  --bisel-panel-completo: 3px 16px 3px 16px;
+  --bisel-boton: 11px;
+  --bisel-ficha: 7px;
+  --bisel-hoja: 16px 3px 0 0;
+  --redondo: 999px;
+
+  /* Capas */
+  --capa-historia: 0;
+  --capa-franjas: 10;
+  --capa-hojas: 60;
+  --capa-dialogos: 70;
+  --capa-avisos: 80;
+
+  /* Movimiento */
+  --tiempo-toque: 120ms;
+  --tiempo-abrir: 240ms;
+  --tiempo-cerrar: 160ms;
+  --tiempo-dado: 900ms;
+  --curva-hoja: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Foco */
+  --foco-ancho: 2px;
+  --foco-sep: 2px;
+}
+
+@media (min-width: 700px) {
+  :root {
+    --orilla: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --tam-cronica: 1.125rem;
+  }
+}

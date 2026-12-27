@@ -1,0 +1,52 @@
+.selector-juego {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-1);
+  width: 100%;
+  padding: var(--espacio-1);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--bosque);
+}
+
+.selector-juego__parte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--toque);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--tiempo-toque) ease,
+    color var(--tiempo-toque) ease;
+}
+
+.selector-juego__parte:hover {
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.selector-juego__parte--activa,
+.selector-juego__parte--activa:hover {
+  background: var(--esperanza);
+  color: var(--tinta);
+}
+
+.selector-juego__compatible {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--espacio-1) var(--espacio-3) var(--espacio-2);
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}

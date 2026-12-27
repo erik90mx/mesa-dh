@@ -1,0 +1,225 @@
+.franja {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bosque);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+
+.franja__boton {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  width: 100%;
+  min-height: 46px;
+  height: 46px;
+  padding: 0 var(--orilla);
+  border: 0;
+  background: var(--transparente);
+  color: var(--hueso);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--tiempo-toque) ease;
+}
+
+.franja__boton:hover,
+.franja__boton:active {
+  background: var(--musgo);
+}
+
+.franja__identidad {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 80px;
+}
+
+.franja__linea-superior {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.franja__nombre {
+  overflow: hidden;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.franja__nivel {
+  flex: 0 0 auto;
+  color: var(--brote);
+  font-size: var(--tam-13);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.franja__condiciones {
+  display: flex;
+  gap: var(--espacio-1);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.franja__condicion {
+  flex: 0 0 auto;
+}
+
+.franja__recurso {
+  flex: 0 0 auto;
+}
+
+.franja__recursos {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.franja__recursos .casillas {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.franja__recursos .casillas__marca {
+  width: 10px;
+  height: 16px;
+}
+
+.franja__recursos .casillas--numero {
+  gap: var(--espacio-1);
+  min-height: 20px;
+  padding: 0 var(--espacio-1);
+  font-size: var(--tam-13);
+}
+
+@media (max-width: 380px) {
+  .franja__recursos {
+    gap: var(--espacio-1);
+  }
+
+  .franja__recursos .casillas__marca {
+    width: 8px;
+  }
+}
+
+
+.elegir {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+  max-width: 100%;
+  max-height: 42dvh;
+  padding: var(--espacio-3) var(--orilla);
+  border-top: 1px solid var(--linea);
+  background: var(--bosque);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.elegir__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.elegir__titulo {
+  margin: 0;
+  font-size: var(--tam-20);
+}
+
+.elegir__crear {
+  text-decoration: none;
+}
+
+.elegir__nota {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+}
+
+.elegir__aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--sangre-hondo);
+}
+
+.elegir__aviso p {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: var(--tam-15);
+}
+
+.elegir__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  list-style: none;
+}
+
+.elegir__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-width: 0;
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche);
+}
+
+.elegir__info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.elegir__nombre {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.elegir__datos {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+}
+
+.mesa__hoja .elegir {
+  max-height: none;
+  padding: 0;
+  border-top: 0;
+  background: var(--transparente);
+  overflow: visible;
+}

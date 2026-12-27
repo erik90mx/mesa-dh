@@ -1,0 +1,21 @@
+.app {
+  min-height: 100dvh;
+  background: var(--noche);
+  color: var(--hueso);
+}
+
+.app__principal {
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app__pagina {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--orilla) var(--espacio-12);
+}
+
+.app__pagina .boton {
+  text-decoration: none;
+}

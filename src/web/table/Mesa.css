@@ -1,0 +1,142 @@
+.mesa {
+  position: fixed;
+  top: var(--mesa-top, 0px);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--mesa-alto, 100dvh);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--noche);
+  color: var(--hueso);
+  overflow: hidden;
+}
+
+.mesa__reconectando {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: calc(var(--capa-franjas) + 2);
+  height: 2px;
+  background: var(--niebla);
+  pointer-events: none;
+  animation: mesa-reconectando 1.4s ease-in-out infinite;
+}
+
+.mesa__cuerpo {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mesa__centro {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mesa__hoja,
+.mesa__escena {
+  display: none;
+}
+
+.mesa__adversarios-movil,
+.mesa__franja,
+.mesa__elegir,
+.mesa__mano,
+.mesa__caja,
+.mesa__panel {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.mesa__centro .mesa__elegir {
+  border-top: 1px solid var(--linea);
+}
+
+.mesa__franja {
+  min-height: 48px;
+}
+
+.mesa__mano {
+  min-height: 52px;
+}
+
+.mesa--teclado .mesa__franja,
+.mesa--teclado .mesa__mano {
+  display: none;
+}
+
+@keyframes mesa-reconectando {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .mesa__centro {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  .mesa__cuerpo {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 720px) 320px;
+    justify-content: center;
+    gap: 0 var(--espacio-4);
+    padding: 0 var(--espacio-6);
+    min-height: 0;
+  }
+
+  .mesa__hoja {
+    display: block;
+    min-height: 0;
+    min-width: 0;
+    padding: var(--espacio-4) var(--espacio-4) var(--espacio-4) 0;
+    border-right: 1px solid var(--linea);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__centro {
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  .mesa__adversarios-movil,
+  .mesa__franja {
+    display: none;
+  }
+
+  .mesa__escena {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-6);
+    min-height: 0;
+    min-width: 0;
+    padding: var(--espacio-4) 0 var(--espacio-4) var(--espacio-4);
+    border-left: 1px solid var(--linea);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa__reconectando {
+    animation: none;
+  }
+}

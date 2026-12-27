@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "@/lib/db/app-settings": ["./src/puertos/ajustes.ts"],
+      "@/lib/locale": ["./src/puertos/idioma.ts"],
+      "@/lib/db/rolls": ["./src/puertos/tirada.ts"],
+      "@/lib/harness/status": ["./src/puertos/sin-uso.ts"],
+      "@/lib/model-registry/discovery": ["./src/puertos/sin-uso.ts"],
+      "@/lib/model-registry/catalog": ["./src/puertos/sin-uso.ts"],
+      "@/lib/openai-images": ["./src/puertos/sin-uso.ts"],
+      "@/lib/kokoro": ["./src/puertos/sin-uso.ts"],
+      "@/lib/kokoro-install": ["./src/puertos/sin-uso.ts"],
+      "@/lib/tts-realtime": ["./src/puertos/sin-uso.ts"],
+      "@/*": ["./motor/src/*"]
+    }
+  },
+  "include": ["src", "test", "tools", "vite.config.ts"]
+}

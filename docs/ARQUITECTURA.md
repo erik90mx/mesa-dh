@@ -1,0 +1,153 @@
+# Arquitectura
+
+Mesa de Dualidad: partidas compatibles con Daggerheart™, con DJ de IA. Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master), en la misma dirección y bajo `/dualidad/`. De allá usa la sesión, el arte, la voz y los componentes de interfaz. El motor de reglas es propio: el de allá está hecho para D&D 5e.
+
+## Principios
+
+1. **El motor manda, el DJ narra.** Dados, Esperanza, Miedo, daño, umbrales, costos y usos los calcula `src/engine`. El modelo solo decide y cuenta; todo cambio de estado pasa por una herramienta que el motor valida.
+2. **Motor puro y síncrono.** `src/engine/**` no hace E/S ni usa `Date.now()`, `Math.random()` ni `fetch`; recibe `rng` y `now`. Corre igual en servidor y navegador.
+3. **Una mutación, una transacción.** El servidor carga la partida, aplica una operación síncrona del motor, guarda y avisa. Nada de `await` entre cargar y guardar.
+4. **Lo secreto no sale del servidor.** `Campaign.secret`, notas `secret`, PV y rasgos de adversarios no llegan nunca al navegador.
+5. **Primero lo que ya existe.** Ventanas, confirmaciones, pestañas, recorte de imagen, dados 3D, reproductor y lector de voz, y cliente del modelo son los de Open Game Master. Aquí se escribe solo lo que allá no hay: reglas de dualidad, hoja, cartas, creación de personaje y narración en español.
+6. **El contenido lleva su propia licencia.** El código es MIT; `content/` viene del SRD bajo la DPCGL. Ver [FUENTES.md](FUENTES.md).
+
+## Módulos prestados
+
+`motor/` es un submódulo de git con el código de Open Game Master, fijado a un commit. No se edita aquí ni se copia: se importa como `@/…`, igual que allá.
+
+```ts
+import { Sheet } from '@/components/ui/Sheet';          // ventana
+import { requestCustomMessage } from '@/lib/model-client';   // modelo
+```
+
+- **Solo lo que se usa.** `motor.lista` enumera los archivos que alcanzan nuestros imports (unos 95); `npm run motor` baja esos y nada más. Se regenera con `npm run motor:lista` y una prueba avisa si quedó vieja.
+- **Un alias, una lista.** Los `paths` de `tsconfig.json` los leen Vite, Vitest y Node (`src/puertos/alias.mjs`; en el servidor, `--import ./src/puertos/registro.mjs`).
+- **Puertos.** Lo que allá depende de su base de datos o de funciones que aquí no existen se cambia por un archivo chico en `src/puertos/`, con la misma firma: ajustes en memoria, idioma español y módulos sin uso. Un puerto es un alias exacto y gana sobre `@/*`.
+- **Su módulo, nuestro abrigo.** `tools/motor.mjs` recorta su CSS a las clases que usan esos módulos (`src/web/motor/`, generado y fuera de git), y `styles/motor.css` cambia su paleta por la nuestra. Las reglas están en `design-system/MASTER.md`.
+- **Si a un módulo le falta algo,** el cambio se hace allá, de forma que sirva a los dos juegos, y se actualiza el commit. Nunca una copia modificada aquí.
+
+## Herramientas
+
+Node 24 ejecuta TypeScript directo (solo sintaxis borrable: sin `enum`, `namespace` ni propiedades en el constructor) e importa con extensión `.ts`. Hono 5 y `@hono/node-server` 2, `node:sqlite`, zod 4, React 19, Vite 8, Vitest 5, TypeScript 7, oxlint, y `lucide-react` para los iconos. Los módulos prestados piden además Tailwind 4, Radix Dialog, `react-easy-crop` y `@3d-dice/dice-box-threejs`. Nada más. Identificadores en inglés; comentarios, mensajes y textos en español con tú (nunca voseo). Los comentarios dicen por qué, no qué.
+
+## Carpetas
+
+| Ruta | Qué es |
+|---|---|
+| `src/shared/types.ts` | Contrato de tipos. No se cambia sin avisar. |
+| `src/shared/api.ts` | Esquemas zod de cada petición. |
+| `src/engine/` | Reglas. Puro. |
+| `src/gm/` | Cliente del modelo, contexto, herramientas del DJ, ciclo del turno, memoria. |
+| `src/server/` | Rutas, sesión, base, avisos en vivo, voz. |
+| `src/web/` | React. Base `/dualidad/`. |
+| `src/puertos/` | Alias, idioma y reemplazos para los módulos prestados. |
+| `motor/`, `motor.lista` | Open Game Master, solo los archivos que se usan. |
+| `content/` | `base.json` (inglés normalizado), `es.json` (traducción por id) y `arte.json`. |
+| `tools/` | Convertidor, traductor, validador, maqueta, ensayo del DJ y `motor.mjs`. |
+| `public/` | Letras, icono y el selector que se muestra en el otro juego. |
+| `despliegue/` | Imagen, compose, guion de despliegue y parche del selector. |
+| `fuentes/` | Datos bajados; fuera de git. Ver `docs/FUENTES.md`. |
+
+## Motor (`src/engine`)
+
+```ts
+// formula.ts
+type Vars = Record<string, number>;
+interface Rng { die(sides: number): number }            // 1..sides
+webRng(): Rng                                            // crypto.getRandomValues, sin sesgo
+fixedRng(values: number[]): Rng                          // pruebas: entrega esos valores en orden; error si faltan
+evalNumber(f: Formula, vars: Vars): number               // sin dados; redondea hacia arriba
+rollFormula(f: Formula, vars: Vars, rng: Rng): { dice: RolledDie[]; flat: number; total: number; text: string }
+describeFormula(f: Formula, vars: Vars): string          // "2d10 + 3"
+maxDice(f: Formula, vars: Vars): number                  // suma de caras máximas, para el crítico
+
+// content.ts
+interface ContentIndex { pack; cls; subclass; ancestry; community; card; weapon; armor; item; beastform; transformation; adversary; environment }
+//   cada uno: (id: string) => Def | undefined
+indexContent(pack: ContentPack): ContentIndex
+mergeSpanish(base: ContentPack, es: Record<string, { name?: string; text?: string; [campo: string]: unknown }>): ContentPack
+
+// sheet.ts
+tierOf(level: number): Tier
+sheetOf(ch: Character, ix: ContentIndex): Sheet
+varsOf(ch: Character, sheet: Sheet): Vars
+
+// rolls.ts
+rollDuality(o: DualityInput, rng: Rng): DualityResult
+rollGm(o: { bonus: number; adv: -1 | 0 | 1; evasion: number }, rng: Rng): GmResult
+
+// damage.ts
+severityOf(amount: number, major: number | null, severe: number | null): 0 | 1 | 2 | 3
+defenseOptions(ch, sheet, hit): DefenseOption[]
+...
+
+// game.ts: estado vivo. Las operaciones lo mutan y anotan en `out` lo que pasó.
+interface Game { c: Campaign; pcs: Map<string, Character>; ix: ContentIndex; rng: Rng; now: string; out: Draft[] }
+type Draft = Omit<Message, 'id' | 'seq' | 'at'>
+```
+
+Cada operación del motor devuelve además `guide`: el resumen en español que recibe el DJ (qué pasó, qué le toca). Si la operación no es válida lanza `RuleError` (mensaje en español para mostrar tal cual).
+
+## Servidor
+
+Todo bajo `/dualidad`. La web se sirve compilada; `/dualidad/api/*` es JSON. Error: `{ error: string }` con 400 (petición o regla), 401 (sin sesión), 403, 404, 409 (el DJ está ocupado o no es el momento), 503 (el juego de D&D no contesta y no se puede revisar la sesión).
+
+| Ruta | Cuerpo | Hace |
+|---|---|---|
+| `GET /api/health` | | `{ ok, version }`, sin sesión |
+| `GET /api/me` | | `{ user: User \| null, voice: boolean }`; `voice` dice si hay servidor de voz |
+| `GET /api/content` | | Contenido para jugadores (sin adversarios ni entornos), con ETag |
+| `GET /api/frames` | | Marcos de campaña |
+| `GET /api/campaigns` | | `CampaignCard[]` |
+| `POST /api/campaigns` | `{ title?, frame, premise, avoid }` | Crea; quien crea es dueño y miembro |
+| `POST /api/join` | `{ code }` | Une a la partida |
+| `PATCH /api/campaigns/:id` | `{ title?, avoid? }` | Dueño |
+| `DELETE /api/campaigns/:id` | | Dueño; la oculta, no borra; libera a sus personajes |
+| `POST /api/campaigns/:id/seat` | `{ characterId }` | Sienta un personaje propio |
+| `POST /api/campaigns/:id/start` | | Dueño; todos con personaje: prepara la historia y abre la primera escena |
+| `GET /api/campaigns/:id/events` | | SSE con `LiveEvent` |
+| `GET /api/campaigns/:id/messages?before=` | | Página anterior: `{ messages, hasMore }` |
+| `DELETE …/members/:userId` | — | Salirse, o quien creó la partida saca a alguien; libera a su personaje |
+| `POST …/say` | `{ text, aside }` | Habla. `aside`: solo entre jugadores, el DJ no contesta |
+| `POST …/attack` | `{ weaponId, targets }` | Crea la tirada de ataque |
+| `POST …/use` | `{ sourceId, actionId, targets, scale }` | Usa rasgo, carta u objeto |
+| `POST …/roll` | `{ experiences, adv, dis }` | Lanza la tirada pendiente |
+| `POST …/help` | | Un compañero gasta 1 Esperanza y suma un d6 |
+| `POST …/unroll` | | Cancela una tirada que pidió el jugador |
+| `POST …/defend` | `{ options }` | Responde a `PendingDamage`. Esta, `roll`, `rest/moves` y `death` aceptan `characterId`: quien creó la partida puede responder por alguien que no está |
+| `POST …/rest` | `{ rest }` | Propone descanso |
+| `POST …/rest/moves` | `{ moves }` | Elige movimientos; al estar todos, se aplica |
+| `POST …/death` | `{ move, words? }` | Movimiento de muerte; en Gloria, `words` cuenta la última acción |
+| `POST …/rest/finish` | | Dueño: termina el descanso sin esperar a quien falta |
+| `POST …/undo`, `…/retry`, `…/continue` | | Deshace la última jugada; repite la respuesta del DJ con los mismos dados; reanuda tras un error |
+| `POST …/level` | | Dueño: concede un nivel al grupo |
+| `POST …/adjust` | `{ characterId, res, delta }` | Corrección a mano; queda en la crónica |
+| `GET /api/characters` | | `CharacterView[]` propios |
+| `POST /api/characters` | `CharacterDraft` | Crea |
+| `PATCH /api/characters/:id` | parcial | Nombre, aspecto, retrato, notas, equipo, cartas, objetos, `toggles`, `tokens` |
+| `POST /api/characters/:id/level` | `LevelRecord` | Sube de nivel |
+| `DELETE /api/characters/:id` | — | Borra uno propio que no esté en una partida viva |
+| `POST /api/characters/suggest` | `{ draft, want }` | La IA propone nombre, aspecto, experiencias o historia |
+| `GET /api/campaigns/:id/voice/:messageId` | | Audio de un mensaje del DJ (MP3). La primera vez suena mientras se genera; después sale del archivo guardado |
+| `GET /api/portraits` | | Retratos propios: `{ portraits: [{ id, url, at }] }` |
+| `POST /api/portraits` | bytes de la imagen | Sube un retrato propio (JPG, PNG o WebP, hasta 1 MB; tope 40) |
+| `GET /api/portraits/:id` | | Bytes del retrato con su tipo, para cualquiera con sesión |
+| `DELETE /api/portraits/:id` | | Borra un retrato propio y lo quita de sus personajes |
+
+**Sin sesión:** el sitio de D&D no tiene página de entrada aparte: la entrada es su inicio (`/`). La web guarda la ruta actual en `sessionStorage['dh:volver']` y va a `/`; `selector.js` regresa ahí al entrar.
+
+**Sesión:** la cookie `odm_session` (o `Authorization: Bearer`) se reenvía a `GAME_URL/api/auth/me`; la respuesta se guarda 60 s por hash del token.
+
+**Base (`node:sqlite`, WAL):** `campaigns(id, code, owner_id, status, doc, version, deleted_at, updated_at)`, `members(campaign_id, user_id)`, `characters(id, user_id, campaign_id, doc, updated_at)`, `messages(id, campaign_id, seq, kind, doc, undone, at)`, `turns(campaign_id, doc)`, `snapshots(id, campaign_id, kind, seq, doc, at)`, `usage(...)`, `meta(key, value)`. Los documentos son los tipos de `types.ts` en JSON.
+
+**Copias para deshacer:** `input` se toma antes de cada jugada; `llm`, justo antes de llamar al modelo. `undo` vuelve a la última `input`; `retry`, a la última `llm` y llama de nuevo. Se guardan las 40 últimas por partida.
+
+## Turno del DJ
+
+`turns.doc` guarda los mensajes del turno en curso (petición, respuestas y resultados de herramientas) y la cola de llamadas sin atender, de modo que una espera del jugador o un reinicio no pierde nada.
+
+1. La jugada entra (texto, o `guide` de una operación del motor).
+2. Se llama al modelo con: sistema fijo + campaña + historia + estado actual + mensajes del turno. El texto sale en vivo (`delta`).
+3. Cada llamada a herramienta pasa por `runTool`. Si necesita al jugador, queda en `turn.pending` y el turno se detiene; la respuesta se vuelve resultado de esa llamada y se sigue.
+4. Sin llamadas, o tras `sugerir`, el foco vuelve a los jugadores.
+5. Tope de 8 vueltas. Si en combate el foco es del DJ y no activó a nadie, se le recuerda una vez.

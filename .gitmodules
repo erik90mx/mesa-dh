@@ -1,0 +1,6 @@
+[submodule "motor"]
+	path = motor
+	url = https://github.com/erik90mx/open-game-master.git
+	branch = mi-version
+	shallow = true
+	update = none

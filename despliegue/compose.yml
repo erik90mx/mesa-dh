@@ -1,0 +1,44 @@
+name: mesa-dualidad
+
+services:
+  mesa-dualidad:
+    build:
+      context: ..
+      dockerfile: despliegue/Dockerfile
+    image: mesa-dualidad:${VERSION:-local}
+    pull_policy: never
+    container_name: mesa-dualidad
+    ports:
+      - "127.0.0.1:${MESA_PUERTO:-3006}:3006"
+    restart: unless-stopped
+    # Medio giga le basta para este módulo; se puede subir si hace falta.
+    mem_limit: 512m
+    memswap_limit: 512m
+    # Solo escriben /datos y /tmp; el resto del sistema queda inmutable.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    stop_grace_period: 20s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GAME_URL: ${GAME_URL:-http://host.docker.internal:3005}
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    volumes:
+      - mesa-dualidad-datos:/datos
+
+volumes:
+  mesa-dualidad-datos:
+    name: mesa-dualidad-datos

@@ -1,0 +1,140 @@
+.diario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  min-width: 0;
+}
+
+.diario__titulo {
+  margin: 0;
+  font-size: var(--tam-20);
+}
+
+.diario__vacio {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+}
+
+.diario__seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.diario__subtitulo {
+  margin: 0;
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+}
+
+.diario__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.diario__entrada {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--bosque);
+}
+
+.diario__entrada-cuerpo {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.diario__entrada-cabeza,
+.diario__cuenta-cabeza {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.diario__entrada-titulo {
+  margin: 0;
+  font-size: var(--tam-15);
+  line-height: 1.25;
+}
+
+.diario__estado {
+  flex: 0 0 auto;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+.diario__texto {
+  margin-top: var(--espacio-1);
+}
+
+.diario__texto.texto,
+.diario__texto .texto {
+  font-size: var(--tam-13);
+  line-height: 1.45;
+  color: var(--niebla);
+  max-width: none;
+}
+
+.diario__texto .texto__parrafo {
+  margin-bottom: var(--espacio-2);
+}
+
+.diario__saben {
+  margin: var(--espacio-1) 0 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+.diario__cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--bosque);
+}
+
+.diario__cuenta-numero {
+  flex: 0 0 auto;
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.diario__pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.diario__paso {
+  width: 18px;
+  height: 8px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 2px;
+  background: transparent;
+}
+
+.diario__paso--lleno {
+  background: var(--hueso);
+  border-color: var(--hueso);
+}
+
+.diario__cuenta-tipo {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}

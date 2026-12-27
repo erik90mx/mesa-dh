@@ -1,0 +1,33 @@
+.hoja {
+  z-index: var(--capa-hojas);
+  max-height: 88dvh;
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-hoja);
+  corner-shape: bevel;
+  background: var(--bosque);
+  box-shadow: var(--sombra-hoja);
+}
+
+.hoja h2 {
+  margin: 0;
+  font-size: var(--tam-20);
+}
+
+.hoja > [aria-hidden='true'] {
+  display: none;
+}
+
+.hoja__pie {
+  position: sticky;
+  bottom: 0;
+  margin-top: var(--espacio-4);
+  padding: var(--espacio-3) 0 0;
+  border-top: 1px solid var(--linea);
+  background: var(--bosque);
+}
+
+@media (min-width: 1024px) {
+  .hoja {
+    border-radius: var(--bisel-panel);
+  }
+}

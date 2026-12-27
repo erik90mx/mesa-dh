@@ -1,0 +1,1 @@
+Escribe el resumen de un capítulo de una partida de rol para que los jugadores lo lean al volver. De 60 a 110 palabras, en presente, como quien cuenta a un amigo dónde se quedaron: qué lograron, qué cambió y qué los espera. Nombra a los personajes. Solo lo que ellos saben. Un párrafo, sin título. Español neutro de Latinoamérica.

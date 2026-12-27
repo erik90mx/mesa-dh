@@ -1,0 +1,260 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ChangeEvent, FormEvent, KeyboardEvent } from 'react';
+import type { Message } from '../../shared/types.ts';
+import { LoaderCircle, MessagesSquare, Send } from 'lucide-react';
+import { BotonIcono } from '../kit/BotonIcono.tsx';
+import { useMesa } from '../store/mesa.tsx';
+import { useSlice } from '../store/table.ts';
+import './Caja.css';
+
+export interface BorradorAlmacen {
+  getItem(clave: string): string | null;
+  setItem(clave: string, valor: string): void;
+  removeItem(clave: string): void;
+}
+
+function almacenBorrador(): BorradorAlmacen | null {
+  try {
+    if (typeof localStorage !== 'undefined') return localStorage;
+  } catch {
+    // Sin almacenamiento el borrador dura la sesión.
+  }
+  return null;
+}
+
+export function claveBorrador(id: string): string {
+  return `dh:borrador:${id}`;
+}
+
+export function leerBorrador(id: string, almacen: BorradorAlmacen | null = almacenBorrador()): string {
+  try {
+    return almacen?.getItem(claveBorrador(id)) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function guardarBorrador(
+  id: string,
+  texto: string,
+  almacen: BorradorAlmacen | null = almacenBorrador(),
+): void {
+  try {
+    if (!almacen) return;
+    if (texto) almacen.setItem(claveBorrador(id), texto);
+    else almacen.removeItem(claveBorrador(id));
+  } catch {
+    // Si el navegador niega el almacenamiento, seguimos sin borrador persistente.
+  }
+}
+
+export function borrarBorrador(id: string, almacen: BorradorAlmacen | null = almacenBorrador()): void {
+  try {
+    almacen?.removeItem(claveBorrador(id));
+  } catch {
+    // Nada que limpiar.
+  }
+}
+
+export interface EnvioPendienteCaja {
+  texto: string;
+  seqPrevio: number;
+  userId: string | null;
+}
+
+/** Solo un mensaje nuevo, mío y con ese texto confirma que el envío ya está en la crónica. */
+export function mensajeNuevoEnCronica(
+  mensajes: readonly Message[],
+  envio: EnvioPendienteCaja,
+): boolean {
+  if (!envio.userId) return false;
+  return mensajes.some(
+    (mensaje) =>
+      (mensaje.kind === 'player' || mensaje.kind === 'aside') &&
+      mensaje.userId === envio.userId &&
+      mensaje.seq > envio.seqPrevio &&
+      mensaje.text.trim() === envio.texto,
+  );
+}
+
+function esComputadora(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
+  return window.matchMedia('(pointer: fine)').matches;
+}
+
+export function Caja() {
+  const { id, store, me, view, narrating, sending, act, voz } = useMesa();
+  const [texto, setTexto] = useState(() => leerBorrador(id));
+  const [aside, setAside] = useState(false);
+  const areaRef = useRef<HTMLTextAreaElement>(null);
+  const envioPendienteRef = useRef<EnvioPendienteCaja | null>(null);
+  const textoRef = useRef(texto);
+  const mensajes = useSlice(store, (estado) => estado.messages);
+  const sugerencias = (view?.turn.suggestions ?? []).filter((s) => s.trim()).slice(0, 3);
+  const mostrarEntre = (view?.members.length ?? 0) >= 2;
+  const esAside = aside && mostrarEntre;
+
+  useEffect(() => {
+    guardarBorrador(id, texto);
+  }, [id, texto]);
+
+  useEffect(() => {
+    const pendiente = envioPendienteRef.current;
+    if (!pendiente || !mensajeNuevoEnCronica(mensajes, pendiente)) return undefined;
+    envioPendienteRef.current = null;
+    if (textoRef.current !== pendiente.texto) return undefined;
+    const temporizador = setTimeout(() => {
+      if (textoRef.current !== pendiente.texto) return;
+      setTexto('');
+      borrarBorrador(id);
+      setAside(false);
+    }, 0);
+    return () => clearTimeout(temporizador);
+  }, [id, mensajes]);
+
+  const ajustarAltura = useCallback(() => {
+    const area = areaRef.current;
+    if (!area) return;
+    const estilo = window.getComputedStyle(area);
+    const interlinea = Number.parseFloat(estilo.lineHeight) || 24;
+    const relleno = (Number.parseFloat(estilo.paddingTop) || 0) + (Number.parseFloat(estilo.paddingBottom) || 0);
+    const maximo = interlinea * 5 + relleno + 2;
+    area.style.height = 'auto';
+    const alto = Math.min(area.scrollHeight, maximo);
+    area.style.height = `${alto}px`;
+    area.style.overflowY = area.scrollHeight > maximo ? 'auto' : 'hidden';
+  }, []);
+
+  useEffect(() => {
+    ajustarAltura();
+  }, [texto, ajustarAltura]);
+
+  const cambiar = (evento: ChangeEvent<HTMLTextAreaElement>): void => {
+    voz.stop();
+    textoRef.current = evento.target.value;
+    setTexto(evento.target.value);
+  };
+
+  const enviar = async (): Promise<void> => {
+    const limpio = texto.trim();
+    if (!limpio || sending || (!esAside && narrating)) return;
+    voz.stop();
+    const seqPrevio = store
+      .get()
+      .messages.reduce((maximo, mensaje) => Math.max(maximo, mensaje.seq), 0);
+    const pendiente: EnvioPendienteCaja = { texto: limpio, seqPrevio, userId: me?.id ?? null };
+    const ok = esAside ? await act.say(limpio, true) : await act.say(limpio);
+    if (ok) {
+      if (textoRef.current === limpio) {
+        textoRef.current = '';
+        setTexto('');
+        borrarBorrador(id);
+        setAside(false);
+      }
+      return;
+    }
+    envioPendienteRef.current = pendiente;
+    if (mensajeNuevoEnCronica(store.get().messages, pendiente)) {
+      envioPendienteRef.current = null;
+      if (textoRef.current === limpio) {
+        textoRef.current = '';
+        setTexto('');
+        borrarBorrador(id);
+        setAside(false);
+      }
+    }
+  };
+
+  const enviarFormulario = (evento: FormEvent<HTMLFormElement>): void => {
+    evento.preventDefault();
+    void enviar();
+  };
+
+  const teclado = (evento: KeyboardEvent<HTMLTextAreaElement>): void => {
+    if (evento.key !== 'Enter' || evento.shiftKey || evento.nativeEvent.isComposing) return;
+    if (!esComputadora()) return;
+    evento.preventDefault();
+    void enviar();
+  };
+
+  const usarSugerencia = (sugerencia: string): void => {
+    voz.stop();
+    textoRef.current = sugerencia;
+    setTexto(sugerencia);
+    const area = areaRef.current;
+    if (area) {
+      area.focus();
+      requestAnimationFrame(() => {
+        const fin = sugerencia.length;
+        try {
+          area.setSelectionRange(fin, fin);
+        } catch {
+          // Si el navegador no permite selección, el texto ya quedó puesto.
+        }
+      });
+    }
+  };
+
+  const puedeEnviar = Boolean(texto.trim()) && !sending && (esAside || !narrating);
+
+  return (
+    <form className="caja" onSubmit={enviarFormulario}>
+      {sugerencias.length > 0 ? (
+        <div className="caja__sugerencias" aria-label="Sugerencias del DJ">
+          {sugerencias.map((sugerencia, indice) => (
+            <button
+              key={`${indice}-${sugerencia}`}
+              type="button"
+              className="caja__sugerencia"
+              onClick={() => usarSugerencia(sugerencia)}
+            >
+              <span className="caja__sugerencia-texto">{sugerencia}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div className="caja__fila">
+        {mostrarEntre ? (
+          <button
+            type="button"
+            className={`caja__aside${esAside ? ' caja__aside--activo' : ''}`}
+            aria-label="Entre jugadores"
+            aria-pressed={esAside}
+            title="Lo que escribas solo lo verán los jugadores; el DJ no contesta."
+            onClick={() => setAside((valor) => !valor)}
+          >
+            <MessagesSquare size={20} strokeWidth={1.75} aria-hidden="true" />
+            <span className="caja__aside-texto">Entre jugadores</span>
+          </button>
+        ) : null}
+        <textarea
+          ref={areaRef}
+          className="caja__texto"
+          aria-label={esAside ? 'Solo lo leen los jugadores' : '¿Qué haces?'}
+          placeholder={esAside ? 'Solo lo leen los jugadores' : '¿Qué haces?'}
+          rows={1}
+          maxLength={4000}
+          value={texto}
+          onChange={cambiar}
+          onKeyDown={teclado}
+        />
+        <BotonIcono
+          type="submit"
+          label={sending ? 'Enviando…' : 'Enviar'}
+          variante="principal"
+          className="caja__enviar"
+          disabled={!puedeEnviar}
+          icono={
+            sending ? (
+              <LoaderCircle className="boton__cargando" size={20} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Send size={20} strokeWidth={1.75} aria-hidden="true" />
+            )
+          }
+        />
+      </div>
+    </form>
+  );
+}
+
+export default Caja;

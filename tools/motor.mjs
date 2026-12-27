@@ -1,0 +1,170 @@
+// Herramientas del motor: traer el submódulo, listar lo usado y generar textos/estilos.
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { parseSync } from "vite";
+import postcss from "postcss";
+import { puertos } from "../src/puertos/alias.mjs";
+const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos();
+const EXT = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
+const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/src/lib/i18n/es.json", "/src/app/globals.css", "/src/app/styles/kit.css", "/src/app/styles/panels.css", "/src/app/styles/motion-app.css", "/src/types/dice-box-threejs.d.ts"];
+const correr = (args, opts = {}) => {
+  const r = spawnSync(args[0], args.slice(1), { cwd: R, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
+  if (r.status !== 0) throw new Error(`Falló ${args.join(" ")}: ${(r.stderr || r.stdout || "").trim()}`);
+  return r.stdout ?? "";
+};
+function imports(archivo, codigo) {
+  const m = parseSync(archivo, codigo).module, out = (m?.staticImports ?? []).map((i) => i.moduleRequest.value);
+  for (const e of m?.staticExports ?? []) for (const x of e.entries) if (x.moduleRequest) out.push(x.moduleRequest.value);
+  for (const d of m?.dynamicImports ?? []) { const s = codigo.slice(d.start, d.end).match(/^import\(\s*(["'])(.*?)\1\s*\)$/s); if (s) out.push(s[2]); }
+  return out;
+}
+function listar(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (["node_modules", ".git", "dist"].includes(e.name)) continue;
+    const a = path.join(dir, e.name);
+    if (e.isDirectory()) listar(a, out); else if (EXT.has(path.extname(e.name).toLowerCase())) out.push(path.relative(R, a).split(path.sep).join("/"));
+  }
+  return out;
+}
+const arbol = () => {
+  if (!fs.existsSync(path.join(M, ".git"))) return null;
+  try { return new Set(correr(["git", "-C", M, "ls-tree", "-r", "--name-only", "HEAD"]).split("\n").filter(Boolean)); } catch { return null; }
+};
+const existe = (rel, a) => (a ? a.has(rel) : fs.existsSync(path.join(M, rel)));
+function leerMotor(rel) {
+  const abs = path.join(M, rel);
+  if (fs.existsSync(abs)) return fs.readFileSync(abs, "utf8");
+  try { return correr(["git", "-C", M, "show", `HEAD:${rel}`]); } catch { return null; }
+}
+function candidatos(base) {
+  const out = [base];
+  if (!path.posix.extname(base)) for (const e of [".ts", ".tsx", ".json", ".js", ".mjs", ".cjs", ".mts", ".cts"]) out.push(base + e);
+  for (const e of [".ts", ".tsx", ".js", ".mjs", ".json"]) out.push(`${base}/index${e}`);
+  return out;
+}
+function resolver(tipo, desde, spec, a) {
+  const enMotor = (b) => { if (b.startsWith("../")) return null; for (const c of candidatos(b)) if (tipo === "m" ? existe(c, a) : fs.existsSync(path.join(R, c))) return [tipo, c]; return null; };
+  if (spec.startsWith("@/")) { if (P.has(spec)) return null; for (const c of candidatos(`src/${spec.slice(2)}`)) if (existe(c, a)) return ["m", c]; return null; }
+  return spec.startsWith(".") ? enMotor(path.posix.normalize(path.posix.join(path.posix.dirname(desde), spec))) : null;
+}
+function recorrer(raices) {
+  const a = arbol(), vistos = new Set(raices.map((r) => `p:${r}`)), motor = new Set(), cola = raices.map((r) => ["p", r]);
+  const meter = (t, r) => { const k = `${t}:${r}`; if (!vistos.has(k)) { vistos.add(k); cola.push([t, r]); } };
+  while (cola.length) {
+    const [tipo, rel] = cola.shift();
+    if (tipo === "m") motor.add(rel);
+    if (!EXT.has(path.posix.extname(rel).toLowerCase())) continue;
+    const cod = tipo === "m" ? leerMotor(rel) : fs.readFileSync(path.join(R, rel), "utf8");
+    if (cod !== null) for (const s of imports(rel, cod)) { const d = resolver(tipo, rel, s, a); if (d) meter(d[0], d[1]); }
+  }
+  return motor;
+}
+export function calcularLista() {
+  const fuentes = [...listar(path.join(R, "src")), ...listar(path.join(R, "tools"))].filter((r) => !r.startsWith("src/web/motor/"));
+  return [...new Set([...recorrer(fuentes)].map((r) => `/${r}`).concat(FIJOS))].sort();
+}
+export const aplicarSparse = (patrones) => {
+  if (!fs.existsSync(path.join(M, ".git"))) return;
+  const escapados = patrones.map((p) => p.replace(/([*?[\]\\])/g, "\\$1"));
+  correr(["git", "-C", M, "sparse-checkout", "set", "--no-cone", "--stdin"], { input: `${escapados.join("\n")}\n` });
+};
+export function lista() {
+  if (!fs.existsSync(M)) throw new Error("Falta el motor: npm run motor");
+  const l = calcularLista();
+  fs.writeFileSync(LISTA, `${l.join("\n")}\n`);
+  aplicarSparse(l);
+  return l;
+}
+const campo = (k) => {
+  const f = path.join(R, ".gitmodules");
+  if (!fs.existsSync(f)) throw new Error("Falta .gitmodules");
+  return correr(["git", "config", "-f", f, "--get", `submodule.motor.${k}`]).trim();
+};
+function commitFijado() {
+  const r = spawnSync("git", ["ls-tree", "HEAD", "motor"], { cwd: R, encoding: "utf8" });
+  const m = r.status === 0 && r.stdout.match(/^160000 commit ([0-9a-f]{40})\tmotor$/m);
+  if (m) return m[1];
+  const a = spawnSync("git", ["-C", M, "rev-parse", "HEAD"], { encoding: "utf8" });
+  if (a.status === 0 && a.stdout.trim()) return a.stdout.trim();
+  throw new Error("motor no está fijado en HEAD (git ls-tree HEAD motor)");
+}
+export function trae() {
+  const commit = commitFijado(), url = campo("url"), branch = campo("branch") || "main";
+  if (fs.existsSync(M) && fs.existsSync(path.join(M, ".git"))) {
+    const estado = spawnSync("git", ["-C", M, "status", "--porcelain"], { encoding: "utf8" });
+    if (estado.status !== 0 || estado.stdout.trim()) throw new Error("No se toca motor: tiene cambios sin guardar.");
+  } else if (fs.existsSync(M) && fs.readdirSync(M).length) {
+    throw new Error("No se toca motor: la carpeta no está vacía y no es un repositorio.");
+  }
+  if (!fs.existsSync(path.join(M, ".git"))) correr(["git", "clone", "--filter=blob:none", "--no-checkout", "--depth", "1", "--branch", branch, url, M]);
+  aplicarSparse(fs.readFileSync(LISTA, "utf8").trim().split("\n").filter(Boolean));
+  const tiene = spawnSync("git", ["-C", M, "cat-file", "-e", `${commit}^{commit}`]);
+  if (tiene.status !== 0) correr(["git", "-C", M, "fetch", "--depth", "1", "origin", commit]);
+  correr(["git", "-C", M, "checkout", "-q", "--detach", commit]);
+  const fijado = spawnSync("git", ["ls-tree", "HEAD", "motor"], { cwd: R, encoding: "utf8" });
+  if (fijado.status === 0 && /^160000 commit /m.test(fijado.stdout)) correr(["git", "submodule", "absorbgitdirs", "motor"]);
+  return lista();
+}
+const CSS_MOTOR = ["globals.css", "styles/kit.css", "styles/panels.css", "styles/motion-app.css"];
+function recortarCss(css, usadas) {
+  const raiz = postcss.parse(css), movimientos = new Set();
+  raiz.walkRules((regla) => {
+    if (regla.parent?.type === "atrule" && /keyframes$/.test(regla.parent.name)) return;
+    const s = regla.selectors.filter((q) => {
+      const c = [...q.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)].map((m) => m[1]);
+      // Sin clase fuera de :not() la regla es global y alcanzaría lo nuestro. Las ventanas son siempre del motor.
+      const suya = /\[role="dialog"\]/.test(q) || /\.-?[A-Za-z_]/.test(q.replace(/:not\([^()]*\)/g, ""));
+      return suya && c.length && c.every((k) => usadas.has(k)) && !/data-theme|data-lettering/.test(q);
+    });
+    if (s.length) regla.selectors = s; else regla.remove();
+  });
+  raiz.walkDecls(/^(animation|animation-name|--animate-.*)$/, (d) => d.value.split(/[\s,]+/).forEach((v) => movimientos.add(v)));
+  raiz.walkAtRules((a) => {
+    if (a.name === "import") a.remove();
+    else if (/keyframes$/.test(a.name) && a.parent.type === "root" && !movimientos.has(a.params)) a.remove();
+  });
+  let n = 1;
+  while (n) { n = 0; raiz.walkAtRules((a) => { if (a.nodes && !a.nodes.length && a.name !== "theme") { a.remove(); n++; } }); }
+  return raiz.toString();
+}
+function variablesSinDefinir(css, fuente) {
+  const usadas = new Set([...`${css}\n${fuente}`.matchAll(/var\(\s*--([A-Za-z0-9_-]+)/g)].map((m) => m[1]));
+  const definidas = new Set([...css.matchAll(/--([A-Za-z0-9_-]+)\s*:/g)].map((m) => m[1]));
+  const recoger = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const a = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!["node_modules", ".git"].includes(e.name)) recoger(a); }
+      else if (e.name.endsWith(".css")) for (const m of fs.readFileSync(a, "utf8").matchAll(/--([A-Za-z0-9_-]+)\s*:/g)) definidas.add(m[1]);
+    }
+  };
+  recoger(path.join(R, "src"));
+  return [...usadas].filter((v) => !definidas.has(v)).sort();
+}
+export function genera() {
+  if (!fs.existsSync(path.join(M, "src"))) throw new Error("Falta el motor: npm run motor");
+  const dir = path.join(R, "src/web/motor");
+  fs.mkdirSync(dir, { recursive: true });
+  const raices = listar(path.join(R, "src/web")).filter((r) => !r.startsWith("src/web/motor/"));
+  const fuente = [...recorrer(raices)].map((r) => leerMotor(r) ?? "").join("\n");
+  const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}"), dic = {};
+  for (const m of fuente.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)+)"/g)) { const k = JSON.parse(`"${m[1]}"`); if (es.messages?.[k]) dic[k] = es.messages[k]; }
+  const orden = Object.fromEntries(Object.keys(dic).sort().map((k) => [k, dic[k]]));
+  fs.writeFileSync(path.join(dir, "textos.gen.json"), `${JSON.stringify(orden, null, 2)}\n`);
+  const usadas = new Set([...fuente.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
+  const css = CSS_MOTOR.map((h) => recortarCss(leerMotor(`src/app/${h}`) ?? "", usadas)).join("\n");
+  fs.writeFileSync(path.join(dir, "estilos.gen.css"), `${css}\n`);
+  const sinDefinir = variablesSinDefinir(css, fuente);
+  if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);
+  return { textos: Object.keys(orden).length, estilos: css.length, sinDefinir };
+}
+const principal = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
+if (principal) {
+  const orden = process.argv[2];
+  if (orden === "trae") console.log(`Motor listo (${trae().length} archivos en motor.lista).`);
+  else if (orden === "lista") console.log(`motor.lista: ${lista().length} archivos.`);
+  else if (orden === "genera") { const r = genera(); console.log(`Textos: ${r.textos}; estilos: ${r.estilos} bytes.`); }
+  else { console.error("Uso: node tools/motor.mjs (trae|lista|genera)"); process.exitCode = 1; }
+}
