@@ -1,6 +1,7 @@
 /* El tablero prestado de Open Game Master, vestido con nuestras variables. */
 
 .tablero {
+  position: relative;
   min-width: 0;
   min-height: 0;
 }
@@ -20,6 +21,13 @@
 .tablero__marco:focus-visible {
   outline: var(--foco-ancho) solid var(--esperanza);
   outline-offset: calc(-1 * var(--foco-ancho));
+}
+
+@media (pointer: coarse) {
+  .tablero__marco:focus,
+  .tablero__marco:focus-visible {
+    outline: 0;
+  }
 }
 
 .tablero__marco[data-panning],
@@ -91,25 +99,19 @@
 }
 
 /* Solo tres botones de 44 px: acercar, alejar y ver todo. */
-.tablero__marco .board-corner {
-  position: absolute;
-  inset: 0;
-  z-index: var(--capa-franjas);
-  pointer-events: none;
-}
-
-.tablero__marco .board-cam {
+.tablero > .board-cam {
   position: absolute;
   top: var(--espacio-2);
   right: var(--espacio-2);
   bottom: auto;
+  z-index: var(--capa-franjas);
   display: flex;
   flex-direction: column;
   gap: var(--espacio-1);
   pointer-events: auto;
 }
 
-.tablero__marco .board-cam > button:not(.board-keys-button) {
+.tablero > .board-cam > button:not(.board-keys-button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -129,22 +131,49 @@
     border-color var(--tiempo-toque) ease;
 }
 
-.tablero__marco .board-cam > button:not(.board-keys-button):hover,
-.tablero__marco .board-cam > button:not(.board-keys-button):active {
+.tablero > .board-cam > button:not(.board-keys-button):hover,
+.tablero > .board-cam > button:not(.board-keys-button):active {
   background: var(--musgo);
 }
 
-.tablero__marco .board-cam > button:not(.board-keys-button):focus-visible {
+.tablero > .board-cam > button:not(.board-keys-button):focus-visible {
   outline: var(--foco-ancho) solid var(--esperanza);
   outline-offset: var(--foco-sep);
 }
 
-.tablero__marco .board-cam > button:not(.board-keys-button) svg {
+.tablero > .board-cam > button:not(.board-keys-button) svg {
   width: 20px;
   height: 20px;
 }
 
-.tablero__marco .board-keys-button,
-.tablero__marco .board-keys-card {
+.tablero .board-keys-button,
+.tablero .board-keys-card {
   display: none;
+}
+
+@media (min-width: 1100px) {
+  .tablero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espacio-2);
+  }
+
+  .tablero__marco {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    max-width: calc(min(62dvh, 640px) * var(--tablero-proporcion, 1));
+    max-height: min(62dvh, 640px);
+    aspect-ratio: var(--tablero-ancho, 16) / var(--tablero-alto, 12);
+  }
+
+  .tablero > .board-cam {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: var(--espacio-2);
+    align-self: stretch;
+    padding-right: var(--espacio-2);
+  }
 }

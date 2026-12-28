@@ -173,6 +173,22 @@ describe('vista de tablero', () => {
         [bandido.id, '/bandido.png'],
       ]),
     );
+
+    // La misma regla que la franja y la crónica: el retrato de clase cuando no hay uno propio.
+    const sinRetrato: CampaignView = {
+      ...view,
+      characters: view.characters.map((entrada) => ({
+        ...entrada,
+        character: { ...entrada.character, portrait: null },
+      })),
+    };
+    expect(caras(sinRetrato, (character) => `/clase/${character.classId}.png`)).toEqual(
+      new Map([
+        ['p1', '/clase/cls.png'],
+        ['p2', '/clase/cls.png'],
+        [bandido.id, '/bandido.png'],
+      ]),
+    );
   });
 
   test('todas las palabras de salud y los caídos que no están derrotados', () => {

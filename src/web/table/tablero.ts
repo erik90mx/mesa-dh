@@ -135,11 +135,17 @@ export function puedeCaminar(view: CampaignView, yo: Sujeto): PermisoCaminar {
   return { puede: true, motivo: null };
 }
 
+export type RetratoDe = (character: Pick<Character, 'portrait' | 'classId'>) => string | null;
+
 /** Retrato de cada personaje o adversario, por su id. */
-export function caras(view: CampaignView): Map<string, string> {
+export function caras(
+  view: CampaignView,
+  retrato: RetratoDe = (character) => character.portrait,
+): Map<string, string> {
   const retratos = new Map<string, string>();
   for (const entrada of view.characters) {
-    if (entrada.character.portrait) retratos.set(entrada.character.id, entrada.character.portrait);
+    const src = retrato(entrada.character);
+    if (src) retratos.set(entrada.character.id, src);
   }
   for (const adversario of view.scene.adversaries) {
     if (adversario.portrait) retratos.set(adversario.id, adversario.portrait);

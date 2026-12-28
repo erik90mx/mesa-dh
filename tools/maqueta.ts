@@ -15,6 +15,7 @@ import { RuleError } from '../src/engine/error.ts';
 import type { Game } from '../src/engine/game.ts';
 import { createCharacter, defaultDraft, validateDraft } from '../src/engine/build.ts';
 import { startCombat, adjust as engineAdjust, newScene, setCondition } from '../src/engine/gm-moves.ts';
+import { freeSquare, gap, syncDistances } from '../src/engine/board.ts';
 import { grantLevel } from '../src/engine/levels.ts';
 import { startRest, chooseRest, finishRest } from '../src/engine/rest.ts';
 import { startDeath, resolveDeath } from '../src/engine/death.ts';
@@ -653,13 +654,49 @@ function sembrarCombate(): void {
     }
     if (lista[0]) {
       lista[0].hp = Math.max(1, Math.ceil(lista[0].hpMax * 0.4));
-      lista[0].engaged = [kael.id];
     }
     if (lista[1]) {
       lista[1].hp = Math.max(1, Math.ceil(lista[1].hpMax * 0.65));
-      lista[1].engaged = [bria.id];
     }
     if (lista[3]) setCondition(g, lista[3].id, 'vulnerable', true, 'Hasta que se quite');
+    const board = g.c.scene.board;
+    if (board) {
+      const kaelToken = board.tokens.find((token) => token.id === kael.id);
+      const vecino = lista[0] ?? lista[1];
+      const token = vecino ? board.tokens.find((entry) => entry.id === vecino.id) : undefined;
+      if (kaelToken && token) {
+        const alrededor = [
+          { x: kaelToken.x + 1, y: kaelToken.y },
+          { x: kaelToken.x - 1, y: kaelToken.y },
+          { x: kaelToken.x, y: kaelToken.y + 1 },
+          { x: kaelToken.x, y: kaelToken.y - 1 },
+          { x: kaelToken.x + 1, y: kaelToken.y + 1 },
+          { x: kaelToken.x - 1, y: kaelToken.y + 1 },
+          { x: kaelToken.x + 1, y: kaelToken.y - 1 },
+          { x: kaelToken.x - 1, y: kaelToken.y - 1 },
+        ];
+        const otrosPc = [...g.pcs.values()]
+          .filter((pc) => pc.id !== kael.id)
+          .map((pc) => board.tokens.find((entry) => entry.id === pc.id))
+          .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+        const casilla =
+          alrededor.find(
+            (square) =>
+              freeSquare(board, square, token.id) &&
+              otrosPc.every((pc) => gap(square, pc) > 1),
+          ) ?? alrededor.find((square) => freeSquare(board, square, token.id));
+        if (casilla) {
+          token.x = casilla.x;
+          token.y = casilla.y;
+          board.from[token.id] = { x: casilla.x, y: casilla.y };
+        }
+      }
+      syncDistances(
+        board,
+        lista,
+        [...g.pcs.values()].filter((pc) => pc.status === 'alive').map((pc) => pc.id),
+      );
+    }
   });
 }
 

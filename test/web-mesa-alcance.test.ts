@@ -107,4 +107,19 @@ describe('mano y alcance con movimiento', () => {
     expect(conPegado?.puede).toBe(true);
     expect(conPegado?.acciones[0]?.blancos).toEqual(['a1']);
   });
+
+  test('un arma llamada Sin arma produce Ataque sin arma', () => {
+    const sinArma = { ...katana, id: 'unarmed', name: 'Sin arma' };
+    const character = makeCharacter({ id: 'pc1' });
+    const sheet = makeSheet([sinArma]);
+    const entradas = opcionesDeMano({
+      personaje: { character, sheet },
+      personajes: [{ character, sheet }],
+      adversarios: [adv({ id: 'a1', name: 'Bandido', range: 'melee', engaged: ['pc1'] })],
+      miedo: 2,
+      ix: {} as ContentIndex,
+    });
+    const ataque = entradas.find((entrada) => entrada.tipo === 'ataque');
+    expect(ataque?.acciones[0]?.nombre).toBe('Ataque sin arma');
+  });
 });

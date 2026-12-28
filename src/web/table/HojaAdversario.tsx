@@ -128,20 +128,17 @@ export function HojaAdversario({ adversario, view, onCerrar }: HojaAdversarioPro
           </div>
           <Texto texto={adversario.text} />
           <p className="adversarios__hoja-dato">
-            Distancia: {NOMBRE_DISTANCIA[adversario.range] ?? 'desconocida'}.
+            {adversario.engaged.length > 0
+              ? `Cuerpo a cuerpo con ${adversario.engaged
+                  .map((id) => nombresPersonajes.get(id) ?? id)
+                  .join(', ')}.`
+              : `Distancia: ${NOMBRE_DISTANCIA[adversario.range] ?? 'desconocida'}.`}
           </p>
           {adversario.difficulty !== null ? (
             <p className="adversarios__hoja-dato">Dificultad {adversario.difficulty}.</p>
           ) : (
             <p className="adversarios__hoja-dato">Aún no conoces su Dificultad.</p>
           )}
-          <p className="adversarios__hoja-dato">
-            {adversario.engaged.length > 0
-              ? `Pelea cuerpo a cuerpo con ${adversario.engaged
-                  .map((id) => nombresPersonajes.get(id) ?? id)
-                  .join(', ')}.`
-              : 'No está cuerpo a cuerpo con nadie.'}
-          </p>
           {adversario.conditions.length > 0 ? (
             <div className="adversarios__hoja-condiciones">
               <h3>Condiciones</h3>

@@ -735,7 +735,7 @@ function accionDeAtaque(
     : cercaDelAlcance(alcance, attack.range);
   return {
     clave: `ataque:${attack.id}`,
-    nombre: `Ataque con ${attack.name}`,
+    nombre: attack.name.startsWith('Sin ') ? 'Ataque sin arma' : `Ataque con ${attack.name}`,
     kind: 'attack',
     sourceId: attack.id,
     actionId: 'attack',

@@ -168,8 +168,7 @@
 
   .combate > .tablero {
     flex: 0 0 auto;
-    height: min(56dvh, 520px);
-    min-height: 260px;
+    height: auto;
   }
 
   .combate__inferior {

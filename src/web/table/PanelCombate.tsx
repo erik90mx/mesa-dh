@@ -5,6 +5,7 @@ import { useBoardCamera } from '@/app/campaigns/[campaignId]/useBoardCamera';
 import { usePaintedMap } from '@/app/campaigns/[campaignId]/usePaintedMap';
 import { BoardCameraControls } from '@/app/campaigns/[campaignId]/BoardCameraControls';
 import type { CampaignView } from '../../shared/types.ts';
+import { retratoDe } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { useSlice } from '../store/table.ts';
 import { Boton } from '../kit/Boton.tsx';
@@ -53,7 +54,7 @@ function CombateConTablero({
   const vista = useMemo(() => vistaDeTablero(view, yoId), [view, yoId]);
   const blockers = useMemo(() => bloqueadoresDe(view), [view]);
   const permiso = useMemo(() => puedeCaminar(view, mine ?? yoId), [view, mine, yoId]);
-  const retratos = useMemo(() => caras(view), [view]);
+  const retratos = useMemo(() => caras(view, retratoDe), [view]);
   const painted = usePaintedMap(vista, 'high-fantasy', false);
   const propio = yoId ? vista.tokens.find((token) => token.id === yoId) ?? null : null;
   const propioX = propio?.x;
@@ -246,6 +247,13 @@ function CombateConTablero({
         <div
           ref={attachFrame}
           className="tablero__marco"
+          style={
+            {
+              '--tablero-ancho': vista.width,
+              '--tablero-alto': vista.height,
+              '--tablero-proporcion': vista.width / vista.height,
+            } as CSSProperties
+          }
           role="group"
           tabIndex={0}
           aria-label="Tablero de combate. Arrastra o usa las flechas para mover la vista; más y menos para acercar; 0 para ver todo."
@@ -277,16 +285,14 @@ function CombateConTablero({
               />
             </Suspense>
           </div>
-          <div className="board-corner">
-            <BoardCameraControls
-              onZoomIn={zoomIn}
-              onZoomOut={zoomOut}
-              onFit={reset}
-              followTurn={null}
-              onFollowTurn={NADA}
-            />
-          </div>
         </div>
+        <BoardCameraControls
+          onZoomIn={zoomIn}
+          onZoomOut={zoomOut}
+          onFit={reset}
+          followTurn={null}
+          onFollowTurn={NADA}
+        />
       </div>
 
       {seleccion && ruta && ruta.path.length > 0 ? (
