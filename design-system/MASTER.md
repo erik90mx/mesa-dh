@@ -163,7 +163,7 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 
 **Ajustes, Panel y Amigos** (`/ajustes`, `/panel`, `/amigos`). Son las páginas de Open Game Master con nuestra ropa: travesaño, título en Gotisch y cada sección en su tarjeta de musgo tallado. Campos en `--hueco`; interruptor y opción elegida en `--oro`; la barra de guardar, viga de tablón fija abajo; lo que destruye, en `--sangre`. El índice de secciones, pastillas en celular y columna en computadora. Sobre el título de cada sección, una cinta dice para quién vale: "D&D y DH" o "Solo D&D". Nada se guarda dos veces: es el mismo ajuste.
 
-**Apariencia.** Panel al lado, sin velo, para ver el cambio al momento: tamaño de letra, movimiento y letra de lectura. No hay temas que elegir: dice que cada juego tiene el suyo.
+**Apariencia.** Panel al lado, sin velo, para ver el cambio al momento: tamaño de letra, movimiento, letra de lectura y cómo se ven los diálogos (tarjeta con cara o texto tal cual). No hay temas que elegir: dice que cada juego tiene el suyo.
 
 **Inicio.** El travesaño. Debajo, el selector de juego y el nombre en Gotisch de 80 a 128 px van sobre el bosque pintado. El marco de hiedra rodea la última aventura, con su escena de fondo, los retratos del grupo y el botón «Seguir jugando» visible sin desplazar en un celular de 860 px de alto. La hoja «Donde lo dejamos» recuerda el lugar, la última narración, la sesión y el turno. «Tus mesas» muestra las partidas en una sola fila horizontal, con la destacada al principio. Se recorre con el dedo, con las flechas o con el teclado. Los tablones conservan los accesos a crear partida, unirse con un código, personajes y reglas. Sin partidas aparece una explicación breve y el botón «Crear mi primera partida».
 
