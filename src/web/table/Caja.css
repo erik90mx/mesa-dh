@@ -204,7 +204,7 @@
   }
 }
 
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 540.02px) {
   .caja__sugerencias {
     flex-wrap: wrap;
     overflow-x: visible;

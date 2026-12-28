@@ -290,6 +290,7 @@
 /* Celular acostado: dos columnas a todo el ancho. */
 @media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
   .mesa {
+    --orilla: var(--espacio-4);
     --mesa-barra-inferior: var(--toque);
   }
 
