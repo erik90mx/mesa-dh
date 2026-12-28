@@ -130,8 +130,10 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST /api/campaigns` | `{ title?, frame, premise, avoid }` | Crea; quien crea es dueño y miembro |
 | `POST /api/join` | `{ code }` | Une a la partida |
 | `PATCH /api/campaigns/:id` | `{ title?, avoid? }` | Dueño |
-| `DELETE /api/campaigns/:id` | | Dueño; la oculta, no borra; libera a sus personajes |
-| `POST /api/campaigns/:id/seat` | `{ characterId }` | Sienta un personaje propio |
+| `DELETE /api/campaigns/:id` | | Dueño: borra la partida para todos y libera a sus personajes. La fila se queda en la base con `deleted_at`; ninguna pantalla la vuelve a mostrar |
+| `POST /api/campaigns/:id/finish` | | Dueño, con la historia empezada: la termina. Queda para leerla con el grupo como estaba (`party`), y los personajes salen libres con su nivel, oro y equipo. Después, toda jugada da 409 |
+| `POST /api/campaigns/:id/seat` | `{ characterId, copy? }` | Sienta un personaje propio; si ya había uno, lo releva. Con `copy` sienta una copia y el original se queda en su partida. Quien llega de otra historia entra descansado, y si esta ya empezó, con los niveles que le falten para alcanzar al grupo |
+| `DELETE /api/campaigns/:id/seat` | | Suelta al personaje propio sin salir de la mesa; vale también para quien la creó |
 | `POST /api/campaigns/:id/start` | | Dueño; todos con personaje: prepara la historia y abre la primera escena |
 | `GET /api/campaigns/:id/events` | | SSE con `LiveEvent` |
 | `GET /api/campaigns/:id/messages?before=` | | Página anterior: `{ messages, hasMore }` |
@@ -155,6 +157,7 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST /api/characters` | `CharacterDraft` | Crea |
 | `PATCH /api/characters/:id` | parcial | Nombre, aspecto, retrato, notas, cartas, objetos, `toggles`, `tokens`. Equipo: `gear: { key, move, pays? }`, con `key` de `gearOf` y `move` `on`, `off` o `drop`; si cuesta Estrés y falta `pays`, 409 |
 | `POST /api/characters/:id/level` | `LevelRecord` | Sube de nivel |
+| `POST /api/characters/:id/copy` | | Copia uno propio: mismo nivel, cartas, equipo y oro, sin heridas, libre. Cada copia avanza por su cuenta |
 | `DELETE /api/characters/:id` | — | Borra uno propio que no esté en una partida viva |
 | `POST /api/characters/suggest` | `{ draft, want }` | La IA propone nombre, aspecto, experiencias o historia |
 | `GET /api/campaigns/:id/voice/:messageId` | | Audio de un mensaje del DJ (MP3). La primera vez suena mientras se genera; después sale del archivo guardado |

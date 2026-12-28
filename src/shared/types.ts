@@ -939,6 +939,8 @@ export interface Member {
   name: string;
   avatar: string | null;
   characterId: string | null;
+  /** A quién soltó a media historia: quien ocupe su lugar entra a ese nivel, y si vuelve el mismo, vuelve como estaba. */
+  previous?: { characterId: string; level: number } | null;
   lastSeenAt: string;
 }
 
@@ -966,6 +968,8 @@ export interface Campaign {
   turn: TurnState;
   countdowns: Countdown[];
   journal: JournalEntry[];
+  /** Solo en una partida terminada: el grupo como quedó, porque sus personajes ya andan libres. En CampaignView sale como `characters`. */
+  party?: Character[];
   /** Nunca sale en CampaignView: puede traer lugares secretos. La sirve `routes/motor.ts`. */
   region?: Region | null;
   /** Descansos cortos seguidos desde el último largo (tope 3). */
@@ -997,7 +1001,7 @@ export interface AdversaryView {
   difficulty: number | null;
 }
 
-export interface CampaignView extends Omit<Campaign, 'secret' | 'scene' | 'journal' | 'countdowns' | 'region'> {
+export interface CampaignView extends Omit<Campaign, 'secret' | 'scene' | 'journal' | 'countdowns' | 'region' | 'party'> {
   scene: Omit<Scene, 'adversaries' | 'environmentId'> & { adversaries: AdversaryView[] };
   /** Sin entradas secretas. */
   journal: JournalEntry[];

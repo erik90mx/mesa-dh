@@ -201,6 +201,13 @@ export const seatCharacter = (id: string, characterIdOrBody: string | SeatInput)
   return pedir(`/campaigns/${encodeURIComponent(id)}/seat`, conCuerpo('POST', body));
 };
 
+/** Suelta al personaje propio sin salir de la mesa. */
+export const unseatCharacter = (id: string): Promise<CampaignView> =>
+  pedir(`/campaigns/${encodeURIComponent(id)}/seat`, conCuerpo('DELETE'));
+
+export const finishCampaign = (id: string): Promise<CampaignView> =>
+  pedir(`/campaigns/${encodeURIComponent(id)}/finish`, conCuerpo('POST'));
+
 export const startCampaign = (id: string): Promise<RespuestaJuego> =>
   pedir(`/campaigns/${encodeURIComponent(id)}/start`, conCuerpo('POST'));
 
@@ -284,6 +291,9 @@ export const patchCharacter = (characterId: string, body: CharacterPatchInput): 
 
 export const deleteCharacter = (characterId: string): Promise<{ ok: boolean }> =>
   pedir(`/characters/${encodeURIComponent(characterId)}`, conCuerpo('DELETE'));
+
+export const copyCharacter = (characterId: string): Promise<CharacterView> =>
+  pedir(`/characters/${encodeURIComponent(characterId)}/copy`, conCuerpo('POST'));
 
 export const editCharacter = patchCharacter;
 

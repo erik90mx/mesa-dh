@@ -168,6 +168,8 @@ export type CampaignPatchInput = z.infer<typeof campaignPatchSchema>;
 
 export const seatSchema = z.object({
   characterId: id,
+  /** Sienta una copia y deja al original donde está. */
+  copy: z.boolean().optional(),
 });
 export type SeatInput = z.infer<typeof seatSchema>;
 

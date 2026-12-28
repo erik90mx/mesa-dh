@@ -90,7 +90,7 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
     return { character, sheet };
   });
 
-  const { secret: _secret, scene: _scene, journal: _journal, countdowns: _countdowns, region: _region, turn, ...rest } = c;
+  const { secret: _secret, scene: _scene, journal: _journal, countdowns: _countdowns, region: _region, party: _party, turn, ...rest } = c;
   const sanitizePending = (pending: Pending): Pending => {
     if (pending.type !== 'roll') return cloneValue(pending);
     const { difficulty: _difficulty, stakes: _stakes, threat, ...rollRest } = pending;

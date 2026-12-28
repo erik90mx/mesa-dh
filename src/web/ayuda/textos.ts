@@ -166,6 +166,9 @@ export const AYUDA: SeccionAyuda[] = [
       { modo: 'Equipo', texto: 'Lo que llevas y dónde lo traes puesto. Toca un lugar del cuerpo para empuñar, guardar o ponerte algo.' },
       { modo: 'Retrato', texto: 'Toca tu retrato, en la hoja, para subir una imagen o elegir una del juego.' },
       { modo: 'Nivel', texto: 'Sube cuando la historia lo merece: el DJ o quien creó la partida lo concede y tú eliges tus mejoras.' },
+      { modo: 'Otra partida', texto: 'Un personaje juega en una partida a la vez. Para llevarlo también a otra, toca "Usar una copia" al elegir personaje: cada copia avanza por su cuenta.' },
+      { modo: 'Dejarlo libre', texto: '"Sacar", en "Más acciones" o en Mis personajes, lo regresa a tu lista con su nivel y su equipo. La partida sigue guardada, aunque juegues a solas.' },
+      { modo: 'Si muere', texto: 'Su historia queda en la crónica y la mesa te deja traer a otro, que entra al mismo nivel.' },
     ],
   },
   {
@@ -214,6 +217,8 @@ export const AYUDA: SeccionAyuda[] = [
     icono: 'grupo',
     bloques: [
       'Puede cambiar el título, quitar a alguien, conceder un nivel y aprobar notas. Deshacer y repetir una respuesta lo puede hacer cualquiera.',
+      { modo: 'Terminar', texto: 'Cierra la historia. Queda para leerla, ya nadie puede jugarla y los personajes salen libres con lo que ganaron.' },
+      { modo: 'Borrar', texto: 'Quita la partida para todos, con su historia y sus mensajes. Los personajes quedan libres.' },
     ],
   },
   {
