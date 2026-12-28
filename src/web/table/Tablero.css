@@ -33,6 +33,14 @@
   will-change: transform;
 }
 
+.tablero__cargando {
+  margin: 0;
+  padding: var(--espacio-6) var(--orilla);
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  text-align: center;
+}
+
 .tablero__marco svg {
   display: block;
   width: 100%;

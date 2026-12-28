@@ -17,6 +17,7 @@ import {
   alcance,
   bloqueadoresDe,
   caras,
+  centroInicial,
   coberturaDeAtaque,
   motivoSinAlcance,
   necesitaAcercarse,
@@ -467,6 +468,50 @@ describe('permisos para caminar, ruta y alcance', () => {
     expect(leerIntencion()?.square).toEqual({ x: 2, y: 3 });
     quitarCasilla();
     expect(leerIntencion()).toBeNull();
+  });
+});
+
+describe('centro inicial de la cámara', () => {
+  const tablero = { width: 16, height: 12 };
+
+  test('en una esquina no enseña más de una casilla fuera del mapa', () => {
+    const marco = { width: 400, height: 300 };
+    const casilla = 40;
+    expect(
+      centroInicial({ marco, tablero, casilla, ficha: { x: 0, y: 0 } }),
+    ).toEqual({ x: 40, y: 40 });
+    expect(
+      centroInicial({ marco, tablero, casilla, ficha: { x: 15, y: 11 } }),
+    ).toEqual({ x: -280, y: -220 });
+  });
+
+  test('en el centro centra la ficha', () => {
+    const marco = { width: 400, height: 300 };
+    const casilla = 40;
+    const centro = centroInicial({ marco, tablero, casilla, ficha: { x: 8, y: 6 } });
+    expect(centro).toEqual({ x: -140, y: -110 });
+    expect(centro.x + (8 + 0.5) * casilla).toBe(marco.width / 2);
+    expect(centro.y + (6 + 0.5) * casilla).toBe(marco.height / 2);
+  });
+
+  test('si el mapa cabe en un eje, centra el mapa en ese eje', () => {
+    const marco = { width: 500, height: 400 };
+    expect(
+      centroInicial({
+        marco,
+        tablero: { width: 4, height: 3 },
+        casilla: 40,
+        ficha: { x: 0, y: 0 },
+      }),
+    ).toEqual({ x: 170, y: 140 });
+    expect(
+      centroInicial({
+        marco: { width: 500, height: 300 },
+        tablero: { width: 16, height: 4 },
+        casilla: 40,
+        ficha: { x: 15, y: 3 },
+      }),
+    ).toEqual({ x: -180, y: 70 });
   });
 });
 

@@ -386,3 +386,43 @@ export function coberturaDeAtaque(
     coverBetween(board.terrain, board.width, board.height, spot.x, spot.y, objetivo.x, objetivo.y) > 0
   );
 }
+
+export interface RectMarco {
+  width: number;
+  height: number;
+}
+
+function centrarEje(marco: number, mapa: number, fichaPx: number, casilla: number): number {
+  if (marco <= 0 || mapa <= 0 || casilla <= 0) return 0;
+  if (mapa <= marco) return (marco - mapa) / 2;
+  const deseado = marco / 2 - fichaPx;
+  const minimo = marco - mapa - casilla;
+  const maximo = casilla;
+  return Math.min(maximo, Math.max(minimo, deseado));
+}
+
+/**
+ * Colocación inicial de la cámara al abrir o cambiar de tablero: centra en
+ * la ficha, pero deja a la vista como mucho una casilla fuera del mapa; en
+ * el eje donde el mapa cabe entero, centra el mapa.
+ */
+export function centroInicial({
+  marco,
+  tablero,
+  casilla,
+  ficha,
+}: {
+  marco: RectMarco;
+  tablero: RectMarco;
+  casilla: number;
+  ficha: Square;
+}): { x: number; y: number } {
+  const anchoMapa = tablero.width * casilla;
+  const altoMapa = tablero.height * casilla;
+  const fichaX = (ficha.x + 0.5) * casilla;
+  const fichaY = (ficha.y + 0.5) * casilla;
+  return {
+    x: centrarEje(marco.width, anchoMapa, fichaX, casilla),
+    y: centrarEje(marco.height, altoMapa, fichaY, casilla),
+  };
+}

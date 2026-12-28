@@ -46,28 +46,25 @@
   font-size: var(--tam-15);
 }
 
-.combate__pie {
-  display: flex;
+.combate__ultimo {
+  display: block;
   flex: 0 0 auto;
-  align-items: center;
-  gap: var(--espacio-2);
+  width: 100%;
   min-width: 0;
+  min-height: var(--toque);
   padding: var(--espacio-2) var(--orilla);
+  border: 0;
   border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
   background: var(--bosque);
-}
-
-.combate__ultimo {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: var(--toque);
-  padding: 0;
-  border: 0;
-  background: transparent;
   color: var(--hueso);
   text-align: left;
   cursor: pointer;
+}
+
+.combate__ultimo:hover,
+.combate__ultimo:active {
+  background: var(--musgo);
 }
 
 .combate__ultimo-texto {
@@ -85,14 +82,8 @@
   color: var(--niebla);
 }
 
-.combate__volver {
-  flex: 0 0 auto;
-  padding: 0 var(--espacio-3);
-  font-size: var(--tam-15);
-}
-
 .combate__inferior {
-  display: flex;
+  display: none;
   flex: 0 0 auto;
   flex-direction: column;
   min-width: 0;
@@ -100,7 +91,7 @@
 
 .combate__leyenda {
   flex: 0 0 auto;
-  border-bottom: 1px solid var(--linea);
+  border-top: 1px solid var(--linea);
   background: var(--bosque);
 }
 
@@ -179,6 +170,10 @@
     flex: 0 0 auto;
     height: min(56dvh, 520px);
     min-height: 260px;
+  }
+
+  .combate__inferior {
+    display: flex;
   }
 
   .combate__adversarios {

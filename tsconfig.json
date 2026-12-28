@@ -66,6 +66,9 @@
       "@/app/campaigns/[campaignId]/BoardCameraControls": ["./src/puertos/tipos/BoardCameraControls.d.ts"],
       "@/lib/battlemap/view-types": ["./src/puertos/tipos/BattleMapView.d.ts"],
       "@/lib/form-face-logic": ["./src/puertos/form-face-logic.ts"],
+      "@/app/campaigns/[campaignId]/BoardAreaAim": ["./src/puertos/BoardAreaAim.tsx"],
+      "@/lib/srd/armor": ["./src/puertos/armor.ts"],
+      "@/lib/srd/weapons": ["./src/puertos/weapons.ts"],
       "@/components/ui/IconRail": ["./src/puertos/tipos/IconRail.d.ts"],
       "@/*": ["./motor/src/*"]
     }

@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { BattleMapGrid } from '@/app/campaigns/[campaignId]/BattleMapGrid';
 import type { MapOverlay } from '@/app/campaigns/[campaignId]/BattleMapGrid';
 import { useBoardCamera } from '@/app/campaigns/[campaignId]/useBoardCamera';
 import { usePaintedMap } from '@/app/campaigns/[campaignId]/usePaintedMap';
@@ -17,6 +16,7 @@ import { marcarCasilla } from './intencion.ts';
 import {
   bloqueadoresDe,
   caras,
+  centroInicial,
   puedeCaminar,
   rutaHasta,
   vistaDeTablero,
@@ -24,6 +24,11 @@ import {
 } from './tablero.ts';
 import './PanelCombate.css';
 import './Tablero.css';
+
+const cargarBattleMapGrid = () => import('@/app/campaigns/[campaignId]/BattleMapGrid');
+const BattleMapGrid = lazy(() =>
+  cargarBattleMapGrid().then((modulo) => ({ default: modulo.BattleMapGrid })),
+);
 
 const SIN_OVERLAY: MapOverlay = {};
 const NADA = () => undefined;
@@ -87,9 +92,24 @@ function CombateConTablero({
     const colocar = (): boolean => {
       if (cancelado) return true;
       const frame = frameRef.current;
-      if (!frame || frame.clientWidth <= 0) return false;
-      const zoom = Math.min(3, Math.max(1, (40 * vista.width) / frame.clientWidth + 0.02));
-      centreOn({ x: propioX, y: propioY }, zoom);
+      if (!frame || frame.clientWidth <= 0 || frame.clientHeight <= 0) return false;
+      const ancho = frame.clientWidth;
+      const alto = frame.clientHeight;
+      const zoom = Math.min(3, Math.max(1, (40 * vista.width) / ancho + 0.02));
+      const casilla = (ancho / vista.width) * zoom;
+      const centro = centroInicial({
+        marco: { width: ancho, height: alto },
+        tablero: { width: vista.width, height: vista.height },
+        casilla,
+        ficha: { x: propioX, y: propioY },
+      });
+      centreOn(
+        {
+          x: (ancho / 2 - centro.x) / casilla - 0.5,
+          y: (alto / 2 - centro.y) / casilla - 0.5,
+        },
+        zoom,
+      );
       encuadradoRef.current = claveTablero;
       return true;
     };
@@ -113,7 +133,7 @@ function CombateConTablero({
       cancelAnimationFrame(raf);
       observador?.disconnect();
     };
-  }, [claveTablero, propioX, propioY, vista.width, centreOn, frameRef]);
+  }, [claveTablero, propioX, propioY, vista.width, vista.height, centreOn, frameRef]);
 
   const ruta = useMemo<RutaTablero | null>(() => {
     if (!seleccion || !yoId) return null;
@@ -151,16 +171,6 @@ function CombateConTablero({
       const papel = tokenId ? papeles.get(tokenId) : undefined;
       if (papel) elemento.setAttribute('data-tablero-ficha', papel);
     }
-    const botones = frame.querySelectorAll<HTMLButtonElement>(
-      '.board-cam > button:not(.board-keys-button)',
-    );
-    const etiquetas = ['Acercar', 'Alejar', 'Ver todo'];
-    botones.forEach((boton, indice) => {
-      const etiqueta = etiquetas[indice];
-      if (!etiqueta) return;
-      boton.setAttribute('aria-label', etiqueta);
-      boton.setAttribute('title', etiqueta);
-    });
   });
 
   const irA = useCallback(
@@ -246,18 +256,26 @@ function CombateConTablero({
           }}
         >
           <div className="tablero__capa" style={estiloCapa}>
-            <BattleMapGrid
-              view={vista}
-              sheets={[]}
-              painted={painted}
-              genre="high-fantasy"
-              faces={retratos}
-              overlay={overlay}
-              onTileClick={alTocarCasilla}
-              onTokenClick={alTocarToken}
-              everyTileClickable
-              tapPreview={false}
-            />
+            <Suspense
+              fallback={
+                <p className="tablero__cargando" role="status">
+                  Cargando tablero…
+                </p>
+              }
+            >
+              <BattleMapGrid
+                view={vista}
+                sheets={[]}
+                painted={painted}
+                genre="high-fantasy"
+                faces={retratos}
+                overlay={overlay}
+                onTileClick={alTocarCasilla}
+                onTokenClick={alTocarToken}
+                everyTileClickable
+                tapPreview={false}
+              />
+            </Suspense>
           </div>
           <div className="board-corner">
             <BoardCameraControls
@@ -304,27 +322,20 @@ function CombateConTablero({
       ) : null}
 
       {onMesa ? (
-        <div className="combate__pie">
-          <button
-            type="button"
-            className="combate__ultimo"
-            onClick={onMesa}
-            aria-label="Volver a la mesa"
+        <button type="button" className="combate__ultimo" onClick={onMesa}>
+          <span
+            className={`combate__ultimo-texto${narrating ? ' combate__ultimo-texto--vivo' : ''}`}
+            aria-live={narrating ? 'polite' : undefined}
           >
-            <span
-              className={`combate__ultimo-texto${narrating ? ' combate__ultimo-texto--vivo' : ''}`}
-              aria-live={narrating ? 'polite' : undefined}
-            >
-              {textoDj || 'El DJ aún no ha narrado nada.'}
-            </span>
-          </button>
-          <Boton variante="secundario" className="combate__volver" onClick={onMesa}>
-            Volver a la mesa
-          </Boton>
-        </div>
+            {textoDj || 'El DJ aún no ha narrado nada.'}
+          </span>
+        </button>
       ) : null}
 
       <div className="combate__inferior">
+        <div className="combate__adversarios">
+          <Adversarios />
+        </div>
         <details className="combate__leyenda">
           <summary>Leyenda</summary>
           <ul>
@@ -346,9 +357,6 @@ function CombateConTablero({
             </li>
           </ul>
         </details>
-        <div className="combate__adversarios">
-          <Adversarios />
-        </div>
       </div>
 
       <HojaAdversario

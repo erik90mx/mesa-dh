@@ -206,24 +206,6 @@ function cercaDelAlcance(alcance: Range | 'self' | undefined, base: Range | 'sel
   return ORDEN_RANGO[alcance] > ORDEN_RANGO[base];
 }
 
-export interface TableroAlcance {
-  view: CampaignView;
-  base?: Range | 'self';
-  still?: boolean;
-}
-
-type TableroArg = CampaignView | TableroAlcance | null | undefined;
-
-function esVista(valor: TableroArg): valor is CampaignView {
-  return Boolean(valor && 'scene' in valor);
-}
-
-function datosDeTablero(tablero: TableroArg): TableroAlcance | null {
-  if (!tablero) return null;
-  if (esVista(tablero)) return { view: tablero };
-  return tablero;
-}
-
 function apresadoEnVista(view: CampaignView, actorId: string): boolean {
   const entrada = view.characters.find((item) => item.character.id === actorId);
   return (entrada?.character.conditions ?? []).some(
@@ -232,15 +214,13 @@ function apresadoEnVista(view: CampaignView, actorId: string): boolean {
 }
 
 function blancosEnTablero(
-  tablero: TableroArg,
+  view: CampaignView | null,
   alcanceBase: Range | 'self' | undefined,
   actorId: string,
   adversarios: readonly AdversaryView[],
 ): string[] | null {
-  const datos = datosDeTablero(tablero);
-  if (!datos?.view.scene.board) return null;
-  const still = datos.still ?? apresadoEnVista(datos.view, actorId);
-  const ids = alcanceTablero(datos.view, actorId, datos.base ?? alcanceBase, still);
+  if (!view?.scene.board) return null;
+  const ids = alcanceTablero(view, actorId, alcanceBase, apresadoEnVista(view, actorId));
   const validos = new Set(adversarios.filter((adv) => !adv.defeated).map((adv) => adv.id));
   return ids.filter((id) => validos.has(id));
 }
@@ -249,9 +229,9 @@ export function blancosDeAtaque(
   alcance: Range,
   actorId: string,
   adversarios: readonly AdversaryView[],
-  tablero?: TableroArg,
+  view: CampaignView | null = null,
 ): string[] {
-  const enTablero = blancosEnTablero(tablero, alcance, actorId, adversarios);
+  const enTablero = blancosEnTablero(view, alcance, actorId, adversarios);
   if (enTablero) return enTablero;
   return adversarios
     .filter((adv) => !adv.defeated && dentroDeAlcance(alcance, distanceTo(adv, actorId)))
@@ -262,9 +242,9 @@ export function blancosDeAdversarios(
   alcance: Range | 'self' | undefined,
   actorId: string,
   adversarios: readonly AdversaryView[],
-  tablero?: TableroArg,
+  view: CampaignView | null = null,
 ): string[] {
-  const enTablero = blancosEnTablero(tablero, alcance, actorId, adversarios);
+  const enTablero = blancosEnTablero(view, alcance, actorId, adversarios);
   if (enTablero) return enTablero;
   return adversarios
     .filter((adv) => !adv.defeated && dentroDeAlcance(alcance, distanceTo(adv, actorId)))
@@ -341,11 +321,6 @@ export interface DatosMano {
   ix: ContentIndex;
   /** La vista de la mesa cuando hay tablero en juego. */
   view?: CampaignView | null;
-  tablero?: CampaignView | null;
-}
-
-function vistaDeDatos(datos: DatosMano): CampaignView | null {
-  return datos.view ?? datos.tablero ?? null;
 }
 
 const ETIQUETA_USOS: Record<string, string> = {
@@ -527,7 +502,6 @@ function blancosDeAccion(
   blancosPersonajes: string[],
   blancosAdversarios: readonly AdversaryView[],
   view: CampaignView | null = null,
-  still = false,
 ): { requiere: boolean; blancos: string[] } {
   const target = accion.target;
   const tieneDanio = Boolean(accion.damage);
@@ -545,18 +519,11 @@ function blancosDeAccion(
   if (target === 'friendly') {
     return { requiere: true, blancos: blancosPersonajes };
   }
-  const tablero = view?.scene.board
-    ? { view, base: accion.range, still }
-    : undefined;
+  const alcanceBase = view?.scene.board ? accion.range : alcanceDeAccion(accion, character);
   if (target === 'hostile') {
     return {
       requiere: true,
-      blancos: blancosDeAdversarios(
-        alcanceDeAccion(accion, character),
-        character.id,
-        blancosAdversarios,
-        tablero,
-      ),
+      blancos: blancosDeAdversarios(alcanceBase, character.id, blancosAdversarios, view),
     };
   }
   if (target === 'any') {
@@ -570,12 +537,7 @@ function blancosDeAccion(
     }
     return {
       requiere: true,
-      blancos: blancosDeAdversarios(
-        alcanceDeAccion(accion, character),
-        character.id,
-        blancosAdversarios,
-        tablero,
-      ),
+      blancos: blancosDeAdversarios(alcanceBase, character.id, blancosAdversarios, view),
     };
   }
   // Sin target: el motor aplica a sí mismo si no se mandan blancos.
@@ -583,12 +545,7 @@ function blancosDeAccion(
   if (requiere) {
     return {
       requiere: true,
-      blancos: blancosDeAdversarios(
-        alcanceDeAccion(accion, character),
-        character.id,
-        blancosAdversarios,
-        tablero,
-      ),
+      blancos: blancosDeAdversarios(alcanceBase, character.id, blancosAdversarios, view),
     };
   }
   return { requiere: false, blancos: [] };
@@ -634,9 +591,8 @@ function accionDelMotor(
     maxEscala = Math.max(1, Math.min(20, max));
   }
 
-  const view = vistaDeDatos(datos);
+  const view = datos.view ?? null;
   const tablero = view?.scene.board ? view : null;
-  const tableroActivo = Boolean(tablero);
   const apresado = esApresado(character);
   const blancosPersonajes = datos.personajes
     .filter((entrada) => entrada.character.status === 'alive')
@@ -649,7 +605,6 @@ function accionDelMotor(
     blancosPersonajes,
     datos.adversarios,
     view,
-    apresado,
   );
 
   let motivo: string | undefined;
@@ -703,7 +658,7 @@ function accionDelMotor(
       motivo = 'No hay adversarios en la escena.';
     } else if (apresado && !pegado) {
       motivo = 'Estás apresado: solo alcanzas a quien tienes encima.';
-    } else if (tableroActivo && tablero) {
+    } else if (tablero) {
       motivo = motivoSinAlcance(tablero, character.id, apresado);
     } else if (alcance && alcance !== 'self') {
       motivo = 'Están lejos. Di cómo te acercas.';
@@ -714,7 +669,7 @@ function accionDelMotor(
 
   const baseAlcance = accion.range ?? (accion.target === 'self' ? 'self' : undefined);
   const teAcercas =
-    tableroActivo && tablero && baseAlcance && baseAlcance !== 'self'
+    tablero && baseAlcance && baseAlcance !== 'self'
       ? blancos.some((id) => necesitaAcercarse(tablero, character.id, id, baseAlcance, apresado))
       : cercaDelAlcance(alcance, baseAlcance);
   return {
@@ -749,16 +704,15 @@ function accionDeAtaque(
   character: Character,
 ): AccionMano {
   const apresado = esApresado(character);
-  const view = vistaDeDatos(datos);
+  const view = datos.view ?? null;
   const tablero = view?.scene.board ? view : null;
   const alcance = reachOf(attack.range, { rolls: true, restrained: apresado });
-  const blancos = tablero
-    ? blancosDeAtaque(attack.range, character.id, datos.adversarios, {
-        view: tablero,
-        base: attack.range,
-        still: apresado,
-      })
-    : blancosDeAtaque(alcance, character.id, datos.adversarios);
+  const blancos = blancosDeAtaque(
+    tablero ? attack.range : alcance,
+    character.id,
+    datos.adversarios,
+    tablero,
+  );
   let motivo: string | undefined;
   if (character.status !== 'alive') {
     motivo = 'No puedes actuar ahora mismo.';
