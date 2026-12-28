@@ -55,7 +55,7 @@ El mapa, las misiones, los capítulos y la gente que conocen se llenan solos mie
 
 ## Si el DJ se equivoca {#corregir}
 
-Díselo con tus palabras, por ejemplo: “yo traía el escudo puesto”. En “Más acciones”, Deshacer regresa el último turno, y quien creó la partida puede corregir cualquier hoja.
+Díselo con tus palabras, por ejemplo: “yo traía el escudo puesto”. En “Más acciones”, Deshacer regresa el último turno, y Corregir a mano ajusta tus puntos de vida, Estrés, Esperanza y armadura.
 
 # Qué clase de juego es {#que-es}
 
