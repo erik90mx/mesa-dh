@@ -39,6 +39,7 @@ import {
   normalizeConditionId,
   splitConditionName,
 } from './conditions.ts';
+import type { ContentIndex } from './content.ts';
 import { RuleError } from './error.ts';
 import { evalNumber } from './formula.ts';
 import type { Vars } from './formula.ts';
@@ -76,6 +77,8 @@ import {
 } from './resources.ts';
 import { rollGm } from './rolls.ts';
 import { covered, freeSquare, gap, rangeOfGap, spotInBand, spotToHit, stepTowards } from './board.ts';
+import { gearChange, gearOf } from './gear.ts';
+import type { GearRow } from './gear.ts';
 import { openBoard, refreshBoard, reinforceBoard, rivalBlockers } from './table-board.ts';
 import {
   emptySheetVars,
@@ -2072,9 +2075,24 @@ function receiveThing(
     return;
   }
   if (target?.kind === 'weapon' || target?.kind === 'armor') {
+    const already =
+      target.kind === 'weapon'
+        ? pc.equip.primary === target.id ||
+          pc.equip.secondary === target.id ||
+          (pc.equip.stowed ?? []).includes(target.id)
+        : pc.equip.armor === target.id || (pc.equip.stowed ?? []).includes(target.id);
+    if (already) {
+      lines.push(`${pc.name} ya lleva ${target.name}`);
+      return;
+    }
     if (target.kind === 'weapon') {
-      const stowedWeapons = pc.equip.stowed.filter((id) => g.ix.weapon(id) !== undefined).length;
-      if (stowedWeapons >= 2) throw new RuleError('No caben más armas guardadas.');
+      const stowed = (pc.equip.stowed ?? []).filter((id) => g.ix.weapon(id) !== undefined);
+      if (stowed.length >= 2) {
+        const names = stowed.map((id) => g.ix.weapon(id)?.name ?? id);
+        throw new RuleError(
+          `${pc.name} ya guarda dos armas: ${joinNames(names)}. Tiene que soltar una antes.`,
+        );
+      }
     }
     pc.equip.stowed.push(target.id);
     lines.push(`${pc.name} guarda ${target.name}`);
@@ -2092,6 +2110,66 @@ function receiveThing(
 
 function receivedLine(who: string, qty: number, thing: string): string {
   return qty === 1 ? `${who} recibe ${thing}` : `${who} recibe ${thing} ×${qty}`;
+}
+
+/** Lo que lleva con ese nombre; entre varios iguales, el que cumpla `prefers`. */
+export function findCarried(
+  pc: Character,
+  ix: ContentIndex,
+  thing: string,
+  prefers?: (row: GearRow) => boolean,
+): GearRow {
+  const rows = gearOf(pc, ix);
+  const key = norm(thing);
+  const exact = rows.filter((row) => norm(row.name) === key);
+  const loose = key
+    ? rows.filter((row) => {
+        const name = norm(row.name);
+        return name.length > 0 && (name.includes(key) || key.includes(name));
+      })
+    : [];
+  const oneName = new Set(loose.map((row) => norm(row.name))).size === 1;
+  const same = exact.length > 0 ? exact : oneName ? loose : [];
+  const found = same.find((row) => prefers?.(row) ?? true) ?? same[0];
+  if (found) return found;
+  const names = [...new Set(rows.map((row) => row.name))];
+  throw new RuleError(
+    `${pc.name} no lleva «${thing}». Lleva: ${names.length > 0 ? names.join(', ') : 'nada'}.`,
+  );
+}
+
+export function take(
+  g: Game,
+  characterId: string,
+  thing: string,
+  qty = 1,
+): OpResult {
+  const pc = resolveWho(g, characterId);
+  if (!isCharacter(pc)) throw new RuleError('Solo los personajes reciben objetos u oro.');
+  const row = findCarried(pc, g.ix, thing, (entry) => !entry.on);
+  let line = '';
+  if (row.kind === 'item') {
+    const index = (pc.items ?? []).findIndex((item) => item.id === row.id);
+    if (index < 0) throw new RuleError(`${pc.name} no lleva «${thing}».`);
+    const item = pc.items[index]!;
+    const removed = Math.min(item.qty, Math.max(1, Math.trunc(qty)));
+    const left = item.qty - removed;
+    if (left <= 0) pc.items.splice(index, 1);
+    else pc.items[index] = { ...item, qty: left };
+    line =
+      removed > 1
+        ? `${pc.name} ya no lleva ${row.name} ×${removed}`
+        : `${pc.name} ya no lleva ${row.name}`;
+  } else {
+    const result = gearChange(pc, g.ix, row.key, 'drop', { danger: false, freeStress: 0 });
+    if (!result.ok) throw new RuleError(result.reason);
+    pc.equip = result.equip;
+    pc.items = result.items;
+    line = `${pc.name} ya no lleva ${row.name}`;
+  }
+  const lines = [line];
+  event(g, 'gold', lines);
+  return opResult(lines, joinSentences(lines));
 }
 
 function normalizeGold(gold: Character['gold']): Character['gold'] {

@@ -343,17 +343,27 @@ describe('correcciones del servidor', () => {
     const unknownWeapon = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
-      body: JSON.stringify({ equip: { primary: 'no-existe' } }),
+      body: JSON.stringify({ gear: { key: 'weapon:no-existe', move: 'on' } }),
     });
     expect(unknownWeapon.status).toBe(400);
-    expect(((await unknownWeapon.json()) as { error: string }).error).toMatch(/arma|existe/i);
+    expect(((await unknownWeapon.json()) as { error: string }).error).toMatch(/llevas|arma|existe/i);
 
     const ownWeapon = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
-      body: JSON.stringify({ equip: { primary: current.equip.primary } }),
+      body: JSON.stringify({
+        gear: { key: `weapon:${current.equip.primary}`, move: 'off' },
+      }),
     });
     expect(ownWeapon.status).toBe(200);
+    const ownWeaponBack = await app.request(`/dh/api/characters/${character.id}`, {
+      method: 'PATCH',
+      headers: jsonHeaders('tok-ana'),
+      body: JSON.stringify({
+        gear: { key: `weapon:${current.equip.primary}`, move: 'on' },
+      }),
+    });
+    expect(ownWeaponBack.status).toBe(200);
 
     const cardId = content.ix.pack.cards.find((card) => !current.cards.some((entry) => entry.id === card.id))!.id;
     const unknownCard = await app.request(`/dh/api/characters/${character.id}`, {
@@ -451,7 +461,7 @@ describe('correcciones del servidor', () => {
       db.saveCampaign(doc);
     });
     for (const body of [
-      { equip: { primary: current.equip.primary } },
+      { gear: { key: `weapon:${current.equip.primary}`, move: 'off' } },
       { cards: current.cards },
       { toggles: [toggleEffect!.id] },
     ]) {

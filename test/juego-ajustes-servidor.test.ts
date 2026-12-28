@@ -226,7 +226,7 @@ describe('ajustes de juego del servidor', () => {
     expect(toggleEffect).toBeTruthy();
 
     for (const body of [
-      { equip: { primary: current.equip.primary } },
+      { gear: { key: `weapon:${current.equip.primary ?? 'sword'}`, move: 'on' } },
       { cards: current.cards },
       { toggles: [toggleEffect.id] },
     ]) {

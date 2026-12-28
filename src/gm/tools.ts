@@ -3,7 +3,7 @@ import type { ActionRef, Character, Square } from '../shared/types.ts';
 import { BOND_TIERS } from '../shared/types.ts';
 import { tratoDe } from '../shared/trato.ts';
 import { askRoll, attack } from '../engine/roll-flow.ts';
-import { actionUseLineFor, useAction } from '../engine/actions.ts';
+import { actionUseLineFor, moveGear, useAction } from '../engine/actions.ts';
 import {
   conditionLabel,
   isShortConditionName,
@@ -19,6 +19,7 @@ import {
   closeChapter,
   countdown,
   endCombat,
+  findCarried,
   give,
   groupAttack,
   harm,
@@ -27,6 +28,7 @@ import {
   note,
   setCondition,
   startCombat,
+  take,
 } from '../engine/gm-moves.ts';
 import type { ActivateInput, CombatantSpec, CountdownOp, NewSceneInput, NoteInput } from '../engine/gm-moves.ts';
 import { grantLevel } from '../engine/levels.ts';
@@ -816,15 +818,29 @@ export function toolDefs(g: Game): ToolDef[] {
     {
       name: 'dar',
       description:
-        'Da o quita objetos u oro a un personaje; no la uses para daño ni condiciones.',
+        'Da objetos u oro a un personaje; con `quitar`, los pierde, gasta o entrega. Empieza el nombre por la cosa: «Capa de ceniza», «Llave del faro». No la uses para daño ni condiciones.',
       parameters: schemaProps(
         {
           personaje: person,
           objeto: { type: 'string', description: 'Nombre del objeto.' },
           cantidad: { type: 'integer', minimum: 1, description: 'Cuántos objetos.' },
           oro: { type: 'integer', description: 'Puñados de oro; negativo quita.' },
+          quitar: { type: 'boolean', description: 'true si deja de tenerlo.' },
         },
         ['personaje'],
+      ),
+    },
+    {
+      name: 'equipar',
+      description:
+        'El personaje empuña, se pone, guarda o se quita algo que ya lleva. La mesa cobra lo que cueste; no la uses si su jugador no lo dijo.',
+      parameters: schemaProps(
+        {
+          personaje: person,
+          objeto: { type: 'string', description: 'Nombre de lo que ya lleva.' },
+          guardar: { type: 'boolean', description: 'true para guardarlo o quitárselo.' },
+        },
+        ['personaje', 'objeto'],
       ),
     },
     {
@@ -1578,8 +1594,20 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           objeto: optStr,
           cantidad: optNumber,
           oro: optNumber,
+          quitar: optBool,
         });
         const args = parseTool(schema, input, name);
+        const qty = args.cantidad === undefined ? 1 : Math.max(1, Math.trunc(args.cantidad));
+        if (args.quitar) {
+          const results = [];
+          if (args.objeto) results.push(take(g, args.personaje, args.objeto, qty));
+          if (args.oro !== undefined) {
+            results.push(give(g, args.personaje, { gold: -Math.abs(Math.trunc(args.oro)) }));
+          }
+          if (results.length === 0) throw new RuleError('Indica qué objeto u oro quitar.');
+          outcome = { result: results.map((result) => result.guide).join(' ') };
+          break;
+        }
         let result;
         if (args.oro !== undefined) {
           result = give(g, args.personaje, {
@@ -1589,13 +1617,22 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           });
         } else {
           if (!args.objeto) throw new RuleError('Indica qué objeto u oro dar.');
-          result = give(
-            g,
-            args.personaje,
-            args.objeto,
-            args.cantidad === undefined ? 1 : Math.max(1, Math.trunc(args.cantidad)),
-          );
+          result = give(g, args.personaje, args.objeto, qty);
         }
+        outcome = { result: result.guide };
+        break;
+      }
+      case 'equipar': {
+        const schema = z.object({
+          personaje: reqStr,
+          objeto: reqStr,
+          guardar: optBool,
+        });
+        const args = parseTool(schema, input, name);
+        const who = resolveWho(g, args.personaje);
+        if (!isCharacter(who)) throw new RuleError('Solo los personajes cambian equipo.');
+        const row = findCarried(who, g.ix, args.objeto, (entry) => entry.on === Boolean(args.guardar));
+        const result = moveGear(g, who.id, row.key, args.guardar ? 'off' : 'on');
         outcome = { result: result.guide };
         break;
       }

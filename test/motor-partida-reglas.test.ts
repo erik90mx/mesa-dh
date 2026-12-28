@@ -30,7 +30,7 @@ import {
   unroll,
 } from '../src/engine/roll-flow.ts';
 import {
-  equip,
+  moveGear,
   swapCard,
   toggle,
   useAction,
@@ -518,13 +518,14 @@ describe('tiradas, acciones y mesa', () => {
     swapCard(g, kael.id, 'heal', 'fire');
     expect(kael.marks.stress).toBe(marksBefore + 1);
 
-    equip(g, kael.id, { primary: null });
+    moveGear(g, kael.id, 'weapon:sword', 'off');
     expect(kael.equip.primary).toBeNull();
-    expect(() => equip(g, kael.id, { armor: null })).toThrow(RuleError);
+    expect(kael.marks.stress).toBe(marksBefore + 1);
+    expect(() => moveGear(g, kael.id, 'armor:leather', 'off')).toThrow(RuleError);
 
     useAction(g, kael.id, { sourceId: 'cls-beast', actionId: 'beast-act' }, { targets: ['wolf'], scale: 1 });
     expect(kael.beastformId).toBe('wolf');
-    expect(kael.marks.stress).toBe(marksBefore + 3);
+    expect(kael.marks.stress).toBe(marksBefore + 2);
     const stressInForm = kael.marks.stress;
     useAction(g, kael.id, { sourceId: 'cls-beast', actionId: 'beast-act' }, { targets: ['salir'], scale: 1 });
     expect(kael.beastformId).toBeNull();

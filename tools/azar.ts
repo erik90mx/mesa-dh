@@ -14,7 +14,8 @@ import type { ContentIndex } from '../src/engine/content.ts';
 import { applyLevel, autoLevel, createCharacter, defaultDraft } from '../src/engine/build.ts';
 import { sheetOf, tierOf } from '../src/engine/sheet.ts';
 import { askRoll, attack, help, resolveRoll, unroll } from '../src/engine/roll-flow.ts';
-import { equip, swapCard, toggle, useAction } from '../src/engine/actions.ts';
+import { moveGear, swapCard, toggle, useAction } from '../src/engine/actions.ts';
+import { gearOf } from '../src/engine/gear.ts';
 import {
   activate,
   adjust,
@@ -385,11 +386,9 @@ export function juegaAlAzar(semilla: number, pasos = 60): ResultadoAzar {
           if (!v.length) continue;
           swapCard(g, pc.id, pick(v).id, l.length >= 5 ? pick(l).id : null);
         } else if (op === 'equip') {
-          equip(
-            g,
-            pc.id,
-            pc.equip.stowed.length ? { primary: pick(pc.equip.stowed) } : { secondary: null },
-          );
+          const rows = gearOf(pc, ix);
+          if (!rows.length) continue;
+          moveGear(g, pc.id, pick(rows).key, pick(['on', 'off', 'drop'] as const));
         } else if (op === 'rest') {
           if (rnd() < 0.6) continue;
           startRest(g, pick(['short', 'long']), 'call');
