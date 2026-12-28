@@ -1,0 +1,456 @@
+/* Libro de reglas: el lector es del motor (RulebookReader); aquí solo se viste. Ver design-system/MASTER.md. */
+.rb-book { padding: 26px 28px 34px; border-radius: 6px; background: linear-gradient(rgb(30 20 12 / 0.34), rgb(20 14 8 / 0.62)), var(--arte-roble) center / 460px; box-shadow: 0 0 0 1px #000, 0 14px 30px rgb(0 0 0 / 0.5), 0 36px 80px rgb(0 0 0 / 0.6); }
+.rb-book::before { inset: 0; border: 16px solid transparent; border-radius: 0; border-image: var(--arte-marco) var(--marco-corte) / 20px / 0 round; box-shadow: none; }
+.rb-book::after { left: 32px; right: 32px; bottom: 21px; height: 13px; }
+.rb-leaf, .rb-turner-face { background: var(--hoja-papel); font-size: 1.0625rem; }
+/* Lomo cosido con cordel de hiedra. */
+.rb-gutter { background: linear-gradient(90deg, #c2c9a6, #7d8660 42%, #4b5238 50%, #7d8660 58%, #c2c9a6); }
+.rb-gutter::after { width: 3px; margin-left: -1px; border-radius: 2px; background: repeating-linear-gradient(180deg, #6f8a3c 0 9px, #51692b 9px 11px, transparent 11px 21px); box-shadow: 1px 0 1px rgb(0 0 0 / 0.35); }
+.rb-left::before, .rb-left::after, .rb-right::before, .rb-right::after { display: none; }
+/* Flores de luna en dos esquinas opuestas de la encuadernación. */
+.rb-desk::before, .rb-desk::after { content: ''; position: absolute; z-index: 6; width: 150px; height: 150px; background: var(--arte-flor) center / contain no-repeat; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.45)); pointer-events: none; }
+.rb-desk::before { top: -18px; left: -18px; }
+.rb-desk::after { right: -14px; bottom: -14px; width: 104px; height: 104px; transform: scale(-1, -1); }
+.rb-book-title, .rb-title, .rb-frontis-title, .rb-part-title { font-family: var(--fuente-gotica); font-weight: 600; line-height: 1; color: var(--pino); }
+.rb-book-title { font-size: 2.6rem; }
+.rb-title { font-size: 2.75rem; }
+.rb-part-title { font-size: 1.7rem; }
+.rb-text { text-align: start; text-wrap: pretty; }
+.rb-text .rb-h2 { border: 0; font-family: var(--fuente-gotica); font-size: 1.75rem; font-weight: 600; }
+.rb-text .rb-h3 { font-size: 1.25rem; }
+.rb-text strong { color: var(--tinta-papel); }
+.rb-running { color: var(--tinta-suave); font-size: 0.9375rem; }
+.rb-dot { display: none; }
+.rb-divider { filter: hue-rotate(48deg) saturate(0.8) brightness(0.62); }
+.rb-dropcap::first-letter { font-family: var(--fuente-gotica); color: var(--otono); }
+.rb-xref { color: var(--petroleo); }
+.rb-ribbon { filter: hue-rotate(95deg) saturate(0.75) brightness(0.8) drop-shadow(0 3px 3px rgb(0 0 0 / 0.45)); }
+/* Tapa cerrada: roble, marco de hiedra con cuatro flores y los dos dados. */
+.rb-cover { gap: 0.3rem; border-radius: 6px; background: radial-gradient(64% 56% at 50% 46%, rgb(19 38 42 / 0.66), rgb(12 23 24 / 0.1) 72%, transparent), linear-gradient(rgb(30 20 12 / 0.2), rgb(20 14 8 / 0.55)), var(--arte-roble) center / 460px; box-shadow: 0 0 0 1px #000, 0 36px 80px rgb(0 0 0 / 0.7); }
+.rb-cover::before, .rb-cover::after { z-index: 2; width: clamp(120px, 17vw, 210px); height: clamp(120px, 17vw, 210px); background-image: var(--arte-flor); }
+.rb-cover::before { top: -6px; right: auto; left: -6px; transform: none; }
+.rb-cover::after { right: -6px; bottom: -6px; left: auto; transform: scale(-1, -1); }
+.rb-cover-frame { inset: 0; border: 30px solid transparent; border-radius: 0; border-image: var(--arte-marco) var(--marco-corte) / 34px / 0 round; box-shadow: none; }
+.rb-cover-frame::before, .rb-cover-frame::after { display: block; width: clamp(80px, 11vw, 136px); height: clamp(80px, 11vw, 136px); background-image: var(--arte-flor); }
+.rb-cover-frame::before { top: -34px; right: -34px; left: auto; transform: scaleX(-1); }
+.rb-cover-frame::after { right: auto; bottom: -34px; left: -34px; transform: scaleY(-1); }
+.rb-cover-title { background: none; color: var(--marfil); font-family: var(--fuente-gotica); font-size: clamp(3.4rem, 8.5vw, 6.6rem); font-weight: 600; line-height: 0.95; text-shadow: var(--sombra-letra); }
+.rb-cover-sub { color: var(--marfil); font-family: var(--fuente-texto); font-size: 1.0625rem; opacity: 1; text-shadow: 0 1px 2px #000; }
+.rb-cover-seal { order: -1; width: clamp(150px, 20vw, 230px); height: auto; margin: 0 0 0.6rem; filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.55)); }
+@media (max-width: 1023px) {
+  .rb-book { padding: 18px 16px 26px; }
+  .rb-book::before { border-width: 12px; border-image-width: 14px; }
+  .rb-book::after { left: 20px; right: 20px; bottom: 15px; }
+  .rb-desk::before { top: -10px; left: -8px; width: 92px; height: 92px; }
+  .rb-desk::after { right: -6px; bottom: -8px; width: 70px; height: 70px; }
+  .rb-toolbar { background: linear-gradient(#e9ecd7, #dde1c6); }
+  .rb-cover-frame { border-image-width: 24px; }
+  .rb-leaf-scroll { padding: 1.4rem 1.2rem 1.6rem; }
+  .rb-title { font-size: 2.3rem; }
+}
+
+/* ---- Mesa DH: la página del libro, el tacto, el arte y la lectura ---- */
+
+.libro {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--suelo);
+  color: var(--hueso);
+}
+
+.libro__barra {
+  display: flex;
+  flex: 0 0 var(--toque);
+  align-items: center;
+  height: var(--toque);
+  padding: 0 var(--espacio-2);
+}
+
+.libro__volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  height: var(--toque);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+  text-decoration: none;
+}
+
+.libro__volver:hover,
+.libro__volver:active {
+  background: var(--tablon-vivo);
+}
+
+.libro__cuerpo {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 var(--espacio-3) var(--espacio-3);
+}
+
+.libro .rb-desk {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.libro .rb-book {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.libro .rb-left,
+.libro .rb-right,
+.libro .rb-text {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .libro {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .libro .rb-leaf-scroll {
+    padding-top: 4rem;
+  }
+
+  .rb-toolbar {
+    top: 0.85rem;
+    right: 1rem;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .libro__cuerpo {
+    padding: 0;
+  }
+
+  .libro .rb-desk,
+  .libro .rb-book {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .libro .rb-book {
+    height: auto;
+    min-height: calc(100dvh - var(--toque));
+    border-radius: 0;
+  }
+
+  .libro .rb-cover {
+    border-radius: 0;
+  }
+}
+
+/* Blancos táctiles de 44 px: capítulos, renglones, fichas, enlaces de pie y buscador. */
+.rb-tool {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  height: var(--toque);
+  padding: 0 0.8rem;
+  font-size: var(--tam-13);
+}
+
+.rb-toolbar .rb-tool-step,
+.rb-toolbar .rb-tool-mark {
+  width: var(--toque);
+  min-width: var(--toque);
+  padding: 0;
+}
+
+.rb-chapter-row,
+.rb-entry {
+  align-items: center;
+  min-height: var(--toque);
+  padding-block: 0.4rem;
+}
+
+.rb-chapter-row .rb-leader,
+.rb-entry .rb-leader {
+  translate: 0;
+}
+
+.rb-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0.4rem 0.85rem;
+}
+
+.rb-hit {
+  min-height: var(--toque);
+}
+
+.rb-turn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  max-width: 100%;
+  padding-block: 0.25rem;
+}
+
+.rb-turn-prev {
+  justify-content: flex-start;
+}
+
+.rb-turn-next {
+  justify-content: flex-end;
+}
+
+.rb-search {
+  min-height: var(--toque);
+  padding-block: 0;
+}
+
+.rb-search input {
+  min-height: var(--toque);
+}
+
+.rb-search-clear {
+  min-width: var(--toque);
+  min-height: var(--toque);
+}
+
+.rb-legal a,
+.rb-legal .rb-xref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--toque);
+  min-height: var(--toque);
+}
+
+.rb-dialog-close {
+  width: var(--toque);
+  height: var(--toque);
+  min-width: var(--toque);
+  min-height: var(--toque);
+  border-color: var(--linea-papel);
+  background: var(--pino);
+  color: var(--marfil);
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .rb-toolbar .rb-tool {
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+
+  .rb-toolbar .rb-tool-step,
+  .rb-toolbar .rb-tool-mark {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+}
+
+@media (min-width: 1024px) and (pointer: coarse) {
+  .rb-toolbar .rb-tool {
+    min-width: var(--toque);
+    min-height: var(--toque);
+    height: var(--toque);
+  }
+
+  .rb-toolbar .rb-tool-step,
+  .rb-toolbar .rb-tool-mark {
+    width: var(--toque);
+    min-width: var(--toque);
+  }
+}
+
+/* El retrato de una ficha: 132 px (96 en celular), biselado y a la derecha del título. */
+.libro__arte {
+  float: right;
+  box-sizing: border-box;
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border: 2px solid var(--linea-papel);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--papel-hondo);
+  box-shadow: var(--canto-hondo);
+}
+
+.rb-head:has(.libro__arte) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  column-gap: var(--espacio-4);
+  align-items: start;
+}
+
+.rb-head:has(.libro__arte) > :not(.libro__arte) {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.rb-head:has(.libro__arte) > .libro__arte {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  justify-self: end;
+}
+
+@media (max-width: 1023px) {
+  .libro__arte {
+    width: 96px;
+    height: 96px;
+  }
+
+  .rb-head:has(.libro__arte) {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    column-gap: var(--espacio-3);
+  }
+}
+
+/* Las tablas anchas se desplazan dentro de su caja, nunca en la página. */
+.rb-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rb-text .rb-table-wrap > .rb-table {
+  min-width: 34rem;
+}
+
+.rb-text .rb-abilities .rb-table {
+  min-width: 0;
+}
+
+/* Cifras de línea en todo el libro. */
+.rb-desk,
+.rb-desk * {
+  font-variant-numeric: lining-nums !important;
+  font-feature-settings: "lnum" 1 !important;
+}
+
+/* Texto legible sobre el papel (contraste >= 4.5:1). */
+.rb-desk .rb-running,
+.rb-desk .rb-book-sub,
+.rb-desk .rb-section-label,
+.rb-desk .rb-part-blurb,
+.rb-desk .rb-entry-note,
+.rb-desk .rb-entry-folio,
+.rb-desk .rb-chapter-blurb,
+.rb-desk .rb-group-name,
+.rb-desk .rb-legal,
+.rb-desk .rb-results-count,
+.rb-desk .rb-hit-where,
+.rb-desk .rb-hit-snippet,
+.rb-desk .rb-subtitle,
+.rb-desk .rb-prep,
+.rb-desk .rb-folio,
+.rb-desk .rb-search input::placeholder,
+.rb-desk .rb-tool,
+.rb-desk .rb-trouble {
+  color: var(--tinta-suave);
+}
+
+.rb-desk .rb-search input::placeholder {
+  opacity: 1;
+}
+
+.rb-tool-mark[aria-pressed="true"] {
+  border-color: var(--pino);
+  background: var(--pino);
+  color: var(--marfil);
+}
+
+.rb-tool-mark[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--pino);
+  background: var(--pino);
+  color: var(--marfil);
+}
+
+.rb-desk .rb-part-numeral,
+.rb-desk .rb-numeral,
+.rb-desk .rb-group-name {
+  color: var(--otono);
+}
+
+.rb-desk .rb-chip {
+  color: var(--pino);
+}
+
+.rb-desk .rb-chip:hover {
+  color: var(--marfil);
+}
+
+.rb-desk .rb-xref {
+  color: var(--petroleo);
+}
+
+/* Con movimiento reducido no gira ni la tapa ni la hoja. */
+@media (prefers-reduced-motion: reduce) {
+  .rb-cover {
+    display: none !important;
+  }
+
+  .rb-book,
+  .rb-leaf,
+  .rb-turner,
+  .rb-turner-face,
+  .rb-page-in,
+  .rb-dialog,
+  .rb-dialog-close,
+  .rb-cover,
+  .rb-tool-mark[aria-pressed="true"] svg,
+  .rb-quill,
+  .rb-chip,
+  .rb-title,
+  .rb-subtitle,
+  .rb-prep,
+  .rb-divider,
+  .rb-frontis-title,
+  .rb-frontis-text,
+  .rb-part-head,
+  .rb-chapter,
+  .rb-marks .rb-entry,
+  .rb-hits > li,
+  .rb-results-count,
+  .rb-text > *,
+  .rb-statblock > *,
+  .rb-mark,
+  .rb-ribbon,
+  .rb-search-clear {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rb-turning-forward .rb-turner,
+  .rb-turning-back .rb-turner,
+  .rb-book[data-enter] .rb-leaf {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .rb-search-clear:hover,
+  .rb-dialog-close:hover {
+    rotate: none !important;
+    transform: none !important;
+  }
+
+  .rb-chapter-body,
+  .rb-chapter-pages,
+  .rb-search-ink,
+  .rb-chevron {
+    transition: none !important;
+  }
+}

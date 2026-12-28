@@ -100,6 +100,11 @@
 /src/components/LanguagePassage.tsx
 /src/components/ParticleCanvas.tsx
 /src/components/language-books.tsx
+/src/components/rulebook/PagePrep.tsx
+/src/components/rulebook/RulebookContents.tsx
+/src/components/rulebook/RulebookDialog.tsx
+/src/components/rulebook/RulebookPage.tsx
+/src/components/rulebook/RulebookReader.tsx
 /src/components/sheet/SheetDollDrag.tsx
 /src/components/sheet/SheetPaperdoll.tsx
 /src/components/sheet/paperdoll-logic.ts
@@ -117,7 +122,6 @@
 /src/components/ui/PromptDialog.tsx
 /src/components/ui/Reveal.tsx
 /src/components/ui/SectionHead.tsx
-/src/components/ui/SegmentedControl.tsx
 /src/components/ui/Select.tsx
 /src/components/ui/Sheet.tsx
 /src/components/ui/Slider.tsx
