@@ -17,6 +17,9 @@ const Personaje = lazy(() => import('./pages/Personaje.tsx'));
 const CrearPersonaje = lazy(() => import('./pages/CrearPersonaje.tsx'));
 const SubirNivel = lazy(() => import('./pages/SubirNivel.tsx'));
 const Libro = lazy(() => import('./libro/Libro.tsx').then((m) => ({ default: m.LibroPagina })));
+const Ajustes = lazy(() => import('./pages/Cuenta.tsx').then((m) => ({ default: m.Ajustes })));
+const Panel = lazy(() => import('./pages/Cuenta.tsx').then((m) => ({ default: m.Panel })));
+const Amigos = lazy(() => import('./pages/Cuenta.tsx').then((m) => ({ default: m.Amigos })));
 
 function vistaDeRuta(ruta: string): ReactNode {
   if (ruta === '/') return <Inicio />;
@@ -28,6 +31,9 @@ function vistaDeRuta(ruta: string): ReactNode {
   if (coincideRuta('/personajes/:id/nivel', ruta)) return <SubirNivel />;
   if (coincideRuta('/personajes/:id', ruta)) return <Personaje />;
   if (ruta === '/reglas') return <Libro />;
+  if (ruta === '/ajustes') return <Ajustes />;
+  if (ruta === '/panel') return <Panel />;
+  if (ruta === '/amigos') return <Amigos />;
   return (
     <div className="app__pagina">
       <Vacio

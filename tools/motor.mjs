@@ -12,6 +12,18 @@ const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "sheet", "s
 const ARTE = [...["oak-grain-v1", "ivy-oak-frame-v2", "autumn-moonflower-corner-v2", "elderwood-canopy-v1"].map((h) => `themes/woodland/${h}`), "ui/parchment-body"].map((h) => `/public/assets/${h}.webp`);
 // El libro del motor viene en cuero y tinta sangre; aquí se tiñe con las variables del bosque.
 const TINTES = {
+  "styles/kit.css": {
+    esperanza: "#d4ab3a #e3c15c #ecd287 212,171,58 232,196,90",
+    flor: "#f4e0a6 #fdf7e7 #fbf6e9 #fffdf7 255,252,244",
+    "corteza-clara": "#a6842a 120,96,50",
+    corteza: "#8a6514 #5a4410 60,40,10",
+    "corteza-honda": "#2a1c05 #3d2a08 #000 4,2,12 0,0,0",
+    noche: "#151029 10,7,20",
+    linea: "107,99,148",
+  },
+  "styles/appearance.css": {
+    "corteza-honda": "#0002",
+  },
   "styles/account.css": {
     flor: "#fdf3d0 #f4e0a6 #fff4c2",
     marfil: "233,230,244 255,190,170",

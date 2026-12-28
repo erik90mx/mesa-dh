@@ -39,6 +39,35 @@ export const RETOQUES = {
   'settings/page.tsx': [
     ['<Link href="/reference" className={ui.btnSmall}>\n            {t("Rules reference")}\n          </Link>', '', 1],
   ],
+  'DeleteAccountDialog.tsx': [
+    [
+      '        {graceCopy} Messages you wrote in other people&apos;s campaigns stay in those transcripts\n        without your name on them. Once the account is erased it cannot be brought back.',
+      '        {graceCopy} Los mensajes que escribiste en partidas de otras personas se quedan en esas conversaciones sin tu nombre. Una vez borrada la cuenta no se puede recuperar.',
+      1,
+    ],
+    ['            Cancel\n', '            Cancelar\n', 1],
+  ],
+  'ToolsDroppedLine.tsx': [
+    [
+      "        The GM&apos;s last turn ({when}) ran without its tools: the model server refused them, so nothing was rolled,\n        moved or applied. Turn on tool calling on that server (for llama.cpp&apos;s llama-server, start it with --jinja).",
+      '        El último turno del DJ ({when}) corrió sin sus herramientas: el servidor del modelo las rechazó, así que no se tiró, movió ni aplicó nada. Activa las llamadas a herramientas en ese servidor (para llama-server de llama.cpp, arráncalo con --jinja).',
+      1,
+    ],
+  ],
+  'model-blanks.ts': [
+    ['kind: "narration models"', 'kind: "modelos de narración"', 1],
+    ['kind: "transcription models"', 'kind: "modelos de transcripción"', 1],
+  ],
+  'CopyLine.tsx': [['aria-label={`Copy ${label}`}', 'aria-label={`Copiar ${label}`}', 1]],
+  'PageSkeleton.tsx': [
+    ['<span className="sr-only">Loading the table</span>', '<span className="sr-only">Cargando la mesa</span>', 1],
+    ['<span className="sr-only">Loading</span>', '<span className="sr-only">Cargando</span>', 1],
+  ],
+  'ImageLightbox.tsx': [
+    ['aria-label={`Enlarge image: ${label}`}', 'aria-label={`Ampliar imagen: ${label}`}', 1],
+    ['aria-label="Download image"', 'aria-label="Descargar imagen"', 1],
+    ['aria-label="Close image"', 'aria-label="Cerrar imagen"', 1],
+  ],
   'LanguageSection.tsx': [seccion('ajustes-idioma')],
   'DictationShortcutSection.tsx': [seccion('ajustes-dictado')],
   'BlockedPlayersSection.tsx': [seccion('ajustes-bloqueados')],
