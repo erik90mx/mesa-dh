@@ -502,7 +502,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 .mesa__barra .count-pop,
-.mesa__barra nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']),
+.mesa__barra.motor nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']),
 .mesa__rail .count-pop {
   position: absolute;
   top: 2px;
