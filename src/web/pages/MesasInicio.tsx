@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, EyeOff, Pencil } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react';
 import { ContinueHero, RecapPanel, ScreenBackdrop } from '@/app/home/ContinueHero';
 import { YourTables } from '@/app/home/CampaignList';
 import { pickContinue } from '@/app/home/types';
@@ -15,9 +15,9 @@ interface Props {
   cards: CampaignCard[];
   userId: string;
   canCreate: boolean;
-  hidingId: string | null;
+  deletingId: string | null;
   onRename: (card: CampaignCard) => void;
-  onHide: (card: CampaignCard) => void;
+  onDelete: (card: CampaignCard) => void;
 }
 
 function grupo(card: CampaignCard) {
@@ -37,7 +37,7 @@ function grupo(card: CampaignCard) {
 
 // Los componentes de Open Game Master reciben la vista de inicio, nunca una
 // ficha completa. Una sala cuenta a quienes ya eligieron personaje.
-function mesaDe(card: CampaignCard, { onRename, onHide, hidingId }: Props) {
+function mesaDe(card: CampaignCard, { onRename, onDelete, deletingId }: Props) {
   const title = card.title || 'Partida sin título';
   const preparing = card.status === 'preparing';
   const lobby = card.status === 'lobby' || preparing;
@@ -52,12 +52,12 @@ function mesaDe(card: CampaignCard, { onRename, onHide, hidingId }: Props) {
     { id: 'open', label: 'Abrir partida', glyph: 'tab-campaigns', onSelect: () => go(`/partida/${card.id}`) },
   ];
   const rename = () => onRename(card);
-  const hide = () => onHide(card);
-  const busy = hidingId === card.id;
+  const borrar = () => onDelete(card);
+  const busy = deletingId === card.id;
   if (card.isOwner) {
     menu.push(
       { id: 'rename', label: 'Cambiar título', glyph: 'ui-edit', onSelect: rename },
-      { id: 'hide', label: 'Ocultar partida', glyph: 'ui-delete', onSelect: hide, tone: 'danger', disabled: busy },
+      { id: 'delete', label: 'Borrar partida', glyph: 'ui-delete', onSelect: borrar, tone: 'danger', disabled: busy },
     );
   }
 
@@ -91,7 +91,7 @@ function mesaDe(card: CampaignCard, { onRename, onHide, hidingId }: Props) {
     actions: card.isOwner && (
       <div className="ts-slot-actions">
         <BotonIcono label={`Cambiar título de ${title}`} onClick={rename}><Pencil /></BotonIcono>
-        <BotonIcono label={`Ocultar partida ${title}`} onClick={hide} disabled={busy}><EyeOff /></BotonIcono>
+        <BotonIcono label={`Borrar partida ${title}`} onClick={borrar} disabled={busy}><Trash2 /></BotonIcono>
       </div>
     ),
   };

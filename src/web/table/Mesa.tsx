@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { HojaPersonaje } from '../sheet/HojaPersonaje.tsx';
 import { useMesa } from '../store/mesa.tsx';
+import { go } from '../router.ts';
 import { useSlice } from '../store/table.ts';
 import { Barra } from './Barra.tsx';
 import { Caja } from './Caja.tsx';
@@ -109,6 +110,10 @@ export function Mesa() {
   const medidas = useMedidasVista();
   const t = useT();
   const jugando = view?.status === 'playing';
+  const terminada = view?.status === 'finished';
+  const caido =
+    mine && (mine.character.status === 'dead' || mine.character.status === 'retired') ? mine : null;
+  const tengoPersonaje = Boolean(mine && !caido);
   const ancha = medidas?.ancha ?? false;
   const clave = claveRefresco(view ?? null);
   const notas = useNotas(id, side, clave);
@@ -285,11 +290,16 @@ export function Mesa() {
         </Red>
         <div className="mesa__cuerpo">
           <aside className="mesa__hoja" aria-label="Hoja del personaje">
-            <Red tipo="zona" resetKeys={[mine?.character.id, view?.version, medidas?.ancha]}>
-              {mine ? (
+            <Red
+              tipo="zona"
+              resetKeys={[mine?.character.id, view?.version, view?.status, medidas?.ancha]}
+            >
+              {terminada ? (
+                mine ? <HojaPersonaje view={mine} mesa /> : null
+              ) : tengoPersonaje && mine ? (
                 <HojaPersonaje view={mine} mesa />
               ) : ancha ? (
-                <ElegirPersonaje />
+                <ElegirPersonaje caido={caido} />
               ) : null}
             </Red>
           </aside>
@@ -311,39 +321,50 @@ export function Mesa() {
               ) : null}
               <Cronica visible={ancha || pestanaActiva === null} />
             </div>
-            {mine ? (
-              <div className="mesa__franja">
-                <Red tipo="zona" resetKeys={[mine.character.id, view?.version]}>
-                  <FranjaPersonaje />
-                </Red>
+            {terminada ? (
+              <div className="mesa__cierre" role="status">
+                <p>Esta partida terminó. La historia se queda aquí para leerla.</p>
+                <Boton variante="secundario" onClick={() => go('/')}>
+                  Ir al inicio
+                </Boton>
               </div>
-            ) : ancha ? null : (
-              <div className="mesa__elegir">
-                <Red tipo="zona" resetKeys={[view?.id, view?.version]}>
-                  <ElegirPersonaje />
-                </Red>
-              </div>
-            )}
-            {pending ? (
-              <div className="mesa__panel-espera">
-                <Red tipo="zona" resetKeys={[pending.id, pending.type, view?.version]}>
-                  <PanelEspera />
-                </Red>
-              </div>
-            ) : mine ? (
+            ) : (
               <>
-                <div className="mesa__mano">
-                  <Red tipo="zona" resetKeys={[mine.character.id, view?.version]}>
-                    <Mano />
-                  </Red>
-                </div>
-                <div className="mesa__caja">
-                  <Red tipo="zona" resetKeys={[id, view?.turn.status]}>
-                    <Caja />
-                  </Red>
-                </div>
+                {tengoPersonaje ? (
+                  <div className="mesa__franja">
+                    <Red tipo="zona" resetKeys={[mine!.character.id, view?.version]}>
+                      <FranjaPersonaje />
+                    </Red>
+                  </div>
+                ) : ancha ? null : (
+                  <div className="mesa__elegir">
+                    <Red tipo="zona" resetKeys={[view?.id, view?.version]}>
+                      <ElegirPersonaje caido={caido} />
+                    </Red>
+                  </div>
+                )}
+                {pending ? (
+                  <div className="mesa__panel-espera">
+                    <Red tipo="zona" resetKeys={[pending.id, pending.type, view?.version]}>
+                      <PanelEspera />
+                    </Red>
+                  </div>
+                ) : tengoPersonaje ? (
+                  <>
+                    <div className="mesa__mano">
+                      <Red tipo="zona" resetKeys={[mine!.character.id, view?.version]}>
+                        <Mano />
+                      </Red>
+                    </div>
+                    <div className="mesa__caja">
+                      <Red tipo="zona" resetKeys={[id, view?.turn.status]}>
+                        <Caja />
+                      </Red>
+                    </div>
+                  </>
+                ) : null}
               </>
-            ) : null}
+            )}
           </div>
           {mostrarPanel ? (
             <aside
@@ -371,7 +392,7 @@ export function Mesa() {
         </div>
         {!ancha ? (
           <footer className="mesa__inferior">
-            {pendingIsMine && mostrarPanel ? (
+            {!terminada && pendingIsMine && mostrarPanel ? (
               <div className="mesa__pendiente">
                 <span className="mesa__pendiente-texto">Te toca responder</span>
                 <Boton

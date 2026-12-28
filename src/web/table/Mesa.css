@@ -91,9 +91,31 @@
 .mesa__elegir,
 .mesa__mano,
 .mesa__caja,
+.mesa__cierre,
 .mesa__panel-espera {
   flex: 0 0 auto;
   min-width: 0;
+}
+
+.mesa__cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--orilla);
+  border-top: 1px solid var(--corteza-clara);
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+}
+
+.mesa__cierre p {
+  flex: 1 1 200px;
+  margin: 0;
+  max-width: var(--renglon);
+  font-size: var(--tam-15);
+  line-height: 1.4;
 }
 
 .mesa__centro .mesa__elegir {
@@ -434,7 +456,8 @@
     grid-row: 3;
   }
 
-  .mesa__caja {
+  .mesa__caja,
+  .mesa__cierre {
     grid-row: 5;
     align-self: end;
   }

@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Copy, Play, RefreshCw, Share2, UserMinus, UserPlus } from 'lucide-react';
-import type { CampaignView, CharacterView } from '../../shared/types.ts';
-import { ApiError, getCharacters, removeMember, seatCharacter, startCampaign } from '../api.ts';
-import { Enlace } from '../router.ts';
+import { useRef, useState } from 'react';
+import { AlertTriangle, Copy, Play, RefreshCw, Share2, Trash2, UserMinus, UserPlus } from 'lucide-react';
+import type { CampaignView } from '../../shared/types.ts';
+import { ApiError, removeMember, startCampaign } from '../api.ts';
+import { Enlace, go } from '../router.ts';
 import { retratoDe } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { copyText } from '@/lib/clipboard';
 import { Boton, Cabecera, Cargando, Encabezado, Retrato, avisar } from '../kit/index.ts';
-import { dejarPartida } from '../store/dejar.ts';
+import { borrarPartida, dejarPartida, sacarPersonaje } from '../store/dejar.ts';
 import { listaNombres } from '../textos.ts';
+import { ParaSentar } from '../table/ParaSentar.tsx';
 import { NOMBRE_JUEGO, RUTA_BASE } from '../../shared/ruta.ts';
 import './Sala.css';
 
@@ -39,32 +40,16 @@ export function motivoNoEmpezar(
 
 export function Sala() {
   const { view, me, ix, isOwner, act } = useMesa();
-  const viewId = view?.id ?? null;
-  const [personajes, setPersonajes] = useState<CharacterView[] | null>(null);
-  const [errorPersonajes, setErrorPersonajes] = useState<string | null>(null);
-  const [recargaPersonajes, setRecargaPersonajes] = useState(0);
-  const [sentandoId, setSentandoId] = useState<string | null>(null);
   const [empezando, setEmpezando] = useState(false);
   const [reintentando, setReintentando] = useState(false);
   const [quitandoId, setQuitandoId] = useState<string | null>(null);
   const [dejando, setDejando] = useState(false);
+  const [borrando, setBorrando] = useState(false);
+  const [sacando, setSacando] = useState(false);
   const quitandoRef = useRef(false);
   const dejandoRef = useRef(false);
-
-  useEffect(() => {
-    if (!viewId) return undefined;
-    let vivo = true;
-    getCharacters()
-      .then((lista) => {
-        if (vivo) setPersonajes(lista);
-      })
-      .catch((error: unknown) => {
-        if (vivo) setErrorPersonajes(mensajeDeError(error));
-      });
-    return () => {
-      vivo = false;
-    };
-  }, [viewId, recargaPersonajes]);
+  const borrandoRef = useRef(false);
+  const sacandoRef = useRef(false);
 
   if (!view) {
     return (
@@ -88,7 +73,6 @@ export function Sala() {
     characterId ? view.characters.find((entrada) => entrada.character.id === characterId) ?? null : null;
   const miembroPropio = me ? view.members.find((miembro) => miembro.userId === me.id) ?? null : null;
   const miPersonaje = miembroPropio ? personajeDeMiembro(miembroPropio.characterId) : null;
-  const libres = (personajes ?? []).filter((entrada) => entrada.character.campaignId === null);
   const copiarCodigo = async (): Promise<void> => {
     const listo = await copyText(codigo);
     avisar(listo ? 'Código copiado.' : 'No se pudo copiar. Selecciona el código y cópialo.', {
@@ -119,27 +103,6 @@ export function Sala() {
       listo ? 'Enlace copiado.' : 'No se pudo compartir. Copia el código y mándalo a tu grupo.',
       { tono: listo ? 'exito' : 'error' },
     );
-  };
-
-  const sentar = async (characterId: string): Promise<void> => {
-    if (sentandoId) return;
-    setSentandoId(characterId);
-    try {
-      await seatCharacter(view.id, characterId);
-      setPersonajes((previos) =>
-        previos
-          ? previos.map((entrada) =>
-              entrada.character.id === characterId
-                ? { ...entrada, character: { ...entrada.character, campaignId: view.id } }
-                : entrada,
-            )
-          : previos,
-      );
-    } catch (error) {
-      avisar(mensajeDeError(error), { tono: 'error' });
-    } finally {
-      setSentandoId(null);
-    }
   };
 
   const empezar = async (): Promise<void> => {
@@ -183,6 +146,17 @@ export function Sala() {
     }
   };
 
+  const sacar = async (): Promise<void> => {
+    if (!miPersonaje || sacandoRef.current) return;
+    sacandoRef.current = true;
+    try {
+      await sacarPersonaje(view.id, miPersonaje.character.name, () => setSacando(true));
+    } finally {
+      sacandoRef.current = false;
+      setSacando(false);
+    }
+  };
+
   const dejar = async (): Promise<void> => {
     if (!me || dejando || dejandoRef.current) return;
     dejandoRef.current = true;
@@ -191,6 +165,21 @@ export function Sala() {
     } finally {
       dejandoRef.current = false;
       setDejando(false);
+    }
+  };
+
+  const borrar = async (): Promise<void> => {
+    if (borrandoRef.current) return;
+    borrandoRef.current = true;
+    try {
+      const hecho = await borrarPartida(
+        { id: view.id, title: view.title, status: view.status },
+        () => setBorrando(true),
+      );
+      if (hecho) go('/');
+    } finally {
+      borrandoRef.current = false;
+      setBorrando(false);
     }
   };
 
@@ -352,65 +341,19 @@ export function Sala() {
           </div>
 
           {miPersonaje ? (
-            <p className="sala__nota">Estás en la mesa como {miPersonaje.character.name}.</p>
-          ) : null}
-
-          {errorPersonajes ? (
-            <div className="sala__aviso" role="alert">
-              <p>{errorPersonajes}</p>
+            <div className="sala__personaje">
+              <p className="sala__nota">Estás en la mesa como {miPersonaje.character.name}.</p>
               <Boton
-                variante="secundario"
-                onClick={() => {
-                  setErrorPersonajes(null);
-                  setRecargaPersonajes((valor) => valor + 1);
-                }}
+                variante="discreto"
+                busy={sacando ? 'Sacando…' : false}
+                onClick={() => void sacar()}
               >
-                Reintentar
+                Sacar a {miPersonaje.character.name}
               </Boton>
             </div>
-          ) : personajes === null ? (
-            <Cargando texto="Cargando tus personajes…" />
-          ) : (
-            <>
-              {miPersonaje && libres.length > 0 ? (
-                <h3 className="sala__subapartado">Cambiar de personaje</h3>
-              ) : null}
-              {libres.length > 0 ? (
-                <ul className="sala__libres">
-                  {libres.map((entrada) => {
-                    const personaje = entrada.character;
-                    const clase = nombreClase(personaje.classId);
-                    return (
-                      <li key={personaje.id} className="sala__libre">
-                        <Retrato
-                          src={retratoDe(personaje)}
-                          nombre={personaje.name}
-                          alt={`Retrato de ${personaje.name}`}
-                          tam={44}
-                        />
-                        <div className="sala__libre-info">
-                          <p className="sala__libre-nombre">{personaje.name}</p>
-                          <p className="sala__libre-datos">
-                            {clase ? `${clase}, ` : ''}nivel {personaje.level}
-                          </p>
-                        </div>
-                        <Boton
-                          variante="secundario"
-                          busy={sentandoId === personaje.id ? 'Sentando…' : false}
-                          disabled={sentandoId !== null}
-                          onClick={() => void sentar(personaje.id)}
-                        >
-                          {miPersonaje ? 'Cambiar' : 'Sentar'}
-                        </Boton>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : miPersonaje ? null : (
-                <p className="sala__nota">No tienes personajes libres para sentar. Crea uno para entrar a la mesa.</p>
-              )}
-            </>
-          )}
+          ) : null}
+
+          <ParaSentar yaSentado={Boolean(miPersonaje)} />
         </section>
 
         {isOwner && view.status === 'lobby' ? (
@@ -440,7 +383,19 @@ export function Sala() {
           </section>
         ) : null}
 
-        {!isOwner && me ? (
+        {isOwner ? (
+          <section className="sala__panel sala__panel--salir" aria-label="Borrar la partida">
+            <Boton
+              variante="peligro"
+              icono={<Trash2 size={20} strokeWidth={1.75} aria-hidden="true" />}
+              className="sala__dejar"
+              busy={borrando ? 'Borrando…' : false}
+              onClick={() => void borrar()}
+            >
+              Borrar partida
+            </Boton>
+          </section>
+        ) : me ? (
           <section className="sala__panel sala__panel--salir" aria-label="Dejar la partida">
             <Boton
               variante="peligro"

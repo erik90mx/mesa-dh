@@ -160,7 +160,7 @@ function HojaEnMesa({ view }: { view: CharacterView }) {
       view={vista}
       ix={ix}
       mesa
-      propio={vista.character.userId === me?.id}
+      propio={vista.character.userId === me?.id && vistaMesa?.status !== 'finished'}
       peligro={peligro}
       pausa={pausa}
       editar={editar}
@@ -516,9 +516,11 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
                 return def ? (
                   <div key={card.id} className="hoja__carta-fila">
                     <FichaCarta carta={def} alTocar={() => setCartaAbierta(card.id)} />
-                    <Boton variante="discreto" onClick={() => cambiarCarta(card.id, false)}>
-                      Guardar en la bóveda
-                    </Boton>
+                    {propio ? (
+                      <Boton variante="discreto" onClick={() => cambiarCarta(card.id, false)}>
+                        Guardar en la bóveda
+                      </Boton>
+                    ) : null}
                   </div>
                 ) : null;
               })
@@ -537,21 +539,23 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
                 return def ? (
                   <div key={card.id} className="hoja__carta-fila">
                     <FichaCarta carta={def} alTocar={() => setCartaAbierta(card.id)} />
-                    <div className="hoja__carta-acciones">
-                      {mesa ? (
-                        <span className="hoja__coste">
-                          Recuperar esta carta cuesta {def.recall} de Estrés
-                        </span>
-                      ) : null}
-                      <Boton
-                        variante="secundario"
-                        onClick={() => cambiarCarta(card.id, true)}
-                        disabled={lleno}
-                      >
-                        {mesa ? `Recuperar (${def.recall} de Estrés)` : 'Pasar a la mano'}
-                      </Boton>
-                      {lleno ? <span className="hoja__nota">La mano está llena.</span> : null}
-                    </div>
+                    {propio ? (
+                      <div className="hoja__carta-acciones">
+                        {mesa ? (
+                          <span className="hoja__coste">
+                            Recuperar esta carta cuesta {def.recall} de Estrés
+                          </span>
+                        ) : null}
+                        <Boton
+                          variante="secundario"
+                          onClick={() => cambiarCarta(card.id, true)}
+                          disabled={lleno}
+                        >
+                          {mesa ? `Recuperar (${def.recall} de Estrés)` : 'Pasar a la mano'}
+                        </Boton>
+                        {lleno ? <span className="hoja__nota">La mano está llena.</span> : null}
+                      </div>
+                    ) : null}
                   </div>
                 ) : null;
               })
@@ -572,33 +576,37 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
             ))}
           </div>
         ) : null}
-        <div
-          onBlur={() => {
-            if (notas !== ultimaNota.current) void guardarNotas(notas);
-          }}
-        >
-          <Campo
-            etiqueta="Notas"
-            area
-            filas={4}
-            maxLength={4000}
-            valor={notas}
-            onChange={(evento) => {
-              const valor = evento.target.value;
-              setNotas(valor);
-              setEstadoNotas(valor === ultimaNota.current ? 'idle' : 'guardando');
+        {propio ? (
+          <div
+            onBlur={() => {
+              if (notas !== ultimaNota.current) void guardarNotas(notas);
             }}
-            ayuda={
-              estadoNotas === 'guardando'
-                ? 'Guardando…'
-                : estadoNotas === 'guardado'
-                  ? 'Notas guardadas.'
-                  : estadoNotas === 'error'
-                    ? 'No se pudieron guardar las notas. Inténtalo de nuevo.'
-                    : 'Se guardan solas.'
-            }
-          />
-        </div>
+          >
+            <Campo
+              etiqueta="Notas"
+              area
+              filas={4}
+              maxLength={4000}
+              valor={notas}
+              onChange={(evento) => {
+                const valor = evento.target.value;
+                setNotas(valor);
+                setEstadoNotas(valor === ultimaNota.current ? 'idle' : 'guardando');
+              }}
+              ayuda={
+                estadoNotas === 'guardando'
+                  ? 'Guardando…'
+                  : estadoNotas === 'guardado'
+                    ? 'Notas guardadas.'
+                    : estadoNotas === 'error'
+                      ? 'No se pudieron guardar las notas. Inténtalo de nuevo.'
+                      : 'Se guardan solas.'
+              }
+            />
+          </div>
+        ) : ch.story.notes.trim() ? (
+          <p className="hoja__notas">{ch.story.notes}</p>
+        ) : null}
       </section>
 
       <Hoja
@@ -611,7 +619,7 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
             <Carta
               carta={detalleCarta}
               acciones={
-                entradaCarta ? (
+                propio && entradaCarta ? (
                   entradaCarta.loadout ? (
                     <Boton variante="secundario" onClick={() => cambiarCarta(detalleCarta.id, false)}>
                       Guardar en la bóveda
@@ -628,10 +636,10 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
                 ) : null
               }
             />
-            {mesa && entradaCarta && !entradaCarta.loadout ? (
+            {mesa && propio && entradaCarta && !entradaCarta.loadout ? (
               <p className="hoja__nota">Recuperar esta carta cuesta {detalleCarta.recall} de Estrés.</p>
             ) : null}
-            {entradaCarta && !entradaCarta.loadout && cartasMano.length >= topeMano ? (
+            {propio && entradaCarta && !entradaCarta.loadout && cartasMano.length >= topeMano ? (
               <p className="hoja__nota">La mano ya tiene {topeMano} cartas. Pasa una a la bóveda antes.</p>
             ) : null}
           </div>

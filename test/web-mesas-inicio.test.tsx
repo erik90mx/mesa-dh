@@ -23,8 +23,8 @@ function mesa(id: string, cambios: Partial<CampaignCard> = {}): CampaignCard {
 
 function inicio(cards: CampaignCard[], canCreate = true) {
   return renderToStaticMarkup(
-    <MesasInicio cards={cards} userId="ana" canCreate={canCreate} hidingId={null}
-      onRename={() => {}} onHide={() => {}} />,
+    <MesasInicio cards={cards} userId="ana" canCreate={canCreate} deletingId={null}
+      onRename={() => {}} onDelete={() => {}} />,
   );
 }
 
@@ -52,7 +52,7 @@ describe('el inicio con las piezas de Open Game Master', () => {
       ['costa', 'sala', 'antigua', 'final'].map((id) => `href="/dh/partida/${id}"`),
     );
     expect(fila).toContain('Cambiar título de La costa hundida');
-    expect(fila).toContain('Ocultar partida La costa hundida');
+    expect(fila).toContain('Borrar partida La costa hundida');
     expect(fila).toContain('Nueva partida');
     expect(html).not.toContain('href="/campaigns/');
     expect(html).not.toContain('Exportar');
@@ -65,7 +65,7 @@ describe('el inicio con las piezas de Open Game Master', () => {
     expect(html).toContain('Partida sin título');
     expect(html).toContain('Entrar a la sala');
     expect(html).toContain('Aún no tienes personaje');
-    expect(html).not.toMatch(/Seguir jugando|Sesión 4|Nueva partida|Ocultar partida|Cambiar título/);
+    expect(html).not.toMatch(/Seguir jugando|Sesión 4|Nueva partida|Borrar partida|Cambiar título/);
   });
 
   test('una partida terminada conserva la crónica y una en preparación ofrece volver a la sala', () => {

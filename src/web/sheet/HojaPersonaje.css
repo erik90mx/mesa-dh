@@ -389,6 +389,15 @@
   line-height: 1.3;
 }
 
+.hoja__notas {
+  margin: 0;
+  max-width: var(--renglon);
+  color: var(--hueso);
+  font-size: var(--tam-15);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
 .hoja__select {
   width: 100%;
   min-height: var(--toque);
