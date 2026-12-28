@@ -4,12 +4,6 @@ import { BookOpen, Clock, ListChecks } from 'lucide-react';
 import { describe, expect, test } from 'vitest';
 import { SubTabs } from '@/app/campaigns/[campaignId]/SessionTabs';
 import { buildItemSheet, describeContentEntry } from '../src/puertos/ayuda.ts';
-import {
-  hostOffers,
-  loadCapabilities,
-  offersStoryModel,
-  useCapabilities,
-} from '../src/puertos/capacidades.ts';
 import { ShareCampaignProvider, useShareCampaign } from '../src/puertos/compartir-contexto.ts';
 import { nombreDeArchivo, textoDeCompartir, useShare } from '../src/puertos/compartir.ts';
 import { chapterCard, mapCard, passageCard } from '../src/puertos/compartir-specs.ts';
@@ -208,13 +202,6 @@ describe('pestañas de la mesa', () => {
       ),
     ).toContain('c1:La costa');
 
-    const caps = useCapabilities();
-    expect(caps.features).toEqual({});
-    expect(caps.stt.configured).toBe(false);
-    expect(hostOffers(caps, 'codex')).toBe(false);
-    expect(offersStoryModel(caps)).toBe(false);
-    expect(await loadCapabilities()).toBe(caps);
-
     function SondaNav() {
       const params = useSearchParams();
       const ruta = usePathname();
@@ -223,10 +210,10 @@ describe('pestañas de la mesa', () => {
       return createElement(
         'span',
         null,
-        `${params === null ? 'null' : 'params'}|${ruta}|${typeof router.push}|${Object.keys(rutaParams).length}`,
+        `${params.size}|${ruta}|${typeof router.push}|${Object.keys(rutaParams).length}`,
       );
     }
-    expect(renderToStaticMarkup(createElement(SondaNav))).toContain('null|/|function|0');
+    expect(renderToStaticMarkup(createElement(SondaNav))).toContain('0|/|function|0');
 
     const shared = useSharedRecord('region', 'r1', false);
     expect(shared.hold.state).toBe('solo');

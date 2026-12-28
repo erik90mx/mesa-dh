@@ -196,7 +196,8 @@ export function urlVoz(id: string, messageId: string): string {
 
 export const getHealth = (): Promise<{ ok: boolean; version: string }> => pedir('/health');
 
-export const getMe = (): Promise<Me> => pedir('/me');
+/** `fresco`: sin la copia de la sesión que el servidor guarda unos segundos. */
+export const getMe = (fresco = false): Promise<Me> => pedir(fresco ? '/me?fresco=1' : '/me');
 
 export const getContent = (): Promise<ContenidoJugador> => pedir('/content');
 

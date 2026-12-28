@@ -62,6 +62,7 @@ export const RETOQUES = {
     ['className="ts-enter motion-magnet" data-tour', 'className="ts-enter boton boton--principal" data-tour', 1],
     ['const bits: string[] = [];', 'const bits = [...campaign.details];', 1],
     ['t("When last we left")', 'campaign.recapTitle', 2],
+    ['`/campaigns/${campaign.id}', '`/dh/partida/${campaign.id}', 2],
     ['{recap ? (', '{campaign.location && <strong className="ts-place">{campaign.location}</strong>}\n      {recap ? (', 1],
   ],
   'CampaignList.tsx': [
@@ -74,6 +75,7 @@ export const RETOQUES = {
       </div>
     `, 1, '</ContextMenu>'],
     ['{statusLabel(t, campaign)}', '{campaign.badge ?? statusLabel(t, campaign)}', 1],
+    ['href={campaign.glance?.sessionRecap?.unread ? `/campaigns/${campaign.id}?recap=${campaign.glance.sessionRecap.number}` : `/campaigns/${campaign.id}`}', 'href={`/dh/partida/${campaign.id}`}', 1],
     ['<li className="ts-slot-cell">', '{onNewCampaign && <li className="ts-slot-cell">', 1],
     ['</li>\n        </ul>', '</li>}\n        </ul>', 1],
   ],
