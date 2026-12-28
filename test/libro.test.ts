@@ -191,8 +191,8 @@ describe('libro de reglas', () => {
 
     const armas = libro.pagina('armas-principales-1')!.page.md;
     expect(armas).toContain('| Arma | Rasgo y alcance | Daño | Manos | Rasgo especial |');
-    expect(armas).toMatch(/\| 2 manos \|/);
-    expect(armas).toMatch(/\| 1 mano \|/);
+    expect(armas).toMatch(/\| 2 \|/);
+    expect(armas).toMatch(/\| 1 \|/);
 
     const pack = structuredClone(content.pack);
     for (const armadura of pack.armors.filter((item) => item.tier === 1)) armadura.features = [];

@@ -94,6 +94,8 @@
     linear-gradient(rgb(12 23 24 / 0.9), rgb(12 23 24 / 0.96)), var(--arte-roble) center / 620px;
   --oro: linear-gradient(#ffdf8f, #f2c14e 45%, #cf9528);
   --oro-vivo: linear-gradient(#ffe9b0, #ffd873 45%, #dda53a);
+  --lomo: linear-gradient(90deg, #c2c9a6, #7d8660 42%, #4b5238 50%, #7d8660 58%, #c2c9a6);
+  --cordel: repeating-linear-gradient(180deg, #6f8a3c 0 9px, #51692b 9px 11px, transparent 11px 21px);
   --hoja-papel:
     radial-gradient(130% 95% at 50% 42%, transparent 56%, rgb(75 82 40 / 0.3)),
     linear-gradient(rgb(233 236 215 / 0.84), rgb(214 220 190 / 0.88)), var(--arte-papel) center / 360px;

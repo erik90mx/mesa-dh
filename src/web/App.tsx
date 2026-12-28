@@ -16,7 +16,7 @@ const Personajes = lazy(() => import('./pages/Personajes.tsx'));
 const Personaje = lazy(() => import('./pages/Personaje.tsx'));
 const CrearPersonaje = lazy(() => import('./pages/CrearPersonaje.tsx'));
 const SubirNivel = lazy(() => import('./pages/SubirNivel.tsx'));
-const Reglas = lazy(() => import('./pages/Reglas.tsx'));
+const Libro = lazy(() => import('./libro/Libro.tsx').then((m) => ({ default: m.LibroPagina })));
 
 function vistaDeRuta(ruta: string): ReactNode {
   if (ruta === '/') return <Inicio />;
@@ -27,7 +27,7 @@ function vistaDeRuta(ruta: string): ReactNode {
   if (ruta === '/personajes/nuevo') return <CrearPersonaje />;
   if (coincideRuta('/personajes/:id/nivel', ruta)) return <SubirNivel />;
   if (coincideRuta('/personajes/:id', ruta)) return <Personaje />;
-  if (ruta === '/reglas') return <Reglas />;
+  if (ruta === '/reglas') return <Libro />;
   return (
     <div className="app__pagina">
       <Vacio

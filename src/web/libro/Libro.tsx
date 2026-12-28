@@ -3,6 +3,7 @@ import { ChevronLeft } from 'lucide-react';
 import { RulebookDialog } from '@/components/rulebook/RulebookDialog';
 import { RulebookReader } from '@/components/rulebook/RulebookReader';
 import { Enlace, urlDe } from '../router.ts';
+import '../kit/Boton.css';
 import './libro.css';
 
 type EntradaLibro = { pagina?: string; en?: string };
@@ -36,7 +37,7 @@ export function LibroPagina() {
       </h1>
       <div className="libro">
         <div className="libro__barra">
-          <Enlace to="/" className="libro__volver" aria-label="Volver">
+          <Enlace to="/" className="boton-icono" aria-label="Volver">
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
           </Enlace>
         </div>

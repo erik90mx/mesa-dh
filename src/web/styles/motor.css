@@ -63,7 +63,7 @@
   :is([role='dialog'], .seg-control, .kit-slider) :is(button, input) { margin: 0; padding: 0; border: 0 solid; background: transparent; border-radius: 0; }
 
   /* Los paneles del motor esperan el reinicio de Tailwind dentro de su contenedor. */
-  .motor :where(button, input, select, textarea) {
+  :is(.motor, .rb-desk) :where(button, input, select, textarea) {
     margin: 0;
     padding: 0;
     border: 0 solid;
@@ -71,16 +71,16 @@
     font: inherit;
     color: inherit;
   }
-  .motor :where(button:not(:disabled)) { cursor: pointer; }
-  .motor :where(button:disabled) { cursor: default; }
-  .motor :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
-  .motor :where(h1, h2, h3, h4, h5, h6) { margin: 0; font-size: inherit; font-weight: inherit; }
-  .motor :where(p) { margin: 0; }
-  .motor :where(a) { color: inherit; text-decoration: inherit; }
-  .motor :where(fieldset) { margin: 0; padding: 0; border: 0; }
-  .motor :where(img, svg, canvas, video) { display: block; max-width: 100%; }
-  .motor :where(textarea) { resize: vertical; }
-  .motor :where(input::placeholder, textarea::placeholder) { opacity: 0.6; }
+  :is(.motor, .rb-desk) :where(button:not(:disabled)) { cursor: pointer; }
+  :is(.motor, .rb-desk) :where(button:disabled) { cursor: default; }
+  :is(.motor, .rb-desk) :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
+  :is(.motor, .rb-desk) :where(h1, h2, h3, h4, h5, h6) { margin: 0; font-size: inherit; font-weight: inherit; }
+  :is(.motor, .rb-desk) :where(p) { margin: 0; }
+  :is(.motor, .rb-desk) :where(a) { color: inherit; text-decoration: inherit; }
+  :is(.motor, .rb-desk) :where(fieldset) { margin: 0; padding: 0; border: 0; }
+  :is(.motor, .rb-desk) :where(img, svg, canvas, video) { display: block; max-width: 100%; }
+  :is(.motor, .rb-desk) :where(textarea) { resize: vertical; }
+  :is(.motor, .rb-desk) :where(input::placeholder, textarea::placeholder) { opacity: 0.6; }
 }
 
 .dialog-overlay { background: var(--velo); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -90,7 +90,7 @@
 [role='dialog'] :is(button, input, select, textarea), [role='alertdialog'] :is(button, input, select, textarea), [role='dialog'] input[type='radio'], [role='alertdialog'] input[type='radio'] { corner-shape: bevel; }
 [role='dialog'] .sticky, [role='alertdialog'] .sticky { background: var(--tablon); box-shadow: var(--canto); }
 
-[role='dialog'] h2, .gold-title {
+[role='dialog'] h2:where(:not(.rb-desk *)), .gold-title {
   font-family: var(--font-display);
   font-size: var(--tam-20);
   font-weight: 600;
@@ -104,7 +104,7 @@
   filter: none;
 }
 
-:is([role='dialog'], [role='alertdialog']) :is(h2, .gold-title) {
+:is([role='dialog'], [role='alertdialog']) :is(h2, .gold-title):where(:not(.rb-desk *)) {
   font-family: var(--fuente-gotica);
   font-size: 1.625rem;
   font-weight: 600;
@@ -270,7 +270,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   box-shadow: none !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is(h1, h2, h3, h4, h5, h6) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is(h1, h2, h3, h4, h5, h6):where(:not(.rb-desk *)) {
   color: var(--hueso) !important;
 }
 

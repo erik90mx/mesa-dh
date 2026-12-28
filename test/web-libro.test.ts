@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { PaginaLibroRespuesta } from '../src/shared/libro.ts';
-import { motorApi, RETOQUES } from '../src/puertos/vite-motor.mjs';
+import { motorApi } from '../src/puertos/vite-motor.mjs';
 import { PagePrep } from '../src/puertos/PagePrep.tsx';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
@@ -19,7 +19,7 @@ vi.mock('@/components/rulebook/RulebookReader', () => ({
   },
 }));
 
-import { LibroPagina, LibroVentana } from '../src/web/libro/Libro.tsx';
+import { LibroPagina } from '../src/web/libro/Libro.tsx';
 import { useT, useTp } from '../src/puertos/idioma.ts';
 
 const ventanaOriginal = (globalThis as { window?: unknown }).window;
@@ -45,23 +45,7 @@ afterEach(() => {
   sonda.props = null;
 });
 
-function contar(texto: string, buscado: string): number {
-  return texto.split(buscado).length - 1;
-}
-
 describe('retoques del libro sobre el motor', () => {
-  test('cada retoque aparece las veces dichas en el archivo real', () => {
-    for (const archivo of ['RulebookReader.tsx', 'RulebookContents.tsx', 'RulebookPage.tsx']) {
-      const codigo = fs.readFileSync(path.join(REGLA, archivo), 'utf8');
-      const vistos = new Set<string>();
-      for (const [de, , veces] of RETOQUES[archivo]!) {
-        expect(vistos.has(de), `${archivo} repite ${de}`).toBe(false);
-        vistos.add(de);
-        expect(contar(codigo, de), `${archivo}: ${de}`).toBe(veces);
-      }
-    }
-  });
-
   test('el lector queda con nuestras rutas, claves, portada y arte', () => {
     const plugin = motorApi();
     const lector = fs.readFileSync(path.join(REGLA, 'RulebookReader.tsx'), 'utf8');
@@ -93,6 +77,19 @@ describe('retoques del libro sobre el motor', () => {
     const salidaPagina = plugin.transform(pagina, '/repo/motor/src/components/rulebook/RulebookPage.tsx')!.code;
     expect(salidaPagina).toContain('from "@/components/rulebook/PagePrep"');
     expect(salidaPagina).not.toContain('from "./PagePrep"');
+  });
+
+  test('ninguna pieza trae el estilo crudo del motor', () => {
+    for (const archivo of fs.readdirSync(REGLA).filter((nombre) => nombre.endsWith('.tsx'))) {
+      const codigo = fs.readFileSync(path.join(REGLA, archivo), 'utf8');
+      const salida = motorApi().transform(codigo, `/repo/motor/src/components/rulebook/${archivo}`)?.code ?? codigo;
+      expect(salida, archivo).not.toMatch(/import ["'][^"']+\.css["']/);
+    }
+  });
+
+  test('los estilos generados conservan las clases que el lector arma sobre la marcha', () => {
+    const css = fs.readFileSync(path.join(RAIZ, 'src/web/motor/estilos.gen.css'), 'utf8');
+    for (const regla of ['.rb-turning-forward .rb-turner', '.rb-turning-back .rb-turner', '.rb-h2 {']) expect(css).toContain(regla);
   });
 
   test('las rutas del libro salen del mismo parámetro de motorApi', () => {
@@ -215,26 +212,5 @@ describe('LibroPagina', () => {
     expect(sonda.props?.cover).toBe(false);
     expect(sonda.props?.startAt).toBe('clase-serafin');
     expect(sonda.props?.startAnchor).toBe('rasgos');
-  });
-
-  test('LibroVentana delega en RulebookDialog con página y ancla', () => {
-    expect(typeof LibroVentana).toBe('function');
-  });
-});
-
-describe('pantalla de reglas nueva', () => {
-  test('Reglas.tsx es solo el libro y ya no quedan pestañas ni filtros viejos', () => {
-    const reglas = fs.readFileSync(path.join(RAIZ, 'src/web/pages/Reglas.tsx'), 'utf8');
-    expect(reglas).toContain('LibroPagina');
-    expect(reglas).not.toContain('AVISO_LICENCIA');
-    expect(reglas).not.toContain('PestanaReglas');
-    expect(reglas).not.toContain('ContenidoCartas');
-    const css = fs.readFileSync(path.join(RAIZ, 'src/web/pages/Reglas.css'), 'utf8');
-    expect(css).not.toContain('reglas__pestanas');
-    expect(css).not.toContain('reglas__filtros');
-    const libroCss = fs.readFileSync(path.join(RAIZ, 'src/web/libro/libro.css'), 'utf8');
-    expect(libroCss).toContain('lnum');
-    expect(libroCss).toContain('prefers-reduced-motion');
-    expect(libroCss).toContain('var(--linea-papel)');
   });
 });

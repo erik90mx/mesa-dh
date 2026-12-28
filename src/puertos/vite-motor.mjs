@@ -1,9 +1,10 @@
 // Reescribe las rutas de campaña de los paneles del motor a la ruta de este servidor
 // y ajusta la presentación del mapa que vive en su canvas (sin tocar motor/).
 const PREFIJO = '/api/campaigns/';
+// Sus estilos ya vienen, teñidos y recortados, en estilos.gen.css: el original pisaría nuestra ropa.
+const ESTILO_CRUDO = /^import "@\/app\/styles\/[^"]+\.css";\n/gm;
 const NOCHE =
   '(typeof document !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue("--noche").trim() : "transparent")';
-const API_DEFECTO = '/dh/api';
 const LEGAL_VIEJO = `              <p className="rb-legal">
                 {/* The source's own title: the book the reader has open, English or French, is the one credited. */}
                 This work includes material taken from the {contents.source.title} (&ldquo;SRD 5.1&rdquo;) by
@@ -85,7 +86,8 @@ export const RETOQUES = {
   ],
 };
 
-function aplicarRetoques(codigo, archivo, api = API_DEFECTO, base = '') {
+// En los reemplazos, «/dh/» es la carpeta del sitio.
+function aplicarRetoques(codigo, archivo, base) {
   const retoques = RETOQUES[archivo];
   if (!retoques) return codigo;
   let salida = codigo;
@@ -97,27 +99,23 @@ function aplicarRetoques(codigo, archivo, api = API_DEFECTO, base = '') {
         `[motor] ${archivo}: se esperaba que ${JSON.stringify(de)} apareciera ${veces} ${veces === 1 ? 'vez' : 'veces'} y aparece ${cuenta}.`,
       );
     }
-    let reemplazo = a;
-    if (api !== API_DEFECTO) reemplazo = reemplazo.split(API_DEFECTO).join(api);
-    if (base) reemplazo = reemplazo.split('"/dh/').join(`"${base}/`);
-    salida = partes.join(reemplazo);
+    salida = partes.join(a.replaceAll('/dh/', `${base}/`));
   }
   return salida;
 }
 
 export function motorApi(rutaMotor = '/dh/api/motor') {
   const destino = `${rutaMotor.replace(/\/$/, '')}/campaigns/`;
-  const api = rutaMotor.replace(/\/motor\/?$/, '') || API_DEFECTO;
-  const base = api.endsWith('/api') ? api.slice(0, -4) : api;
+  const base = rutaMotor.replace(/\/api\/motor\/?$/, '');
   return {
     name: 'mesa-motor-api',
     enforce: 'pre',
     transform(code, id) {
       const archivo = String(id).split('?')[0].replace(/\\/g, '/');
       if (!/(^|\/)motor\/src\//.test(archivo)) return null;
-      let salida = code;
+      let salida = code.replace(ESTILO_CRUDO, '');
       if (salida.includes(PREFIJO)) salida = salida.split(PREFIJO).join(destino);
-      salida = aplicarRetoques(salida, archivo.split('/').pop() ?? '', api, base === '/dh' ? '' : base);
+      salida = aplicarRetoques(salida, archivo.split('/').pop() ?? '', base);
       if (salida === code) return null;
       return { code: salida, map: null };
     },

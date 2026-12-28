@@ -425,8 +425,7 @@ function mdArmas(armas: WeaponDef[]): string {
     const especial = arma.features
       .map((rasgo) => `${rasgo.name}: ${rasgo.text}`)
       .join('; ');
-    const manos = `${arma.hands} ${arma.hands === 1 ? 'mano' : 'manos'}`;
-    const celdas = [celda(arma.name), celda(rasgoAlcance), celda(dano), manos];
+    const celdas = [celda(arma.name), celda(rasgoAlcance), celda(dano), String(arma.hands)];
     if (conEspecial) celdas.push(celda(especial));
     return `| ${celdas.join(' | ')} |`;
   });

@@ -26,27 +26,6 @@
   overflow-wrap: anywhere;
 }
 
-.encabezado__volver {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: var(--toque);
-  height: var(--toque);
-  border: 1px solid var(--corteza-clara);
-  border-radius: var(--bisel-boton);
-  corner-shape: bevel;
-  background: var(--tablon);
-  box-shadow: var(--canto);
-  color: var(--hueso);
-  text-decoration: none;
-}
-
-.encabezado__volver:hover,
-.encabezado__volver:active {
-  background: var(--tablon-vivo);
-}
-
 .encabezado__acciones {
   display: flex;
   align-items: center;
