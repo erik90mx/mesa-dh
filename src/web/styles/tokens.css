@@ -87,6 +87,9 @@
   --tablon-vivo: linear-gradient(rgb(70 50 28 / 0.45), rgb(38 28 17 / 0.66)), var(--arte-roble) center / 420px;
   --panel: linear-gradient(rgb(19 38 42 / 0.93), rgb(14 28 30 / 0.96)), var(--arte-roble) center / 520px;
   --hueco: rgb(8 17 18 / 0.85);
+  --suelo:
+    radial-gradient(ellipse 60% 46% at 50% 0%, rgb(242 193 78 / 0.13), transparent 70%),
+    linear-gradient(rgb(12 23 24 / 0.9), rgb(12 23 24 / 0.96)), var(--arte-roble) center / 620px;
   --oro: linear-gradient(#ffdf8f, #f2c14e 45%, #cf9528);
   --oro-vivo: linear-gradient(#ffe9b0, #ffd873 45%, #dda53a);
   --hoja-papel:

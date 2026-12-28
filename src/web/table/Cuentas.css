@@ -30,7 +30,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .cuentas__cabeza {

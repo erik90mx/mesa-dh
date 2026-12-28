@@ -19,10 +19,11 @@
   gap: var(--espacio-3);
   min-height: var(--toque);
   padding: var(--espacio-3);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   cursor: pointer;
   transition:
@@ -31,7 +32,7 @@
 }
 
 .opciones__opcion:hover:not(.opciones__opcion--deshabilitada) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .opciones__opcion--activa {

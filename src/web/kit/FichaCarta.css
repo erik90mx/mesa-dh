@@ -6,10 +6,11 @@
   min-height: 44px;
   max-width: 220px;
   padding: 0 var(--espacio-3) 0 0;
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-15);
@@ -48,7 +49,7 @@
 
 .ficha-carta:hover:not(:disabled),
 .ficha-carta:active:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .ficha-carta:active:not(:disabled) {
@@ -57,7 +58,7 @@
 
 .ficha-carta--activa {
   border-color: var(--linea-fuerte);
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .ficha-carta:disabled {

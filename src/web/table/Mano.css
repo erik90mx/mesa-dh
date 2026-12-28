@@ -3,7 +3,7 @@
   flex-direction: column;
   min-width: 0;
   max-width: 100%;
-  background: var(--noche);
+  background: transparent;
   border-top: 1px solid var(--linea);
 }
 
@@ -38,10 +38,11 @@
   min-height: 44px;
   height: 44px;
   padding: 0 var(--espacio-3) 0 0;
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   text-align: left;
   cursor: pointer;
@@ -55,7 +56,7 @@
 
 .mano__ficha:hover,
 .mano__ficha:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .mano__ficha:active {
@@ -161,7 +162,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .mano__accion-cabecera {
@@ -227,10 +229,11 @@
 .mano__escala-boton {
   min-width: var(--toque);
   min-height: var(--toque);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-20);
@@ -240,7 +243,7 @@
 
 .mano__escala-boton:hover:not(:disabled),
 .mano__escala-boton:active:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .mano__escala-boton:disabled {
@@ -255,7 +258,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-17);
@@ -308,10 +312,11 @@
   min-height: var(--toque);
   max-width: 100%;
   padding: var(--espacio-1) var(--espacio-3);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-family: var(--fuente-texto);
   font-size: var(--tam-15);
@@ -322,7 +327,7 @@
 
 .mano__blanco:hover:not(:disabled),
 .mano__blanco:active:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .mano__blanco:disabled {

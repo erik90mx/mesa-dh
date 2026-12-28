@@ -1,7 +1,8 @@
 .franja {
   min-width: 0;
   max-width: 100%;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
 }
@@ -24,7 +25,7 @@
 
 .franja__boton:hover,
 .franja__boton:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .franja__identidad {
@@ -150,7 +151,8 @@
   max-height: 42dvh;
   padding: var(--espacio-3) var(--orilla);
   border-top: 1px solid var(--linea);
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -213,7 +215,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
 }
 
 .elegir__info {

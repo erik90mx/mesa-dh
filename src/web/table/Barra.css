@@ -7,7 +7,8 @@
   min-height: 52px;
   padding: 0 var(--espacio-2);
   border-bottom: 1px solid var(--linea);
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   z-index: var(--capa-franjas);
 }
 
@@ -25,7 +26,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
   text-decoration: none;
   cursor: pointer;
@@ -41,7 +43,7 @@
 .barra__volver:active,
 .barra__icono:hover,
 .barra__icono:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -75,14 +77,15 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--miedo);
   cursor: pointer;
 }
 
 .barra__miedo:hover,
 .barra__miedo:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .barra__miedo-numero {

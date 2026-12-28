@@ -39,7 +39,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
   font-family: var(--fuente-texto);
   font-size: var(--tam-17);

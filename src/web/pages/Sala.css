@@ -43,7 +43,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .sala__panel-cabecera {
@@ -91,7 +92,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
 }
 
 .sala__miembro-info {
@@ -166,7 +168,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
 }
 
 .sala__libre-info {
@@ -218,7 +221,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .sala__preparando p {
@@ -337,7 +341,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .sala__cuota .sala__error-cuerpo {

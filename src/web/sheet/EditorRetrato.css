@@ -19,7 +19,7 @@
 
 .retrato-editable:hover,
 .retrato-editable:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .retrato-editable__cambiar {
@@ -79,13 +79,14 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   cursor: pointer;
 }
 
 .editor-retrato__ficha:hover,
 .editor-retrato__ficha:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .editor-retrato__ficha:disabled {

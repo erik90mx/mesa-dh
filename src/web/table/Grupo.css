@@ -29,10 +29,11 @@
   width: 100%;
   min-height: var(--toque);
   padding: var(--espacio-2);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   text-align: left;
   cursor: pointer;
@@ -40,7 +41,7 @@
 
 .grupo__personaje:hover,
 .grupo__personaje:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .grupo__datos {
@@ -135,7 +136,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .conexiones__pregunta {

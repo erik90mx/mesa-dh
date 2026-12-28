@@ -8,7 +8,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   color: var(--hueso);
   overflow: hidden;
 }
@@ -36,7 +37,7 @@
 }
 
 .tirada__resumen:hover {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .tirada__dados {
@@ -209,7 +210,8 @@
   gap: var(--espacio-1);
   padding: var(--espacio-2) var(--espacio-3) var(--espacio-3);
   border-top: 1px solid var(--linea);
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   font-size: var(--tam-13);
   line-height: 1.4;
 }

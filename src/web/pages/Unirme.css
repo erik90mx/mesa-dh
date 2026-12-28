@@ -19,7 +19,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .unirme__panel-cabecera {

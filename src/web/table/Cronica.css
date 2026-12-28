@@ -130,7 +130,7 @@
 
 .cronica__voz:hover,
 .cronica__voz:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -236,7 +236,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   overflow: hidden;
 }
 
@@ -302,7 +303,8 @@
   border: 1px solid var(--sangre);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .cronica__error-cabeza {
@@ -339,10 +341,11 @@
 .cronica__anteriores-btn {
   min-height: var(--toque);
   padding: var(--espacio-1) var(--espacio-3);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--niebla);
   font-size: var(--tam-13);
   cursor: pointer;
@@ -371,10 +374,10 @@
   min-height: var(--toque);
   padding: var(--espacio-1) var(--espacio-3);
   transform: translateX(-50%);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--musgo);
+  background: var(--tablon);
   color: var(--hueso);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-15);
@@ -388,7 +391,8 @@
   padding: 1px var(--espacio-2);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--esperanza);
+  background: var(--oro);
+  box-shadow: var(--canto-oro);
   color: var(--tinta);
   font-family: var(--fuente-texto);
   font-size: var(--tam-13);
@@ -429,7 +433,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .cronica__cuota-texto {

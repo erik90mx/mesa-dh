@@ -4,7 +4,7 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-hoja);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
   box-shadow: var(--sombra-hoja);
 }
 
@@ -23,7 +23,8 @@
   margin-top: var(--espacio-4);
   padding: var(--espacio-3) 0 0;
   border-top: 1px solid var(--linea);
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
 }
 
 @media (min-width: 1024px) {

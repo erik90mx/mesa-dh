@@ -5,10 +5,11 @@
   gap: var(--espacio-2);
   min-height: var(--toque);
   padding: var(--espacio-2) var(--espacio-4);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-17);
@@ -28,11 +29,11 @@
 }
 
 .boton:hover:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .boton:active:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   transform: scale(0.98);
 }
 
@@ -42,8 +43,9 @@
 }
 
 .boton--principal {
-  border-color: var(--esperanza);
-  background: var(--esperanza);
+  border-color: #ffe3a1;
+  background: var(--oro);
+  box-shadow: var(--canto-oro);
   color: var(--tinta);
 }
 
@@ -53,8 +55,9 @@
 }
 
 .boton--secundario {
-  border-color: var(--linea-fuerte);
-  background: var(--bosque);
+  border-color: var(--corteza-clara);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
 }
 
@@ -66,7 +69,7 @@
 
 .boton--discreto:hover:not(:disabled),
 .boton--discreto:active:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 

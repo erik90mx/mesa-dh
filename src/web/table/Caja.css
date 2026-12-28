@@ -6,7 +6,7 @@
   width: 100%;
   padding: var(--espacio-1) var(--orilla);
   border-top: 1px solid var(--linea);
-  background: var(--noche);
+  background: transparent;
 }
 
 .caja__casilla {
@@ -16,10 +16,11 @@
   gap: var(--espacio-2);
   min-width: 0;
   padding: var(--espacio-1) var(--espacio-2) var(--espacio-1) var(--espacio-3);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-size: var(--tam-15);
 }
@@ -50,7 +51,7 @@
 
 .caja__casilla-quitar:hover,
 .caja__casilla-quitar:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -74,10 +75,10 @@
   min-height: var(--toque);
   max-height: calc(2.5em + 18px);
   padding: var(--espacio-2) var(--espacio-3);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid color-mix(in srgb, var(--flor) 34%, transparent);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: color-mix(in srgb, var(--flor) 7%, transparent);
   color: var(--hueso);
   font-family: var(--fuente-texto);
   font-size: var(--tam-15);
@@ -119,7 +120,7 @@
 
 .caja__sugerencia:hover,
 .caja__sugerencia:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .caja__fila {
@@ -136,10 +137,11 @@
   gap: 4px;
   min-height: var(--toque);
   padding: 0 var(--espacio-2);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--niebla);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-13);
@@ -153,13 +155,13 @@
 }
 
 .caja__aside:hover {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
 .caja__aside--activo {
   border-color: var(--linea-fuerte);
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -172,7 +174,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
   font-family: var(--fuente-texto);
   font-size: var(--tam-17);

@@ -7,7 +7,7 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  background: var(--noche);
+  background: transparent;
   color: var(--hueso);
 }
 
@@ -27,7 +27,8 @@
   padding: 0 var(--orilla);
   border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
 }
 
 .combate__distancia {
@@ -56,7 +57,8 @@
   border: 0;
   border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   text-align: left;
   cursor: pointer;
@@ -64,7 +66,7 @@
 
 .combate__ultimo:hover,
 .combate__ultimo:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .combate__ultimo-texto {
@@ -92,7 +94,8 @@
 .combate__leyenda {
   flex: 0 0 auto;
   border-top: 1px solid var(--linea);
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .combate__leyenda summary {

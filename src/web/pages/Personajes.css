@@ -20,7 +20,8 @@
   border: 1px solid var(--sangre);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .personajes__estado p {
@@ -57,10 +58,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
 }
 
 .personajes__fila {
@@ -100,7 +102,7 @@
 
 .personajes__menu-boton:hover,
 .personajes__menu[open] .personajes__menu-boton {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -117,7 +119,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .personajes__menu-panel .boton {
@@ -138,7 +141,7 @@
 }
 
 .personajes__principal:hover {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .personajes__info {

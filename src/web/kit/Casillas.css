@@ -70,7 +70,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   font-family: var(--fuente-titulo);
   font-weight: 700;
   font-variant-numeric: lining-nums;

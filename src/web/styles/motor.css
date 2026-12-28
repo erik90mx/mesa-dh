@@ -88,7 +88,8 @@
 [role='dialog'] { background: var(--bosque); background-image: none; border: 1px solid var(--linea); border-radius: var(--bisel-panel); corner-shape: bevel; box-shadow: none; color: var(--hueso); }
 [role='dialog']::before, [role='dialog']::after { content: none; display: none; background: none; }
 [role='dialog'] :is(button, input, select, textarea), [role='dialog'] input[type='radio'] { corner-shape: bevel; }
-[role='dialog'] .sticky { background: var(--bosque); }
+[role='dialog'] .sticky { background: var(--tablon); }
+box-shadow: var(--canto);
 
 [role='dialog'] h2, .gold-title {
   font-family: var(--font-display);
@@ -106,10 +107,10 @@
 
 .theme-key {
   min-height: var(--toque);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
   color: var(--hueso);
   font-family: var(--font-display);
   font-size: var(--tam-17);
@@ -118,8 +119,9 @@
   text-transform: none;
   box-shadow: none;
 }
-.theme-key:hover, .theme-key:active { background: var(--musgo); }
-.theme-key-primary { border-color: var(--esperanza); background: var(--esperanza); color: var(--tinta); }
+.theme-key:hover, .theme-key:active { background: var(--tablon-vivo); }
+.theme-key-primary { border-color: #ffe3a1; background: var(--oro); color: var(--tinta); }
+box-shadow: var(--canto-oro);
 .theme-key-primary:hover, .theme-key-primary:active { background: var(--dado-esperanza-1); }
 
 .bg-red-950\/50 {
@@ -139,7 +141,7 @@
 .bg-red-950\/50:hover, .bg-red-950\/50:active { background: var(--sangre); color: var(--tinta); }
 
 [role='dialog'] button[aria-label='Cerrar'] { display: inline-flex; align-items: center; justify-content: center; width: var(--toque); height: var(--toque); min-width: var(--toque); min-height: var(--toque); color: var(--niebla); }
-[role='dialog'] button[aria-label='Cerrar']:hover, [role='dialog'] button[aria-label='Cerrar']:active { background: var(--musgo); color: var(--hueso); }
+[role='dialog'] button[aria-label='Cerrar']:hover, [role='dialog'] button[aria-label='Cerrar']:active { background: var(--tablon-vivo); color: var(--hueso); }
 [role='dialog'] button[aria-label='Cerrar'] svg { width: 20px; height: 20px; }
 
 .kit-slider { height: var(--toque); min-height: var(--toque); }
@@ -152,11 +154,12 @@
 .kit-slider input[type='range']:active::-webkit-slider-thumb, .kit-slider input[type='range']:active::-moz-range-thumb { background: var(--niebla); }
 .kit-slider-bubble { background: var(--musgo); border-color: var(--linea-fuerte); color: var(--hueso); font-size: var(--tam-13); }
 
-.seg-control { border: 1px solid var(--linea-fuerte); border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--noche); box-shadow: none; }
+.seg-control { border: 1px solid var(--corteza-clara); border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--tablon); box-shadow: none; }
 .seg-control [role='radio'] { min-height: var(--toque); border-radius: var(--bisel-boton); corner-shape: bevel; color: var(--niebla); font-family: var(--font-display); font-size: var(--tam-17); font-weight: 600; letter-spacing: 0; text-transform: none; box-shadow: none; }
-.seg-control [role='radio']:not([aria-checked='true']):hover { background: var(--musgo); }
-.seg-control [aria-checked='true'] { background: var(--esperanza); color: var(--tinta); }
-.seg-pill { border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--esperanza); color: var(--tinta); box-shadow: none; }
+.seg-control [role='radio']:not([aria-checked='true']):hover { background: var(--tablon-vivo); }
+.seg-control [aria-checked='true'] { background: var(--oro); color: var(--tinta); }
+box-shadow: var(--canto-oro);
+.seg-pill { border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--oro); color: var(--tinta); box-shadow: none; }
 
 .reactEasyCrop_Container { background: var(--noche); border-radius: var(--bisel-panel); corner-shape: bevel; }
 div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: var(--bisel-panel); corner-shape: bevel; }
@@ -232,7 +235,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   border: 1px solid var(--linea) !important;
   border-radius: var(--bisel-ficha) !important;
   corner-shape: bevel;
-  background: var(--bosque) !important;
+  background: var(--panel) !important;
   background-image: none !important;
   box-shadow: none !important;
 }
@@ -312,9 +315,10 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   gap: var(--espacio-1);
   min-height: var(--toque);
   padding: 0 var(--espacio-3);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--redondo);
-  background: var(--noche);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--niebla);
   font-family: var(--fuente-texto);
   font-size: var(--tam-15);
@@ -323,13 +327,13 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .motor .session-subtab:hover {
   border-color: var(--linea-fuerte);
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
 .motor .session-subtab[data-on] {
   border-color: var(--linea-fuerte) !important;
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -361,8 +365,9 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .motor .pk-pill {
   padding: 0 var(--espacio-3);
-  border-color: var(--linea);
-  background: var(--noche);
+  border-color: var(--corteza-clara);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--niebla);
 }
 
@@ -373,7 +378,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .motor .pk-pill[data-on] {
   border-color: var(--linea-fuerte);
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -381,7 +386,8 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
 }
 
@@ -404,7 +410,8 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   min-height: var(--mesa-barra-inferior);
   padding: 0 var(--espacio-1) env(safe-area-inset-bottom);
   border-top: 1px solid var(--linea);
-  background: var(--noche);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -441,13 +448,13 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .mesa__barra nav > button:hover,
 .mesa__rail nav > button:hover {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
 .mesa__barra nav > button[aria-current='page'],
 .mesa__rail nav > button[aria-current='page'] {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   background-image: none;
   box-shadow: none;
   color: var(--hueso);
@@ -605,7 +612,8 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   border: 1px solid var(--linea-fuerte) !important;
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche) !important;
+  background: var(--hueco) !important;
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
 }
 
@@ -819,28 +827,30 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   justify-content: center;
   width: var(--toque);
   height: var(--toque);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
 }
 
 [role='dialog']:has(.kit-book) button[aria-label='Cerrar el libro']:hover {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 [role='dialog']:has(.kit-book) .kit-book + div > button {
   padding: 0 var(--espacio-3);
-  border: 1px solid var(--linea-fuerte) !important;
+  border: 1px solid var(--corteza-clara) !important;
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque) !important;
+  background: var(--tablon) !important;
+  box-shadow: var(--canto);
   color: var(--hueso);
 }
 
 [role='dialog']:has(.kit-book) .kit-book + div > button:hover:not(:disabled) {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 [role='dialog']:has(.kit-book) .kit-book + div > span {

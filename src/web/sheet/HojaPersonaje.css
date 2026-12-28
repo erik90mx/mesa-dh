@@ -15,7 +15,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .hoja-personaje__identidad {
@@ -54,7 +55,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   min-width: 0;
 }
 
@@ -87,7 +89,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   text-align: center;
 }
 
@@ -138,7 +141,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
   cursor: pointer;
   text-align: center;
@@ -147,7 +151,7 @@
 .hoja__stat:hover,
 .hoja__stat:active,
 .hoja__stat--abierto {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .hoja__stat-nombre {
@@ -169,7 +173,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--niebla);
   font-size: var(--tam-15);
   line-height: 1.45;
@@ -197,7 +202,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   min-width: 0;
 }
 
@@ -254,7 +260,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
 }
 
 .hoja__ataque-cabecera {
@@ -374,7 +381,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   color: var(--hueso);
   font-family: var(--fuente-texto);
   font-size: var(--tam-17);
@@ -396,7 +404,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   font-size: var(--tam-15);
   line-height: 1.45;
 }

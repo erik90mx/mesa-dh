@@ -8,7 +8,7 @@
   height: var(--mesa-alto, 100dvh);
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--noche);
+  background: var(--suelo);
   color: var(--hueso);
   overflow: hidden;
 }
@@ -103,7 +103,7 @@
 .mesa__inferior {
   flex: 0 0 auto;
   min-width: 0;
-  background: var(--noche);
+  background: transparent;
 }
 
 .mesa__pendiente {

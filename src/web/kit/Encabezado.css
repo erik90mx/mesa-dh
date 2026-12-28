@@ -26,17 +26,18 @@
   flex: 0 0 auto;
   width: var(--toque);
   height: var(--toque);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   text-decoration: none;
 }
 
 .encabezado__volver:hover,
 .encabezado__volver:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .encabezado__acciones {

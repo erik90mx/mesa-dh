@@ -34,10 +34,11 @@
   width: 100%;
   min-height: var(--toque);
   padding: var(--espacio-2) var(--espacio-3);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-family: var(--fuente-texto);
   text-align: left;
@@ -46,7 +47,7 @@
 
 .mapa-lugares .mapa-lugar:hover,
 .mapa-lugares .mapa-lugar:active {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .mapa-lugares .mapa-lugar--actual {

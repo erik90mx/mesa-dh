@@ -20,10 +20,10 @@
   width: min(560px, 100%);
   min-height: var(--toque);
   padding: var(--espacio-2) var(--espacio-3);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--musgo);
+  background: var(--tablon);
   color: var(--hueso);
   box-shadow: var(--sombra-hoja);
   animation: aviso-entrar var(--tiempo-abrir) var(--curva-hoja);
@@ -63,10 +63,11 @@
   flex: 0 0 auto;
   min-height: var(--toque);
   padding: var(--espacio-1) var(--espacio-3);
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   color: var(--hueso);
   font-family: var(--fuente-titulo);
   font-weight: 600;
@@ -75,7 +76,7 @@
 
 .avisos__accion:hover,
 .avisos__accion:active {
-  background: var(--noche);
+  background: var(--tablon-vivo);
 }
 
 .avisos__adorno {

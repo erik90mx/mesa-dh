@@ -29,7 +29,8 @@
   border: 1px solid var(--sangre);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   color: var(--hueso);
 }
 
@@ -47,7 +48,8 @@
   border: 1px dashed var(--linea-fuerte);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .inicio__dados {
@@ -78,7 +80,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--panel);
+  box-shadow: var(--talla);
   overflow: hidden;
 }
 
@@ -144,7 +147,8 @@
   border: 1px solid var(--linea);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
   font-size: var(--tam-15);
 }
 
@@ -190,10 +194,11 @@
   display: flex;
   align-items: stretch;
   gap: var(--espacio-1);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
 }
 
 .inicio__fila-principal {
@@ -209,7 +214,7 @@
 }
 
 .inicio__fila-principal:hover {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
 }
 
 .inicio__fila-texto {
@@ -266,7 +271,7 @@
 
 .inicio__menu-boton:hover,
 .inicio__menu[open] .inicio__menu-boton {
-  background: var(--musgo);
+  background: var(--tablon-vivo);
   color: var(--hueso);
 }
 
@@ -283,7 +288,8 @@
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
-  background: var(--noche);
+  background: var(--panel);
+  box-shadow: var(--talla);
 }
 
 .inicio__menu-panel .boton {
