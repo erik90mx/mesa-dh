@@ -1,4 +1,9 @@
 /LICENSE
+/public/assets/themes/woodland/autumn-moonflower-corner-v2.webp
+/public/assets/themes/woodland/elderwood-canopy-v1.webp
+/public/assets/themes/woodland/ivy-oak-frame-v2.webp
+/public/assets/themes/woodland/oak-grain-v1.webp
+/public/assets/ui/parchment-body.webp
 /scripts/lib/openai-tool-route.mjs
 /scripts/lib/register-alias.mjs
 /src/app/api/campaigns/[campaignId]/notes/[noteId]/route.ts
@@ -81,7 +86,9 @@
 /src/app/styles/menus.css
 /src/app/styles/motion-app.css
 /src/app/styles/panels.css
+/src/app/styles/rulebook.css
 /src/app/styles/session.css
+/src/app/styles/theme-ornaments.css
 /src/app/workshop/EarlierVersions.tsx
 /src/app/workshop/kit.tsx
 /src/app/workshop/lore/LoreFields.tsx

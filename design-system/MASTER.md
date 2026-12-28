@@ -1,21 +1,44 @@
 # Sistema de diseño: Mesa DH
 
-Fuente de verdad de toda la interfaz. Hermana de Open Game Master (noche índigo, dorado, Cinzel) pero reconocible de un vistazo: aquí la noche es verde petróleo, la letra tiene cortes de daga y las esquinas van biseladas.
+Fuente de verdad de toda la interfaz. Hermana de Open Game Master, no gemela. Aquel es un observatorio de piedra índigo, latón y cuero, rotulado en Cinzel. Este es **un claro en el bosque, de noche**: roble tallado, hiedra viva, flores de luna y, al fondo, una puerta encendida en un árbol. Se reconocen parientes por el oficio y distintos por el material.
 
 ## Idea
 
-Todo sale de dos dados, Esperanza y Miedo. La pantalla lo cuenta con una sola pieza memorable: **el hilo**. Una línea vertical acompaña la crónica y se tiñe según la última tirada: dorada tras Esperanza, violeta tras Miedo. Cada tirada es un nudo con sus dos dados. Al recorrer la historia se ve cómo le ha ido al grupo. El único momento de espectáculo es lanzar los dados. Todo lo demás, callado.
+Alguien puso una mesa de roble en medio del bosque y ahí se cuenta la historia. Todo lo que se toca es madera; todo lo que se lee es musgo oscuro o papel; la hiedra solo crece en las piezas que importan.
+
+Dos dados mandan, Esperanza y Miedo, y la pantalla lo cuenta con una pieza: **el hilo**. Una línea vertical acompaña la crónica y se tiñe según la última tirada: dorada tras Esperanza, violeta tras Miedo. La **luz del claro** la sigue: el resplandor que cae sobre la mesa toma el color de la última tirada.
 
 Reglas de fondo:
-1. La historia manda. En celular, cada otra cosa es una franja delgada que se abre al tocarla.
-2. Dorado y violeta significan **solo** Esperanza y Miedo. El botón principal es dorado porque actuar es apostar por la Esperanza. Nunca como adorno.
+1. La historia manda. En celular, cada otra cosa es una franja delgada que se abre al tocarla. El adorno vive en los bordes, nunca detrás de un renglón de lectura.
+2. Dorado y violeta significan **solo** Esperanza y Miedo. El botón principal es dorado porque actuar es apostar por la Esperanza. El adorno es de madera, hiedra y marfil: nunca dorado ni violeta.
 3. Una acción principal por pantalla.
 4. Un control existe solo cuando puede servir.
 5. Su pieza, nuestro abrigo. Antes de dibujar una pieza se busca en Open Game Master (`motor/`): si existe, se usa tal cual y aquí solo se viste.
+6. Un marco con flores por pantalla, como máximo. Si todo lleva marco, nada lo lleva.
+
+## Materiales
+
+Cada superficie es de uno de estos materiales. Son variables con el valor completo de `background`; el relieve va aparte, en `box-shadow`. Ninguna pieza inventa el suyo.
+
+| Material | Variable | Relieve | Para qué |
+|---|---|---|---|
+| Tablón | `--tablon` | `--canto` | Lo que se toca o sostiene: botones, selector, barra, riel, pestañas, fichas de la mano |
+| Tablón encendido | `--tablon-vivo` | `--canto` | Lo mismo, señalado, presionado o elegido |
+| Musgo tallado | `--panel` | `--talla` | Lo que agrupa y se lee: paneles, fichas de lista, bloques de la hoja, ventanas |
+| Hueco | `--hueco` | `--canto-hondo` | Donde se escribe o se cuenta: campos, pozos, lugares vacíos |
+| Oro | `--oro` | `--canto-oro` | Botón principal y opción activa. Texto `--tinta` |
+| Papel | `--hoja-papel` | ninguno | Lo que se lee impreso: el libro de reglas y las cartas de dominio |
+
+- **Veta siempre velada.** La textura nunca queda desnuda bajo un texto: cada material ya trae su velo. Un color plano encima de un material es un error.
+- **Papel** se pide con la clase `.papel`: pone el fondo y cambia las variables de color para que todo lo de adentro se lea en tinta.
+- **Rama** (`.rama`): el larguero del marco como línea divisoria, 15 px (11 en la barra de pestañas), con hojas de hiedra que se asoman. Va bajo el encabezado y sobre la barra de pestañas. No separa renglones ni tarjetas.
+- **Marco de hiedra** (`ThemeOrnaments` del motor): larguero de roble con hiedra y flor de luna en las cuatro esquinas: dos grandes, arriba a la izquierda y abajo a la derecha, y dos al 62 %. Solo en la partida destacada del inicio, en la mesa de computadora y en el libro. Las cuatro esquinas van siempre cubiertas con flor.
+- **Bosque pintado** (`--arte-bosque`): abre cada pantalla detrás del título y se deshace hacia la noche. En el inicio, alto, con la puerta encendida a la vista; en las demás, una franja.
+- El arte es del tema Woodland de Open Game Master (MIT) y viaja con la aplicación: la ropa no depende de que el D&D esté encendido.
 
 ## Nombre
 
-El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comunidad. «Daggerheart» nunca va en un título, en la pestaña ni en el icono: aparece como dato, en la frase «Compatible con Daggerheart™» (13 px, `--niebla`), pegada al nombre en el inicio y en el selector, y en los créditos de «Cómo se juega».
+El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comunidad. «Daggerheart» nunca va en un título, en la pestaña ni en el icono: aparece como dato, en la frase «Compatible con Daggerheart™» (13 px, `--niebla`), pegada al nombre en el inicio y en el selector, y en los créditos del libro de reglas.
 
 ## Color
 
@@ -39,22 +62,40 @@ El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comun
 | `--acero` | `#c3d0d2` | Armadura |
 | `--brote` | `#7fd1a0` | Curación, listo |
 
+Madera, hiedra y papel, solo para adorno, relieve y lectura impresa:
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `--corteza-honda` | `#1e140c` | Sombra de la madera |
+| `--corteza` | `#4b3220` | Madera, canto |
+| `--corteza-clara` | `#9a6d42` | Borde de lo que es tablón (3.6:1) |
+| `--hiedra` | `#8fa653` | Hojas, resaltador del libro |
+| `--flor` | `#f3ecd8` | Marfil: títulos góticos y texto sobre tablón |
+| `--papel`, `--papel-hondo` | `#e6e8d3`, `#d3d8bb` | Papel y su sombra |
+| `--tinta-papel` | `#22301f` | Texto sobre papel (11:1) |
+| `--tinta-suave` | `#4a5842` | Texto secundario sobre papel (6:1) |
+| `--linea-papel` | `#7f8a63` | Rayas sobre papel |
+| `--pino` | `#1d4a35` | Títulos sobre papel |
+| `--petroleo` | `#1c6470` | Enlaces sobre papel |
+| `--otono` | `#983b17` | Capital y numeración del libro, y nada más |
+
 Dominios (banda superior de la carta, texto `--hueso`): Arcano `#5b3fa0`, Hoja `#8f2f2a`, Hueso `#5d6766`, Códice `#24588f`, Pavor `#5a1f3d`, Gracia `#a03a72`, Medianoche `#2c2f4a`, Salvia `#2f6f4a`, Esplendor `#8a6512`, Valor `#a3501f`.
 
 Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 
 ## Letra
 
-- **Grenze** (variable, `grenze.woff2`): títulos, nombres, botones y números que importan. 600; totales en 700 con `lnum`.
+- **Grenze Gotisch** (variable, `grenze-gotisch.woff2`, `--fuente-gotica`): el nombre de cada pantalla, de la partida, del capítulo, de la escena, del personaje en su hoja y los títulos del libro. 600, interlínea 0.95 a 1.05, color `--flor` (en papel, `--pino`). Nunca por debajo de 26 px, ni en botones, etiquetas, datos o números sueltos.
+- **Grenze** (variable, `grenze.woff2`): lo demás que titula: secciones, nombres en listas, botones y números que importan. 600; totales en 700 con `lnum`.
 - **Ysabeau Office** (variable, y su cursiva): todo lo que se lee, incluida la crónica.
-- Escala: 13, 15, 17 (crónica y cuerpo), 20, 26, 34, 46, 64 px, en rem. Nunca menos de 13. Crónica 17/1.62; con 1100 px o más, 18.
+- Escala: 13, 15, 17 (crónica y cuerpo), 20, 26, 34, 46, 64, 80 y 128 px, en rem (las dos últimas, solo el nombre en el inicio: celular y computadora). Nunca menos de 13. Crónica 17/1.62; con 1100 px o más, 18.
 - Frases en minúscula normal. Nada de MAYÚSCULAS con espaciado, ni rótulos sobre títulos, ni puntos medios entre datos: se escriben frases ("Capítulo 2, nivel 3").
 - Renglón de texto: 68 caracteres como máximo.
 
 ## Forma
 
 - Bisel: `corner-shape: bevel` con `border-radius`; sin soporte queda redondeado, y está bien. Panel: 16 px arriba a la izquierda y abajo a la derecha, 3 px en las otras (`--bisel-panel`). Botón: 11 px parejo (`--bisel-boton`). Ficha chica: 7 px.
-- Borde de 1 px `--linea`. Sin sombras, salvo hojas que suben (`0 -12px 40px rgb(0 0 0 / .45)`). Sin vidrio ni desenfoques.
+- Borde de 1 px: `--corteza-clara` en tablones, `--linea` en paneles, `--linea-papel` en papel. El relieve sale solo de `--canto`, `--talla`, `--canto-hondo`, `--canto-hundido` (tablón presionado) y `--canto-oro`; las hojas que suben suman `--sombra-hoja`. Sin vidrio ni desenfoques.
 - Espacio: 4, 8, 12, 16, 24, 32, 48. Orilla lateral: 16 en celular, 24 desde 700.
 - Táctil: 44 px de alto mínimo; 8 entre blancos.
 - Capas, las mismas del motor: historia 0, franjas 10, velo de los dados 39, dados 40, resultado de la tirada 41, hojas 60, diálogos 70, avisos 80.
@@ -64,24 +105,28 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - Tocar: 120 ms. Abrir hoja: 240 ms `cubic-bezier(.2,.8,.2,1)`; cerrar: 160. Solo `transform` y `opacity`.
 - Dados: caen en 3D sobre la mesa, con su peso y su sonido. La crónica no adelanta nada: dice "Los dados ruedan…" hasta que se detienen. Entonces aparece el resultado abajo, 2.6 s; el dado que gana al 100 %, el otro al 55 % de opacidad. Con crítico, los dos encendidos y el teléfono vibra.
 - Con "menos movimiento", o con "Dados 3D" apagado: sin dados ni velo; el resultado aparece.
-- Nada se mueve solo, excepto el pulso del hilo mientras el DJ piensa.
+- El libro es el otro momento de espectáculo: la tapa se abre y la hoja gira, con los tiempos del motor. Se puede saltar tocando.
+- La luz del claro cambia de color en 900 ms, solo con `opacity`.
+- Nada se mueve solo, excepto el pulso del hilo mientras el DJ piensa y seis luciérnagas en el bosque del inicio (`opacity` y `transform`, 7 a 13 s). Con "menos movimiento" no existen.
 
 ## Piezas
 
 - **Dado** (`Dado`): SVG de dodecaedro visto de frente. Contorno: decágono **regular** de radio R, vértices a −90° + 36°·k. Cara central: pentágono de radio 0.618·R con vértices a −90° + 72°·k (alineados con los pares del contorno), donde va el número. Cinco caras alrededor: central k, contorno 2k, 2k+1, 2k+2, central k+1. Luz desde arriba: las dos caras altas en el tono claro, la central en el medio, las laterales en el hondo y la de abajo en el más hondo; aristas de 1.5 px en el tono hondo. Número en Grenze 700, 0.42 del tamaño. Dorado o violeta.
-- **Casillas** (`Casillas`): vida, rectángulos `--sangre`; Estrés, triángulos hacia arriba `--estres`; Esperanza, rombos `--esperanza`; armadura, escudos `--acero`. Marcado = lleno (vida y Estrés: lleno es lo gastado); vacío = contorno. Siempre con texto accesible ("3 de 6 puntos de vida marcados"). Con más de 8 en la franja, una sola figura llena y el número ("▮ 5/12"). Ninguna figura se repite entre recursos: se distinguen sin color.
-- **Carta** (`Carta`): banda del dominio con icono, nivel y costo de recuperar; nombre en Grenze 20; tipo; texto; acciones abajo. En la mano es una ficha de 44 px con la banda como canto izquierdo.
-- **Botones**: principal dorado; secundario con borde `--linea-fuerte`; discreto sin borde. Presionado: `--musgo` o 92 % de escala en la ficha. Ocupado: texto que dice qué pasa ("Tirando…").
-- **Hoja que sube** (`Hoja`, sobre `Sheet` del motor): en celular desde abajo, hasta 88 % del alto, con botón Cerrar de 44 px y sin asa, porque no se arrastra; desde 1024 px, diálogo centrado. Fondo `--bosque`, borde `--linea`, bisel de hoja o de panel. Las acciones van en un pie fijo. Encierra el foco, cierra con Escape o tocando fuera y devuelve el foco.
+- **Casillas** (`Casillas`): vida, rectángulos `--sangre`; Estrés, triángulos hacia arriba `--estres`; Esperanza, rombos `--esperanza`; armadura, escudos `--acero`. Marcado = lleno (vida y Estrés: lleno es lo gastado); vacío = contorno. Son esmalte engastado: brillo arriba, sombra abajo; las vacías, un hueco. Siempre con texto accesible ("3 de 6 puntos de vida marcados"). Con más de 8 en la franja, una sola figura llena y el número ("▮ 5/12"). Ninguna figura se repite entre recursos: se distinguen sin color.
+- **Carta** (`Carta`): de papel (`.papel`), con la banda del dominio arriba: icono, nivel y costo de recuperar en `--flor`; nombre en Grenze 20; tipo; texto; acciones abajo. En la mano es una ficha de tablón de 44 px, teñida con el color del dominio desde el canto izquierdo.
+- **Botones**: principal, `--oro`; secundario, `--tablon` con borde `--corteza-clara` y texto `--flor`; discreto, sin fondo ni borde; de peligro, `--sangre-hondo` con borde `--sangre`. Presionado: `--tablon-vivo` y el relieve se hunde, o 92 % de escala en la ficha.
+- **Icono pintado** (`paintedRailIcon` del motor): en pestañas, riel y acciones del inicio. Medallón redondo de 34 px (28 en la barra inferior), borde `--corteza-clara`, fondo de musgo. En las acciones del inicio va suelto, de 38 px. Ocupado: texto que dice qué pasa ("Tirando…").
+- **Hoja que sube** (`Hoja`, sobre `Sheet` del motor): en celular desde abajo, hasta 88 % del alto, con botón Cerrar de 44 px y sin asa, porque no se arrastra; desde 1024 px, diálogo centrado. Musgo tallado con cabecera de tablón: título en Gotisch 26 y botón Cerrar. Las acciones van en un pie fijo. Encierra el foco, cierra con Escape o tocando fuera y devuelve el foco.
 - **Confirmar** (`appConfirm` del motor): solo para lo que no se deshace o afecta a otros. Diálogo centrado con la pregunta como título, una frase con la consecuencia y dos botones: "Cancelar" y el verbo exacto ("Borrar", "Dejar la partida") en `--sangre`.
-- **Pestañas** (`SegmentedControl` del motor): fila de opciones de 44 px; la activa, rellena de `--esperanza` con texto `--tinta`. Grenze 17, minúscula normal.
-- **Barra de pestañas** (`BottomTabBar` del motor), solo en celular: 56 px más la zona segura, fondo `--noche`, línea arriba `--linea`. Cada celda, icono de 20 px y nombre de 13 px en Grenze 600, `--niebla`. La activa sube: relleno `--musgo`, todo en `--hueso`. No es dorada: aquí no se apuesta nada. El número de pendientes, en ficha `--hueso` con texto `--noche`.
-- **Riel** (`IconRail` del motor), desde 1100 px: las mismas celdas en vertical, columna de 76 px a la derecha, con globo de ayuda hacia la izquierda.
-- **Secciones** (`SubTabs` del motor): pastillas de 44 px que bajan de renglón; borde `--linea`, texto `--niebla`; la activa con relleno `--musgo`, borde `--linea-fuerte` y texto `--hueso`. Nunca una fila que se desliza y esconde opciones.
-- **Panel del motor** (`.motor`): sus ventanas traen nuestra ropa: fichas `--bosque` con borde `--linea` y bisel de ficha, títulos Grenze sin mayúsculas ni espaciado, lectura Ysabeau Office, 13 px como mínimo, blancos de 44 px. Sin vidrio, sin brillo y sin degradados. Sus dorados de adorno pasan a `--hueso` o `--niebla`; solo quedan dorados el botón principal y lo elegido.
-- **Tablero** (`BattleMapGrid` del motor): el piso pintado del motor, sin marco. Fichas redondas con retrato: aro `--esperanza` para quien juega aquí, `--hueso` para el resto del grupo, `--sangre` para adversarios. Alcance a pie: casillas con velo `--hueso` al 14 %. Camino: línea `--hueso` y, al final, la distancia con su palabra ("Cerca"). Encima del tablero solo tres botones de 44 px: acercar, alejar y ver todo. En celular abre sobre la ficha propia, con casillas de 40 px o más, y nunca enseña más de una casilla fuera del mapa.
+- **Pestañas** (`SegmentedControl` del motor): fila de opciones de 44 px; la activa, de `--oro` con texto `--tinta`; las demás, tablón. Grenze 17, minúscula normal.
+- **Barra de pestañas** (`BottomTabBar` del motor), solo en celular: 56 px más la zona segura, fondo de tablón, con la rama arriba. Cada celda, icono pintado de 28 px y nombre de 13 px en Grenze 600, `--niebla`. La activa sube: `--tablon-vivo`, nombre en `--flor`. No es dorada: aquí no se apuesta nada. El número de pendientes, en ficha `--hueso` con texto `--noche`.
+- **Riel** (`IconRail` del motor), desde 1100 px: las mismas celdas en vertical, columna de tablón de 92 px a la derecha, con globo de ayuda hacia la izquierda.
+- **Secciones** (`SubTabs` del motor): pastillas de 44 px que bajan de renglón; tablón con borde `--corteza-clara` y texto `--niebla`; la activa, `--tablon-vivo` con texto `--flor`. Nunca una fila que se desliza y esconde opciones.
+- **Panel del motor** (`.motor`): sus ventanas traen nuestra ropa: fichas de musgo tallado con bisel de ficha, controles de tablón, títulos Grenze sin mayúsculas ni espaciado, lectura Ysabeau Office, 13 px como mínimo, blancos de 44 px. Sin vidrio. Sus dorados de adorno pasan a `--hueso` o `--niebla`; solo quedan dorados el botón principal y lo elegido.
+- **Tablero** (`BattleMapGrid` del motor): el piso pintado del motor. En computadora, dentro de un larguero de roble de 12 px, sin flores; en celular, a sangre. Fichas redondas con retrato: aro `--esperanza` para quien juega aquí, `--hueso` para el resto del grupo, `--sangre` para adversarios. Alcance a pie: casillas con velo `--hueso` al 14 %. Camino: línea `--hueso` y, al final, la distancia con su palabra ("Cerca"). Encima del tablero solo tres botones de 44 px: acercar, alejar y ver todo. En celular abre sobre la ficha propia, con casillas de 40 px o más, y nunca enseña más de una casilla fuera del mapa.
 - **Mapa de la región** (`OverworldPanel` del motor): terreno por casillas en nuestros verdes, ocres y grises; lugares con punto y nombre de 13 px con contorno `--noche`; dónde está el grupo, aro `--esperanza`. Al tocar un lugar, "Ver su ficha" abre la del Códice. Debajo, los mismos lugares como botones de 44 px, para leerlos sin mapa; el de ahora dice "Aquí están".
-- **Libro de la crónica** (`Book` del motor): cubierta y hojas `--bosque` sobre `--noche`, borde `--linea-fuerte`, lectura `--hueso`, momentos `--niebla`; solo la capital y el listón van en `--esperanza`. Sin estrellas ni brillo. "Anterior", "Siguiente" y cerrar, de 44 px.
+- **Libro de reglas** (`RulebookReader` del motor): el herbario del bosque. Tapa de roble con marco de hiedra, los dos dados grandes y el título en Gotisch; se abre al entrar. Adentro, papel verdoso, lomo cosido con cordel de hiedra, flor en dos esquinas opuestas. Títulos en Gotisch `--pino`, secciones en Grenze, texto en Ysabeau Office 17, capital y numeración `--otono`, enlaces `--petroleo`, listón verde. Desde 1024 px, dos páginas y la hoja gira sobre el lomo; en celular, una página que entra girando, con "Contenido" a la mano. Los colores del motor se tiñen al generar los estilos (`tools/motor.mjs`), no se reescriben. Botones de 44 px (36 con ratón).
+- **Libro de la crónica** (`Book` del motor): mismas tapas de roble y mismo papel que el de reglas, sin flores; la capital, `--otono`. Sin estrellas ni brillo. "Anterior", "Siguiente" y cerrar, de 44 px.
 - **Aviso** (`Aviso`): abajo, sobre la caja; 4 s; `aria-live="polite"`.
 - **Retrato que se cambia** (`RetratoEditable`): el retrato con la palabra "Cambiar" debajo (13 px, `--niebla`); los dos juntos son un solo botón. Abre la hoja "Retrato": vista de 160 px, "Subir imagen" como acción principal, y fichas de 56 px en dos grupos, "Tus imágenes" y "Del juego"; la elegida con borde `--esperanza` y relleno `--esperanza-hondo`. Solo en personajes propios: en los ajenos el retrato es una imagen y nada más.
 - **Encuadre** (`AvatarCropDialog` del motor): se abre solo al elegir archivo. Marco redondo sobre la imagen completa; se arrastra, se acerca con dos dedos o con la barra "Acercar", y se mueve con las flechas del teclado. Botones "Otra imagen", "Cancelar" y "Guardar". Cerrar a media subida cancela: el retrato no cambia.
@@ -104,17 +149,19 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 
 ## Selector de juego
 
-Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos: bajo el encabezado del inicio, y como primera pregunta al crear partida. Debajo, "DH: compatible con Daggerheart™". La parte activa va rellena. Un toque cambia de juego. En las páginas de D&D usa las variables de esa app, no estas.
+Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos: arriba del inicio, y como primera pregunta al crear partida. Tablón con la parte activa en `--oro`. Debajo, "DH: compatible con Daggerheart™". La parte activa va rellena. Un toque cambia de juego. En las páginas de D&D usa las variables de esa app, no estas.
 
 ## Pantallas
 
-**Inicio.** Encabezado con el nombre y la cuenta; selector; la última partida con su arte, dónde quedó y un botón "Seguir jugando"; las demás partidas en lista; "Nueva partida", "Unirme con un código", "Mis personajes", "Cómo se juega". Vacío: una frase que explica el juego, "Compatible con Daggerheart™" y el botón "Crear mi primera partida".
+**Inicio.** Selector y cuenta en el primer renglón; el bosque pintado con su puerta encendida y, encima, el nombre en Gotisch 80 (128 en computadora); la última partida en su marco de hiedra, con su arte, dónde quedó y un botón "Seguir jugando", visible sin desplazar en un celular de 860 de alto; cuatro tablones con icono pintado: "Nueva partida", "Unirme con un código", "Mis personajes", "Libro de reglas"; las demás partidas en lista. Vacío: una frase que explica el juego, "Compatible con Daggerheart™" y el botón "Crear mi primera partida".
 
 **Nueva partida.** Una sola pantalla: selector de juego, marco (tarjetas con arte), "Tu idea" opcional, y plegado "Algo que no quieras ver en la historia". Botón "Crear partida".
 
 **Personaje.** Pasos: clase, herencia, rasgos, equipo, cartas, historia. En cada uno hay ya algo elegido y sensato, y se puede seguir sin tocar nada. "Hazlo por mí" en el primero llena todo. Barra inferior fija con Atrás y Siguiente; arriba, en qué paso va. Resumen en vivo en computadora.
 
 **Sala.** Mientras se junta el grupo: código para invitar con botón Copiar, quién está, qué personaje trae, y "Empezar" para quien creó la partida.
+
+**Encabezado de las demás pantallas** (`Encabezado`): franja del bosque pintado a todo el ancho, velada hacia la izquierda y hacia abajo; botón volver de tablón; nombre en Gotisch 46 (34 en celular si no cabe en dos renglones); rama debajo.
 
 **Mesa, celular (427 × 860):**
 ```
@@ -139,7 +186,9 @@ La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan 
 
 **Hoja de personaje.** Arriba, retrato, nombre y una línea con clase, subclase, nivel y pronombre; enseguida lo que se usa jugando: recursos, rasgos, defensa, ataques y equipo. El aspecto y las respuestas de la creación van al final, en "Historia y notas". Jugando, los seis rasgos van en tres columnas del ancho de su palabra.
 
-**Mesa, desde 1100 px.** Hoja (300, desde 1240), crónica (hasta 720), panel (de 340 a 620) y riel (76). Cada columna se desplaza sola. Al empezar una pelea el panel cambia a Combate y crece; al terminar regresa a lo que estaba. De 700 a 1099 se usa la mesa de celular, centrada.
+**Mesa, desde 1100 px.** Hoja (300, desde 1240), crónica (hasta 720), panel (de 340 a 620) y riel (92), dentro del marco de hiedra. La barra deja 92 px libres a cada lado para las flores. Cada columna se desplaza sola. Al empezar una pelea el panel cambia a Combate y crece; al terminar regresa a lo que estaba. De 700 a 1099 se usa la mesa de celular, centrada.
+
+**Reglas.** El libro, a toda la pantalla. Cuatro partes: para jugar, para dirigir, adversarios y entornos, y créditos. En la mesa se abre encima, sin salir de la partida, desde "Más acciones" y, en computadora, desde la barra; recuerda la página y los separadores.
 
 **Historia.** Capítulos, Códice, Misiones, Cronología, Hechos y Cuentas. Todo se llena solo con lo que pasa en la partida: nadie captura nada.
 

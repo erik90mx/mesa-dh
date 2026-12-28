@@ -9,6 +9,14 @@
 }
 
 @font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('/fonts/grenze-gotisch.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Ysabeau Office';
   src: url('/fonts/ysabeau-office.woff2') format('woff2');
   font-weight: 100 900;
@@ -51,6 +59,48 @@
   --sombra-hoja: 0 -12px 40px rgb(0 0 0 / 0.45);
   --sombra-nudo: 0 0 0 3px var(--noche);
 
+  /* Madera, hiedra y papel */
+  --corteza-honda: #1e140c;
+  --corteza: #4b3220;
+  --corteza-clara: #9a6d42;
+  --hiedra: #8fa653;
+  --flor: #f3ecd8;
+  --papel: #e6e8d3;
+  --papel-hondo: #d3d8bb;
+  --tinta-papel: #22301f;
+  --tinta-suave: #4a5842;
+  --linea-papel: #7f8a63;
+  --pino: #1d4a35;
+  --petroleo: #1c6470;
+  --otono: #983b17;
+
+  /* Arte del tema Woodland de Open Game Master (MIT) */
+  --arte-roble: url('../../../motor/public/assets/themes/woodland/oak-grain-v1.webp');
+  --arte-marco: url('../../../motor/public/assets/themes/woodland/ivy-oak-frame-v2.webp');
+  --arte-flor: url('../../../motor/public/assets/themes/woodland/autumn-moonflower-corner-v2.webp');
+  --arte-bosque: url('../../../motor/public/assets/themes/woodland/elderwood-canopy-v1.webp');
+  --arte-papel: url('../../../motor/public/assets/ui/parchment-body.webp');
+  --marco-corte: 11.22%;
+
+  /* Materiales: el valor completo de `background`, con su velo */
+  --tablon: linear-gradient(rgb(44 32 20 / 0.62), rgb(24 20 14 / 0.8)), var(--arte-roble) center / 420px;
+  --tablon-vivo: linear-gradient(rgb(70 50 28 / 0.45), rgb(38 28 17 / 0.66)), var(--arte-roble) center / 420px;
+  --panel: linear-gradient(rgb(19 38 42 / 0.93), rgb(14 28 30 / 0.96)), var(--arte-roble) center / 520px;
+  --hueco: rgb(8 17 18 / 0.85);
+  --oro: linear-gradient(#ffdf8f, #f2c14e 45%, #cf9528);
+  --oro-vivo: linear-gradient(#ffe9b0, #ffd873 45%, #dda53a);
+  --hoja-papel:
+    radial-gradient(130% 95% at 50% 42%, transparent 56%, rgb(75 82 40 / 0.3)),
+    linear-gradient(rgb(233 236 215 / 0.84), rgb(214 220 190 / 0.88)), var(--arte-papel) center / 360px;
+
+  /* Relieve: valores de `box-shadow` */
+  --canto: inset 0 1px 0 rgb(255 226 170 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.35);
+  --canto-hundido: inset 0 2px 5px rgb(0 0 0 / 0.55);
+  --canto-hondo: inset 0 2px 6px rgb(0 0 0 / 0.5);
+  --canto-oro: inset 0 1px 0 #fff3cf, inset 0 -2px 0 rgb(90 58 10 / 0.45), 0 3px 10px rgb(0 0 0 / 0.4);
+  --talla: inset 0 0 0 3px rgb(8 17 18 / 0.7), inset 0 0 0 4px rgb(154 109 66 / 0.35), 0 6px 18px rgb(0 0 0 / 0.28);
+  --sombra-letra: 0 2px 0 rgb(0 0 0 / 0.5), 0 6px 26px rgb(0 0 0 / 0.7);
+
   /* Dominios */
   --dominio-arcana: #5b3fa0;
   --dominio-blade: #8f2f2a;
@@ -78,6 +128,7 @@
   --dado-neutro-4: #536669;
 
   /* Letra */
+  --fuente-gotica: 'Grenze Gotisch', 'Grenze', Georgia, serif;
   --fuente-titulo: 'Grenze', Georgia, 'Times New Roman', serif;
   --fuente-texto: 'Ysabeau Office', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --tam-13: 0.8125rem;
@@ -89,6 +140,8 @@
   --tam-34: 2.125rem;
   --tam-46: 2.875rem;
   --tam-64: 4rem;
+  --tam-80: 5rem;
+  --tam-128: 8rem;
   --tam-cronica: 1.0625rem;
   --interlinea-cronica: 1.62;
   --renglon: 68ch;
@@ -146,7 +199,7 @@
 
 /* Mesa con pestañas */
 :root {
-  --mesa-rail: 76px;
+  --mesa-rail: 92px;
   --mesa-hoja: 300px;
   --mesa-cronica-min: 400px;
   --mesa-cronica-max: 720px;
@@ -163,4 +216,21 @@
   --mapa-alto-min: 320px;
   --mapa-alto-vh: 52dvh;
   --mapa-alto-max: 640px;
+}
+
+/* Marco de hiedra: medidas para ThemeOrnaments del motor */
+:root {
+  --theme-art-frame: var(--arte-marco);
+  --theme-art-corner: var(--arte-flor);
+  --theme-frame-slice: var(--marco-corte);
+  --theme-corner-flip: -1;
+  --theme-lobby-ornament-inset: -30px;
+  --theme-lobby-frame-width: 26px;
+  --theme-lobby-corner-size: 168px;
+  --theme-lobby-ornament-inset-small: -14px;
+  --theme-lobby-frame-width-small: 16px;
+  --theme-lobby-corner-size-small: 96px;
+  --theme-table-ornament-inset: 0px;
+  --theme-table-frame-width: 22px;
+  --theme-table-corner-size: 128px;
 }

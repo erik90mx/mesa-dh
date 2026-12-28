@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './styles/motor.css';
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/materiales.css';
 import { App } from './App.tsx';
 import { vigilarImagenes } from './imagenes.ts';
 import { Red } from './kit/Red.tsx';

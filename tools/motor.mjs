@@ -7,8 +7,27 @@ import postcss from "postcss";
 import { descritos, puertos } from "../src/puertos/alias.mjs";
 const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos(), D = descritos();
 const EXT = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
-const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "session", "furniture", "menus", "board", "board-parts", "maps"].map((h) => `styles/${h}.css`)];
-const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/src/lib/i18n/es.json", ...CSS_MOTOR.map((h) => `/src/app/${h}`), "/src/types/dice-box-threejs.d.ts"];
+const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "session", "furniture", "menus", "board", "board-parts", "maps", "theme-ornaments", "rulebook"].map((h) => `styles/${h}.css`)];
+// Arte que piden nuestros estilos: se compila con la web y no depende de que el D&D esté encendido.
+const ARTE = [...["oak-grain-v1", "ivy-oak-frame-v2", "autumn-moonflower-corner-v2", "elderwood-canopy-v1"].map((h) => `themes/woodland/${h}`), "ui/parchment-body"].map((h) => `/public/assets/${h}.webp`);
+// El libro del motor viene en cuero y tinta sangre; aquí se tiñe con las variables del bosque.
+const TINTES = {
+  "styles/rulebook.css": {
+    "tinta-papel": "#2b1d0e #3a1a0a #3a2a16 #3f2d18 #5a3e20",
+    pino: "#5a150b #6e1b10 #4a1208 #5a1a0c 110,27,16 90,21,11",
+    otono: "#8e2317 #7a1f14 #7a200d #922610 #7a2a18 #a3281a #9a2a1b 142,35,23 122,31,20 120,30,18",
+    "tinta-suave": "#6b4e2c #7a5a36 #8a6a42 #7a5b35 #5c4326 #8f7552",
+    "linea-papel": "#a4845a #b2946a 138,106,66 110,80,40 176,110,50 206,184,130",
+    "corteza-clara": "#c9ad6a 212,171,58",
+    corteza: "#6f5b38 #a38c60 80,50,20 70,40,12 50,28,8 60,36,14 112,72,26 60,30,8 40,20,5",
+    "corteza-honda": "3,1,8 22,5,3 18,4,3 10,2,2 46,12,8 20,5,2 0,0,0",
+    papel: "#fdf1d6 #fdf3dc #fcf5e2 #f6ecd3 255,248,230 248,240,217 239,226,194 253,243,222 252,246,230 251,244,226 248,234,204 255,220,170 244,224,166 255,255,255",
+    "papel-hondo": "#d9c89f #c3ab7c #eadcb8 #f1e5c7",
+    hiedra: "226,168,52 168,118,42 176,140,70",
+    flor: "#e3c15c #fdf4d8 #f4e0a6 #95761f",
+  },
+};
+const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/src/lib/i18n/es.json", ...CSS_MOTOR.map((h) => `/src/app/${h}`), ...ARTE, "/src/types/dice-box-threejs.d.ts"];
 const correr = (args, opts = {}) => {
   const r = spawnSync(args[0], args.slice(1), { cwd: R, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
   if (r.status !== 0) throw new Error(`Falló ${args.join(" ")}: ${(r.stderr || r.stdout || "").trim()}`);
@@ -113,6 +132,20 @@ export function trae() {
   if (fijado.status === 0 && /^160000 commit /m.test(fijado.stdout)) correr(["git", "submodule", "absorbgitdirs", "motor"]);
   return lista();
 }
+// Un color sin tinte detiene la construcción. De paso, 13 px como mínimo y nada de mayúsculas espaciadas.
+function tenir(css, tinte) {
+  if (!tinte) return css;
+  const tinta = new Map(Object.entries(tinte).flatMap(([v, colores]) => colores.split(" ").map((c) => [c, `var(--${v})`])));
+  const de = (c) => { if (!tinta.has(c)) throw new Error(`[motor] color sin tinte: ${c}`); return tinta.get(c); };
+  const raiz = postcss.parse(css);
+  raiz.walkDecls((d) => {
+    if (d.prop === "letter-spacing" || d.prop === "text-transform") { d.remove(); return; }
+    if (d.prop === "font-size" && /^0?\.\d+rem$/.test(d.value) && parseFloat(d.value) < 0.8125) d.value = "var(--tam-13)";
+    d.value = d.value.replace(/#[0-9a-f]{3,8}\b/gi, (c) => de(c.toLowerCase()))
+      .replace(/rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/g, (_, r, g, b, a) => `color-mix(in srgb, ${de(`${r},${g},${b}`)} ${+(a * 100).toFixed(1)}%, transparent)`);
+  });
+  return raiz.toString();
+}
 function recortarCss(css, usadas) {
   const raiz = postcss.parse(css), movimientos = new Set();
   raiz.walkRules((regla) => {
@@ -207,7 +240,7 @@ export function genera() {
   const catalogo = catalogoTraducido(es, codigoPorArchivo);
   escribe(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
   const usadas = new Set([...fuente.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
-  const css = CSS_MOTOR.map((h) => recortarCss(leerMotor(`src/app/${h}`) ?? "", usadas)).join("\n");
+  const css = CSS_MOTOR.map((h) => recortarCss(tenir(leerMotor(`src/app/${h}`) ?? "", TINTES[h]), usadas)).join("\n");
   escribe(path.join(dir, "estilos.gen.css"), `${css}\n`);
   const sinDefinir = variablesSinDefinir(css, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);

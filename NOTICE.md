@@ -22,5 +22,5 @@
 
 - **Mesa DH:** MIT, ver `LICENSE`.
 - **Open Game Master** (`motor/`, submódulo): tablero de combate, mapa de la región, historia, vínculos, notas, chat, ventanas, confirmaciones, recorte de retratos, dados 3D, voz y cliente de IA. © sus autores, MIT, ver `motor/LICENSE`. Es la mesa de rol donde se entra con la cuenta; este juego vive a su lado.
-- **Letras** (`public/fonts/`): Grenze y Ysabeau Office, SIL Open Font License 1.1; el texto completo acompaña a cada una.
+- **Letras** (`public/fonts/`): Grenze, Grenze Gotisch y Ysabeau Office, SIL Open Font License 1.1; el texto completo acompaña a cada una.
 - Las demás bibliotecas están en `package.json`, cada una con su licencia.
