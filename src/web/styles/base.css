@@ -36,30 +36,30 @@ body {
   padding-right: env(safe-area-inset-right);
 }
 
-:is(h1, h2, h3, h4):where(:not(.motor *)) {
+:is(h1, h2, h3, h4):where(:not(.motor *, .rb-desk *)) {
   margin: 0;
   font-family: var(--fuente-titulo);
   font-weight: 600;
   line-height: 1.12;
 }
 
-h1:where(:not(.motor *)) {
+h1:where(:not(.motor *, .rb-desk *)) {
   font-size: var(--tam-34);
 }
 
-h2:where(:not(.motor *)) {
+h2:where(:not(.motor *, .rb-desk *)) {
   font-size: var(--tam-26);
 }
 
-h3:where(:not(.motor *)) {
+h3:where(:not(.motor *, .rb-desk *)) {
   font-size: var(--tam-20);
 }
 
-p:where(:not(.motor *)) {
+p:where(:not(.motor *, .rb-desk *)) {
   margin: 0 0 var(--espacio-4);
 }
 
-p:where(:not(.motor *)):last-child {
+p:where(:not(.motor *, .rb-desk *)):last-child {
   margin-bottom: 0;
 }
 
@@ -73,7 +73,7 @@ img[data-rota] {
   visibility: hidden;
 }
 
-:is(button, input, textarea, select):where(:not(.motor *)) {
+:is(button, input, textarea, select):where(:not(.motor *, .rb-desk *)) {
   font: inherit;
   color: inherit;
 }
@@ -82,25 +82,25 @@ button {
   touch-action: manipulation;
 }
 
-a:where(:not(.motor *)) {
+a:where(:not(.motor *, .rb-desk *)) {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
 }
 
-:is(ul, ol):where(:not(.motor *)) {
+:is(ul, ol):where(:not(.motor *, .rb-desk *)) {
   margin: 0;
   padding: 0;
 }
 
-fieldset:where(:not(.motor *)) {
+fieldset:where(:not(.motor *, .rb-desk *)) {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 
-:is(input[type='radio'], input[type='checkbox']):where(:not(.motor *)) {
+:is(input[type='radio'], input[type='checkbox']):where(:not(.motor *, .rb-desk *)) {
   appearance: none;
   -webkit-appearance: none;
   display: inline-grid;
@@ -120,22 +120,22 @@ fieldset:where(:not(.motor *)) {
     border-color var(--tiempo-toque) ease;
 }
 
-input[type='radio']:where(:not(.motor *)) {
+input[type='radio']:where(:not(.motor *, .rb-desk *)) {
   border-radius: 50%;
   corner-shape: round;
 }
 
-:is(input[type='radio']:checked, input[type='checkbox']:checked):where(:not(.motor *)) {
+:is(input[type='radio']:checked, input[type='checkbox']:checked):where(:not(.motor *, .rb-desk *)) {
   border-color: var(--esperanza);
   background: var(--esperanza);
 }
 
-:is(input[type='radio']:disabled, input[type='checkbox']:disabled):where(:not(.motor *)) {
+:is(input[type='radio']:disabled, input[type='checkbox']:disabled):where(:not(.motor *, .rb-desk *)) {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-:is(input[type='radio'], input[type='checkbox']):where(:not(.motor *)):focus-visible {
+:is(input[type='radio'], input[type='checkbox']):where(:not(.motor *, .rb-desk *)):focus-visible {
   outline: var(--foco-ancho) solid var(--esperanza);
   outline-offset: var(--foco-sep);
 }

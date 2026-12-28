@@ -19,7 +19,7 @@ const catalogo: Catalog = {
       Object.entries(ours.contexts).map(([clave, propios]) => [clave, { ...generado.contexts[clave], ...propios }]),
     ),
   },
-  plurals: generado.plurals,
+  plurals: { ...generado.plurals, ...ours.plurals },
 };
 installCatalog("es", catalogo);
 
@@ -33,6 +33,10 @@ export function useT() {
 
 export function useLocale() {
   return "es" as const;
+}
+
+export function odmLocaleHeaders(): Record<string, string> {
+  return {};
 }
 
 export function useTp() {

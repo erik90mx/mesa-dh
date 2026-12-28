@@ -21,7 +21,8 @@ const TINTES = {
     "corteza-clara": "#c9ad6a 212,171,58",
     corteza: "#6f5b38 #a38c60 80,50,20 70,40,12 50,28,8 60,36,14 112,72,26 60,30,8 40,20,5",
     "corteza-honda": "3,1,8 22,5,3 18,4,3 10,2,2 46,12,8 20,5,2 0,0,0",
-    papel: "#fdf1d6 #fdf3dc #fcf5e2 #f6ecd3 255,248,230 248,240,217 239,226,194 253,243,222 252,246,230 251,244,226 248,234,204 255,220,170 244,224,166 255,255,255",
+    papel: "#fdf1d6 #fdf3dc #f6ecd3 255,248,230 248,240,217 239,226,194 255,220,170 244,224,166 255,255,255",
+    marfil: "#fcf5e2 253,243,222 252,246,230 251,244,226 248,234,204",
     "papel-hondo": "#d9c89f #c3ab7c #eadcb8 #f1e5c7",
     hiedra: "226,168,52 168,118,42 176,140,70",
     flor: "#e3c15c #fdf4d8 #f4e0a6 #95761f",
@@ -146,7 +147,7 @@ function tenir(css, tinte) {
   });
   return raiz.toString();
 }
-function recortarCss(css, usadas) {
+function recortarCss(css, usa) {
   const raiz = postcss.parse(css), movimientos = new Set();
   raiz.walkRules((regla) => {
     if (regla.parent?.type === "atrule" && /keyframes$/.test(regla.parent.name)) return;
@@ -157,7 +158,7 @@ function recortarCss(css, usadas) {
       const pildora = /\[data-pill-/.test(q) && !/^\s*\[role="tablist"\]/.test(q);
       // Sin clase fuera de :not() la regla es global y alcanzaría lo nuestro. Las ventanas son siempre del motor.
       const suya = /\[role="dialog"\]/.test(q) || pildora || /\.-?[A-Za-z_]/.test(q.replace(/:not\([^()]*\)/g, ""));
-      return suya && (pildora || c.length) && c.every((k) => usadas.has(k)) && !/data-theme|data-lettering/.test(q);
+      return suya && (pildora || c.length) && c.every(usa) && !/data-theme|data-lettering/.test(q);
     });
     if (s.length) regla.selectors = s; else regla.remove();
   });
@@ -240,7 +241,10 @@ export function genera() {
   const catalogo = catalogoTraducido(es, codigoPorArchivo);
   escribe(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
   const usadas = new Set([...fuente.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
-  const css = CSS_MOTOR.map((h) => recortarCss(tenir(leerMotor(`src/app/${h}`) ?? "", TINTES[h]), usadas)).join("\n");
+  // Clases armadas con plantilla (`rb-h${n}`): vale cualquiera que empiece igual.
+  const prefijos = [...usadas].map((u) => u.match(/^([\w-]*-[\w-]*)\$\{/)?.[1] ?? "").filter((p) => p.length > 3);
+  const usa = (k) => usadas.has(k) || prefijos.some((p) => k.startsWith(p));
+  const css = CSS_MOTOR.map((h) => recortarCss(tenir(leerMotor(`src/app/${h}`) ?? "", TINTES[h]), usa)).join("\n");
   escribe(path.join(dir, "estilos.gen.css"), `${css}\n`);
   const sinDefinir = variablesSinDefinir(css, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);
