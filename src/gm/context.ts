@@ -105,7 +105,7 @@ interface ArteInfo {
 
 let arteCache: ArteInfo | null = null;
 
-function arte(): ArteInfo {
+export function arte(): ArteInfo {
   if (arteCache) return arteCache;
   try {
     const raw = JSON.parse(

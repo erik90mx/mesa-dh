@@ -235,8 +235,9 @@ describe('historia del motor', () => {
         params: { seaLevel: 0.5, mountains: 0.5, forests: 0.5, aridity: 0.5, coastline: 0.5, cold: 0.5 },
         hereId: 'p1',
         places: [
-          { id: 'p1', at: { x: 1, y: 1 }, insideOf: null, links: ['p2', 'El Faro'], visited: true },
+          { id: 'p1', at: { x: 1, y: 1 }, insideOf: null, links: ['p2', 'p3', 'El Faro'], visited: true },
           { id: 'p2', at: { x: 2, y: 2 }, insideOf: 'p1', links: ['p1'], visited: true },
+          { id: 'p3', at: { x: 3, y: 3 }, insideOf: null, links: ['p1'], visited: false },
         ],
       };
       doc.journal = [
@@ -258,6 +259,7 @@ describe('historia del motor', () => {
         }),
         entry({ id: 'p1', kind: 'place', title: 'Costa', text: 'Pueblo costero.', role: 'Costa', seen: [1] }),
         entry({ id: 'p2', kind: 'place', title: 'El Faro', text: 'Torre.', role: 'Faro', seen: [2] }),
+        entry({ id: 'p3', kind: 'place', title: 'Sendero', text: 'Camino.', role: 'Sendero', seen: [2] }),
         entry({ id: 'ns', kind: 'npc', title: 'Secreto', text: 'NO_SALE', secret: true }),
         entry({
           id: 'q1',
@@ -301,6 +303,18 @@ describe('historia del motor', () => {
       bond: 'devoted',
       seen: { count: 2, numbers: [1, 2], first: { number: 1 }, last: { number: 2 } },
     });
+    expect(
+      codexAna.entries.every((item: { picture: string }) => item.picture.length > 0),
+    ).toBe(true);
+    expect(
+      codexAna.entries.find((item: { id: string }) => item.id === 'p1').picture,
+    ).toMatch(/^\/assets\/placeholders\//);
+    expect(
+      codexAna.entries.find((item: { id: string }) => item.id === 'p2').subtitle,
+    ).toBe('Costa');
+    expect(
+      codexAna.entries.find((item: { id: string }) => item.id === 'p1').subtitle,
+    ).toBe('');
     const codexBeto = await (await getMotor(app, `/campaigns/${campaign.id}/codex`, 'tok-beto')).json();
     expect(codexBeto.entries.find((item: { id: string }) => item.id === 'n1').bond).toBe('friendly');
 
@@ -325,8 +339,11 @@ describe('historia del motor', () => {
 
     const placeDetail = await (await getMotor(app, `/campaigns/${campaign.id}/codex/place/p1`)).json();
     expect(placeDetail.entry.places).toEqual([{ kind: 'place', id: 'p2', name: 'El Faro' }]);
+    expect(placeDetail.entry.subtitle).toBe('');
+    expect(placeDetail.entry.picture).toMatch(/^\/assets\/placeholders\//);
     expect(placeDetail.entry.people).toEqual([{ kind: 'person', id: 'n1', name: 'Marta' }]);
     const childDetail = await (await getMotor(app, `/campaigns/${campaign.id}/codex/place/p2`)).json();
+    expect(childDetail.entry.subtitle).toBe('Costa');
     expect(childDetail.entry.partOf).toEqual({ kind: 'place', id: 'p1', name: 'Costa' });
     expect((await getMotor(app, `/campaigns/${campaign.id}/codex/person/ns`)).status).toBe(404);
 
@@ -515,11 +532,13 @@ describe('historia del motor', () => {
         places: [
           { id: 'p1', at: { x: 3, y: 4 }, insideOf: null, links: ['SECRET_PLACE_ID'], visited: true },
           { id: 'SECRET_PLACE_ID', at: { x: 9, y: 9 }, insideOf: null, links: [], visited: false },
+          { id: 'p2', at: { x: 4, y: 4 }, insideOf: 'SECRET_PLACE_ID', links: [], visited: false },
         ],
       };
       doc.journal = [
         entry({ id: 'p1', kind: 'place', title: 'Puerto', text: 'Público.', seen: [1] }),
         entry({ id: 'SECRET_PLACE_ID', kind: 'place', title: 'SECRETO_LUGAR', text: 'SECRETO_LUGAR_TEXTO', secret: true }),
+        entry({ id: 'p2', kind: 'place', title: 'Callejón', text: 'Visible.', seen: [1] }),
         entry({
           id: 'n1',
           kind: 'npc',
@@ -581,6 +600,7 @@ describe('historia del motor', () => {
       `/campaigns/${campaign.id}/codex`,
       `/campaigns/${campaign.id}/codex/person/n1`,
       `/campaigns/${campaign.id}/codex/place/p1`,
+      `/campaigns/${campaign.id}/codex/place/p2`,
       `/campaigns/${campaign.id}/quests`,
       `/campaigns/${campaign.id}/dm/clocks`,
       `/campaigns/${campaign.id}/timeline`,
@@ -600,6 +620,10 @@ describe('historia del motor', () => {
     for (const marker of secretMarkers) {
       expect(all, marker).not.toContain(marker);
     }
+    const hiddenParent = await (
+      await getMotor(app, `/campaigns/${campaign.id}/codex/place/p2`)
+    ).json();
+    expect(hiddenParent.entry.subtitle).toBe('');
   });
 
   test('migración desde versión 2 reescribe /dualidad/ en cada tabla', () => {

@@ -24,6 +24,7 @@ import type { FactCategory, FactKnownBy } from '@/lib/dm/fact-logic';
 import { listPublicCampaignNotes, type Note } from '@/lib/db/notes';
 import { conPeticion } from '../puertos/peticion.ts';
 import type { Database } from './db.ts';
+import { laminaDeLugar, laminaDePersona } from './laminas.ts';
 
 export type NombresPersonajes = ReadonlyMap<string, string>;
 
@@ -278,7 +279,7 @@ function personCodexEntry(
     kind: 'person',
     id: entry.id,
     name: entry.title,
-    picture: entry.portrait ?? '',
+    picture: laminaDePersona(entry),
     subtitle: entry.role ?? '',
     seen: seenFrom(entry, placeName ? entry.placeId ?? null : null),
     lastPlace: placeName ?? '',
@@ -287,13 +288,14 @@ function personCodexEntry(
   };
 }
 
-function placeCodexEntry(entry: JournalEntry): CodexEntry {
+function placeCodexEntry(campaign: Campaign, entry: JournalEntry): CodexEntry {
+  const parentId = regionPlaceOf(campaign, entry.id)?.insideOf ?? null;
   return {
     kind: 'place',
     id: entry.id,
     name: entry.title,
-    picture: entry.portrait ?? '',
-    subtitle: entry.role ?? '',
+    picture: laminaDeLugar(entry),
+    subtitle: placeNameVisible(campaign, parentId) ?? '',
     seen: seenFrom(entry),
     lastPlace: '',
     pinned: false,
@@ -323,7 +325,7 @@ export function codex(
     personCodexEntry(campaign, entry, characterIds),
   );
   const placesList = visibleEntries(campaign, 'place').map((entry) =>
-    placeCodexEntry(entry),
+    placeCodexEntry(campaign, entry),
   );
   return {
     unit: 'chapter' as const,
@@ -352,7 +354,7 @@ export function codexEntry(
   const base =
     kind === 'person'
       ? personCodexEntry(campaign, entry, characterIds)
-      : placeCodexEntry(entry);
+      : placeCodexEntry(campaign, entry);
 
   let placesLinks: CodexLink[] = [];
   let peopleLinks: CodexLink[] = [];
@@ -374,24 +376,12 @@ export function codexEntry(
         partOf = { kind: 'place', id: parent.id, name: parent.title };
       }
     }
-    const linkedIds = new Set<string>();
-    for (const place of visiblePlaces) {
-      if (
-        place.id !== entry.id &&
-        regionPlaceOf(campaign, place.id)?.insideOf === entry.id
-      ) {
-        linkedIds.add(place.id);
-      }
-    }
-    for (const linked of ownRegionPlace?.links ?? []) {
-      if (visiblePlaceById.has(linked)) linkedIds.add(linked);
-    }
-    placesLinks = [...linkedIds]
-      .filter((linkedId) => visiblePlaceById.has(linkedId) && linkedId !== entry.id)
-      .map((linkedId) => {
-        const place = visiblePlaceById.get(linkedId)!;
-        return { kind: 'place' as const, id: place.id, name: place.title };
-      });
+    placesLinks = visiblePlaces
+      .filter(
+        (place) =>
+          place.id !== entry.id && regionPlaceOf(campaign, place.id)?.insideOf === entry.id,
+      )
+      .map((place) => ({ kind: 'place' as const, id: place.id, name: place.title }));
     peopleLinks = visiblePeople
       .filter((person) => person.placeId === entry.id)
       .map((person) => ({ kind: 'person' as const, id: person.id, name: person.title }));
