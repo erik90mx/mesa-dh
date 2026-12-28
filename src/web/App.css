@@ -1,6 +1,5 @@
 .app {
   min-height: 100dvh;
-  background: var(--noche);
   color: var(--hueso);
 }
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { Enlace } from '../router.ts';
+import { BosquePintado } from './BosquePintado.tsx';
 import './Encabezado.css';
 
 export interface EncabezadoProps {
@@ -22,6 +23,7 @@ export function Encabezado({
 }: EncabezadoProps) {
   return (
     <header className={`encabezado${className ? ` ${className}` : ''}`}>
+      <BosquePintado variante="franja" />
       <div className="encabezado__fila">
         {typeof volver === 'string' ? (
           <Enlace to={volver} className="encabezado__volver" aria-label="Volver">
