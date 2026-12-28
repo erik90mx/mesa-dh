@@ -34,6 +34,7 @@ vi.mock('../src/web/router.ts', async (importOriginal) => {
 
 import { App } from '../src/web/App.tsx';
 import Entrar from '../src/web/pages/Entrar.tsx';
+import { pinta } from './pinta.ts';
 
 afterEach(() => {
   estado.me = null;
@@ -43,7 +44,7 @@ afterEach(() => {
 
 describe('Entrar', () => {
   test('al entrar refresca la sesión y deja ver la página pedida en la misma dirección', async () => {
-    const html = renderToStaticMarkup(createElement(App));
+    const html = await pinta(createElement(App));
     expect(html).toContain('Es la misma cuenta que en D&amp;D.');
     expect(html).toContain('data-auth="prueba"');
     expect(html).not.toContain('Página no encontrada');

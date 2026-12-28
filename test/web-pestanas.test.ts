@@ -8,6 +8,7 @@ import { ShareCampaignProvider, useShareCampaign } from '../src/puertos/comparti
 import { nombreDeArchivo, textoDeCompartir, useShare } from '../src/puertos/compartir.ts';
 import { chapterCard, mapCard, passageCard } from '../src/puertos/compartir-specs.ts';
 import { useT, useTp } from '../src/puertos/idioma.ts';
+import '../src/puertos/textos-mesa.ts';
 import { OfferCopies } from '../src/puertos/make-it-yours.ts';
 import { useParams, usePathname, useRouter, useSearchParams } from '../src/puertos/next-navigation.ts';
 import { useSharedRecord } from '../src/puertos/shared-record.ts';

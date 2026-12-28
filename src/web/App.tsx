@@ -9,10 +9,11 @@ import { Cabecera } from './kit/Cabecera.tsx';
 import { Cargando } from './kit/Cargando.tsx';
 import { Red } from './kit/Red.tsx';
 import { Vacio } from './kit/Vacio.tsx';
-import Entrar, { CambiarPassword } from './pages/Entrar.tsx';
 import { refrescaMe, useMe, useMeFallo } from './store/me.ts';
 import './App.css';
 
+const Entrar = lazy(() => import('./pages/Entrar.tsx'));
+const CambiarPassword = lazy(() => import('./pages/Entrar.tsx').then((m) => ({ default: m.CambiarPassword })));
 const Inicio = lazy(() => import('./pages/Inicio.tsx'));
 const NuevaPartida = lazy(() => import('./pages/NuevaPartida.tsx'));
 const Partida = lazy(() => import('./pages/Partida.tsx'));
@@ -93,7 +94,9 @@ export function App() {
   return (
     <div className={`app${conCabecera ? ' app--con-cabecera' : ''}`}>
       {conCabecera ? <Cabecera /> : null}
-      <main className="app__principal">{contenido}</main>
+      <main className="app__principal">
+        <Suspense fallback={<Cargando />}>{contenido}</Suspense>
+      </main>
       <Avisos />
       <ConfirmHost />
       {aparienciaVista ? (

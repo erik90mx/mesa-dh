@@ -1,5 +1,5 @@
-/* Ropa de Ajustes, Panel y Amigos. Todo vive bajo .cuenta; solo las listas de
-   opciones que Radix abre fuera de la columna se visten aparte. */
+/* Ropa de Ajustes, Panel y Amigos: viaja con esas páginas y todo vive bajo .cuenta.
+   Las listas que Radix abre fuera de la columna se visten en motor.css. */
 
 .cuenta {
   position: relative;
@@ -569,8 +569,7 @@
 }
 
 .cuenta .theme-key-danger,
-.cuenta .bg-red-950\/50,
-[role='dialog'] .theme-key-danger {
+.cuenta .bg-red-950\/50 {
   border-color: var(--sangre) !important;
   background: var(--sangre-hondo) !important;
   box-shadow: none !important;
@@ -578,8 +577,7 @@
 }
 
 .cuenta .theme-key-danger:hover,
-.cuenta .bg-red-950\/50:hover,
-[role='dialog'] .theme-key-danger:hover {
+.cuenta .bg-red-950\/50:hover {
   background: var(--sangre) !important;
   color: var(--tinta) !important;
 }
@@ -847,52 +845,5 @@
 
   .cuenta :is(.stagger-up, .space-y-4):has(> .contents-rail) > :not(.contents-rail) {
     grid-column: 2;
-  }
-}
-
-/* Lo que Radix abre fuera de .cuenta: listas de opciones y sus filas. */
-.kit-select-list {
-  border: 1px solid var(--linea-fuerte);
-  border-radius: var(--bisel-panel-completo);
-  corner-shape: bevel;
-  background: var(--panel);
-  box-shadow: var(--talla);
-  color: var(--hueso);
-}
-
-.kit-select-list .kit-select-group {
-  color: var(--niebla);
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-13);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.kit-select-list .kit-select-row {
-  min-height: var(--toque);
-  border-radius: var(--bisel-ficha);
-  corner-shape: bevel;
-  color: var(--hueso);
-  font-family: var(--fuente-texto);
-  font-size: var(--tam-15);
-}
-
-.kit-select-list .kit-select-row[data-highlighted] {
-  background: var(--tablon-vivo);
-  color: var(--flor);
-  translate: none;
-}
-
-.kit-select-list .kit-select-row[data-state='checked'] {
-  background: var(--tablon-elegido);
-  box-shadow: var(--canto-elegido);
-  color: var(--flor);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cuenta *,
-  .kit-select-list * {
-    animation: none !important;
-    transition: none !important;
   }
 }

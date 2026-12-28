@@ -104,8 +104,8 @@ function resolver(tipo, desde, spec, a, tipos) {
   if (tipo !== "m" && rel.startsWith("motor/")) { const c = candidatos(rel.slice("motor/".length)).find((x) => existe(x, a)); return c ? ["m", c] : null; }
   return enMotor(rel);
 }
-function recorrer(raices, tipos) {
-  const a = arbol(), vistos = new Set(raices.map((r) => `p:${r}`)), motor = new Set(), cola = raices.map((r) => ["p", r]);
+function recorrer(raices, tipos, fuera = []) {
+  const a = arbol(), vistos = new Set([...raices, ...fuera].map((r) => `p:${r}`)), motor = new Set(), cola = raices.map((r) => ["p", r]);
   const meter = (t, r) => { const k = `${t}:${r}`; if (!vistos.has(k)) { vistos.add(k); cola.push([t, r]); } };
   while (cola.length) {
     const [tipo, rel] = cola.shift();
@@ -261,6 +261,18 @@ function escribe(ruta, texto) {
   fs.writeFileSync(ruta, texto);
 }
 
+// Los textos que solo usa una página perezosa viajan con ella, no en la descarga inicial.
+const PARTES = { mesa: "src/web/pages/Partida.tsx", cuenta: "src/web/pages/Cuenta.tsx" };
+function reparte(es, codigoDe, todos) {
+  const catalogo = (archivos) => catalogoTraducido(es, archivos.map(codigoDe).filter(([, codigo]) => codigo));
+  const resta = (de, menos) => Object.fromEntries(Object.entries(de).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).filter(([c]) => !Object.hasOwn(menos[k], c)))]));
+  const partes = Object.entries(PARTES).map(([nombre, raiz]) => [nombre, catalogo([...recorrer([raiz], false)])]);
+  const inicial = catalogo([...recorrer(["src/web/main.tsx"], false, Object.values(PARTES))]);
+  // Lo que no alcanza ni la entrada ni una parte se queda en el inicial: nunca falta un texto.
+  const sueltos = partes.reduce((quedan, [, parte]) => resta(quedan, parte), catalogo(todos));
+  for (const k of Object.keys(inicial)) inicial[k] = { ...sueltos[k], ...inicial[k] };
+  return { inicial, partes: partes.map(([nombre, parte]) => [nombre, resta(parte, inicial)]) };
+}
 export function genera() {
   if (!fs.existsSync(path.join(M, "src"))) throw new Error("Falta el motor: npm run motor");
   const dir = path.join(R, "src/web/motor");
@@ -270,8 +282,10 @@ export function genera() {
   const codigoPorArchivo = alcanzados.map((r) => [r, leerMotor(r) ?? ""]).filter(([, codigo]) => codigo.length > 0);
   const fuente = codigoPorArchivo.map(([, codigo]) => codigo).join("\n");
   const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}");
-  const catalogo = catalogoTraducido(es, codigoPorArchivo);
-  escribe(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
+  const codigos = new Map(codigoPorArchivo);
+  const { inicial: catalogo, partes } = reparte(es, (r) => [r, codigos.get(r) ?? ""], alcanzados);
+  const textos = [["textos", catalogo], ...partes.map(([nombre, parte]) => [`textos-${nombre}`, parte])];
+  for (const [nombre, parte] of textos) escribe(path.join(dir, `${nombre}.gen.json`), `${JSON.stringify(parte, null, 2)}\n`);
   // Cuentan también las clases del motor que nombran nuestras pantallas.
   const nuestro = raices.map((r) => fs.readFileSync(path.join(R, r), "utf8")).join("\n");
   const usadas = new Set([...`${fuente}\n${nuestro}`.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
@@ -282,13 +296,13 @@ export function genera() {
   escribe(path.join(dir, "estilos.gen.css"), `${css}\n`);
   const sinDefinir = variablesSinDefinir(css, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);
-  return { textos: Object.keys(catalogo.messages).length, contextos: Object.keys(catalogo.contexts).length, plurales: Object.keys(catalogo.plurals).length, estilos: css.length, sinDefinir };
+  return { textos: textos.map(([nombre, parte]) => `${nombre} ${Object.keys(parte.messages).length}`).join(", "), contextos: Object.keys(catalogo.contexts).length, plurales: Object.keys(catalogo.plurals).length, estilos: css.length, sinDefinir };
 }
 const principal = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (principal) {
   const orden = process.argv[2];
   if (orden === "trae") console.log(`Motor listo (${trae().length} archivos en motor.lista).`);
   else if (orden === "lista") console.log(`motor.lista: ${lista().length} archivos.`);
-  else if (orden === "genera") { const r = genera(); console.log(`Textos: ${r.textos}; estilos: ${r.estilos} bytes.`); }
+  else if (orden === "genera") { const r = genera(); console.log(`${r.textos}; estilos: ${r.estilos} bytes.`); }
   else { console.error("Uso: node tools/motor.mjs (trae|lista|genera)"); process.exitCode = 1; }
 }

@@ -1,3 +1,4 @@
+import '../../puertos/textos-mesa.ts';
 import { useEffect, useRef } from 'react';
 import { avisar } from '../kit/Avisos.tsx';
 import { Boton } from '../kit/Boton.tsx';

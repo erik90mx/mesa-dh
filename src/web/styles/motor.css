@@ -136,7 +136,7 @@
 .theme-key-primary { border-color: #ffe3a1; background: var(--oro); color: var(--tinta); box-shadow: var(--canto-oro); }
 .theme-key-primary:hover, .theme-key-primary:active { background: var(--dado-esperanza-1); }
 
-.bg-red-950\/50 {
+.bg-red-950\/50, .theme-key-danger {
   min-height: var(--toque);
   border: 1px solid var(--sangre);
   border-radius: var(--bisel-boton);
@@ -150,7 +150,7 @@
   text-transform: none;
   box-shadow: none;
 }
-.bg-red-950\/50:hover, .bg-red-950\/50:active { background: var(--sangre); color: var(--tinta); }
+:is(.bg-red-950\/50, .theme-key-danger):is(:hover, :active) { background: var(--sangre); color: var(--tinta); }
 
 [role='dialog'] button[aria-label='Cerrar'] { display: inline-flex; align-items: center; justify-content: center; width: var(--toque); height: var(--toque); min-width: var(--toque); min-height: var(--toque); color: var(--niebla); }
 [role='dialog'] button[aria-label='Cerrar']:hover, [role='dialog'] button[aria-label='Cerrar']:active { background: var(--tablon-vivo); color: var(--hueso); }
@@ -943,4 +943,43 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
       var(--mapa-alto-max)
     ) !important;
   }
+}
+
+/* Listas de opciones del motor: Radix las abre en el cuerpo de la página. */
+.kit-select-list {
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-panel-completo);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+}
+
+.kit-select-list .kit-select-group {
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.kit-select-list .kit-select-row {
+  min-height: var(--toque);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-15);
+}
+
+.kit-select-list .kit-select-row[data-highlighted] {
+  background: var(--tablon-vivo);
+  color: var(--flor);
+  translate: none;
+}
+
+.kit-select-list .kit-select-row[data-state='checked'] {
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
+  color: var(--flor);
 }

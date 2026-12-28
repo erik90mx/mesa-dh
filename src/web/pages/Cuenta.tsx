@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect } from 'react';
 import type { ReactNode } from 'react';
+import '../../puertos/textos-cuenta.ts';
 import { CapacidadesReales } from '../../puertos/capacidades.ts';
 import { Cargando } from '../kit/Cargando.tsx';
 import { refrescaMe } from '../store/me.ts';
+import '../styles/cuenta.css';
 
 const PaginaAjustes = lazy(() => import('@/app/settings/page'));
 const PaginaPanel = lazy(() => import('@/app/admin/page'));

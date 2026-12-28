@@ -32,6 +32,7 @@ vi.mock('../src/web/router.ts', async (importOriginal) => {
 import { App } from '../src/web/App.tsx';
 import { Cabecera } from '../src/web/kit/Cabecera.tsx';
 import { api, pedir } from '../src/web/api.ts';
+import { pinta } from './pinta.ts';
 
 const ana: User = { id: 'u1', name: 'Ana', avatar: '/ana.png', isAdmin: false };
 
@@ -100,10 +101,10 @@ describe('dónde sale la cabecera y cómo entra la sesión', () => {
     }
   });
 
-  test('sin sesión muestra la entrada en la misma dirección y no la página', () => {
+  test('sin sesión muestra la entrada en la misma dirección y no la página', async () => {
     estado.me = null;
     estado.ruta = '/personajes/ana';
-    const html = renderToStaticMarkup(createElement(App));
+    const html = await pinta(createElement(App));
     expect(html).toContain('Es la misma cuenta que en D&amp;D.');
     expect(html).toContain('autoComplete="username"');
     expect(html).not.toContain('Página no encontrada');
@@ -120,10 +121,10 @@ describe('dónde sale la cabecera y cómo entra la sesión', () => {
     expect(html).not.toContain('autocomplete="username"');
   });
 
-  test('con cambio de contraseña pendiente enseña ChangePasswordForm en lugar de la página', () => {
+  test('con cambio de contraseña pendiente enseña ChangePasswordForm en lugar de la página', async () => {
     estado.me = { ...ana, mustChangePassword: true };
     estado.ruta = '/';
-    const html = renderToStaticMarkup(createElement(App));
+    const html = await pinta(createElement(App));
     expect(html).toContain('Elige una contraseña nueva');
     expect(html).toContain('Contraseña actual');
     expect(html).toContain('Confirmar contraseña nueva');

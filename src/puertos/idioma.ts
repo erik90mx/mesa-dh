@@ -10,18 +10,19 @@ type Catalog = {
   plurals: Record<string, string[] | Record<string, string>>;
 };
 
-const generado = (generated ?? { messages: {}, contexts: {}, plurals: {} }) as Catalog;
-const catalogo: Catalog = {
-  messages: { ...generado.messages, ...ours.messages },
-  contexts: {
-    ...generado.contexts,
-    ...Object.fromEntries(
-      Object.entries(ours.contexts).map(([clave, propios]) => [clave, { ...generado.contexts[clave], ...propios }]),
-    ),
-  },
-  plurals: { ...generado.plurals, ...ours.plurals },
-};
-installCatalog("es", catalogo);
+const catalogo: Catalog = { messages: {}, contexts: {}, plurals: {} };
+
+/** Suma los textos de una página que viajan con ella; los nuestros siguen mandando. */
+export function agregaTextos(parte: Catalog) {
+  Object.assign(catalogo.messages, parte.messages, ours.messages);
+  Object.assign(catalogo.plurals, parte.plurals, ours.plurals);
+  Object.assign(catalogo.contexts, parte.contexts);
+  for (const [clave, propios] of Object.entries(ours.contexts)) {
+    catalogo.contexts[clave] = { ...catalogo.contexts[clave], ...propios };
+  }
+  installCatalog("es", catalogo);
+}
+agregaTextos(generated as Catalog);
 
 export function useT() {
   installCatalog("es", catalogo);
