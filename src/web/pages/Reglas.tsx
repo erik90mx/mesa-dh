@@ -206,6 +206,14 @@ function ContenidoJuego() {
           </p>
         </article>
         <article className="reglas__bloque">
+          <h3>Tu equipo</h3>
+          <p>
+            Tu hoja muestra lo que llevas y, en la figura, lo que traes puesto. Toca un lugar del cuerpo para ver qué va
+            ahí y ponértelo, guardarlo o soltarlo; también puedes decírselo al DJ. En peligro, empuñar un arma guardada
+            cuesta 1 de Estrés y la armadura no se cambia.
+          </p>
+        </article>
+        <article className="reglas__bloque">
           <h3>Descanso</h3>
           <p>
             Un descanso corto da 2 acciones de descanso para curar 1d4 + rango de PV o Estrés, reparar armadura o

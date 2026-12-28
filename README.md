@@ -47,7 +47,7 @@ Para verlo sin cuenta ni modelo, con partidas de muestra: `npm run maqueta`.
 
 | Carpeta | Qué es |
 |---|---|
-| `motor/` | Open Game Master, como submódulo y solo con los archivos que se usan: tablero, mapa, historia, notas, chat, ventanas, dados 3D, retratos, voz y cliente de IA |
+| `motor/` | Open Game Master, como submódulo y solo con los archivos que se usan: tablero, mapa, historia, notas, chat, cuerpo y objetos de la hoja, ventanas, dados 3D, retratos, voz y cliente de IA |
 | `src/puertos/` | Lo poco que conecta esas piezas con este juego |
 | `src/engine/` | Reglas, sin red ni disco |
 | `src/gm/` | El DJ: contexto, herramientas, turnos y memoria |
