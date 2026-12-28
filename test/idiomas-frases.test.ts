@@ -517,7 +517,7 @@ describe('app, motor y libro con fetch falso', () => {
     expect(salidaIndice.partes[0]!.resumen).toBe('FR Resumen uno');
     expect(salidaIndice.capitulos[0]!.titulo).toBe('FR Capítulo uno');
     expect(salidaIndice.capitulos[0]!.numeral).toBe('I');
-    expect(salidaIndice.rapidos[0]!.etiqueta).toBe('Rápido');
+    expect(salidaIndice.rapidos[0]!.etiqueta).toBe('FR Rápido');
     const cacheDir = join(dir, 'datos', 'idiomas', 'libro-fr');
     expect(existsSync(cacheDir)).toBe(true);
     expect(readdirSync(cacheDir).length).toBeGreaterThan(0);

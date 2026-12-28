@@ -24,7 +24,7 @@ import { IDIOMA } from '../../idiomas/cliente.ts';
 import { hayQueLeer, leeLinea, leeValor, ponNombres } from '../../idiomas/cliente.ts';
 import type { Idioma } from '../../idiomas/idioma.ts';
 import { pedir } from '../api.ts';
-import { indiceDeContenido, suscribirContenido } from './content.ts';
+import { contenidoListo, indiceDeContenido, suscribirContenido } from './content.ts';
 import type { TableState } from './merge.ts';
 
 let cacheMensajes = new WeakMap<object, Message>();
@@ -36,6 +36,8 @@ let ultimoIndiceExplicito: ContentIndex | null | undefined;
 const originales = new WeakMap<object, object>();
 const oyentes = new Set<() => void>();
 const nombresPedidos = new Set<string>();
+/** Idiomas de mesa cuyos nombres ya llegaron, o ya se sabe que no. */
+const nombresListos = new Set<Idioma>();
 
 function invalida(): void {
   cacheMensajes = new WeakMap();
@@ -79,9 +81,16 @@ function pideNombres(mesa: Idioma): void {
   ).then(
     (datos) => {
       ponNombres(mesa, mapaDeNombres(datos));
+      nombresListos.add(mesa);
       invalida();
     },
-    () => undefined,
+    () => {
+      // Otro intento con el siguiente cambio de la mesa, sin insistir a cada rato.
+      setTimeout(() => nombresPedidos.delete(clave), 15_000);
+      if (nombresListos.has(mesa)) return;
+      nombresListos.add(mesa);
+      invalida();
+    },
   );
 }
 
@@ -779,6 +788,10 @@ export function traduceEstado(estado: TableState, ix?: ContentIndex | null): Tab
   if (ix !== undefined) resuelveIndice(ix);
   const mesa = estado.view?.language ?? 'es';
   if (estado.view && mesa !== IDIOMA) pideNombres(mesa);
+  if (ix === undefined && estado.view && mesa !== IDIOMA && !(contenidoListo() && nombresListos.has(mesa))) {
+    // Sigue «cargando» hasta tener los nombres de quien lee: si no, la hoja parpadea en el otro idioma.
+    return { ...estado, view: null };
+  }
   if (!hayQueLeer()) return estado;
   const guardado = cacheEstados.get(estado);
   if (guardado) return guardado;

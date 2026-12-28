@@ -1427,7 +1427,6 @@ sembrarTodo();
 
 const BASE_APP = createApp({
   db: DB,
-  content: CONTENT,
   live: LIVE,
   now: NOW,
   newId: NEW_ID,

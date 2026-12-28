@@ -1295,9 +1295,9 @@ interface TrozoLibro {
 interface CampoIndice {
   original: string;
   hash: string;
-  seccion: 'partes' | 'capitulos';
+  seccion: 'partes' | 'capitulos' | 'rapidos';
   indice: number;
-  campo: 'titulo' | 'resumen';
+  campo: 'titulo' | 'resumen' | 'etiqueta';
 }
 
 interface PlanLibro {
@@ -1355,13 +1355,13 @@ function planificarLibro(rootDir: string): PlanLibro {
   const indiceFuente = leerJsonOpcionalArchivo(join(dirFuente, 'indice.json'));
   const camposIndice: CampoIndice[] = [];
   if (indiceFuente) {
-    for (const seccion of ['partes', 'capitulos'] as const) {
+    for (const seccion of ['partes', 'capitulos', 'rapidos'] as const) {
       const lista = indiceFuente[seccion];
       if (!Array.isArray(lista)) continue;
       lista.forEach((entrada, indice) => {
         if (!entrada || typeof entrada !== 'object' || Array.isArray(entrada)) return;
         const obj = entrada as Record<string, unknown>;
-        for (const campo of ['titulo', 'resumen'] as const) {
+        for (const campo of ['titulo', 'resumen', 'etiqueta'] as const) {
           const valor = obj[campo];
           if (typeof valor !== 'string') continue;
           const hash = sha256(valor);

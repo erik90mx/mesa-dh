@@ -151,7 +151,7 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
   const patrones: Patron[] = clavesMesa
     .filter((clave) => /\{\d+\}/.test(clave))
     .map((clave) => ({ clave, fijas: cuentaFijas(clave), regex: null, grupos: [] }))
-    .filter((p) => p.fijas >= 4)
+    .filter((p) => p.fijas >= 3)
     .sort((a, b) => b.fijas - a.fijas);
 
   const cacheValor = new Map<string, Resultado>();
@@ -273,6 +273,11 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     // 3. La misma frase cambiando solo la mayúscula inicial (se conserva la del texto).
     const inicial = buscaInicial(texto);
     if (inicial) return { ok: true, valor: inicial.valor };
+
+    // Los adversarios repetidos llevan su número: «Bandido 2».
+    const numerado = /^(.+) (\d+)$/u.exec(texto);
+    const base = numerado ? nombres.get(numerado[1]!) : undefined;
+    if (numerado && base !== undefined) return { ok: true, valor: `${base} ${numerado[2]}` };
 
     // 4. Listas: A, B y C / A, B o C, por partes, con enLista.
     const lista = parteLista(texto);

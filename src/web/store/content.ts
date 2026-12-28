@@ -8,6 +8,7 @@ import { getContent } from '../api.ts';
 let indice: ContentIndex | null = null;
 let retratos: Record<string, string[]> = {};
 let carga: Promise<void> | null = null;
+let fallo = false;
 const oyentes = new Set<() => void>();
 const oyentesContenido = new Set<() => void>();
 
@@ -41,6 +42,8 @@ function asegurarCarga(): void {
     .catch(() => {
       // Si falla, la próxima pantalla que monte puede intentar de nuevo.
       carga = null;
+      fallo = true;
+      for (const oyente of [...oyentesContenido]) oyente();
     })
     .finally(() => {
       if (indice) emitir();
@@ -68,6 +71,12 @@ export function useContent(): ContentIndex | null {
 
 export function indiceDeContenido(): ContentIndex | null {
   return indice;
+}
+
+/** Ya llegó, o ya se sabe que no: quien espera al contenido puede seguir. */
+export function contenidoListo(): boolean {
+  if (!fallo) asegurarCarga();
+  return indice !== null || fallo;
 }
 
 export function suscribirContenido(oyente: () => void): () => void {

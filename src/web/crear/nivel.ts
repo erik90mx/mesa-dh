@@ -14,6 +14,7 @@ import { sheetOf, tierOf } from '../../engine/sheet.ts';
 import { NOMBRE_RASGO } from '../labels.ts';
 import { IDIOMA } from '../../idiomas/cliente.ts';
 import { enLista } from '../../idiomas/texto.ts';
+import { traduceSheet } from '../store/traduce.ts';
 
 export const NOMBRE_AVANCE: Record<AdvanceKind, string> = {
   traits: 'Mejorar dos rasgos',
@@ -225,7 +226,7 @@ export function proyectarNivel(
     }
   }
 
-  return { personaje: next, hoja: sheetOf(next, ix) };
+  return { personaje: next, hoja: traduceSheet(sheetOf(next, ix)) };
 }
 
 export interface NumeroCambia {

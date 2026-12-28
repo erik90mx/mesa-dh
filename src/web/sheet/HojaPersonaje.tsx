@@ -25,6 +25,7 @@ import { useMesa } from '../store/mesa.tsx';
 import { NOMBRE_DANO, NOMBRE_DISTANCIA, NOMBRE_RASGO } from '../labels.ts';
 import { IDIOMA } from '../../idiomas/cliente.ts';
 import { enLista } from '../../idiomas/texto.ts';
+import { traduceSheet } from '../store/traduce.ts';
 import { RetratoEditable } from './EditorRetrato.tsx';
 import { Equipo } from './Equipo.tsx';
 import {
@@ -92,7 +93,7 @@ function aplicarPatchLocal(
   if (patch.toggles) next.toggles = [...patch.toggles];
   if (patch.tokens) next.tokens = { ...patch.tokens };
   try {
-    return { character: next, sheet: sheetOf(next, ix) };
+    return { character: next, sheet: traduceSheet(sheetOf(next, ix)) };
   } catch {
     return { character: next, sheet: view.sheet };
   }

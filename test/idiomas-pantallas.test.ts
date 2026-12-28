@@ -527,12 +527,13 @@ describe('la mesa traducida', () => {
     const estado = mesaCon(mensajes());
     traduceEstado(estado);
     await vi.waitFor(() => expect(control.nombres.get('Bandido')).toBe('Bandit'));
-    expect(urls).toHaveLength(1);
-    expect(urls[0]).toContain('/nombres?de=es&a=fr');
+    const pedidas = urls.filter((url) => url.includes('/nombres'));
+    expect(pedidas).toHaveLength(1);
+    expect(pedidas[0]).toContain('/nombres?de=es&a=fr');
 
     const traducido = traduceEstado(estado);
     expect(traduceEstado(estado)).toBe(traducido);
-    expect(urls).toHaveLength(1);
+    expect(urls.filter((url) => url.includes('/nombres'))).toHaveLength(1);
 
     const vista = traducido.view!;
     expect(vista.premise).toBe('premisa mía');

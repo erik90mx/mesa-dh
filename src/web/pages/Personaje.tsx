@@ -4,6 +4,7 @@ import { getCharacters } from '../api.ts';
 import { avisar, Boton, Cargando, Encabezado } from '../kit/index.ts';
 import { coincideRuta, go, useRoute, Enlace } from '../router.ts';
 import { HojaPersonaje } from '../sheet/HojaPersonaje.tsx';
+import { traducePersonaje } from '../store/traduce.ts';
 import '../crear/crear.css';
 
 export default function Personaje() {
@@ -72,7 +73,7 @@ export default function Personaje() {
           ) : null
         }
       />
-      <HojaPersonaje view={vista} />
+      <HojaPersonaje view={traducePersonaje(vista)} />
     </div>
   );
 }

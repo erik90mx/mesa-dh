@@ -7,6 +7,7 @@ import { retratosDe } from '../store/content.ts';
 import { DOMINIOS, NOMBRE_RASGO } from '../labels.ts';
 import { IDIOMA } from '../../idiomas/cliente.ts';
 import { enLista } from '../../idiomas/texto.ts';
+import { traduceSheet } from '../store/traduce.ts';
 import { firmar, textoDesglose } from '../sheet/partes.ts';
 import { RetratoEditable } from '../sheet/EditorRetrato.tsx';
 import { personajeDeBorrador } from './logica.ts';
@@ -34,7 +35,7 @@ export function ResumenPersonaje({
   let hoja: ReturnType<typeof sheetOf> | null = null;
   if (personaje) {
     try {
-      hoja = sheetOf(personaje, ix);
+      hoja = traduceSheet(sheetOf(personaje, ix));
     } catch {
       hoja = null;
     }
