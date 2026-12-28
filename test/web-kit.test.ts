@@ -189,15 +189,53 @@ describe('Dado', () => {
 describe('Casillas', () => {
   test('expone texto accesible, estrés con triángulos y compacta con figura y número', () => {
     const normal = renderToStaticMarkup(createElement(Casillas, { tipo: 'pv', total: 6, marcadas: 3 }));
-    expect(normal).toContain('aria-label="3 de 6 puntos de vida marcados"');
+    expect(normal).toContain('aria-label="3 de 6 puntos de vida disponibles"');
     expect((normal.match(/<svg/g) ?? []).length).toBe(6);
     const estres = renderToStaticMarkup(createElement(Casillas, { tipo: 'estres', total: 6, marcadas: 2 }));
     expect(estres).toContain('d="M8 2 L15 18 L1 18 Z"');
     const compacta = renderToStaticMarkup(createElement(Casillas, { tipo: 'estres', total: 12, marcadas: 5, compacta: true }));
-    expect(compacta).toContain('aria-label="5 de 12 puntos de estrés marcados"');
-    expect(compacta).toContain('5/12');
+    expect(compacta).toContain('aria-label="7 de 12 puntos de estrés disponibles"');
+    expect(compacta).toContain('7/12');
     expect((compacta.match(/<svg/g) ?? []).length).toBe(1);
     expect(compacta).toContain('casillas__figura--llena');
+  });
+
+  test.each([
+    ['pv', 0, 6, 'puntos de vida'],
+    ['pv', 2, 4, 'puntos de vida'],
+    ['pv', 6, 0, 'puntos de vida'],
+    ['estres', 0, 6, 'puntos de estrés'],
+    ['estres', 2, 4, 'puntos de estrés'],
+    ['estres', 6, 0, 'puntos de estrés'],
+    ['armadura', 0, 6, 'casillas de armadura'],
+    ['armadura', 2, 4, 'casillas de armadura'],
+    ['armadura', 6, 0, 'casillas de armadura'],
+    ['esperanza', 0, 0, 'puntos de esperanza'],
+    ['esperanza', 2, 2, 'puntos de esperanza'],
+    ['esperanza', 6, 6, 'puntos de esperanza'],
+  ] as const)('%s con valor %i muestra %i de 6 disponibles', (tipo, marcadas, disponibles, etiqueta) => {
+    const html = renderToStaticMarkup(createElement(Casillas, { tipo, total: 6, marcadas }));
+    expect(html).toContain(`aria-label="${disponibles} de 6 ${etiqueta} disponibles"`);
+    expect((html.match(/<svg/g) ?? []).length).toBe(6);
+    expect(html.match(/casillas__figura--llena/g) ?? []).toHaveLength(disponibles);
+    expect(html.match(/class="casillas__figura"/g) ?? []).toHaveLength(6 - disponibles);
+  });
+
+  test.each([
+    ['pv', 4, 6, 'puntos de vida'],
+    ['pv', 10, 0, 'puntos de vida'],
+    ['estres', 4, 6, 'puntos de estrés'],
+    ['estres', 10, 0, 'puntos de estrés'],
+    ['armadura', 4, 6, 'casillas de armadura'],
+    ['armadura', 10, 0, 'casillas de armadura'],
+    ['esperanza', 4, 4, 'puntos de esperanza'],
+    ['esperanza', 0, 0, 'puntos de esperanza'],
+  ] as const)('%s en compacta con valor %i muestra %i de 10 disponibles', (tipo, marcadas, disponibles, etiqueta) => {
+    const html = renderToStaticMarkup(createElement(Casillas, { tipo, total: 10, marcadas, compacta: true }));
+    expect(html).toContain(`${disponibles}/10`);
+    expect(html).toContain(`aria-label="${disponibles} de 10 ${etiqueta} disponibles"`);
+    expect((html.match(/<svg/g) ?? []).length).toBe(1);
+    expect(html.includes('casillas__figura--llena')).toBe(disponibles > 0);
   });
 });
 

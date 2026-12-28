@@ -168,7 +168,7 @@ export const AYUDA: SeccionAyuda[] = [
       { modo: 'Nivel', texto: 'Sube cuando la historia lo merece: el DJ o quien creó la partida lo concede y tú eliges tus mejoras.' },
       { modo: 'Otra partida', texto: 'Un personaje juega en una partida a la vez. Para llevarlo también a otra, toca "Usar una copia" al elegir personaje: cada copia avanza por su cuenta.' },
       { modo: 'Dejarlo libre', texto: '"Sacar", en "Más acciones" o en Mis personajes, lo regresa a tu lista con su nivel y su equipo. La partida sigue guardada, aunque juegues a solas.' },
-      { modo: 'Si cae inconsciente', texto: 'Despierta si alguien le quita 1 PV o con un descanso largo. Si no queda nadie en pie, la mesa te ofrece ese descanso.' },
+      { modo: 'Si cae inconsciente', texto: 'Despierta si alguien le cura 1 PV o con un descanso largo. Si no queda nadie en pie, la mesa te ofrece ese descanso.' },
       { modo: 'Si muere', texto: 'Su historia queda en la crónica y la mesa te deja traer a otro, que entra al mismo nivel.' },
     ],
   },

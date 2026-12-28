@@ -10,6 +10,7 @@ import {
   Cargando,
   Carta,
   Casillas,
+  contarCasillas,
   FichaCarta,
   Hoja,
   Plegado,
@@ -18,6 +19,7 @@ import {
   avisar,
 } from '../kit/index.ts';
 import { editCharacter as apiEditar } from '../api.ts';
+import { recursosDe } from '../recursos.ts';
 import { useContent } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { NOMBRE_DISTANCIA, NOMBRE_RASGO } from '../labels.ts';
@@ -260,43 +262,21 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
     <section className="hoja__bloque" aria-labelledby="hoja-recursos-titulo">
       <h3 id="hoja-recursos-titulo">Recursos</h3>
       <div className="hoja__recursos">
-        <div className="hoja__recurso">
-          <div className="hoja__recurso-fila">
-            <span className="hoja__recurso-nombre">PV</span>
-            <span className="hoja__recurso-valor">
-              {ch.marks.hp} de {sheet.hpMax} marcados
-            </span>
-          </div>
-          <Casillas tipo="pv" total={sheet.hpMax} marcadas={ch.marks.hp} compacta />
-        </div>
-        <div className="hoja__recurso">
-          <div className="hoja__recurso-fila">
-            <span className="hoja__recurso-nombre">Estrés</span>
-            <span className="hoja__recurso-valor">
-              {ch.marks.stress} de {sheet.stressMax} marcados
-            </span>
-          </div>
-          <Casillas tipo="estres" total={sheet.stressMax} marcadas={ch.marks.stress} compacta />
-        </div>
-        <div className="hoja__recurso">
-          <div className="hoja__recurso-fila">
-            <span className="hoja__recurso-nombre">Esperanza</span>
-            <span className="hoja__recurso-valor">
-              {ch.hope} de {sheet.hopeMax}
-              {ch.scars > 0 ? `, ${ch.scars} ${ch.scars === 1 ? 'cicatriz' : 'cicatrices'}` : ''}
-            </span>
-          </div>
-          <Casillas tipo="esperanza" total={sheet.hopeMax} marcadas={ch.hope} compacta />
-        </div>
-        <div className="hoja__recurso">
-          <div className="hoja__recurso-fila">
-            <span className="hoja__recurso-nombre">Armadura</span>
-            <span className="hoja__recurso-valor">
-              {sheet.armorMax === 0 ? 'Sin armadura' : `${ch.marks.armor} de ${sheet.armorMax} marcadas`}
-            </span>
-          </div>
-          <Casillas tipo="armadura" total={sheet.armorMax} marcadas={ch.marks.armor} compacta />
-        </div>
+        {recursosDe(view).map(({ res, etiqueta, ...casillas }) => {
+          const { total, disponibles } = contarCasillas(casillas);
+          return (
+            <div key={res} className="hoja__recurso">
+              <div className="hoja__recurso-fila">
+                <span className="hoja__recurso-nombre">{etiqueta}</span>
+                <span className="hoja__recurso-valor">
+                  {res === 'armor' && total === 0 ? 'Sin armadura' : `${disponibles} de ${total} disponibles`}
+                  {res === 'hope' && ch.scars > 0 ? `, ${ch.scars} ${ch.scars === 1 ? 'cicatriz' : 'cicatrices'}` : ''}
+                </span>
+              </div>
+              <Casillas {...casillas} compacta />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

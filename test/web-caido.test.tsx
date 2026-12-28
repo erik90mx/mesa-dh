@@ -241,7 +241,7 @@ describe('mesa con el personaje inconsciente', () => {
     estado.intencion = { id: 1, square: { x: 1, y: 2 }, texto: 'Mover' };
     const html = renderToStaticMarkup(createElement(Mesa));
     expect(html).toContain(
-      'Kael está inconsciente. Despierta si alguien le quita 1 PV o al terminar un descanso largo.',
+      'Kael está inconsciente. Despierta si alguien le cura 1 PV o al terminar un descanso largo.',
     );
     expect(html).not.toContain('Kael está inconsciente y no queda nadie en pie.');
     expect(html).not.toContain('Descanso largo</span>');

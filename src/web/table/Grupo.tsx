@@ -3,6 +3,7 @@ import type { CharacterView } from '../../shared/types.ts';
 import { Casillas } from '../kit/Casillas.tsx';
 import { Hoja } from '../kit/Hoja.tsx';
 import { Retrato } from '../kit/Retrato.tsx';
+import { recursosDe } from '../recursos.ts';
 import { HojaPersonaje } from '../sheet/HojaPersonaje.tsx';
 import { retratoDe } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
@@ -36,7 +37,7 @@ export function Grupo() {
     <section className="grupo" aria-label="Grupo">
       <div className="grupo__lista">
         {personajes.map((entrada) => {
-          const { character, sheet } = entrada;
+          const { character } = entrada;
           const estado = estadoDePersonaje(entrada);
           return (
             <button
@@ -58,22 +59,12 @@ export function Grupo() {
                   {estado ? <span className="grupo__estado">{estado}</span> : null}
                 </span>
                 <span className="grupo__recursos">
-                  <span className="grupo__recurso">
-                    <span className="grupo__rotulo">PV</span>
-                    <Casillas tipo="pv" total={sheet.hpMax} marcadas={character.marks.hp} compacta />
-                  </span>
-                  <span className="grupo__recurso">
-                    <span className="grupo__rotulo">Estrés</span>
-                    <Casillas tipo="estres" total={sheet.stressMax} marcadas={character.marks.stress} compacta />
-                  </span>
-                  <span className="grupo__recurso">
-                    <span className="grupo__rotulo">Esperanza</span>
-                    <Casillas tipo="esperanza" total={sheet.hopeMax} marcadas={character.hope} compacta />
-                  </span>
-                  <span className="grupo__recurso">
-                    <span className="grupo__rotulo">Armadura</span>
-                    <Casillas tipo="armadura" total={sheet.armorMax} marcadas={character.marks.armor} compacta />
-                  </span>
+                  {recursosDe(entrada).map(({ res, etiqueta, ...casillas }) => (
+                    <span key={res} className="grupo__recurso">
+                      <span className="grupo__rotulo">{etiqueta}</span>
+                      <Casillas {...casillas} compacta />
+                    </span>
+                  ))}
                 </span>
                 {character.conditions.length > 0 ? (
                   <span className="grupo__condiciones">

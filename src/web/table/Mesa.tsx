@@ -364,7 +364,7 @@ export function Mesa() {
                       <div className="mesa__cierre" role="status">
                         <p>
                           {otroAlive
-                            ? `${mine!.character.name} está inconsciente. Despierta si alguien le quita 1 PV o al terminar un descanso largo.`
+                            ? `${mine!.character.name} está inconsciente. Despierta si alguien le cura 1 PV o al terminar un descanso largo.`
                             : `${mine!.character.name} está inconsciente y no queda nadie en pie. Despierta al terminar un descanso largo.`}
                         </p>
                         {!otroAlive ? (

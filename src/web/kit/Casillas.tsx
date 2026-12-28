@@ -74,20 +74,28 @@ function FiguraCasilla({ tipo, llena }: { tipo: TipoCasillas; llena: boolean }) 
   );
 }
 
-export function Casillas({ tipo, total, marcadas, compacta = false, className = '' }: CasillasProps) {
+export function contarCasillas({ tipo, total, marcadas }: CasillasProps) {
   const totalSeguro = Math.max(0, Math.trunc(total));
   const marcadasSeguras = Math.min(totalSeguro, Math.max(0, Math.trunc(marcadas)));
-  const texto = `${marcadasSeguras} de ${totalSeguro} ${ETIQUETA[tipo]} marcados`;
+  // Solo Esperanza guarda el saldo. Las demás marcas registran lo gastado.
+  const disponibles = tipo === 'esperanza' ? marcadasSeguras : totalSeguro - marcadasSeguras;
+  return { total: totalSeguro, disponibles };
+}
+
+export function Casillas(props: CasillasProps) {
+  const { tipo, compacta = false, className = '' } = props;
+  const { total, disponibles } = contarCasillas(props);
+  const texto = `${disponibles} de ${total} ${ETIQUETA[tipo]} disponibles`;
   const clases = `casillas casillas--${tipo}${compacta ? ' casillas--compacta' : ''}${className ? ` ${className}` : ''}`;
 
-  if (compacta && totalSeguro > 8) {
+  if (compacta && total > 8) {
     return (
       <span className={`${clases} casillas--numero`} role="img" aria-label={texto}>
         <span className="casillas__marca casillas__marca--numero" aria-hidden="true">
-          <FiguraCasilla tipo={tipo} llena />
+          <FiguraCasilla tipo={tipo} llena={disponibles > 0} />
         </span>
         <span className="casillas__numero" aria-hidden="true">
-          {marcadasSeguras}/{totalSeguro}
+          {disponibles}/{total}
         </span>
       </span>
     );
@@ -95,9 +103,9 @@ export function Casillas({ tipo, total, marcadas, compacta = false, className = 
 
   return (
     <span className={clases} role="img" aria-label={texto}>
-      {Array.from({ length: totalSeguro }, (_, indice) => (
+      {Array.from({ length: total }, (_, indice) => (
         <span key={indice} className="casillas__marca" aria-hidden="true">
-          <FiguraCasilla tipo={tipo} llena={indice < marcadasSeguras} />
+          <FiguraCasilla tipo={tipo} llena={indice < disponibles} />
         </span>
       ))}
     </span>
