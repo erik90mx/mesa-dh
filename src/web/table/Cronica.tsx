@@ -422,9 +422,11 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
   const alDesplazar = (): void => {
     const el = scrollerRef.current;
     if (!el) return;
+    const subio = el.scrollTop < posicionRef.current - 1;
     if (visible) posicionRef.current = el.scrollTop;
     const distancia = el.scrollHeight - el.scrollTop - el.clientHeight;
-    const estaPegado = distancia <= 48;
+    // Cuando crecen la mano o la caja, la crónica se encoge y el final queda lejos sin que nadie suba: sigue pegada.
+    const estaPegado = distancia <= 48 || (pegadoRef.current && !subio);
     if (estaPegado !== pegadoRef.current) {
       pegadoRef.current = estaPegado;
       setPegado(estaPegado);
