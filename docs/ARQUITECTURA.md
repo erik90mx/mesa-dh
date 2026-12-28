@@ -24,6 +24,9 @@ import { requestCustomMessage } from '@/lib/model-client';   // modelo
 - **Un alias, una lista.** Los `paths` de `tsconfig.json` los leen Vite, Vitest y Node (`src/puertos/alias.mjs`; en el servidor, `--import ./src/puertos/registro.mjs`).
 - **Puertos.** Lo que allá depende de su base de datos o de funciones que aquí no existen se cambia por un archivo chico en `src/puertos/`, con la misma firma: ajustes en memoria, idioma español y módulos sin uso. Un puerto es un alias exacto y gana sobre `@/*`.
 - **Su módulo, nuestro abrigo.** `tools/motor.mjs` recorta su CSS a las clases que usan esos módulos (`src/web/motor/`, generado y fuera de git), y `styles/motor.css` cambia su paleta por la nuestra. Las reglas están en `design-system/MASTER.md`.
+- **Los paneles creen que hablan con su servidor.** Piden `/api/campaigns/…`; al compilar, `src/puertos/vite-motor.mjs` cambia ese prefijo por `/dh/api/motor/campaigns/…`, donde contestamos con las formas que esperan (tabla de abajo).
+- **Notas y chat son sus rutas tal cual.** `src/server/routes/motor.ts` las importa y les presta lo que piden (sesión, base, avisos) con puertos que leen la petición en curso (`src/puertos/peticion.ts`). Sus reglas de permisos no se repiten aquí.
+- **Tipos sin arrastre.** Un panel puede tocar miles de archivos solo por sus tipos. Si un destino de `paths` termina en `.d.ts`, TypeScript usa ese resumen y Vite, Node y `motor.mjs` cargan la pieza de verdad.
 - **Si a un módulo le falta algo,** el cambio se hace allá, de forma que sirva a los dos juegos, y se actualiza el commit. Nunca una copia modificada aquí.
 
 ## Herramientas
@@ -108,7 +111,8 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `GET /api/campaigns/:id/events` | | SSE con `LiveEvent` |
 | `GET /api/campaigns/:id/messages?before=` | | Página anterior: `{ messages, hasMore }` |
 | `DELETE …/members/:userId` | — | Salirse, o quien creó la partida saca a alguien; libera a su personaje |
-| `POST …/say` | `{ text, aside }` | Habla. `aside`: solo entre jugadores, el DJ no contesta |
+| `POST …/say` | `{ text, aside, square? }` | Habla. `aside`: solo entre jugadores, el DJ no contesta. `square`: casilla a la que quiere llegar; solo la lee el DJ |
+| `POST …/walk` | `{ x, y }` | Mueve la ficha propia dentro de su avance, sin gastar turno ni molestar al DJ |
 | `POST …/attack` | `{ weaponId, targets }` | Crea la tirada de ataque |
 | `POST …/use` | `{ sourceId, actionId, targets, scale }` | Usa rasgo, carta u objeto |
 | `POST …/roll` | `{ experiences, adv, dis }` | Lanza la tirada pendiente |
@@ -134,11 +138,23 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `GET /api/portraits/:id` | | Bytes del retrato con su tipo, para cualquiera con sesión |
 | `DELETE /api/portraits/:id` | | Borra un retrato propio y lo quita de sus personajes |
 
+### Paneles de Open Game Master (`/api/motor/campaigns/:id/…`)
+
+Solo miembros de la partida; a los demás, 404. Nada secreto sale por aquí: ni notas ocultas, ni lo que solo sabe el DJ.
+
+| Ruta | De dónde sale |
+|---|---|
+| `GET overworld`, `places` | `campaign.region` y las notas de lugares |
+| `GET chapters`, `timeline` | `campaign.chapters`, diario y mensajes |
+| `GET codex`, `codex/:kind/:id`, `quests`, `facts`, `relationships` | Diario: gente, lugares, misiones, hechos y tratos |
+| `GET pact`, `news`, `dm/clocks` | Vacías: aquí no existen, o van por la vista |
+| `notes`, `side-chat` y lo que cuelga de ellas | Rutas de Open Game Master, sobre nuestras tablas |
+
 **Sin sesión:** el sitio de D&D no tiene página de entrada aparte: la entrada es su inicio (`/`). La web guarda la ruta actual en `sessionStorage['dh:volver']` y va a `/`; `selector.js` regresa ahí al entrar.
 
 **Sesión:** la cookie `odm_session` (o `Authorization: Bearer`) se reenvía a `GAME_URL/api/auth/me`; la respuesta se guarda 60 s por hash del token.
 
-**Base (`node:sqlite`, WAL):** `campaigns(id, code, owner_id, status, doc, version, deleted_at, updated_at)`, `members(campaign_id, user_id)`, `characters(id, user_id, campaign_id, doc, updated_at)`, `messages(id, campaign_id, seq, kind, doc, undone, at)`, `turns(campaign_id, doc)`, `snapshots(id, campaign_id, kind, seq, doc, at)`, `usage(...)`, `meta(key, value)`. Los documentos son los tipos de `types.ts` en JSON.
+**Base (`node:sqlite`, WAL):** `campaigns(id, code, owner_id, status, doc, version, deleted_at, updated_at)`, `members(campaign_id, user_id)`, `characters(id, user_id, campaign_id, doc, updated_at)`, `messages(id, campaign_id, seq, kind, doc, undone, at)`, `turns(campaign_id, doc)`, `snapshots(id, campaign_id, kind, seq, doc, at)`, `usage(...)`, `meta(key, value)`; para notas y chat, con las columnas que esperan sus rutas, `campaign_notes`, `side_threads`, `side_thread_members` y `side_messages`. Los documentos son los tipos de `types.ts` en JSON.
 
 **Copias para deshacer:** `input` se toma antes de cada jugada; `llm`, justo antes de llamar al modelo. `undo` vuelve a la última `input`; `retry`, a la última `llm` y llama de nuevo. Se guardan las 40 últimas por partida.
 

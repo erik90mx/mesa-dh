@@ -29,6 +29,26 @@ Resumen del SRD 2.0 (texto completo en `fuentes/srd2.txt`). Al dividir se redond
 - Último PV: movimiento de muerte.
 - Adversario: al marcar su último PV cae. Esbirro (N): cae con cualquier daño, y por cada N de daño cae otro esbirro al alcance. Horda: con la mitad o más de sus PV marcados usa `damage.alt`.
 
+## Distancias y tablero
+
+Cada combate abre un tablero de casillas. Es la regla opcional del SRD 2.0 («Defined Ranges»):
+
+| Distancia | Casillas |
+|---|---|
+| Cuerpo a cuerpo | 1 |
+| Muy cerca | hasta 3 |
+| Cerca | hasta 6 |
+| Lejos | hasta 12 |
+| Muy lejos | más de 12 |
+
+- **Personaje:** avanza gratis hasta 6 casillas como parte de su acción. Se miden desde donde quedó tras su última tirada, así que puede corregir el paso antes de actuar. Más lejos pide una tirada de Agilidad.
+- **Atacar desde lejos:** si el blanco queda a tiro con ese avance, la ficha se acerca sola por el camino más corto. Si no, la jugada se rechaza y se dice a cuántas casillas está.
+- **Adversario:** hasta 6 casillas como parte de su activación. Más que eso es su acción: gasta foco y ya no actúa ese turno.
+- **Paso:** un rival en pie no se atraviesa; un compañero sí, sin quedarse en su casilla.
+- **Cobertura:** un obstáculo a medias da desventaja. Sin línea de visión no se puede elegir como blanco; a una casilla siempre se ve.
+- **Apresado:** no avanza; ataca solo a lo que ya alcanza.
+- Una partida guardada a media pelea, de antes del tablero, sigue con las distancias que lleva el DJ hasta que empiece otro combate.
+
 ## Estados
 
 - Vulnerable: las tiradas contra él tienen ventaja. Apresado (`restrained`): no se mueve; puede actuar. Oculto: las tiradas contra él tienen desventaja; se pierde al moverse a la vista o atacar.

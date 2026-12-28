@@ -10,7 +10,10 @@ Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master
 
 - Creación de personaje guiada: 13 clases, 26 subclases, ascendencias, comunidades y cartas de dominio, niveles 1 a 10.
 - Tiradas de dualidad con dados 3D: Esperanza dorada, Miedo violeta.
-- Combate, descansos, cuentas regresivas, movimientos de muerte y subida de nivel, resueltos por un motor de reglas con pruebas.
+- Combate en tablero de casillas, con cobertura, línea de visión y las distancias del juego.
+- Mapa de la región que se dibuja solo con los lugares que visitan.
+- Historia: capítulos, códice, misiones, cronología y hechos. Grupo con vínculos, notas compartidas y chat entre jugadores.
+- Descansos, cuentas regresivas, movimientos de muerte y subida de nivel, resueltos por un motor de reglas con pruebas.
 - DJ que pide tiradas, mueve adversarios, lleva notas y recuerda la partida.
 - Voz del DJ, retratos propios y varias personas en la misma mesa.
 - Pensado para el teléfono; también en computadora.
@@ -43,7 +46,7 @@ Para verlo sin cuenta ni modelo, con partidas de muestra: `npm run maqueta`.
 
 | Carpeta | Qué es |
 |---|---|
-| `motor/` | Open Game Master, como submódulo y solo con los archivos que se usan: ventanas, dados 3D, recorte de retratos, voz y cliente de IA |
+| `motor/` | Open Game Master, como submódulo y solo con los archivos que se usan: tablero, mapa, historia, notas, chat, ventanas, dados 3D, retratos, voz y cliente de IA |
 | `src/puertos/` | Lo poco que conecta esas piezas con este juego |
 | `src/engine/` | Reglas, sin red ni disco |
 | `src/gm/` | El DJ: contexto, herramientas, turnos y memoria |
