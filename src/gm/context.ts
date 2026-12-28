@@ -3,9 +3,11 @@ import type { ChapterRecord, Character, JournalEntry, Message } from '../shared/
 import { TRAITS } from '../shared/types.ts';
 import { NOMBRE_TRATO } from '../shared/trato.ts';
 import type { Game } from '../engine/game.ts';
+import type { ContentIndex } from '../engine/content.ts';
 import { covered, gap, inSight, rangeOfGap } from '../engine/board.ts';
 import { adversaryDifficulty, damageTypeNames, joinNames, joinSentences, rangeName, traitName } from '../engine/game.ts';
 import { outcomeName } from '../engine/rolls.ts';
+import { gearOf } from '../engine/gear.ts';
 import { ensureRegion } from '../engine/region.ts';
 import { sheetOf, tierOf } from '../engine/sheet.ts';
 import type { ChatMessage } from './llm.ts';
@@ -264,6 +266,40 @@ function connectionText(pc: Character, g: Game): string {
     parts.push(`${entry.q}${other ? ` (${other})` : ''}: ${entry.a.trim()}`);
   }
   if (pc.story?.notes?.trim()) parts.push(`Notas: ${pc.story.notes.trim()}`);
+  return parts.join(' ');
+}
+
+export function gearText(pc: Character, ix: ContentIndex): string {
+  const rows = gearOf(pc, ix);
+  const parts: string[] = [];
+  const hand = rows
+    .filter((row) => row.kind === 'weapon' && row.on)
+    .map((row) => row.name);
+  parts.push(hand.length > 0 ? `En la mano: ${joinNames(hand)}.` : 'Manos vacías.');
+  const armor = rows
+    .filter((row) => row.kind === 'armor' && row.on)
+    .map((row) => row.name);
+  if (armor.length > 0) parts.push(`Armadura: ${armor.join(', ')}.`);
+  const worn = rows
+    .filter((row) => row.kind === 'item' && row.on)
+    .map((row) => row.name);
+  if (worn.length > 0) parts.push(`Puesto: ${worn.join(', ')}.`);
+  const stowed = rows
+    .filter((row) => row.kind !== 'item' && !row.on)
+    .map((row) => row.name);
+  if (stowed.length > 0) parts.push(`Guardado: ${stowed.join(', ')}.`);
+  const carried = rows
+    .filter((row) => row.kind === 'item' && !row.on)
+    .map((row) => (row.qty > 1 ? `${row.name} ×${row.qty}` : row.name));
+  if (carried.length > 0) {
+    const shown = carried.slice(0, 30);
+    const extra = carried.length - shown.length;
+    const list = extra > 0 ? `${shown.join(', ')} y ${extra} más` : shown.join(', ');
+    parts.push(`Mochila: ${list}.`);
+  }
+  const gold =
+    (pc.gold?.handfuls ?? 0) + (pc.gold?.bags ?? 0) * 10 + (pc.gold?.chests ?? 0) * 100;
+  parts.push(gold > 0 ? `Oro: ${gold} puñado${gold === 1 ? '' : 's'}.` : 'Sin oro.');
   return parts.join(' ');
 }
 
@@ -550,7 +586,7 @@ function sheetNow(g: Game, input: string, recentText: string): string {
     const pcToken = board?.tokens.find((token) => token.id === pc.id);
     const squareNote = pcToken ? ` Está en la casilla (${pcToken.x},${pcToken.y}).` : '';
     lines.push(
-      `${pc.name}: le quedan ${Math.max(0, sheet.hpMax - pc.marks.hp)} de ${sheet.hpMax} PV y ${Math.max(0, sheet.stressMax - pc.marks.stress)} de ${sheet.stressMax} de Estrés, ${Math.max(0, sheet.armorMax - pc.marks.armor)} de ${sheet.armorMax} de armadura; tiene ${pc.hope} de ${sheet.hopeMax} de Esperanza. Evasión ${sheet.evasion}, umbrales ${sheet.major}/${sheet.severe}, estado ${statusName(pc.status)}, condiciones: ${conditions || 'ninguna'}, efectos: ${effects || 'ninguno'}.${squareNote}`,
+      `${pc.name}: le quedan ${Math.max(0, sheet.hpMax - pc.marks.hp)} de ${sheet.hpMax} PV y ${Math.max(0, sheet.stressMax - pc.marks.stress)} de ${sheet.stressMax} de Estrés, ${Math.max(0, sheet.armorMax - pc.marks.armor)} de ${sheet.armorMax} de armadura; tiene ${pc.hope} de ${sheet.hopeMax} de Esperanza. Evasión ${sheet.evasion}, umbrales ${sheet.major}/${sheet.severe}, estado ${statusName(pc.status)}, condiciones: ${conditions || 'ninguna'}, efectos: ${effects || 'ninguno'}.${squareNote} ${gearText(pc, g.ix)}`,
     );
   }
 

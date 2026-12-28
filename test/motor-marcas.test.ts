@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { ActiveEffect, ArmorDef } from '../src/shared/types.ts';
 import { indexContent } from '../src/engine/content.ts';
-import { equip } from '../src/engine/actions.ts';
+import { moveGear } from '../src/engine/actions.ts';
 import { newScene } from '../src/engine/gm-moves.ts';
 import { clear, mark } from '../src/engine/resources.ts';
 import { chooseRest, startRest } from '../src/engine/rest.ts';
@@ -56,12 +56,12 @@ describe('marcas de más', () => {
   test('la vista entrega el mínimo y cambiar de escudo no repara', () => {
     const { g, pc } = juegoConEscudos();
     expect(sheetOf(pc, g.ix).armorMax).toBe(4);
-    equip(g, pc.id, { armor: 'leather' });
+    moveGear(g, pc.id, 'armor:leather', 'on');
     expect(sheetOf(pc, g.ix).armorMax).toBe(2);
     expect(pc.marks.armor).toBe(3);
     expect(viewOf(g.c, g.pcs, g.ix).characters[0]!.character.marks.armor).toBe(2);
 
-    equip(g, pc.id, { armor: 'torre' });
+    moveGear(g, pc.id, 'armor:torre', 'on');
     expect(sheetOf(pc, g.ix).armorMax).toBe(4);
     expect(pc.marks.armor).toBe(3);
     expect(viewOf(g.c, g.pcs, g.ix).characters[0]!.character.marks.armor).toBe(3);
@@ -75,7 +75,7 @@ describe('marcas de más', () => {
 
   test('clear cuenta desde el mínimo: 3 marcadas con máximo 2 deja 1 al reparar 1', () => {
     const { g, pc } = juegoConEscudos();
-    equip(g, pc.id, { armor: 'leather' });
+    moveGear(g, pc.id, 'armor:leather', 'on');
     expect(pc.marks.armor).toBe(3);
     expect(clear(g, pc.id, 'armor', 1)).toEqual(['Kael repara 1 de armadura']);
     expect(pc.marks.armor).toBe(1);
@@ -83,7 +83,7 @@ describe('marcas de más', () => {
 
   test('al terminar un efecto temporal que daba armadura las marcas bajan al nuevo máximo', () => {
     const { g, pc } = juegoConEscudos();
-    equip(g, pc.id, { armor: 'leather' });
+    moveGear(g, pc.id, 'armor:leather', 'on');
     pc.marks.armor = 2;
     pc.effects.push(efectoArmadura('scene'));
     expect(sheetOf(pc, g.ix).armorMax).toBe(4);
@@ -94,7 +94,7 @@ describe('marcas de más', () => {
     expect(pc.marks.armor).toBe(2);
 
     const segundo = juegoConEscudos();
-    equip(segundo.g, segundo.pc.id, { armor: 'leather' });
+    moveGear(segundo.g, segundo.pc.id, 'armor:leather', 'on');
     segundo.pc.marks.armor = 2;
     segundo.pc.effects.push(efectoArmadura('shortRest'));
     mark(segundo.g, segundo.pc.id, 'armor', 2);
