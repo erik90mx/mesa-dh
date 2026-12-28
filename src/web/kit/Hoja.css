@@ -1,4 +1,5 @@
-.hoja {
+/* `.sheet` la pone el motor en todas sus ventanas: las nuestras y las que abre él (códice). */
+.sheet {
   z-index: var(--capa-hojas);
   max-height: 88dvh;
   border: 1px solid var(--linea);
@@ -9,17 +10,17 @@
   overflow: hidden;
 }
 
-.hoja[role='dialog'] {
+.sheet[role='dialog'] {
   background: var(--panel);
   box-shadow: var(--talla), var(--sombra-hoja);
 }
 
-.hoja > [aria-hidden='true'] {
+.sheet > [aria-hidden='true'] {
   display: none;
 }
 
 /* La primera fila visible (título y Cerrar) es un tablón a sangre. */
-.hoja > div:has(> h2:not(.sr-only)) {
+:is(.sheet, [role='dialog']:has(.kit-book)) > div:has(> h2:not(.sr-only)) {
   min-height: 56px;
   margin: -8px -20px var(--espacio-4);
   padding: 0 var(--espacio-4);
@@ -28,7 +29,7 @@
   box-shadow: var(--canto);
 }
 
-.hoja > div:has(> h2:not(.sr-only)) h2:not(.sr-only) {
+:is(.sheet, [role='dialog']:has(.kit-book)) > div:has(> h2:not(.sr-only)) h2:not(.sr-only) {
   display: -webkit-box;
   flex: 1 1 auto;
   min-width: 0;
@@ -46,8 +47,7 @@
   overflow-wrap: anywhere;
 }
 
-.hoja[role='dialog'] button[aria-label='Cerrar'],
-.hoja button[aria-label='Cerrar'] {
+:is(.sheet, [role='dialog']:has(.kit-book)) button[aria-label^='Cerrar'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,26 +61,23 @@
   color: var(--marfil);
 }
 
-.hoja[role='dialog'] button[aria-label='Cerrar']:hover,
-.hoja[role='dialog'] button[aria-label='Cerrar']:active,
-.hoja button[aria-label='Cerrar']:hover,
-.hoja button[aria-label='Cerrar']:active {
+:is(.sheet, [role='dialog']:has(.kit-book)) button[aria-label^='Cerrar']:is(:hover, :active) {
   background: var(--tablon-vivo);
   color: var(--marfil);
 }
 
-.hoja[role='dialog'] button[aria-label='Cerrar'] svg {
+:is(.sheet, [role='dialog']:has(.kit-book)) button[aria-label^='Cerrar'] svg {
   width: 20px;
   height: 20px;
 }
 
 /* El contenido llega a la orilla: así también el pie, y la barra de desplazamiento queda pegada al borde. */
-.hoja > div:last-child {
+.sheet > div:last-child {
   margin-inline: -20px;
   padding-inline: 20px;
 }
 
-.hoja:has(.hoja__pie) {
+.sheet:has(.hoja__pie) {
   padding-bottom: 0;
 }
 
@@ -97,16 +94,20 @@
 }
 
 @media (min-width: 1024px) {
-  .hoja {
+  [role='dialog']:has(.kit-book) {
+    padding: 24px;
+  }
+
+  .sheet {
     border-radius: var(--bisel-panel);
   }
 
-  .hoja > div:has(> h2:not(.sr-only)) {
+  :is(.sheet, [role='dialog']:has(.kit-book)) > div:has(> h2:not(.sr-only)) {
     margin: -24px -24px var(--espacio-4);
     padding: 0 var(--espacio-6);
   }
 
-  .hoja > div:last-child {
+  .sheet > div:last-child {
     margin-inline: -24px;
     padding-inline: 24px;
   }

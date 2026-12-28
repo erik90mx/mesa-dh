@@ -130,7 +130,9 @@ export function trae() {
   if (tiene.status !== 0) correr(["git", "-C", M, "fetch", "--depth", "1", "origin", commit]);
   correr(["git", "-C", M, "checkout", "-q", "--detach", commit]);
   const fijado = spawnSync("git", ["ls-tree", "HEAD", "motor"], { cwd: R, encoding: "utf8" });
-  if (fijado.status === 0 && /^160000 commit /m.test(fijado.stdout)) correr(["git", "submodule", "absorbgitdirs", "motor"]);
+  // Con .git como archivo ya cuelga de otro repositorio: no hay nada que absorber.
+  const suelto = fs.statSync(path.join(M, ".git")).isDirectory();
+  if (suelto && fijado.status === 0 && /^160000 commit /m.test(fijado.stdout)) correr(["git", "submodule", "absorbgitdirs", "motor"]);
   return lista();
 }
 // Un color sin tinte detiene la construcción. De paso, 13 px como mínimo y nada de mayúsculas espaciadas.

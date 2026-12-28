@@ -1,7 +1,7 @@
 /* Materiales que necesitan algo más que una variable. Ver design-system/MASTER.md. */
 
 /* Papel: fondo impreso y las mismas variables de color, en tinta. Las hojas del libro de reglas son del motor. */
-:is(.papel, .rb-leaf, .rb-turner-face) {
+:is(.papel, .rb-leaf, .rb-turner-face, .kit-book, .kit-book-leaf) {
   --hueso: var(--tinta-papel);
   --niebla: var(--tinta-suave);
   --flor: var(--pino);

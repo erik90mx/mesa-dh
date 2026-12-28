@@ -92,7 +92,7 @@ export function Grupo() {
       <Hoja
         abierto={Boolean(seleccionado)}
         onCerrar={() => setAbiertoId(null)}
-        titulo={seleccionado ? seleccionado.character.name : undefined}
+        titulo={seleccionado ? 'Hoja de personaje' : undefined}
       >
         {seleccionado ? <HojaPersonaje view={seleccionado} mesa /> : null}
       </Hoja>

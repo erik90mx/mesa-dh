@@ -195,7 +195,7 @@ export function FranjaPersonaje() {
           </span>
         </button>
       </section>
-      <Hoja abierto={abierto} onCerrar={() => setAbierto(false)} titulo={character.name}>
+      <Hoja abierto={abierto} onCerrar={() => setAbierto(false)} titulo="Hoja de personaje">
         <HojaPersonaje view={mine} mesa />
       </Hoja>
     </>

@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Enlace, coincideRuta, go, normalizarRuta, urlDe } from '../src/web/router.ts';
 import { Casillas } from '../src/web/kit/Casillas.tsx';
 import { Dado, geometriaDado } from '../src/web/kit/Dado.tsx';
-import { Hoja, claseHoja } from '../src/web/kit/Hoja.tsx';
+import { Hoja } from '../src/web/kit/Hoja.tsx';
 import { Texto } from '../src/web/kit/Texto.tsx';
 
 const ventanaOriginal = (globalThis as { window?: unknown }).window;
@@ -207,11 +207,6 @@ describe('Hoja', () => {
       createElement(Hoja, { abierto: false, onCerrar: () => undefined, titulo: 'Título' }, 'Contenido'),
     );
     expect(html).toBe('');
-  });
-
-  test('siempre lleva la clase hoja además de la propia', () => {
-    expect(claseHoja()).toBe('hoja');
-    expect(claseHoja('extra')).toBe('hoja extra');
   });
 
   test('kit/index.ts ya no exporta Pestanas ni useSinInercia', async () => {

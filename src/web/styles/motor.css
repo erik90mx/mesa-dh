@@ -252,20 +252,20 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 /* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):not(.mesa__barra *):not(.mesa__rail *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):where(:not(.mesa__barra *, .mesa__rail *)) {
   color: var(--hueso) !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.mesa__barra *):not(.mesa__rail *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *)) {
   border-color: var(--linea) !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.mesa__barra *):not(.mesa__rail *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *)) {
   background-color: var(--musgo) !important;
   background-image: none !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *):not(.mesa__barra *):not(.mesa__rail *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *)) {
   background-image: none !important;
   box-shadow: none !important;
 }
@@ -327,7 +327,8 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   min-height: var(--toque);
   padding: 0 var(--espacio-3);
   border: 1px solid var(--corteza-clara);
-  border-radius: var(--redondo);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
   background: var(--tablon);
   box-shadow: var(--canto);
   color: var(--niebla);
@@ -374,23 +375,40 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   min-width: var(--toque);
 }
 
-.motor .pk-pill {
+:is(.motor, [role='dialog']) .rounded-full.border[class*=' px-'] {
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  list-style: none;
+}
+
+.motor .pk-pill,
+.motor.table-panel--notas button.border {
   padding: 0 var(--espacio-3);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
   border-color: var(--corteza-clara);
   background: var(--tablon);
   box-shadow: var(--canto);
   color: var(--niebla);
 }
 
-.motor .pk-pill:hover {
+.motor .pk-pill:hover,
+.motor.table-panel--notas button.border:hover {
   border-color: var(--linea-fuerte);
   color: var(--hueso);
 }
 
-.motor .pk-pill[data-on] {
-  border-color: var(--linea-fuerte);
-  background: var(--tablon-vivo);
+.motor .pk-pill[data-on],
+.motor.table-panel--notas button.rounded-full.border[class*='bg-amber-'] {
+  border-color: var(--linea-fuerte) !important;
+  background: var(--tablon-vivo) !important;
   color: var(--hueso);
+}
+
+/* Lo que se lee de corrido en la ficha del códice. */
+.sheet .text-xs.leading-5 {
+  font-size: var(--tam-15);
+  line-height: 1.45;
 }
 
 .motor :is(input, textarea, select) {
@@ -736,47 +754,31 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   color: var(--niebla) !important;
 }
 
-/* Libro de la crónica: nuestra ropa, sin estrellas ni brillos. */
+/* La crónica: ventana como las demás (kit/Hoja.css) y dentro el libro, con tapa de roble y hojas de papel. */
 [role='dialog']:has(.kit-book) {
-  padding: var(--espacio-3) var(--espacio-4);
-  background: var(--noche);
-  border: 1px solid var(--linea-fuerte);
-  border-radius: var(--bisel-panel);
-  corner-shape: bevel;
-  box-shadow: none;
-  color: var(--hueso);
+  padding: 8px 20px 20px;
   font-family: var(--fuente-texto);
 }
 
-[role='dialog']:has(.kit-book) > div:first-child,
 [role='dialog']:has(.kit-book) > div:last-child {
-  padding-right: 0;
-  padding-left: 0;
+  padding-inline: 0;
 }
 
-[role='dialog']:has(.kit-book) .gold-title {
-  font-family: var(--fuente-gotica);
-  font-size: 1.625rem;
-  color: var(--flor);
-}
-
-.kit-book {
-  background: var(--bosque);
-  border: 0;
+[role='dialog'] .kit-book {
+  background: var(--tablon);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  box-shadow: none;
+  box-shadow: var(--canto), var(--sombra-hoja);
 }
 
 .kit-book::before {
-  content: none !important;
-  display: none !important;
-  border: 0;
+  content: none;
 }
 
 .kit-book::after {
-  background: var(--bosque);
-  background-image: linear-gradient(90deg, transparent 49.5%, var(--noche) 49.5%, var(--noche) 50.5%, transparent 50.5%);
+  background: linear-gradient(90deg, transparent 44%, rgb(34 48 31 / 0.14) 48%, rgb(34 48 31 / 0.34) 50%, rgb(34 48 31 / 0.14) 52%, transparent 56%), var(--hoja-papel);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
   box-shadow: none;
 }
 
@@ -788,18 +790,18 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .kit-book-kicker {
   font-family: var(--fuente-titulo);
-  font-size: var(--tam-13);
+  font-size: var(--tam-15);
   letter-spacing: 0;
   text-transform: none;
-  color: var(--hueso);
+  color: var(--otono);
 }
 
 [role='dialog'] .kit-book .kit-book-heading {
   margin-top: 0.4rem;
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-26);
+  font-family: var(--fuente-gotica);
+  font-size: 2rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: 0;
   text-shadow: none;
   animation: none;
@@ -807,75 +809,51 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 @layer base {
   [role='dialog'] .kit-book .kit-book-heading {
-    color: var(--hueso) !important;
-    -webkit-text-fill-color: var(--hueso) !important;
+    color: var(--flor) !important;
+    -webkit-text-fill-color: var(--flor) !important;
   }
 }
 
 .kit-book-rule {
   background: var(--linea-fuerte);
-  background-image: none;
-  text-shadow: none;
 }
 
 .kit-book-note {
-  font-size: var(--tam-13);
+  font-size: var(--tam-15);
   color: var(--niebla);
 }
 
 .kit-book-body {
+  font-size: var(--tam-17);
+  line-height: var(--interlinea-cronica);
   color: var(--hueso);
 }
 
 .kit-book-body::first-letter {
-  color: var(--esperanza);
+  font-family: var(--fuente-gotica);
+  color: var(--otono);
   text-shadow: none;
 }
 
 .kit-book-ribbon {
-  background: var(--esperanza);
-  background-image: none;
-  filter: none;
-  box-shadow: none;
-  animation: none;
+  background: linear-gradient(var(--brote), var(--pino));
 }
 
 .kit-book-leaf {
-  background: var(--bosque);
   border-color: var(--linea-fuerte);
-  box-shadow: none;
 }
 
 .kit-book-leaf::before {
-  background: linear-gradient(90deg, transparent 0%, var(--noche) 100%);
+  background: linear-gradient(90deg, transparent, rgb(34 48 31 / 0.4));
 }
 
 .kit-book-leaf::after {
   content: none;
-  display: none;
 }
 
 [role='dialog']:has(.kit-book) button {
   min-width: var(--toque);
   min-height: var(--toque);
-}
-
-[role='dialog']:has(.kit-book) button[aria-label='Cerrar el libro'] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--toque);
-  height: var(--toque);
-  border: 1px solid var(--corteza-clara);
-  border-radius: var(--bisel-boton);
-  corner-shape: bevel;
-  background: var(--tablon);
-  box-shadow: var(--canto);
-  color: var(--hueso);
-}
-
-[role='dialog']:has(.kit-book) button[aria-label='Cerrar el libro']:hover {
-  background: var(--tablon-vivo);
 }
 
 [role='dialog']:has(.kit-book) .kit-book + div > button {
@@ -908,7 +886,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   }
 
   .kit-book::after {
-    background-image: none;
+    background: var(--hoja-papel);
   }
 
   .kit-book-right {

@@ -373,7 +373,7 @@ function CombateConTablero({
       <Hoja
         abierto={Boolean(detalleCompanero)}
         onCerrar={() => setCompaneroId(null)}
-        titulo={detalleCompanero?.character.name}
+        titulo="Hoja de personaje"
       >
         {detalleCompanero ? <HojaPersonaje view={detalleCompanero} mesa /> : null}
       </Hoja>
