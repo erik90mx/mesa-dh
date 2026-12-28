@@ -5,6 +5,7 @@
 @source "../../../motor/src/components";
 @source "../../../motor/src/app";
 @source "../../../motor/src/lib/ui.tsx";
+@source "../../../motor/src/lib";
 
 @theme {
   --color-stone-950: #0c1718;
@@ -60,6 +61,26 @@
 
 @layer base {
   :is([role='dialog'], .seg-control, .kit-slider) :is(button, input) { margin: 0; padding: 0; border: 0 solid; background: transparent; border-radius: 0; }
+
+  /* Los paneles del motor esperan el reinicio de Tailwind dentro de su contenedor. */
+  .motor :where(button, input, select, textarea) {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+  .motor :where(button:not(:disabled)) { cursor: pointer; }
+  .motor :where(button:disabled) { cursor: default; }
+  .motor :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
+  .motor :where(h1, h2, h3, h4, h5, h6) { margin: 0; font-size: inherit; font-weight: inherit; }
+  .motor :where(p) { margin: 0; }
+  .motor :where(a) { color: inherit; text-decoration: inherit; }
+  .motor :where(fieldset) { margin: 0; padding: 0; border: 0; }
+  .motor :where(img, svg, canvas, video) { display: block; max-width: 100%; }
+  .motor :where(textarea) { resize: vertical; }
+  .motor :where(input::placeholder, textarea::placeholder) { opacity: 0.6; }
 }
 
 .dialog-overlay { background: var(--velo); -webkit-backdrop-filter: none; backdrop-filter: none; }

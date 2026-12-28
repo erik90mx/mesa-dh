@@ -9,6 +9,8 @@ export interface TableState {
   live: { id: string; text: string } | null;
   connected: boolean;
   error: ApiError | null;
+  /** Cuenta de avisos `side`: algo cambió en notas o chat entre jugadores. */
+  side: number;
 }
 
 export function estadoInicialTabla(): TableState {
@@ -19,6 +21,7 @@ export function estadoInicialTabla(): TableState {
     live: null,
     connected: false,
     error: null,
+    side: 0,
   };
 }
 
@@ -105,7 +108,10 @@ export function mergeLiveEvent(estado: TableState, evento: LiveEvent): TableStat
         live: null,
         connected: true,
         error: null,
+        side: estado.side,
       };
+    case 'side':
+      return { ...estado, side: estado.side + 1 };
     case 'patch':
       return aplicarPatch(estado, evento);
     case 'message':
@@ -134,6 +140,7 @@ export function mergeLiveEvent(estado: TableState, evento: LiveEvent): TableStat
         live: null,
         connected: true,
         error: null,
+        side: estado.side,
       };
     case 'ping':
       return estado.connected && estado.error === null ? estado : { ...estado, connected: true };

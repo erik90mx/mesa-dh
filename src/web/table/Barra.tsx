@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Bed,
-  BookOpen,
   ChevronLeft,
   Dices,
   LogOut,
@@ -27,14 +26,12 @@ import { useMesa } from '../store/mesa.tsx';
 import { useVoice } from '../store/me.ts';
 import { useSlice } from '../store/table.ts';
 import { AjusteManual } from './AjusteManual.tsx';
-import { Diario } from './Diario.tsx';
 import { NOMBRE_JUEGO, RUTA_BASE } from '../../shared/ruta.ts';
 import './Barra.css';
 
 export function Barra() {
   const { id, me, store, view, isOwner, narrating, pending, sending, act, voz } = useMesa();
   const [explicaMiedo, setExplicaMiedo] = useState(false);
-  const [diarioAbierto, setDiarioAbierto] = useState(false);
   const [masAbierto, setMasAbierto] = useState(false);
   const [ajusteAbierto, setAjusteAbierto] = useState(false);
   const [dejando, setDejando] = useState(false);
@@ -135,15 +132,6 @@ export function Barra() {
             </span>
           </button>
           <button
-            type="button"
-            className="barra__icono"
-            aria-label="Abrir diario"
-            title="Diario"
-            onClick={() => setDiarioAbierto(true)}
-          >
-            <BookOpen size={20} strokeWidth={1.75} aria-hidden="true" />
-          </button>
-          <button
             ref={botonMasRef}
             type="button"
             className="barra__icono"
@@ -168,10 +156,6 @@ export function Barra() {
             </p>
           </div>
         ) : null}
-      </Hoja>
-
-      <Hoja abierto={diarioAbierto} onCerrar={() => setDiarioAbierto(false)} titulo="Diario">
-        {diarioAbierto ? <Diario titulo={false} /> : null}
       </Hoja>
 
       <Hoja abierto={masAbierto} onCerrar={() => setMasAbierto(false)} titulo="Más acciones">

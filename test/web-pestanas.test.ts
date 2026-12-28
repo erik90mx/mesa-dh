@@ -1,0 +1,225 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { BookOpen, Clock, ListChecks } from 'lucide-react';
+import { describe, expect, test } from 'vitest';
+import { SubTabs } from '@/app/campaigns/[campaignId]/SessionTabs';
+import { buildItemSheet, describeContentEntry } from '../src/puertos/ayuda.ts';
+import {
+  hostOffers,
+  loadCapabilities,
+  offersStoryModel,
+  useCapabilities,
+} from '../src/puertos/capacidades.ts';
+import { ShareCampaignProvider, useShareCampaign } from '../src/puertos/compartir-contexto.ts';
+import { textoDeCompartir, useShare } from '../src/puertos/compartir.ts';
+import { chapterCard, mapCard, passageCard } from '../src/puertos/compartir-specs.ts';
+import { useT } from '../src/puertos/idioma.ts';
+import { OfferCopies } from '../src/puertos/make-it-yours.ts';
+import { useParams, usePathname, useRouter, useSearchParams } from '../src/puertos/next-navigation.ts';
+import { useSharedRecord } from '../src/puertos/shared-record.ts';
+import { ExportMenu, NpcReviewPanel, OverworldAuthoring } from '../src/puertos/vacios.ts';
+import { motorApi } from '../src/puertos/vite-motor.mjs';
+import { estadoInicialTabla, mergeLiveEvent } from '../src/web/store/merge.ts';
+import {
+  PESTANAS_MOTOR,
+  accionHistorial,
+  buildPanelTabs,
+  claveRefresco,
+  esPestana,
+  hashDePestana,
+  navegarHash,
+  pestanaDeHash,
+} from '../src/web/table/pestanas.ts';
+import type { CampaignView } from '../src/shared/types.ts';
+
+const t = (clave: string) => clave;
+
+describe('pestañas de la mesa', () => {
+  test('ids visibles del motor: sin DM, lead, mundo, contexto ni ajustes', () => {
+    expect(PESTANAS_MOTOR).toEqual(['party', 'battle', 'map', 'story', 'notes', 'chat']);
+    const base = buildPanelTabs(t, { hasBattleMap: false, members: 2 }).map(([id]) => id);
+    expect(base).toEqual(['party', 'map', 'story', 'notes', 'chat']);
+    const combate = buildPanelTabs(t, { hasBattleMap: true, members: 2 }).map(([id]) => id);
+    expect(combate).toEqual(['party', 'battle', 'map', 'story', 'notes', 'chat']);
+    expect(combate).not.toContain('dm');
+    expect(combate).not.toContain('lead');
+    expect(combate).not.toContain('world');
+    expect(combate).not.toContain('context');
+    expect(combate).not.toContain('settings');
+    expect(buildPanelTabs(t, { hasBattleMap: false, members: 1 }).map(([id]) => id)).not.toContain('chat');
+    expect(buildPanelTabs(t, { hasBattleMap: false, miembros: ['a'] }).map(([id]) => id)).not.toContain('chat');
+    expect(buildPanelTabs(t, { hasBattleMap: false, miembros: ['a', 'b'] }).map(([id]) => id)).toContain('chat');
+    expect(esPestana('story')).toBe(true);
+    expect(esPestana('dm')).toBe(false);
+  });
+
+  test('hash: mesa a panel empuja, entre paneles reemplaza y desconocido es mesa', () => {
+    expect(pestanaDeHash('#story')).toBe('story');
+    expect(pestanaDeHash('#party?x=1')).toBe('party');
+    expect(pestanaDeHash('#inventada')).toBeNull();
+    expect(pestanaDeHash('')).toBeNull();
+    expect(pestanaDeHash(null)).toBeNull();
+    expect(hashDePestana('notes')).toBe('#notes');
+    expect(hashDePestana(null)).toBe('');
+
+    expect(accionHistorial(null, 'story')).toBe('empujar');
+    expect(accionHistorial('party', 'story')).toBe('reemplazar');
+    expect(accionHistorial('story', 'story')).toBe('nada');
+    expect(accionHistorial('story', null)).toBe('reemplazar');
+
+    const llamadas: string[] = [];
+    const historial = {
+      pushState: (_d: unknown, _t: string, url?: string | null) => llamadas.push(`push ${url}`),
+      replaceState: (_d: unknown, _t: string, url?: string | null) => llamadas.push(`replace ${url}`),
+    };
+    expect(navegarHash(historial, null, 'story', '/dh/partida/uno')).toBe('empujar');
+    expect(navegarHash(historial, 'story', 'map', '/dh/partida/uno')).toBe('reemplazar');
+    expect(navegarHash(historial, 'map', null, '/dh/partida/uno')).toBe('reemplazar');
+    expect(llamadas).toEqual([
+      'push /dh/partida/uno#story',
+      'replace /dh/partida/uno#map',
+      'replace /dh/partida/uno',
+    ]);
+  });
+
+  test('clave de refresco: solo diario, capítulos, cuentas o lugar de la vista', () => {
+    const vista = {
+      id: 'mesa',
+      title: 'La costa',
+      version: 1,
+      scene: { place: 'El faro', text: 'Llueve', kind: 'exploration' },
+      journal: [{ id: 'j1', title: 'Faro' }],
+      chapters: [{ number: 1, title: 'Inicio', summary: 'Empieza' }],
+      chapter: { number: 1, title: 'Inicio' },
+      countdowns: [{ id: 'c1', name: 'Marea', now: 1, start: 4 }],
+      members: [{ userId: 'a' }],
+      turn: { status: 'idle' },
+    };
+    const base = claveRefresco(vista);
+    expect(claveRefresco({ ...vista, version: 9, title: 'Otra', members: [], turn: { status: 'writing' } })).toBe(base);
+    expect(claveRefresco({ ...vista, scene: { ...vista.scene, text: 'Escampa' } })).toBe(base);
+    expect(claveRefresco({ ...vista, scene: { ...vista.scene, place: 'El muelle' } })).not.toBe(base);
+    expect(claveRefresco({ ...vista, journal: [{ id: 'j2', title: 'Muelle' }] })).not.toBe(base);
+    expect(claveRefresco({ ...vista, chapters: [{ number: 2, title: 'Después', summary: 'Sigue' }] })).not.toBe(base);
+    expect(claveRefresco({ ...vista, chapter: { number: 2, title: 'Después' } })).not.toBe(base);
+    expect(claveRefresco({ ...vista, countdowns: [{ id: 'c1', name: 'Marea', now: 2, start: 4 }] })).not.toBe(base);
+    expect(claveRefresco(null)).toBe('');
+  });
+
+  test('prefijo de campañas reescrito solo bajo motor/src', () => {
+    const plugin = motorApi();
+    const codigo =
+      'fetch(`/api/campaigns/${id}/notes`); fetch("/api/profile"); fetch("/api/stt"); fetch("/api/upload"); fetch("/api/content/x"); const a = "/assets/x.png";';
+    const salida = plugin.transform(codigo, '/repo/motor/src/app/campaigns/[campaignId]/NotesPanel.tsx');
+    expect(salida).not.toBeNull();
+    expect(salida?.code).toContain('/dh/api/motor/campaigns/${id}/notes');
+    expect(salida?.code).not.toContain('/api/campaigns/');
+    expect(salida?.code).toContain('/api/profile');
+    expect(salida?.code).toContain('/api/stt');
+    expect(salida?.code).toContain('/api/upload');
+    expect(salida?.code).toContain('/api/content/x');
+    expect(salida?.code).toContain('/assets/x.png');
+    expect(plugin.transform(codigo, '/repo/src/web/table/PanelNotas.tsx')).toBeNull();
+  });
+
+  test('contador side en el store', () => {
+    const inicial = estadoInicialTabla();
+    expect(inicial.side).toBe(0);
+    const uno = mergeLiveEvent(inicial, { type: 'side' });
+    expect(uno.side).toBe(1);
+    const dos = mergeLiveEvent(uno, { type: 'side' });
+    expect(dos.side).toBe(2);
+    expect(dos.view).toBeNull();
+  });
+
+  test('puertos: ayuda vacía, share, capacidades, navegación y vacíos', async () => {
+    expect(describeContentEntry({})).toBeNull();
+    expect(buildItemSheet('x', [])).toBeNull();
+
+    const entrada = { title: 'Capítulo 2', summary: 'La marea sube.' };
+    expect(chapterCard(entrada)).toBe(entrada);
+    expect(mapCard(entrada)).toBe(entrada);
+    expect(passageCard(entrada)).toBe(entrada);
+    const texto = textoDeCompartir({ kind: 'card', spec: entrada });
+    expect(texto.title).toBe('Capítulo 2');
+    expect(texto.text).toContain('Capítulo 2');
+    expect(texto.text).toContain('La marea sube.');
+
+    function SondaShare() {
+      const { dialog } = useShare();
+      return createElement('span', { 'data-dialog': String(dialog) });
+    }
+    expect(renderToStaticMarkup(createElement(SondaShare))).toContain('data-dialog="null"');
+
+    function SondaContexto() {
+      const where = useShareCampaign();
+      return createElement('span', null, where ? `${where.campaignId}:${where.campaignName}` : 'ninguna');
+    }
+    expect(
+      renderToStaticMarkup(
+        createElement(
+          ShareCampaignProvider,
+          { value: { campaignId: 'c1', campaignName: 'La costa' } },
+          createElement(SondaContexto),
+        ),
+      ),
+    ).toContain('c1:La costa');
+
+    const caps = useCapabilities();
+    expect(caps.features).toEqual({});
+    expect(caps.stt.configured).toBe(false);
+    expect(hostOffers(caps, 'codex')).toBe(false);
+    expect(offersStoryModel(caps)).toBe(false);
+    expect(await loadCapabilities()).toBe(caps);
+
+    function SondaNav() {
+      const params = useSearchParams();
+      const ruta = usePathname();
+      const router = useRouter();
+      const rutaParams = useParams();
+      return createElement(
+        'span',
+        null,
+        `${params === null ? 'null' : 'params'}|${ruta}|${typeof router.push}|${Object.keys(rutaParams).length}`,
+      );
+    }
+    expect(renderToStaticMarkup(createElement(SondaNav))).toContain('null|/|function|0');
+
+    const shared = useSharedRecord('region', 'r1', false);
+    expect(shared.hold.state).toBe('solo');
+    expect(shared.locked).toBe(false);
+    expect(typeof shared.clashed).toBe('function');
+
+    function SondaHijos() {
+      return createElement(OfferCopies, null, createElement('span', null, 'hijos'));
+    }
+    expect(renderToStaticMarkup(createElement(SondaHijos))).toContain('hijos');
+    expect(OverworldAuthoring({})).toBeNull();
+    expect(ExportMenu({})).toBeNull();
+    expect(NpcReviewPanel({})).toBeNull();
+
+    expect(useT()('The GM')).toBe('El DJ');
+    expect(useT()('GM secret')).not.toMatch(/\bGM\b/);
+  });
+
+  test('SubTabs del motor pinta las pestañas y marca la activa', () => {
+    const html = renderToStaticMarkup(
+      createElement(SubTabs<'story' | 'codex' | 'quests'>, {
+        tabs: [
+          ['story', 'Capítulos', BookOpen],
+          ['codex', 'Codex', Clock],
+          ['quests', 'Misiones', ListChecks],
+        ],
+        value: 'story',
+        onChange: () => undefined,
+      }),
+    );
+    expect(html).toContain('Capítulos');
+    expect(html).toContain('Codex');
+    expect(html).toContain('Misiones');
+    expect(html).toContain('data-on=""');
+  });
+});
+
+// Keep CampaignView referenced for type-level compatibility of view-like fixtures.
+export type _Vista = CampaignView;

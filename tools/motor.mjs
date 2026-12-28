@@ -35,7 +35,10 @@ const arbol = () => {
   if (!fs.existsSync(path.join(M, ".git"))) return null;
   try { return new Set(correr(["git", "-C", M, "ls-tree", "-r", "--name-only", "HEAD"]).split("\n").filter(Boolean)); } catch { return null; }
 };
-const existe = (rel, a) => (a ? a.has(rel) : fs.existsSync(path.join(M, rel)));
+const existe = (rel, a) => {
+  if (a) return a.has(rel);
+  try { return fs.statSync(path.join(M, rel)).isFile(); } catch { return false; }
+};
 function leerMotor(rel) {
   const abs = path.join(M, rel);
   if (fs.existsSync(abs)) return fs.readFileSync(abs, "utf8");

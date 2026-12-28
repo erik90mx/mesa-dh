@@ -36,33 +36,30 @@ body {
   padding-right: env(safe-area-inset-right);
 }
 
-h1,
-h2,
-h3,
-h4 {
+:is(h1, h2, h3, h4):where(:not(.motor *)) {
   margin: 0;
   font-family: var(--fuente-titulo);
   font-weight: 600;
   line-height: 1.12;
 }
 
-h1 {
+h1:where(:not(.motor *)) {
   font-size: var(--tam-34);
 }
 
-h2 {
+h2:where(:not(.motor *)) {
   font-size: var(--tam-26);
 }
 
-h3 {
+h3:where(:not(.motor *)) {
   font-size: var(--tam-20);
 }
 
-p {
+p:where(:not(.motor *)) {
   margin: 0 0 var(--espacio-4);
 }
 
-p:last-child {
+p:where(:not(.motor *)):last-child {
   margin-bottom: 0;
 }
 
@@ -72,10 +69,7 @@ svg {
   max-width: 100%;
 }
 
-button,
-input,
-textarea,
-select {
+:is(button, input, textarea, select):where(:not(.motor *)) {
   font: inherit;
   color: inherit;
 }
@@ -84,27 +78,25 @@ button {
   touch-action: manipulation;
 }
 
-a {
+a:where(:not(.motor *)) {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
 }
 
-ul,
-ol {
+:is(ul, ol):where(:not(.motor *)) {
   margin: 0;
   padding: 0;
 }
 
-fieldset {
+fieldset:where(:not(.motor *)) {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 
-input[type='radio'],
-input[type='checkbox'] {
+:is(input[type='radio'], input[type='checkbox']):where(:not(.motor *)) {
   appearance: none;
   -webkit-appearance: none;
   display: inline-grid;
@@ -124,25 +116,22 @@ input[type='checkbox'] {
     border-color var(--tiempo-toque) ease;
 }
 
-input[type='radio'] {
+input[type='radio']:where(:not(.motor *)) {
   border-radius: 50%;
   corner-shape: round;
 }
 
-input[type='radio']:checked,
-input[type='checkbox']:checked {
+:is(input[type='radio']:checked, input[type='checkbox']:checked):where(:not(.motor *)) {
   border-color: var(--esperanza);
   background: var(--esperanza);
 }
 
-input[type='radio']:disabled,
-input[type='checkbox']:disabled {
+:is(input[type='radio']:disabled, input[type='checkbox']:disabled):where(:not(.motor *)) {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-input[type='radio']:focus-visible,
-input[type='checkbox']:focus-visible {
+:is(input[type='radio'], input[type='checkbox']):where(:not(.motor *)):focus-visible {
   outline: var(--foco-ancho) solid var(--esperanza);
   outline-offset: var(--foco-sep);
 }

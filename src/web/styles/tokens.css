@@ -142,3 +142,20 @@
     --tam-cronica: 1.125rem;
   }
 }
+
+/* Mesa con pestañas */
+:root {
+  --mesa-rail: 76px;
+  --mesa-hoja: 300px;
+  --mesa-cronica-min: 400px;
+  --mesa-cronica-max: 720px;
+  --mesa-panel-min: 340px;
+  --mesa-panel-max: 620px;
+  --mesa-panel-vw: 32vw;
+  --mesa-barra: 52px;
+  --mesa-franja: 48px;
+  --cuenta-paso-ancho: 18px;
+  --cuenta-paso-alto: 8px;
+  --cuenta-paso-radio: 2px;
+  --mesa-respuesta: 44px;
+}

@@ -21,12 +21,15 @@ function listar(dir: string): string[] {
   return salida;
 }
 
-function importsDe(archivo: string, codigo: string): string[] {
+/** Con `soloUso`, deja fuera lo que solo se importa como tipo: nunca se carga. */
+function importsDe(archivo: string, codigo: string, soloUso = false): string[] {
   const modulo = parseSync(archivo, codigo).module;
-  const salida = (modulo?.staticImports ?? []).map((item) => item.moduleRequest.value);
+  const salida = (modulo?.staticImports ?? [])
+    .filter((item) => !soloUso || item.entries.length === 0 || item.entries.some((entrada) => !entrada.isType))
+    .map((item) => item.moduleRequest.value);
   for (const exportacion of modulo?.staticExports ?? []) {
     for (const entrada of exportacion.entries) {
-      if (entrada.moduleRequest) salida.push(entrada.moduleRequest.value);
+      if (entrada.moduleRequest && !(soloUso && entrada.isType)) salida.push(entrada.moduleRequest.value);
     }
   }
   for (const dinamico of modulo?.dynamicImports ?? []) {
@@ -78,7 +81,8 @@ describe('módulos del motor', () => {
     const sueltos: string[] = [];
     for (const archivo of archivos) {
       const codigo = fs.readFileSync(archivo, 'utf8');
-      for (const spec of importsDe(archivo, codigo)) {
+      // Los tipos del motor que `tsc` sí mira los exige `npm run check`.
+      for (const spec of importsDe(archivo, codigo, archivo.includes(`${path.sep}motor${path.sep}src`))) {
         if (!spec.startsWith('@/')) continue;
         if (!resuelve(spec)) sueltos.push(`${path.relative(RAIZ, archivo)}: ${spec}`);
       }

@@ -10,7 +10,7 @@ import { MensajeCronica, tramosHilo } from '../src/web/table/Cronica.tsx';
 import { PanelEspera } from '../src/web/table/PanelEspera.tsx';
 import { Adversarios } from '../src/web/table/Adversarios.tsx';
 import { Grupo } from '../src/web/table/Grupo.tsx';
-import { Diario } from '../src/web/table/Diario.tsx';
+import { Cuentas } from '../src/web/table/Cuentas.tsx';
 import { HojaPersonaje } from '../src/web/sheet/HojaPersonaje.tsx';
 import { Red } from '../src/web/kit/Red.tsx';
 import { Carta } from '../src/web/kit/Carta.tsx';
@@ -113,7 +113,7 @@ describe('web firme', () => {
           renderToStaticMarkup(createElement(PanelEspera)),
           renderToStaticMarkup(createElement(Adversarios)),
           renderToStaticMarkup(createElement(Grupo)),
-          renderToStaticMarkup(createElement(Diario)),
+          renderToStaticMarkup(createElement(Cuentas)),
         ];
         for (const html of piezas) {
           const texto = html.replace(/<[^>]*>/g, ' ');

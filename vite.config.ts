@@ -2,8 +2,9 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { RUTA_BASE } from './src/shared/ruta.ts';
+import { RUTA_BASE, RUTA_MOTOR } from './src/shared/ruta.ts';
 import { aliasVite } from './src/puertos/alias.mjs';
+import { motorApi } from './src/puertos/vite-motor.mjs';
 import { genera } from './tools/motor.mjs';
 
 genera();
@@ -14,7 +15,7 @@ export default defineConfig({
   root: 'src/web',
   base: `${RUTA_BASE}/`,
   publicDir: fileURLToPath(new URL('./public', import.meta.url)),
-  plugins: [react(), tailwindcss()],
+  plugins: [motorApi(RUTA_MOTOR), react(), tailwindcss()],
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: aliasVite(),

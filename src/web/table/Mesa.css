@@ -41,8 +41,14 @@
   min-width: 0;
 }
 
-.mesa__hoja,
-.mesa__escena {
+.mesa__cronica {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mesa__hoja {
   display: none;
 }
 
@@ -51,7 +57,7 @@
 .mesa__elegir,
 .mesa__mano,
 .mesa__caja,
-.mesa__panel {
+.mesa__panel-espera {
   flex: 0 0 auto;
   min-width: 0;
 }
@@ -61,16 +67,97 @@
 }
 
 .mesa__franja {
-  min-height: 48px;
+  min-height: var(--mesa-franja);
 }
 
 .mesa__mano {
-  min-height: 52px;
+  min-height: var(--mesa-barra);
 }
 
 .mesa--teclado .mesa__franja,
-.mesa--teclado .mesa__mano {
+.mesa--teclado .mesa__mano,
+.mesa--teclado .mesa__inferior {
   display: none;
+}
+
+.mesa__panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: var(--espacio-4) var(--orilla) var(--espacio-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mesa__panel > .motor,
+.mesa__panel .table-panel {
+  min-width: 0;
+}
+
+.mesa--panel .mesa__centro {
+  display: none;
+}
+
+.mesa__inferior {
+  flex: 0 0 auto;
+  min-width: 0;
+  background: var(--bosque);
+}
+
+.mesa__pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  height: var(--mesa-respuesta);
+  min-height: var(--mesa-respuesta);
+  padding: 0 var(--orilla);
+  border-top: 1px solid var(--linea);
+  background: var(--miedo-hondo);
+  color: var(--hueso);
+}
+
+.mesa__pendiente-texto {
+  min-width: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+}
+
+.mesa__pendiente .mesa__pendiente-boton {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: calc(var(--mesa-respuesta) - var(--espacio-2));
+  padding: 0 var(--espacio-3);
+  font-size: var(--tam-13);
+}
+
+.mesa__barra {
+  display: block;
+  min-width: 0;
+}
+
+.mesa__barra nav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espacio-1);
+  min-height: var(--mesa-barra);
+  padding: var(--espacio-1) var(--espacio-1) max(var(--espacio-1), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linea);
+  background: var(--bosque);
+}
+
+.mesa__rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding-top: var(--espacio-2);
+  border-left: 1px solid var(--linea);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 @keyframes mesa-reconectando {
@@ -86,7 +173,7 @@
 @media (min-width: 700px) and (max-width: 1099.98px) {
   .mesa__centro {
     width: 100%;
-    max-width: 720px;
+    max-width: var(--mesa-cronica-max);
     margin: 0 auto;
   }
 }
@@ -94,21 +181,26 @@
 @media (min-width: 1100px) {
   .mesa__cuerpo {
     display: grid;
-    grid-template-columns: 320px minmax(0, 720px) 320px;
+    grid-template-columns:
+      minmax(var(--mesa-cronica-min), var(--mesa-cronica-max))
+      clamp(var(--mesa-panel-min), var(--mesa-panel-vw), var(--mesa-panel-max))
+      var(--mesa-rail);
     justify-content: center;
-    gap: 0 var(--espacio-4);
-    padding: 0 var(--espacio-6);
+    gap: 0;
     min-height: 0;
+    padding: 0;
   }
 
   .mesa__hoja {
+    display: none;
+  }
+
+  .mesa__franja {
     display: block;
-    min-height: 0;
-    min-width: 0;
-    padding: var(--espacio-4) var(--espacio-4) var(--espacio-4) 0;
-    border-right: 1px solid var(--linea);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  }
+
+  .mesa__adversarios-movil {
+    display: none;
   }
 
   .mesa__centro {
@@ -117,21 +209,39 @@
     margin: 0;
   }
 
-  .mesa__adversarios-movil,
-  .mesa__franja {
-    display: none;
-  }
-
-  .mesa__escena {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espacio-6);
-    min-height: 0;
-    min-width: 0;
-    padding: var(--espacio-4) 0 var(--espacio-4) var(--espacio-4);
+  .mesa__panel {
+    padding: var(--espacio-4);
     border-left: 1px solid var(--linea);
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+
+  .mesa__inferior {
+    display: none;
+  }
+}
+
+@media (min-width: 1240px) {
+  .mesa__cuerpo {
+    grid-template-columns:
+      var(--mesa-hoja)
+      minmax(var(--mesa-cronica-min), var(--mesa-cronica-max))
+      clamp(var(--mesa-panel-min), var(--mesa-panel-vw), var(--mesa-panel-max))
+      var(--mesa-rail);
+  }
+
+  .mesa__hoja {
+    display: block;
+    min-height: 0;
+    min-width: 0;
+    padding: var(--espacio-4);
+    border-right: 1px solid var(--linea);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__franja {
+    display: none;
   }
 }
 
