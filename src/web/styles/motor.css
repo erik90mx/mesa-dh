@@ -501,13 +501,11 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   white-space: nowrap;
 }
 
+/* Avisos de no leídos: un mismo globo en la barra, el riel y los paneles. */
 .mesa__barra .count-pop,
-.mesa__barra.motor nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']),
-.mesa__rail .count-pop {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  z-index: 1;
+.mesa__rail .count-pop,
+.table-panel .count-pop.rounded-full,
+.mesa__barra.motor nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']) {
   min-width: 16px;
   padding: 1px var(--espacio-1);
   border-radius: var(--redondo);
@@ -520,6 +518,15 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   font-weight: 700;
   line-height: 1;
   animation: none !important;
+}
+
+.mesa__barra .count-pop,
+.mesa__rail .count-pop,
+.mesa__barra.motor nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']) {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 1;
 }
 
 .mesa__barra nav button > .bg-red-500,
@@ -550,8 +557,50 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   min-height: var(--toque);
 }
 
-.motor.table-panel--notas :is(input, textarea),
-.motor.table-panel--chat :is(input, textarea) {
+/* La casilla es de 20 px como las del resto del juego; el renglón es el blanco de 44 px. */
+.table-panel--chat .pk-tick {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--linea-fuerte) !important;
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche) !important;
+  background-image: none !important;
+  color: transparent;
+  box-shadow: none !important;
+}
+
+.table-panel--chat .pk-tick:hover {
+  border-color: var(--linea-fuerte) !important;
+}
+
+.table-panel--chat .pk-tick[aria-checked='true'] {
+  border-color: var(--esperanza) !important;
+  background: var(--esperanza) !important;
+  color: var(--tinta);
+}
+
+.table-panel--chat .pk-tick[aria-checked='true'] > svg {
+  display: block;
+  color: var(--tinta);
+}
+
+.table-panel--chat .pk-tick:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+  box-shadow: none !important;
+}
+
+.motor.table-panel--notas :is(input:not([type='checkbox']):not([type='radio']), textarea),
+.motor.table-panel--chat :is(input:not([type='checkbox']):not([type='radio']), textarea) {
   min-height: var(--toque);
   border: 1px solid var(--linea-fuerte) !important;
   border-radius: var(--bisel-ficha);
@@ -561,10 +610,55 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 @media (max-width: 1099px) {
-  .motor.table-panel--notas :is(input, textarea),
-  .motor.table-panel--chat :is(input, textarea) {
+  .motor.table-panel--notas :is(input:not([type='checkbox']):not([type='radio']), textarea),
+  .motor.table-panel--chat :is(input:not([type='checkbox']):not([type='radio']), textarea) {
     font-size: var(--tam-16) !important;
   }
+}
+
+/* Cronología: una sola columna en el panel, sin línea central y sin recortar títulos. */
+.table-panel--cronologia ol::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.table-panel--cronologia ol > li {
+  display: block !important;
+  width: 100%;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+.table-panel--cronologia ol > li > article {
+  width: 100% !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+.table-panel--cronologia article > p {
+  align-items: flex-start;
+}
+
+.table-panel--cronologia article > p > .truncate {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+
+.table-panel--cronologia article > p > .text-stone-500,
+.table-panel--cronologia article > p > .text-violet-300 {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Códice: los renglones de cada ficha bajan de línea en vez de cortarse. */
+.table-panel--codex [data-codex-row] .truncate {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
 }
 
 /* Mapa: alto estable, nombres legibles y leyenda de lo que hay. */
@@ -597,6 +691,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 /* Libro de la crónica: nuestra ropa, sin estrellas ni brillos. */
 [role='dialog']:has(.kit-book) {
+  padding: var(--espacio-3) var(--espacio-4);
   background: var(--noche);
   border: 1px solid var(--linea-fuerte);
   border-radius: var(--bisel-panel);
@@ -604,6 +699,12 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   box-shadow: none;
   color: var(--hueso);
   font-family: var(--fuente-texto);
+}
+
+[role='dialog']:has(.kit-book) > div:first-child,
+[role='dialog']:has(.kit-book) > div:last-child {
+  padding-right: 0;
+  padding-left: 0;
 }
 
 [role='dialog']:has(.kit-book) .gold-title {
@@ -614,14 +715,16 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .kit-book {
   background: var(--bosque);
-  border: 1px solid var(--linea-fuerte);
+  border: 0;
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
   box-shadow: none;
 }
 
 .kit-book::before {
-  border-color: var(--linea-fuerte);
+  content: none !important;
+  display: none !important;
+  border: 0;
 }
 
 .kit-book::after {
