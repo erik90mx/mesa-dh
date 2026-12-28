@@ -127,9 +127,15 @@
   line-clamp: 3;
   white-space: normal;
   text-overflow: clip;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-size: var(--tam-13);
   line-height: 1.25;
+}
+
+/* Sin nota debajo, el nombre queda a media altura del dibujo. */
+.equipo__lista [data-chip]:not([data-tone='on']) > span > .truncate {
+  grid-row: 1 / span 2;
 }
 
 .equipo__lista [data-chip][data-tone='on'] > span > .truncate + span {
@@ -189,6 +195,11 @@
   .equipo__lista {
     max-height: 40vh;
     overflow-y: auto;
+  }
+
+  /* La marca de 28 px pide celdas más anchas para no partir palabras. */
+  .equipo__lista .stagger-pop {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
   }
 
   .equipo .equipo__lista .info-chip {
@@ -405,8 +416,7 @@
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: var(--espacio-2);
-  row-gap: var(--espacio-1);
+  gap: var(--espacio-2);
   min-width: 0;
   font-size: var(--tam-13);
 }
@@ -416,11 +426,14 @@
   user-select: none;
 }
 
+/* Arriba, a la altura del centro de "Soltar", por largo que sea el texto. */
 .equipo-fila__dibujo {
   grid-column: 1;
   grid-row: 1;
+  align-self: start;
   width: 24px;
   height: 24px;
+  margin-block: calc((var(--toque) - 24px) / 2);
 }
 
 .equipo-fila__datos {
@@ -451,6 +464,7 @@
 .equipo-fila__soltar {
   grid-column: 3;
   grid-row: 1;
+  align-self: start;
   justify-self: end;
 }
 
