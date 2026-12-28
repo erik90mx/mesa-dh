@@ -156,6 +156,7 @@ export async function updateSuggestions(
       ...(signal !== undefined ? { signal } : {}),
       maxMs: 90_000,
       purpose: 'sugerencias',
+      role: 'utility',
     });
     if (signal?.aborted) return false;
     const options = cleanOptions(result);

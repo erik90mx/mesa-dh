@@ -12,6 +12,7 @@ export interface Config {
   ttsUrl: string | null;
   ttsVoice: string | null;
   ttsModel: string | null;
+  puente: string | null;
 }
 
 function clean(value: string | undefined): string {
@@ -65,6 +66,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
     ttsUrl: ttsUrl || null,
     ttsVoice: ttsVoice || null,
     ttsModel: ttsModel || null,
+    puente: clean(env.ODM_PUENTE) || null,
   };
 }
 

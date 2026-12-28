@@ -178,6 +178,7 @@
 /src/lib/db/chapters.ts
 /src/lib/db/notes.ts
 /src/lib/db/side-chat.ts
+/src/lib/defaults.ts
 /src/lib/dice-notation.ts
 /src/lib/dice.ts
 /src/lib/dice/dice-box-lifecycle.ts
@@ -298,13 +299,14 @@
 /src/lib/rulebook/markdown.ts
 /src/lib/rulebook/search.ts
 /src/lib/rulebook/types.ts
+/src/lib/runtime-defaults.ts
 /src/lib/safe-storage.ts
 /src/lib/schemas/abilities.ts
 /src/lib/schemas/condition-meta.ts
 /src/lib/schemas/game-settings-options.ts
 /src/lib/schemas/global-config.ts
+/src/lib/schemas/parse-keeping-valid.ts
 /src/lib/secure-context.ts
-/src/lib/server-env.ts
 /src/lib/share/deliver.ts
 /src/lib/shell-host.ts
 /src/lib/speech-shape.ts
@@ -329,6 +331,7 @@
 /src/lib/tts-render.ts
 /src/lib/tts-segments.ts
 /src/lib/tts-voices.ts
+/src/lib/types.ts
 /src/lib/ui.tsx
 /src/lib/uploads.ts
 /src/lib/usage/attribution-logic.ts

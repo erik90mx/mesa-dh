@@ -107,6 +107,7 @@ export async function updateMemory(deps: MemoryDeps, id: string): Promise<boolea
     const result = await withRetry(deps.llm, { delays: deps.delays, sleep: deps.sleep }).chat(chatMessages, {
       temperature: 0.2,
       purpose: 'memoria',
+      role: 'utility',
     });
     const summary = cleanProse(result.text ?? '').trim();
     if (!summary) return false;

@@ -3,12 +3,34 @@ import type { AddressInfo, Socket } from 'node:net';
 import { describe, expect, test, vi } from 'vitest';
 import { compatLlm, LIMIT_MESSAGE, LlmError, scriptedLlm } from '../src/gm/llm.ts';
 import { cleanProse } from '../src/gm/prose.ts';
+import type { Destino } from '../src/gm/destino.ts';
 
 type Handler = (req: IncomingMessage, res: ServerResponse, body: string) => void | Promise<void>;
 
 interface LocalServer {
   baseUrl: string;
   close: () => Promise<void>;
+}
+
+function fijo(args: {
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+  connectDelays?: number[];
+  esfuerzo?: string;
+}): { destino: () => Destino; connectDelays?: number[] } {
+  const esfuerzo = 'esfuerzo' in args ? args.esfuerzo : 'max';
+  return {
+    destino: () => ({
+      proveedor: 'custom',
+      baseUrl: args.baseUrl,
+      model: args.model,
+      apiKey: args.apiKey,
+      esfuerzo,
+      pagado: false,
+    }),
+    ...(args.connectDelays !== undefined ? { connectDelays: args.connectDelays } : {}),
+  };
 }
 
 async function localServer(handler: Handler, port = 0): Promise<LocalServer> {
@@ -88,11 +110,11 @@ describe('cliente compatible del modelo', () => {
       return fetchOriginal(...args);
     }) as typeof fetch;
     try {
-      const llm = compatLlm({
+      const llm = compatLlm(fijo({
         baseUrl: `${server.baseUrl}/`,
         apiKey: 'clave-secreta',
         model: 'modelo-prueba',
-      });
+      }));
       const received: string[] = [];
       const result = await llm.chat([{ role: 'user', content: 'Hola' }], {
         effort: 'max',
@@ -133,7 +155,7 @@ describe('cliente compatible del modelo', () => {
       await sseParts(res, ['data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n']);
     });
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, model: 'modelo-prueba', apiKey: 'secreto' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, model: 'modelo-prueba', apiKey: 'secreto' }));
       const niveles = ['none', 'low', 'medium', 'high', 'max'];
       for (const effort of niveles) await llm.chat([{ role: 'user', content: 'Hola' }], { effort });
       expect(vistos).toEqual(niveles);
@@ -149,11 +171,12 @@ describe('cliente compatible del modelo', () => {
       await sseParts(res, ['data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n']);
     });
     try {
-      const llm = compatLlm({
+      const llm = compatLlm(fijo({
         baseUrl: server.baseUrl,
         apiKey: 'clave',
         model: 'm',
-      });
+        esfuerzo: undefined,
+      }));
       await llm.chat(
         [
           { role: 'system', content: 's' },
@@ -192,12 +215,12 @@ describe('cliente compatible del modelo', () => {
     });
     try {
       delete process.env.OPENROUTER_MAX_TOKENS;
-      const llmDefault = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llmDefault = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       await llmDefault.chat([{ role: 'user', content: 'hola' }]);
       expect(bodies[0]!.max_tokens).toBe(65536);
 
       process.env.OPENROUTER_MAX_TOKENS = '2048';
-      const llmCustom = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llmCustom = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       await llmCustom.chat([{ role: 'user', content: 'hola' }]);
       expect(bodies[1]!.max_tokens).toBe(2048);
     } finally {
@@ -215,7 +238,7 @@ describe('cliente compatible del modelo', () => {
       ]);
     });
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       let caught: unknown;
       try {
         await llm.chat([{ role: 'user', content: 'hola' }]);
@@ -239,7 +262,7 @@ describe('cliente compatible del modelo', () => {
       ]);
     });
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       const result = await llm.chat([{ role: 'user', content: 'hola' }]);
       expect(result.text).toBe('parcial');
       expect(result.calls).toEqual([]);
@@ -257,7 +280,7 @@ describe('cliente compatible del modelo', () => {
       ]);
     });
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       const result = await llm.chat([{ role: 'user', content: 'hola' }], {
         onText: () => {
           throw new Error('consumidor roto');
@@ -303,11 +326,11 @@ describe('cliente compatible del modelo', () => {
         res.end('cuerpo-secreto-abc');
       });
       try {
-        const llm = compatLlm({
+        const llm = compatLlm(fijo({
           baseUrl: server.baseUrl,
           apiKey: 'clave-secreta-xyz',
           model: 'm',
-        });
+        }));
         let caught: unknown;
         try {
           await llm.chat([{ role: 'user', content: 'hola' }]);
@@ -336,7 +359,7 @@ describe('cliente compatible del modelo', () => {
       res.end(JSON.stringify({ error: { message: 'usage limit exceeded for the week' } }));
     });
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       let caught: unknown;
       try {
         await llm.chat([{ role: 'user', content: 'hola' }]);
@@ -369,12 +392,12 @@ describe('cliente compatible del modelo', () => {
   test('reintenta conexión rechazada y luego buena', async () => {
     const port = await freePort();
     let server: LocalServer | undefined;
-    const llm = compatLlm({
+    const llm = compatLlm(fijo({
       baseUrl: `http://127.0.0.1:${port}/v1`,
       apiKey: 'k',
       model: 'm',
       connectDelays: [250, 0, 0],
-    });
+    }));
     const received: string[] = [];
     const running = llm.chat([{ role: 'user', content: 'hola' }], {
       onText: (chunk) => received.push(chunk),
@@ -397,12 +420,12 @@ describe('cliente compatible del modelo', () => {
 
   test('agota los reintentos de conexión y conserva el error reintentable', async () => {
     const port = await freePort();
-    const llm = compatLlm({
+    const llm = compatLlm(fijo({
       baseUrl: `http://127.0.0.1:${port}/v1`,
       apiKey: 'k',
       model: 'm',
       connectDelays: [0, 0, 0],
-    });
+    }));
     let caught: unknown;
     try {
       await llm.chat([{ role: 'user', content: 'hola' }]);
@@ -417,12 +440,12 @@ describe('cliente compatible del modelo', () => {
 
   test('cancela de inmediato durante la espera entre intentos', async () => {
     const port = await freePort();
-    const llm = compatLlm({
+    const llm = compatLlm(fijo({
       baseUrl: `http://127.0.0.1:${port}/v1`,
       apiKey: 'k',
       model: 'm',
       connectDelays: [60_000],
-    });
+    }));
     const controller = new AbortController();
     const running = llm.chat([{ role: 'user', content: 'hola' }], { signal: controller.signal });
     await sleep(20);
@@ -448,12 +471,12 @@ describe('cliente compatible del modelo', () => {
         res.end('fallo');
       });
       try {
-        const llm = compatLlm({
+        const llm = compatLlm(fijo({
           baseUrl: server.baseUrl,
           apiKey: 'k',
           model: 'm',
           connectDelays: [0, 0, 0],
-        });
+        }));
         await expect(llm.chat([{ role: 'user', content: 'hola' }])).rejects.toBeInstanceOf(LlmError);
         expect(calls).toBe(1);
       } finally {
@@ -501,12 +524,75 @@ describe('limpieza parcial y opciones', () => {
       await sseParts(res, ['data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n']);
     });
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       await llm.chat([{ role: 'user', content: 'hola' }], { topP: 0.95, temperature: 0.85 });
       expect(body.top_p).toBe(0.95);
       expect(body.temperature).toBe(0.85);
     } finally {
       await server.close();
+    }
+  });
+
+  test('si el auxiliar falla usa el narrador una vez', async () => {
+    let auxCalls = 0;
+    let narradorCalls = 0;
+    const aux = await localServer(async (_req, res) => {
+      auxCalls += 1;
+      res.writeHead(500, { 'content-type': 'text/plain' });
+      res.end('caído');
+    });
+    const narrador = await localServer(async (_req, res) => {
+      narradorCalls += 1;
+      await sseParts(res, ['data: {"choices":[{"delta":{"content":"narrador"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n']);
+    });
+    try {
+      const llm = compatLlm({
+        destino: (papel): Destino =>
+          papel === 'utility'
+            ? { proveedor: 'custom', baseUrl: aux.baseUrl, model: 'aux', apiKey: '', esfuerzo: 'max', pagado: false }
+            : { proveedor: 'custom', baseUrl: narrador.baseUrl, model: 'narrador', apiKey: '', esfuerzo: 'max', pagado: false },
+        connectDelays: [0, 0, 0],
+      });
+      const result = await llm.chat([{ role: 'user', content: 'hola' }], { role: 'utility' });
+      expect(result.text).toBe('narrador');
+      expect(result.model).toBe('narrador');
+      expect(auxCalls).toBe(1);
+      expect(narradorCalls).toBe(1);
+    } finally {
+      await aux.close();
+      await narrador.close();
+    }
+  });
+
+  test('si cancelan al auxiliar no llama al narrador', async () => {
+    let narradorCalls = 0;
+    let pedido!: () => void;
+    const visto = new Promise<void>((resolve) => { pedido = resolve; });
+    const aux = await localServer(() => { pedido(); });
+    const narrador = await localServer(async (_req, res) => {
+      narradorCalls += 1;
+      await sseParts(res, ['data: {"choices":[{"delta":{"content":"narrador"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n']);
+    });
+    try {
+      const controller = new AbortController();
+      const llm = compatLlm({
+        destino: (papel): Destino =>
+          papel === 'utility'
+            ? { proveedor: 'custom', baseUrl: aux.baseUrl, model: 'aux', apiKey: '', esfuerzo: 'max', pagado: false }
+            : { proveedor: 'custom', baseUrl: narrador.baseUrl, model: 'narrador', apiKey: '', esfuerzo: 'max', pagado: false },
+        connectDelays: [0, 0, 0],
+      });
+      const running = llm.chat([{ role: 'user', content: 'hola' }], {
+        role: 'utility',
+        signal: controller.signal,
+      });
+      await visto;
+      controller.abort();
+      await expect(running).rejects.toBeInstanceOf(LlmError);
+      expect(narradorCalls).toBe(0);
+    } finally {
+      await aux.close();
+      await narrador.close();
     }
   });
 });
@@ -565,7 +651,7 @@ describe('withRetry y maxMs (07c)', () => {
   test('compatLlm usa maxMs para el tope total', async () => {
     const server = await localServer(() => {});
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       await expect(
         llm.chat([{ role: 'user', content: 'x' }], { maxMs: 120 }),
       ).rejects.toBeInstanceOf(LlmError);
@@ -606,7 +692,7 @@ describe('withRetry y maxMs (07c)', () => {
     const server = await localServer(() => { requestSeen(); });
     try {
       vi.useFakeTimers();
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       let caught: unknown;
       const running = llm
         .chat([{ role: 'user', content: 'x' }], { maxMs: 600_000 })
@@ -628,7 +714,7 @@ describe('withRetry y maxMs (07c)', () => {
   test('compatLlm marca slow solo en el corte por tiempo total', async () => {
     const server = await localServer(() => {});
     try {
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       let caught: unknown;
       try {
         await llm.chat([{ role: 'user', content: 'x' }], { maxMs: 120 });
@@ -652,7 +738,7 @@ describe('withRetry y maxMs (07c)', () => {
     });
     try {
       const controller = new AbortController();
-      const llm = compatLlm({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' });
+      const llm = compatLlm(fijo({ baseUrl: server.baseUrl, apiKey: 'k', model: 'm' }));
       const running = llm.chat([{ role: 'user', content: 'hola' }], {
         signal: controller.signal,
         onText: () => controller.abort(),

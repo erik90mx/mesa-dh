@@ -24,6 +24,7 @@
       "@/lib/db/sheets": ["./src/puertos/db-sheets.ts"],
       "@/lib/db/moderation": ["./src/puertos/db-moderation.ts"],
       "@/lib/events": ["./src/puertos/events.ts"],
+      "@/lib/server-env": ["./src/puertos/server-env.ts"],
       "@/lib/request-locale": ["./src/puertos/request-locale.ts"],
       "@/lib/db/app-settings": ["./src/puertos/ajustes.ts"],
       "@/lib/locale": ["./src/puertos/idioma.ts"],

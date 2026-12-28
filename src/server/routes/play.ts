@@ -662,9 +662,10 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
   });
 
   router.post('/characters/suggest', async (c) => {
+    const user = c.get('user')!;
     const body = await readJson(c, suggestSchema);
     try {
-      const result = await withUsageScope({ purpose: 'personaje' }, () =>
+      const result = await withUsageScope({ purpose: 'personaje', userId: user.id }, () =>
         suggestCharacter(
           context.llm,
           body.draft,
@@ -684,12 +685,12 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
   router.get('/campaigns/:id/voice/:messageId', async (c) => {
     const user = c.get('user')!;
     const id = c.req.param('id');
-    context.table.requireMember(id, user.id);
+    const campaign = context.table.requireMember(id, user.id);
     const message = context.db.getMessage(id, c.req.param('messageId'));
     if (!message || message.kind !== 'gm') {
       throw new HttpError(404, 'Mensaje no encontrado.');
     }
-    const audio = await context.voice.audio(id, message.id, message.text);
+    const audio = await context.voice.audio(id, message.id, message.text, campaign.ownerId);
     if ('file' in audio) {
       c.header('Cache-Control', 'private, max-age=86400');
       const served = await serveStatic({ path: audio.file })(c, async () => {

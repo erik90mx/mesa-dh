@@ -1,6 +1,11 @@
-import { requestCustomMessage, type ChatMessage as MotorChatMessage } from '@/lib/model-client';
+import {
+  requestCustomMessage,
+  requestLocalMessage,
+  type ChatMessage as MotorChatMessage,
+} from '@/lib/model-client';
 import { createDmJobControl, runInDmJob } from '@/lib/dm/job-control';
-import { conMuestreo } from '../puertos/ajustes.ts';
+import { conMuestreo, getGlobalConfig } from '../puertos/ajustes.ts';
+import type { Destino, PapelDestino } from './destino.ts';
 
 export interface ToolCall {
   id: string;
@@ -28,6 +33,7 @@ export interface ChatOptions {
   maxTokens?: number;
   effort?: string;
   purpose?: string;
+  role?: PapelDestino;
   signal?: AbortSignal;
   onText?: (delta: string) => void;
   maxMs?: number;
@@ -44,6 +50,9 @@ export interface ChatResult {
   usage: ChatUsage;
   finish: string;
   ms: number;
+  model?: string;
+  backend?: string;
+  pagado?: boolean;
 }
 
 export interface Llm {
@@ -90,9 +99,7 @@ const LIMIT_429 =
   /(?:usage[\s_-]+limit|quota|rate\s+limit\s+exceeded\s+for\s+the\s+(?:week|day|month)|(?:weekly|daily|monthly|session)\s+(?:usage\s+)?limit|limit\s+exceeded\s+for\s+the\s+(?:week|day|month)|credits?\s+(?:exhausted|exceeded|limit)|billing)/i;
 
 export interface CompatLlmOptions {
-  baseUrl: string;
-  apiKey: string;
-  model: string;
+  destino: (papel: PapelDestino) => Destino;
   connectDelays?: number[];
 }
 const DEFAULT_CONNECT_DELAYS = [250, 1000, 2500];
@@ -130,7 +137,7 @@ async function leerError(response: Response): Promise<CuerpoError> {
   } catch { return { error: raw, detail: '', code: '' }; }
 }
 type Upstream = Awaited<ReturnType<typeof requestCustomMessage>>;
-function normalizar(result: Upstream, started: number): ChatResult {
+function normalizar(result: Upstream, started: number, resuelto: Destino): ChatResult {
   const raw = Array.isArray(result.message?.tool_calls) ? result.message.tool_calls : [];
   const calls = raw.flatMap((entry, index) => {
     const call = entry as { id?: unknown; function?: { name?: unknown; arguments?: unknown } };
@@ -145,7 +152,16 @@ function normalizar(result: Upstream, started: number): ChatResult {
   const text = typeof content === 'string' ? content : '';
   const finish = result.finishReason || (calls.length > 0 ? 'tool_calls' : 'stop');
   if (finish === 'length' && !text && calls.length === 0) throw new LlmError('El modelo tardó demasiado en terminar.', { retry: true, slow: true });
-  return { text, calls, usage: { prompt: result.usage?.inputTokens ?? 0, completion: result.usage?.outputTokens ?? 0 }, finish, ms: Math.max(0, Date.now() - started) };
+  return {
+    text,
+    calls,
+    usage: { prompt: result.usage?.inputTokens ?? 0, completion: result.usage?.outputTokens ?? 0 },
+    finish,
+    ms: Math.max(0, Date.now() - started),
+    model: result.usage?.model ?? resuelto.model,
+    backend: result.usage?.backend ?? resuelto.proveedor,
+    pagado: result.usage?.paid ?? resuelto.pagado,
+  };
 }
 function errorHttp(status: number, data: CuerpoError): LlmError {
   if (status === 499 || data.code === 'stopped') return new LlmError('Se canceló la llamada al modelo.', { retry: false });
@@ -157,57 +173,104 @@ function errorHttp(status: number, data: CuerpoError): LlmError {
   if (status >= 500) return new LlmError('El servicio del modelo no está disponible por ahora.', { retry: true, busy: false, status });
   return new LlmError('El modelo rechazó la solicitud; revisa la configuración.', { retry: false, busy: false, status });
 }
+const RANGO_ESFUERZO: Record<Esfuerzo, number> = { none: 0, low: 1, medium: 2, high: 3, max: 4 };
+function leerEsfuerzo(valor: string | undefined): Esfuerzo | undefined {
+  const limpio = (valor ?? '').trim();
+  return ['none', 'low', 'medium', 'high', 'max'].includes(limpio) ? (limpio as Esfuerzo) : undefined;
+}
+function esfuerzoEfectivo(resuelto: Destino, pedido: string | undefined): Esfuerzo | undefined {
+  const base = leerEsfuerzo(resuelto.esfuerzo);
+  if (!base) return undefined;
+  const inferior = leerEsfuerzo(pedido);
+  if (!inferior) return base;
+  return RANGO_ESFUERZO[inferior] < RANGO_ESFUERZO[base] ? inferior : base;
+}
+function temperaturaPropia(papel: PapelDestino, pedida: number | undefined): number | undefined {
+  const sampling = getGlobalConfig().sampling;
+  if (sampling.profile !== '' && sampling.profile !== 'default') return undefined;
+  const delPanel = papel === 'utility' ? sampling.utility.temperature : sampling.story.temperature;
+  if (delPanel !== undefined) return undefined;
+  return pedida ?? 1;
+}
+function esCancelacion(error: unknown): boolean {
+  if (error instanceof LlmError && error.message === 'Se canceló la llamada al modelo.') return true;
+  const name = error && typeof error === 'object' ? (error as { name?: unknown }).name : '';
+  return name === 'AbortError' || name === 'CanceledError';
+}
+function mismoDestino(a: Destino, b: Destino): boolean {
+  return a.proveedor === b.proveedor && a.baseUrl === b.baseUrl && a.model === b.model && a.apiKey === b.apiKey;
+}
 export function compatLlm(options: CompatLlmOptions): Llm {
   const connectDelays = options.connectDelays ?? DEFAULT_CONNECT_DELAYS;
   return {
     async chat(messages: ChatMessage[], opts: ChatOptions = {}): Promise<ChatResult> {
       const started = Date.now();
-      // El motor capa la salida a 16 384 si falta; un plan real en max usó 23 071 tokens.
-      if (!process.env.OPENROUTER_MAX_TOKENS) process.env.OPENROUTER_MAX_TOKENS = '65536';
-      const control = createDmJobControl('', 'turn', () => {});
-      let total = false;
-      const timer = setTimeout(() => { total = true; control.controller.abort(); }, opts.maxMs ?? 240_000);
-      const onAbort = (): void => control.controller.abort();
-      if (opts.signal?.aborted) control.controller.abort();
-      else opts.signal?.addEventListener('abort', onAbort, { once: true });
-      try {
-        return await runInDmJob(control, () => conMuestreo({ topP: opts.topP }, async () => {
-          let textoSalio = false;
-          const rawEffort = (opts.effort ?? '').trim();
-          const effort = ['none', 'low', 'medium', 'high', 'max'].includes(rawEffort) ? (rawEffort as Esfuerzo) : undefined;
-          const request = {
-            tools: opts.tools?.length ? apiTools(opts.tools) : undefined,
-            temperature: opts.temperature ?? 1,
-            onDelta: (delta: string): void => {
-              if (delta) textoSalio = true;
-              try { opts.onText?.(delta); } catch {}
-            },
-            maxOutputTokens: opts.maxTokens,
-            ...(effort ? { reasoningEffort: effort, effortKnown: true, thinking: effort !== 'none' } : {}),
-            timeoutMs: 60_000,
-          };
-          for (let attempt = 0; ; attempt += 1) {
-            if (opts.signal?.aborted) throw new LlmError('Se canceló la llamada al modelo.', { retry: false });
-            if (total) throw new LlmError('El modelo tardó demasiado en terminar.', { retry: true, slow: true });
-            const result = await requestCustomMessage(options.baseUrl, options.model, options.apiKey, apiMessages(messages), request);
-            if (!result.error) return normalizar(result, started);
-            const status = result.error.status;
-            const data = await leerError(result.error);
-            if (opts.signal?.aborted) throw new LlmError('Se canceló la llamada al modelo.', { retry: false });
-            if (total) throw new LlmError('El modelo tardó demasiado en terminar.', { retry: true, slow: true });
-            if (status === 502 && data.detail.startsWith('transport')) {
-              if (!textoSalio && attempt < connectDelays.length) {
-                await pausa(connectDelays[attempt] ?? 0, control.controller.signal);
-                continue;
+      const papel: PapelDestino = opts.role === 'utility' ? 'utility' : 'story';
+      const intentar = async (resuelto: Destino, papelLlamada: PapelDestino): Promise<ChatResult> => {
+        // El motor capa la salida a 16 384 si falta; un plan real en max usó 23 071 tokens.
+        if (!process.env.OPENROUTER_MAX_TOKENS) process.env.OPENROUTER_MAX_TOKENS = '65536';
+        const control = createDmJobControl('', 'turn', () => {});
+        let total = false;
+        const timer = setTimeout(() => { total = true; control.controller.abort(); }, opts.maxMs ?? 240_000);
+        const onAbort = (): void => control.controller.abort();
+        if (opts.signal?.aborted) control.controller.abort();
+        else opts.signal?.addEventListener('abort', onAbort, { once: true });
+        try {
+          return await runInDmJob(control, () => conMuestreo({ topP: opts.topP }, async () => {
+            let textoSalio = false;
+            const effort = esfuerzoEfectivo(resuelto, opts.effort);
+            const temperatura = temperaturaPropia(papelLlamada, opts.temperature);
+            const request = {
+              tools: opts.tools?.length ? apiTools(opts.tools) : undefined,
+              ...(temperatura !== undefined ? { temperature: temperatura } : {}),
+              onDelta: (delta: string): void => {
+                if (delta) textoSalio = true;
+                try { opts.onText?.(delta); } catch {}
+              },
+              maxOutputTokens: opts.maxTokens,
+              ...(effort ? { reasoningEffort: effort, effortKnown: true, thinking: effort !== 'none' } : {}),
+              timeoutMs: 60_000,
+              role: papelLlamada,
+            };
+            for (let attempt = 0; ; attempt += 1) {
+              if (opts.signal?.aborted) throw new LlmError('Se canceló la llamada al modelo.', { retry: false });
+              if (total) throw new LlmError('El modelo tardó demasiado en terminar.', { retry: true, slow: true });
+              const result = resuelto.proveedor === 'local'
+                ? await requestLocalMessage(resuelto.model, apiMessages(messages), request)
+                : await requestCustomMessage(resuelto.baseUrl, resuelto.model, resuelto.apiKey, apiMessages(messages), request);
+              if (!result.error) return normalizar(result, started, resuelto);
+              const status = result.error.status;
+              const data = await leerError(result.error);
+              if (opts.signal?.aborted) throw new LlmError('Se canceló la llamada al modelo.', { retry: false });
+              if (total) throw new LlmError('El modelo tardó demasiado en terminar.', { retry: true, slow: true });
+              if (status === 502 && data.detail.startsWith('transport')) {
+                if (!textoSalio && attempt < connectDelays.length) {
+                  await pausa(connectDelays[attempt] ?? 0, control.controller.signal);
+                  continue;
+                }
+                throw new LlmError('No se pudo contactar al servicio del modelo.', { retry: true });
               }
-              throw new LlmError('No se pudo contactar al servicio del modelo.', { retry: true });
+              throw errorHttp(status, data);
             }
-            throw errorHttp(status, data);
-          }
-        }));
-      } finally {
-        clearTimeout(timer);
-        opts.signal?.removeEventListener('abort', onAbort);
+          }));
+        } finally {
+          clearTimeout(timer);
+          opts.signal?.removeEventListener('abort', onAbort);
+        }
+      };
+      const inicial = options.destino(papel);
+      try {
+        return await intentar(inicial, papel);
+      } catch (error) {
+        if (papel !== 'utility' || opts.signal?.aborted || esCancelacion(error)) throw error;
+        let narrador: Destino;
+        try {
+          narrador = options.destino('story');
+        } catch {
+          throw error;
+        }
+        if (mismoDestino(inicial, narrador)) throw error;
+        return await intentar(narrador, 'story');
       }
     },
   };

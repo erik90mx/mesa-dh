@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { defaultDraft } from '../src/engine/build.ts';
 import type { Rng } from '../src/engine/formula.ts';
 import { LlmError, compatLlm, scriptedLlm } from '../src/gm/llm.ts';
+import { destino } from '../src/gm/destino.ts';
 import type {
   ChatMessage,
   ChatOptions,
@@ -420,17 +421,12 @@ function instrumentarLlm(rec: Recorder): Llm {
 function hacerLlm(
   options: Options,
   recBase: { base: Llm; deadline: number; guion: boolean },
-  cfg: ReturnType<typeof readConfig>,
 ): Recorder {
   let base: Llm;
   if (options.guion) {
     base = scriptedLlm(pasosGuion(options.jugadas, options.combate));
   } else {
-    base = compatLlm({
-      baseUrl: cfg.llmBaseUrl,
-      apiKey: cfg.llmApiKey ?? '',
-      model: cfg.llmModel,
-    });
+    base = compatLlm({ destino });
   }
   const rec: Recorder = {
     records: [],
@@ -1513,7 +1509,7 @@ async function principal(): Promise<void> {
   const db: Database = openDatabase({ dataDir: tempDir });
   const live = createLive();
   const recBase = { base: null as unknown as Llm, deadline: limite, guion: options.guion };
-  const rec = hacerLlm(options, recBase, cfg);
+  const rec = hacerLlm(options, recBase);
   const llm = recBase.base;
   const session: SessionResolver = (c) => {
     const token = cookieToken(c.req.header('cookie'));

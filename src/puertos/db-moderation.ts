@@ -1,4 +1,6 @@
-// Moderación del motor: en esta mesa nadie bloquea chats entre jugadores.
-export function contactBlocked(_userA: string, _userB: string): boolean {
-  return false;
+// Moderación del motor: los bloqueos vienen de los ajustes comunes.
+import { estanBloqueados } from "./ajustes.ts";
+
+export function contactBlocked(userA: string, userB: string): boolean {
+  return estanBloqueados(userA, userB);
 }

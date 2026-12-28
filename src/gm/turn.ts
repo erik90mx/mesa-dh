@@ -12,6 +12,8 @@ import { INITIAL_PLAY } from './prepare.ts';
 import { markMentions } from '../engine/gm-moves.ts';
 import { updateMemory } from './memory.ts';
 import { updateSuggestions } from './suggest.ts';
+import { storyContextTokens, storyWindowAssumed } from '@/lib/model-client';
+import { configuredDefaultStorySettings } from '@/lib/runtime-defaults';
 
 export interface TurnDoc {
   messages: ChatMessage[];
@@ -575,7 +577,12 @@ export function createTurns(deps: TurnDeps): Turns {
         const history = deps.messages(id).filter((message) => message.seq <= doc.upTo);
         const system = systemPrompt(g, deps.publicNotes?.(id));
         const hist = historyMessages(history, g);
-        const budget = deps.config?.budget ?? 60_000;
+        const ajustes = configuredDefaultStorySettings();
+        const budget =
+          deps.config?.budget ??
+          (storyWindowAssumed(ajustes)
+            ? 60_000
+            : Math.min(60_000, 0.6 * storyContextTokens(ajustes)));
         const messages = fit({ system, history: hist, turn: doc.messages, budget });
         const lastRound = doc.rounds === MAX_ROUNDS - 1;
         const tools = lastRound ? undefined : toolDefs(g);
