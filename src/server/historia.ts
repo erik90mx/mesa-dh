@@ -23,6 +23,7 @@ import type { Quest, QuestObjective, QuestStatus } from '@/lib/dm/quest-logic';
 import type { FactCategory, FactKnownBy } from '@/lib/dm/fact-logic';
 import { listPublicCampaignNotes, type Note } from '@/lib/db/notes';
 import { conPeticion } from '../puertos/peticion.ts';
+import { chapterForDate } from '../engine/chapters.ts';
 import type { Database } from './db.ts';
 import { laminaDeLugar, laminaDePersona } from './laminas.ts';
 
@@ -471,18 +472,6 @@ export function clocks(_campaign: Campaign) {
 
 // Lo que añade la cronología a una misión que ya terminó.
 const DESENLACE: Partial<Record<QuestStatus, string>> = { done: 'Cumplida', failed: 'Fracasó' };
-
-function chapterForDate(campaign: Campaign, at: string | undefined): number {
-  const closed = [...(campaign.chapters ?? [])].sort((a, b) => a.number - b.number);
-  const stamp = Date.parse(at ?? '');
-  if (Number.isFinite(stamp)) {
-    for (const chapter of closed) {
-      const closedAt = Date.parse(chapter.closedAt);
-      if (Number.isFinite(closedAt) && stamp <= closedAt) return chapter.number;
-    }
-  }
-  return campaign.chapter?.number ?? ((closed.at(-1)?.number ?? 0) + 1);
-}
 
 function chapterForEntry(campaign: Campaign, entry: JournalEntry): number {
   const seen = (entry.seen ?? []).filter((value) => Number.isFinite(value));

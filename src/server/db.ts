@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { backup, DatabaseSync } from 'node:sqlite';
 import type { Campaign, Character, Message } from '../shared/types.ts';
-import { rellenaLugares } from './relleno.ts';
+import { rellenaCapitulos, rellenaLugares } from './relleno.ts';
 
 export interface CampaignRow {
   id: string;
@@ -260,7 +260,8 @@ const MIGRATIONS: { version: number; sql: string; despues?: (raw: DatabaseSync) 
             const place = typeof data?.place === 'string' ? data.place : '';
             return { place, at: mensaje.at || filaMensaje.at };
           });
-          if (rellenaLugares(campaign, escenas, () => randomUUID())) {
+          const conCapitulo = rellenaCapitulos(campaign);
+          if (rellenaLugares(campaign, escenas, () => randomUUID()) || conCapitulo) {
             guardar.run(JSON.stringify(campaign), fila.id);
           }
         } catch {

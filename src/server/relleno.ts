@@ -1,4 +1,5 @@
 import type { Campaign, JournalEntry } from '../shared/types.ts';
+import { chapterForDate } from '../engine/chapters.ts';
 import { arrive, ensureRegion, findPlace, putPlace } from '../engine/region.ts';
 import { textKey } from '@/lib/language/text-logic';
 
@@ -59,4 +60,11 @@ export function rellenaLugares(
   ensureRegion(c);
   const regionDespues = c.region ? JSON.stringify(c.region) : null;
   return c.journal.length !== notasAntes || regionDespues !== regionAntes;
+}
+
+/** Las notas de antes no decían en qué capítulo salió cada quien. Las secretas se quedan sin él: aún no han salido. */
+export function rellenaCapitulos(c: Campaign): boolean {
+  const faltan = c.journal.filter((nota) => !nota.secret && !nota.seen);
+  for (const nota of faltan) nota.seen = [chapterForDate(c, nota.createdAt ?? nota.updatedAt)];
+  return faltan.length > 0;
 }

@@ -6,7 +6,7 @@ import { describe, expect, test } from 'vitest';
 import type { Campaign, JournalEntry, Message } from '../src/shared/types.ts';
 import { findPlace } from '../src/engine/region.ts';
 import { openDatabase } from '../src/server/db.ts';
-import { rellenaLugares } from '../src/server/relleno.ts';
+import { rellenaCapitulos, rellenaLugares } from '../src/server/relleno.ts';
 import { makePartidaGame } from './motor-partida-fixture.ts';
 
 function campana(place = '', text = ''): Campaign {
@@ -119,6 +119,28 @@ describe('rellenaLugares', () => {
       }),
     ).toBe(false);
     expect(JSON.stringify(c)).toBe(antes);
+  });
+});
+
+describe('rellenaCapitulos', () => {
+  test('anota el capítulo de la fecha, respeta lo anotado y deja los secretos sin capítulo', () => {
+    const c = campana();
+    c.chapter.number = 2;
+    c.chapters = [
+      { number: 1, title: 'Uno', summary: '', moments: [], closedAt: '2024-01-10T00:00:00.000Z' },
+    ];
+    const vieja = { ...nota('vieja', 'npc', 'Quen'), seen: undefined };
+    const reciente = {
+      ...nota('reciente', 'npc', 'Hassan'),
+      seen: undefined,
+      createdAt: undefined,
+      updatedAt: '2024-01-20T00:00:00.000Z',
+    };
+    const secreta = { ...nota('secreta', 'npc', 'El Sembrador'), seen: undefined, secret: true };
+    c.journal = [vieja, reciente, secreta, nota('anotada', 'fact', 'La campana')];
+    expect(rellenaCapitulos(c)).toBe(true);
+    expect(c.journal.map((entrada) => entrada.seen)).toEqual([[1], [2], undefined, [1]]);
+    expect(rellenaCapitulos(c)).toBe(false);
   });
 });
 
