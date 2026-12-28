@@ -13,7 +13,7 @@ import {
   resolveWho,
 } from './game.ts';
 import type { Game, OpResult } from './game.ts';
-import { clampMarks, clear, gainFear, gainHope } from './resources.ts';
+import { clampMarks, clear, gainFear, gainHope, removeCondition } from './resources.ts';
 import { sheetOf, tierOf, varsOf } from './sheet.ts';
 
 function normalizeRest(rest: string): 'short' | 'long' {
@@ -36,7 +36,20 @@ export function startRest(g: Game, restValue: string, callId: string | null = nu
     throw new RuleError('Ya hay un descanso pendiente.');
   }
   const choices: Record<string, RestMove[] | null> = {};
-  for (const id of g.pcs.keys()) choices[id] = null;
+  for (const [id, pc] of g.pcs) {
+    if (pc.status === 'dead' || pc.status === 'retired') continue;
+    if (pc.status === 'alive' || (rest === 'long' && pc.status === 'down')) {
+      choices[id] = null;
+    }
+  }
+  const count = Object.keys(choices).length;
+  if (count === 0) {
+    throw new RuleError(
+      rest === 'short'
+        ? 'No queda nadie en pie: solo un descanso largo los despierta.'
+        : 'No queda nadie que pueda descansar.',
+    );
+  }
   const pending: PendingRest = {
     type: 'rest',
     id: g.newId(),
@@ -46,7 +59,7 @@ export function startRest(g: Game, restValue: string, callId: string | null = nu
   };
   push(g, pending);
   const lines = [rest === 'short' ? 'Comienza un descanso corto' : 'Comienza un descanso largo'];
-  const guide = `${rest === 'short' ? 'Descanso corto' : 'Descanso largo'}: cada personaje elige sus movimientos (${g.pcs.size} personajes).`;
+  const guide = `${rest === 'short' ? 'Descanso corto' : 'Descanso largo'}: cada personaje elige sus movimientos (${count} personaje${count === 1 ? '' : 's'}).`;
   event(g, 'rest', lines);
   return opResult(lines, guide);
 }
@@ -268,6 +281,11 @@ function applyRest(g: Game): OpResult {
   for (const pc of g.pcs.values()) {
     if (rest === 'long' && pc.status === 'down') {
       lines.push(...clear(g, pc, 'hp', 1, 'descanso largo'));
+      if (pc.status === 'down') {
+        pc.status = 'alive';
+        removeCondition(pc, 'unconscious');
+        lines.push(`${pc.name} se despierta`);
+      }
     }
     refreshActionsAndEffects(g, pc, rest);
   }
@@ -285,7 +303,10 @@ function applyRest(g: Game): OpResult {
     }
   }
 
-  const fearRoll = g.rng.die(4) + (rest === 'long' ? g.pcs.size : 0);
+  const longRestCount = [...g.pcs.values()].filter(
+    (pc) => pc.status !== 'dead' && pc.status !== 'retired',
+  ).length;
+  const fearRoll = g.rng.die(4) + (rest === 'long' ? longRestCount : 0);
   lines.push(...gainFear(g, fearRoll, rest === 'long' ? 'descanso largo' : 'descanso corto'));
 
   if (rest === 'short') g.c.shortRests += 1;

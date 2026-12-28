@@ -453,6 +453,13 @@ export class Database {
       .run(at, id);
   }
 
+  purgeCampaigns(before: string): number {
+    const result = this.raw
+      .prepare('DELETE FROM campaigns WHERE deleted_at IS NOT NULL AND deleted_at < ?')
+      .run(before);
+    return Number(result.changes);
+  }
+
   campaignCodeExists(code: string): boolean {
     const row = this.raw
       .prepare('SELECT 1 AS found FROM campaigns WHERE code = ? COLLATE NOCASE')

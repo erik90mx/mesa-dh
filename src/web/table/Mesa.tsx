@@ -101,7 +101,8 @@ function abriendo() {
 }
 
 export function Mesa() {
-  const { id, store, view, mine, pending, pendingIsMine, isOwner, me } = useMesa();
+  const { id, store, view, mine, pending, pendingIsMine, isOwner, me, narrating, sending, act } =
+    useMesa();
   const conectado = useSlice(store, (estado) => estado.connected);
   const side = useSlice(store, (estado) => estado.side);
   const mensajes = useSlice(store, (estado) => estado.messages);
@@ -114,6 +115,14 @@ export function Mesa() {
   const caido =
     mine && (mine.character.status === 'dead' || mine.character.status === 'retired') ? mine : null;
   const tengoPersonaje = Boolean(mine && !caido);
+  const esDown = mine?.character.status === 'down';
+  const otroAlive = Boolean(
+    mine &&
+      view?.characters.some(
+        (entrada) =>
+          entrada.character.id !== mine.character.id && entrada.character.status === 'alive',
+      ),
+  );
   const ancha = medidas?.ancha ?? false;
   const clave = claveRefresco(view ?? null);
   const notas = useNotas(id, side, clave);
@@ -350,18 +359,48 @@ export function Mesa() {
                     </Red>
                   </div>
                 ) : tengoPersonaje ? (
-                  <>
-                    <div className="mesa__mano">
-                      <Red tipo="zona" resetKeys={[mine!.character.id, view?.version]}>
-                        <Mano />
-                      </Red>
-                    </div>
-                    <div className="mesa__caja">
-                      <Red tipo="zona" resetKeys={[id, view?.turn.status]}>
-                        <Caja />
-                      </Red>
-                    </div>
-                  </>
+                  esDown ? (
+                    <>
+                      <div className="mesa__cierre" role="status">
+                        <p>
+                          {otroAlive
+                            ? `${mine!.character.name} está inconsciente. Despierta si alguien le quita 1 PV o al terminar un descanso largo.`
+                            : `${mine!.character.name} está inconsciente y no queda nadie en pie. Despierta al terminar un descanso largo.`}
+                        </p>
+                        {!otroAlive ? (
+                          <Boton
+                            variante="principal"
+                            disabled={narrating || sending}
+                            onClick={() => {
+                              void act.rest('long');
+                            }}
+                          >
+                            Descanso largo
+                          </Boton>
+                        ) : null}
+                      </div>
+                      {(view?.members.length ?? 0) >= 2 ? (
+                        <div className="mesa__caja">
+                          <Red tipo="zona" resetKeys={[id, view?.turn.status]}>
+                            <Caja />
+                          </Red>
+                        </div>
+                      ) : null}
+                    </>
+                  ) : (
+                    <>
+                      <div className="mesa__mano">
+                        <Red tipo="zona" resetKeys={[mine!.character.id, view?.version]}>
+                          <Mano />
+                        </Red>
+                      </div>
+                      <div className="mesa__caja">
+                        <Red tipo="zona" resetKeys={[id, view?.turn.status]}>
+                          <Caja />
+                        </Red>
+                      </div>
+                    </>
+                  )
                 ) : null}
               </>
             )}

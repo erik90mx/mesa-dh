@@ -193,6 +193,9 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     puente,
   };
 
+  const purgeBefore = new Date(Date.parse(now()) - 30 * 24 * 60 * 60 * 1000).toISOString();
+  db.purgeCampaigns(purgeBefore);
+
   for (const campaign of db.listAllCampaigns()) {
     if (campaign.status === 'preparing') {
       try {

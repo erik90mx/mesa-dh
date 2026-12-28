@@ -1,5 +1,5 @@
 import type { Game } from '../engine/game.ts';
-import { emit } from '../engine/game.ts';
+import { anyStanding, emit } from '../engine/game.ts';
 import type { LiveEvent, Message } from '../shared/types.ts';
 import type { ChatMessage, ChatOptions, ChatResult, Llm, ToolCall } from './llm.ts';
 import { LlmError, retryEffort } from './llm.ts';
@@ -458,7 +458,8 @@ export function createTurns(deps: TurnDeps): Turns {
     let needsSuggestions = false;
     try {
       const g = deps.load(id);
-      needsSuggestions = g.c.turn.status === 'idle' && g.c.turn.suggestions.length === 0;
+      needsSuggestions =
+        g.c.turn.status === 'idle' && g.c.turn.suggestions.length === 0 && anyStanding(g);
     } catch {
       needsSuggestions = false;
     }
