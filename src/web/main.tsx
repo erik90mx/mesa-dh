@@ -4,7 +4,10 @@ import './styles/motor.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import { App } from './App.tsx';
+import { vigilarImagenes } from './imagenes.ts';
 import { Red } from './kit/Red.tsx';
+
+vigilarImagenes();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Falta el contenedor root');

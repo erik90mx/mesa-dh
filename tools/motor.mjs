@@ -119,9 +119,12 @@ function recortarCss(css, usadas) {
     if (regla.parent?.type === "atrule" && /keyframes$/.test(regla.parent.name)) return;
     const s = regla.selectors.filter((q) => {
       const c = [...q.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)].map((m) => m[1]);
+      // La píldora viajera usa atributos data-pill en lugar de clases; las pestañas
+      // normales siguen fuera porque son globales y sí pueden ser nuestras.
+      const pildora = /\[data-pill-/.test(q) && !/^\s*\[role="tablist"\]/.test(q);
       // Sin clase fuera de :not() la regla es global y alcanzaría lo nuestro. Las ventanas son siempre del motor.
-      const suya = /\[role="dialog"\]/.test(q) || /\.-?[A-Za-z_]/.test(q.replace(/:not\([^()]*\)/g, ""));
-      return suya && c.length && c.every((k) => usadas.has(k)) && !/data-theme|data-lettering/.test(q);
+      const suya = /\[role="dialog"\]/.test(q) || pildora || /\.-?[A-Za-z_]/.test(q.replace(/:not\([^()]*\)/g, ""));
+      return suya && (pildora || c.length) && c.every((k) => usadas.has(k)) && !/data-theme|data-lettering/.test(q);
     });
     if (s.length) regla.selectors = s; else regla.remove();
   });

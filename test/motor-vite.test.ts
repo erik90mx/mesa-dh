@@ -1,0 +1,56 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, test } from 'vitest';
+import { motorApi, RETOQUES } from '../src/puertos/vite-motor.mjs';
+
+const RAIZ = path.resolve(import.meta.dirname, '..');
+
+function archivos(dir: string, salida: string[] = []): string[] {
+  for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (['node_modules', '.git', 'dist'].includes(entrada.name)) continue;
+    const ruta = path.join(dir, entrada.name);
+    if (entrada.isDirectory()) archivos(ruta, salida);
+    else salida.push(ruta);
+  }
+  return salida;
+}
+
+function contar(texto: string, buscado: string): number {
+  let total = 0;
+  let desde = 0;
+  while (true) {
+    const en = texto.indexOf(buscado, desde);
+    if (en < 0) return total;
+    total += 1;
+    desde = en + buscado.length;
+  }
+}
+
+const porNombre = new Map(
+  archivos(path.join(RAIZ, 'motor', 'src')).map((ruta) => [path.basename(ruta), ruta]),
+);
+
+describe('retoques de vite-motor', () => {
+  test('la tabla no repite textos dentro de un archivo y cada uno aparece las veces dichas', () => {
+    for (const [archivo, cambios] of Object.entries(RETOQUES)) {
+      const ruta = porNombre.get(archivo);
+      expect(ruta, `No existe motor/src/**/${archivo}`).toBeTruthy();
+      const codigo = fs.readFileSync(ruta!, 'utf8');
+      const vistos = new Set<string>();
+      for (const [de, a, veces] of cambios) {
+        expect(vistos.has(de), `${archivo} repite ${JSON.stringify(de)}`).toBe(false);
+        vistos.add(de);
+        expect(typeof a).toBe('string');
+        expect(Number.isInteger(veces) && veces > 0, `${archivo}: veces de ${JSON.stringify(de)}`).toBe(true);
+        expect(contar(codigo, de), `${archivo}: ${JSON.stringify(de)}`).toBe(veces);
+      }
+    }
+  });
+
+  test('si el texto esperado ya no aparece, la construcción falla con archivo y texto', () => {
+    const plugin = motorApi();
+    expect(() =>
+      plugin.transform('const nada = 1;', '/repo/motor/src/app/campaigns/[campaignId]/regionPlaces.ts'),
+    ).toThrow(/regionPlaces\.ts.*rgba\(20, 16, 10, 0\.8\)/s);
+  });
+});

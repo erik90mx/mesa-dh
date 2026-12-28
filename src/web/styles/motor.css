@@ -169,25 +169,28 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 /* --------------------------------------------------------------------------
-   Los paneles del motor vestidos con el sistema de diseño de la mesa.
-   Todo queda bajo .motor para no tocar nuestros componentes.
+   Ropa compartida de los paneles (.motor) y las ventanas del motor.
+   Un mismo bloque viste paneles, diálogos y avisos para que no se separen.
    -------------------------------------------------------------------------- */
 
-.motor {
-  --text-caps: var(--tam-13);
-  --text-mark: var(--tam-13);
+:is(.motor, [role='dialog'], [role='alertdialog']) {
   color: var(--hueso);
   font-family: var(--fuente-texto);
 }
 
-.motor *,
-.motor *::before,
-.motor *::after {
+.motor {
+  --text-caps: var(--tam-13);
+  --text-mark: var(--tam-13);
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) *,
+:is(.motor, [role='dialog'], [role='alertdialog']) *::before,
+:is(.motor, [role='dialog'], [role='alertdialog']) *::after {
   text-transform: none !important;
   letter-spacing: 0 !important;
 }
 
-.motor :is(
+:is(.motor, [role='dialog'], [role='alertdialog']) :is(
   [class*='text-[10px]'],
   [class*='text-[11px]'],
   [class*='text-[12px]'],
@@ -198,7 +201,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   font-size: var(--tam-13) !important;
 }
 
-.motor .eyebrow {
+:is(.motor, [role='dialog'], [role='alertdialog']) .eyebrow {
   font-family: var(--fuente-titulo);
   font-size: var(--tam-13);
   font-weight: 600;
@@ -206,21 +209,81 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   text-transform: none;
 }
 
-.motor .section-head-title {
+:is(.motor, [role='dialog'], [role='alertdialog']) .section-head-title {
   font-family: var(--fuente-titulo);
   font-size: var(--tam-20);
   font-weight: 600;
   line-height: 1.15;
   color: var(--hueso);
-  white-space: normal;
 }
 
-.motor .section-head-rule,
-.motor .section-head::before,
-.motor .section-head::after {
+:is(.motor, [role='dialog'], [role='alertdialog']) .section-head-rule,
+:is(.motor, [role='dialog'], [role='alertdialog']) .section-head::before,
+:is(.motor, [role='dialog'], [role='alertdialog']) .section-head::after {
   display: none !important;
   content: none !important;
   background: none !important;
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) .panel,
+:is(.motor, [role='dialog'], [role='alertdialog']) [class*='border-stone-800'][class*='bg-stone-950/40'],
+:is(.motor, [role='dialog'], [role='alertdialog']) .border-dashed.border-stone-800,
+:is([role='dialog'], [role='alertdialog']) .rounded-lg.border {
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-ficha) !important;
+  corner-shape: bevel;
+  background: var(--bosque) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop) {
+  color: var(--hueso) !important;
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  border-color: var(--linea) !important;
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  background-color: var(--musgo) !important;
+  background-image: none !important;
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--hueso) !important;
+}
+
+/* Blancos táctiles mínimos en todos los paneles y diálogos del motor. */
+:is(.motor, [role='dialog'], [role='alertdialog']) button,
+:is(.motor, [role='dialog'], [role='alertdialog']) :is(.pk-pill, .pk-tap) {
+  min-height: var(--toque);
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  min-height: var(--toque);
+}
+
+:is(.motor, [role='dialog'], [role='alertdialog']) button:is([aria-label], :has(> svg:only-child)) {
+  min-width: var(--toque);
+}
+
+@layer utilities {
+  .text-stone-600 { color: var(--niebla); }
+}
+
+/* --------------------------------------------------------------------------
+   Lo propio de los paneles del motor.
+   -------------------------------------------------------------------------- */
+
+.motor .section-head-title {
+  white-space: normal;
 }
 
 .motor .section-head-aside {
@@ -235,17 +298,6 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   color: var(--hueso);
   background: none;
   background-image: none;
-}
-
-.motor .panel,
-.motor [class*='border-stone-800'][class*='bg-stone-950/40'],
-.motor .border-dashed.border-stone-800 {
-  border: 1px solid var(--linea) !important;
-  border-radius: var(--bisel-ficha) !important;
-  corner-shape: bevel;
-  background: var(--bosque) !important;
-  background-image: none !important;
-  box-shadow: none !important;
 }
 
 .motor .panel::before,
@@ -304,12 +356,10 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 .motor .pk-tap {
-  min-height: var(--toque);
   min-width: var(--toque);
 }
 
 .motor .pk-pill {
-  min-height: var(--toque);
   padding: 0 var(--espacio-3);
   border-color: var(--linea);
   background: var(--noche);
@@ -340,6 +390,10 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 .motor a:focus-visible {
   outline: var(--foco-ancho) solid var(--esperanza);
   outline-offset: var(--foco-sep);
+}
+
+.motor :is(button, .pk-tap, .pk-pill) {
+  box-shadow: none !important;
 }
 
 /* Barra inferior y riel de la mesa. */
@@ -470,9 +524,12 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .mesa__barra nav button > .bg-red-500,
 .mesa__barra .dot-wiggle,
-.mesa__rail .dot-wiggle,
-.mesa__barra .animate-wiggle {
+.mesa__rail .dot-wiggle {
   display: none !important;
+  animation: none !important;
+}
+
+.mesa__barra .animate-wiggle {
   animation: none !important;
 }
 
@@ -524,177 +581,181 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   font-family: var(--fuente-texto);
 }
 
-/* Diálogos del motor (Códice, hojas de notas, etc.): mismos blancos. */
-[role='dialog'] :is(button, .pk-pill, .pk-tap) {
-  min-height: var(--toque);
+/* Misiones cerradas: se leen sin opacidad ni gris que las apague. */
+.table-panel--misiones .opacity-70 {
+  opacity: 1 !important;
 }
 
-[role='dialog'] .panel,
-[role='dialog'] .rounded-lg.border {
-  border: 1px solid var(--linea) !important;
-  border-radius: var(--bisel-ficha) !important;
-  background: var(--bosque) !important;
-  background-image: none !important;
-  box-shadow: none !important;
+.table-panel--misiones .opacity-70,
+.table-panel--misiones .opacity-70 * {
+  color: var(--niebla) !important;
 }
 
-
-/* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
-.motor :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
-  color: var(--hueso) !important;
-}
-
-.motor :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
-  border-color: var(--linea) !important;
-}
-
-.motor :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
-  background-color: var(--musgo) !important;
-  background-image: none !important;
-}
-
-.motor :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *) {
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
-.motor :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--hueso) !important;
-}
-
-.motor :is(button, .pk-tap, .pk-pill) {
-  box-shadow: none !important;
-}
-
-.motor .text-\[10px\], .motor .text-\[11px\], .motor .text-\[12px\] {
-  font-size: var(--tam-13) !important;
-}
-
-/* Blancos táctiles mínimos en todos los paneles y diálogos del motor. */
-.motor :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
-[role='dialog'] :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
-  min-height: var(--toque);
-}
-
-.motor button,
-[role='dialog'] button {
-  min-height: var(--toque);
-}
-
-.motor button:is([aria-label], :has(> svg:only-child)),
-[role='dialog'] button:is([aria-label], :has(> svg:only-child)) {
-  min-width: var(--toque);
-}
-
-
-.mesa__barra nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']),
-.mesa__rail .count-pop {
-  color: var(--noche) !important;
-  background: var(--hueso) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
-/* Las hojas y diálogos del motor (Códice, avisos) llevan la misma ropa. */
-[role='dialog'],
-[role='alertdialog'] {
+/* Libro de la crónica: nuestra ropa, sin estrellas ni brillos. */
+[role='dialog']:has(.kit-book) {
+  background: var(--noche);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  box-shadow: none;
+  color: var(--hueso);
   font-family: var(--fuente-texto);
+}
+
+[role='dialog']:has(.kit-book) .gold-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-26);
   color: var(--hueso);
 }
 
-[role='dialog'] *,
-[role='dialog'] *::before,
-[role='dialog'] *::after,
-[role='alertdialog'] *,
-[role='alertdialog'] *::before,
-[role='alertdialog'] *::after {
-  text-transform: none !important;
-  letter-spacing: 0 !important;
+.kit-book {
+  background: var(--bosque);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  box-shadow: none;
 }
 
-[role='dialog'] :is(
-  [class*='text-[10px]'],
-  [class*='text-[11px]'],
-  [class*='text-[12px]'],
-  [class*='text-[0.5rem]'],
-  [class*='text-[0.6rem]'],
-  [class*='text-[0.7rem]']
-),
-[role='alertdialog'] :is(
-  [class*='text-[10px]'],
-  [class*='text-[11px]'],
-  [class*='text-[12px]']
-) {
-  font-size: var(--tam-13) !important;
+.kit-book::before {
+  border-color: var(--linea-fuerte);
 }
 
-[role='dialog'] .eyebrow,
-[role='alertdialog'] .eyebrow {
+.kit-book::after {
+  background: var(--bosque);
+  background-image: linear-gradient(90deg, transparent 49.5%, var(--noche) 49.5%, var(--noche) 50.5%, transparent 50.5%);
+  box-shadow: none;
+}
+
+.kit-book-page {
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  scrollbar-color: var(--linea-fuerte) transparent;
+}
+
+.kit-book-kicker {
   font-family: var(--fuente-titulo);
   font-size: var(--tam-13);
-  font-weight: 600;
-}
-
-[role='dialog'] .section-head-title,
-[role='alertdialog'] .section-head-title {
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-20);
-  font-weight: 600;
-  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--hueso);
 }
 
-[role='dialog'] .section-head-rule,
-[role='dialog'] .section-head::before,
-[role='dialog'] .section-head::after,
-[role='alertdialog'] .section-head-rule {
-  display: none !important;
-  content: none !important;
-  background: none !important;
+[role='dialog'] .kit-book .kit-book-heading {
+  margin-top: 0.4rem;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-26);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-shadow: none;
+  animation: none;
 }
 
-[role='dialog'] .panel,
-[role='dialog'] [class*='border-stone-800'][class*='bg-stone-950/40'],
-[role='alertdialog'] .panel {
-  border: 1px solid var(--linea) !important;
-  border-radius: var(--bisel-ficha) !important;
+@layer base {
+  [role='dialog'] .kit-book .kit-book-heading {
+    color: var(--hueso) !important;
+    -webkit-text-fill-color: var(--hueso) !important;
+  }
+}
+
+.kit-book-rule {
+  background: var(--linea-fuerte);
+  background-image: none;
+  text-shadow: none;
+}
+
+.kit-book-note {
+  font-size: var(--tam-13);
+  color: var(--niebla);
+}
+
+.kit-book-body {
+  color: var(--hueso);
+}
+
+.kit-book-body::first-letter {
+  color: var(--esperanza);
+  text-shadow: none;
+}
+
+.kit-book-ribbon {
+  background: var(--esperanza);
+  background-image: none;
+  filter: none;
+  box-shadow: none;
+  animation: none;
+}
+
+.kit-book-leaf {
+  background: var(--bosque);
+  border-color: var(--linea-fuerte);
+  box-shadow: none;
+}
+
+.kit-book-leaf::before {
+  background: linear-gradient(90deg, transparent 0%, var(--noche) 100%);
+}
+
+.kit-book-leaf::after {
+  content: none;
+  display: none;
+}
+
+[role='dialog']:has(.kit-book) button {
+  min-width: var(--toque);
+  min-height: var(--toque);
+}
+
+[role='dialog']:has(.kit-book) button[aria-label='Cerrar el libro'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  height: var(--toque);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--bosque);
+  color: var(--hueso);
+}
+
+[role='dialog']:has(.kit-book) button[aria-label='Cerrar el libro']:hover {
+  background: var(--musgo);
+}
+
+[role='dialog']:has(.kit-book) .kit-book + div > button {
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--linea-fuerte) !important;
+  border-radius: var(--bisel-boton);
   corner-shape: bevel;
   background: var(--bosque) !important;
-  background-image: none !important;
-  box-shadow: none !important;
+  color: var(--hueso);
 }
 
-[role='dialog'] :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *),
-[role='alertdialog'] :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
-  color: var(--hueso) !important;
+[role='dialog']:has(.kit-book) .kit-book + div > button:hover:not(:disabled) {
+  background: var(--musgo);
 }
 
-[role='dialog'] :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *),
-[role='alertdialog'] :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
-  border-color: var(--linea) !important;
+[role='dialog']:has(.kit-book) .kit-book + div > span {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hueso);
 }
 
-[role='dialog'] :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *),
-[role='alertdialog'] :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
-  background-color: var(--musgo) !important;
-  background-image: none !important;
-}
+@media (max-width: 640px) {
+  .kit-book {
+    aspect-ratio: auto;
+    max-height: none;
+    grid-template-rows: auto auto;
+  }
 
-[role='dialog'] :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *),
-[role='alertdialog'] :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *) {
-  background-image: none !important;
-  box-shadow: none !important;
-}
+  .kit-book::after {
+    background-image: none;
+  }
 
-[role='dialog'] :is(h1, h2, h3, h4, h5, h6),
-[role='alertdialog'] :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--hueso) !important;
-}
-
-.mesa__rail.motor .count-pop,
-.mesa__barra.motor .count-pop {
-  color: var(--noche) !important;
-  background: var(--hueso) !important;
-  background-image: none !important;
-  box-shadow: none !important;
+  .kit-book-right {
+    padding-top: var(--espacio-2);
+  }
 }

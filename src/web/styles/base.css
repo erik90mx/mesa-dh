@@ -69,6 +69,10 @@ svg {
   max-width: 100%;
 }
 
+img[data-rota] {
+  visibility: hidden;
+}
+
 :is(button, input, textarea, select):where(:not(.motor *)) {
   font: inherit;
   color: inherit;

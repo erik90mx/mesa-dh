@@ -112,10 +112,19 @@ describe('módulos del motor', () => {
       if (dentro?.type === 'atrule' && dentro.name.endsWith('keyframes')) return;
       for (const selector of regla.selectors) {
         const conClase = /\.-?[A-Za-z_]/.test(selector.replace(/:not\([^()]*\)/g, ''));
-        if (!conClase && !selector.includes('[role="dialog"]')) globales.push(selector);
+        const pildora = /\[data-pill-/.test(selector);
+        if (!conClase && !selector.includes('[role="dialog"]') && !pildora) globales.push(selector);
       }
     });
     expect(globales).toEqual([]);
+  });
+
+  test('los estilos conservan la píldora viajera y dejan fuera las pestañas globales', () => {
+    genera();
+    const css = fs.readFileSync(path.join(RAIZ, 'src/web/motor/estilos.gen.css'), 'utf8');
+    expect(css).toContain('[data-pill-ready] > [data-on]');
+    expect(css).toContain('[data-pill-group] button');
+    expect(css).not.toContain('[role="tablist"] [role="tab"]');
   });
 
   test('un puerto gana sobre @/*', () => {
