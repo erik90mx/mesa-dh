@@ -130,7 +130,7 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST /api/campaigns` | `{ title?, frame, premise, avoid }` | Crea; quien crea es dueño y miembro |
 | `POST /api/join` | `{ code }` | Une a la partida |
 | `PATCH /api/campaigns/:id` | `{ title?, avoid? }` | Dueño |
-| `DELETE /api/campaigns/:id` | | Dueño: borra la partida para todos y libera a sus personajes. La fila se queda en la base con `deleted_at`; ninguna pantalla la vuelve a mostrar |
+| `DELETE /api/campaigns/:id` | | Dueño: borra la partida para todos y libera a sus personajes. La fila se queda 30 días en la base con `deleted_at`, por si alguien se arrepiente, y ninguna pantalla la muestra; después se borra de verdad con su historia y sus mensajes |
 | `POST /api/campaigns/:id/finish` | | Dueño, con la historia empezada: la termina. Queda para leerla con el grupo como estaba (`party`), y los personajes salen libres con su nivel, oro y equipo. Después, toda jugada da 409 |
 | `POST /api/campaigns/:id/seat` | `{ characterId, copy? }` | Sienta un personaje propio; si ya había uno, lo releva. Con `copy` sienta una copia y el original se queda en su partida. Quien llega de otra historia entra descansado, y si esta ya empezó, con los niveles que le falten para alcanzar al grupo |
 | `DELETE /api/campaigns/:id/seat` | | Suelta al personaje propio sin salir de la mesa; vale también para quien la creó |
@@ -146,7 +146,7 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST …/help` | | Un compañero gasta 1 Esperanza y suma un d6 |
 | `POST …/unroll` | | Cancela una tirada que pidió el jugador |
 | `POST …/defend` | `{ options }` | Responde a `PendingDamage`. Esta, `roll`, `rest/moves` y `death` aceptan `characterId`: quien creó la partida puede responder por alguien que no está |
-| `POST …/rest` | `{ rest }` | Propone descanso |
+| `POST …/rest` | `{ rest }` | Propone descanso. Alguien inconsciente solo puede pedir el largo, y solo si no queda nadie en pie |
 | `POST …/rest/moves` | `{ moves }` | Elige movimientos; al estar todos, se aplica |
 | `POST …/death` | `{ move, words? }` | Movimiento de muerte; en Gloria, `words` cuenta la última acción |
 | `POST …/rest/finish` | | Dueño: termina el descanso sin esperar a quien falta |

@@ -74,12 +74,13 @@ Cada combate abre un tablero de casillas. Es la regla opcional del SRD 2.0 («De
 - Corto (tope 3 seguidos): 2 movimientos por personaje entre curar heridas 1d4 + rango PV (propios o ajenos), liberar 1d4 + rango Estrés (propio), reparar 1d4 + rango ranuras (propias o ajenas), prepararse (+1 Esperanza; +2 a cada uno si dos o más eligen prepararse).
 - Largo: 2 movimientos entre curar todos los PV, liberar todo el Estrés, reparar toda la armadura, prepararse, trabajar en un proyecto (avanza su cuenta).
 - Antes de los movimientos se cambian cartas entre mano y bóveda sin costo. Fuera de descanso cuesta el Estrés de la carta.
-- Al acabar: se renuevan usos y efectos `shortRest` (con ambos) y `longRest` (con el largo). Miedo para el DJ: 1d4 en corto; 1d4 + número de personajes en largo.
+- Al acabar: se renuevan usos y efectos `shortRest` (con ambos) y `longRest` (con el largo). Miedo para el DJ: 1d4 en corto; 1d4 + número de personajes en largo, sin contar a los muertos.
+- Quien está inconsciente no toma parte en un descanso corto. En el largo despierta con 1 PV libre y también elige sus movimientos.
 
 ## Muerte
 
 - **Gloria** (`blaze`): una última acción que es crítico automático; luego muere.
-- **Evitar la muerte** (`avoid`): cae inconsciente hasta que le liberen 1 PV o haya descanso largo. Tira el dado de Esperanza: si es ≤ su nivel, gana una cicatriz (pierde una casilla de Esperanza para siempre). Sin casillas, el viaje termina.
+- **Evitar la muerte** (`avoid`): cae inconsciente hasta que le liberen 1 PV o haya descanso largo. Tira el dado de Esperanza: si es ≤ su nivel, gana una cicatriz (pierde una casilla de Esperanza para siempre). Sin casillas, el viaje termina. Si no queda nadie en pie, cualquiera de los caídos puede pedir el descanso largo (cierra el combate que siga abierto): a solas no hay aliado que lo despierte, y sin esto la partida se quedaba atorada.
 - **Arriesgarlo todo** (`risk`): tira la dualidad. Esperanza mayor: sigue en pie y libera PV y Estrés por un total igual al dado de Esperanza, repartidos como quiera (primero PV). Miedo mayor: muere. Iguales: libera todo.
 
 ## Niveles

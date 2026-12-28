@@ -104,5 +104,6 @@
   padding: 0;
   border-top: 0;
   background: var(--transparente);
+  box-shadow: none;
   overflow: visible;
 }
