@@ -7,6 +7,7 @@ import type { LoadedContent } from './content.ts';
 import type { Database } from './db.ts';
 import type { LiveHub } from './live.ts';
 import type { TableApi } from './table.ts';
+import type { Puente } from './puente-tipos.ts';
 import type { VoiceService } from './voice.ts';
 
 export interface AppContext {
@@ -23,4 +24,5 @@ export interface AppContext {
   llm: Llm;
   turns: Turns;
   voice: VoiceService;
+  puente: Puente;
 }

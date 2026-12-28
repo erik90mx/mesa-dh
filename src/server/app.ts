@@ -30,6 +30,7 @@ import { createLive } from './live.ts';
 import { createTable } from './table.ts';
 import { startBackupLoop } from './backup.ts';
 import { trackedLlm, withUsageScope } from './usage.ts';
+import { PUENTE_INERTE, type Puente } from './puente-tipos.ts';
 import { createVoice } from './voice.ts';
 import { createMeRoutes } from './routes/me.ts';
 import { createContentRoutes } from './routes/content.ts';
@@ -54,6 +55,7 @@ export interface AppDeps {
   config?: Partial<Config>;
   live?: LiveHub;
   heartbeatMs?: number;
+  puente?: Puente;
 }
 
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
@@ -113,6 +115,8 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     resolve: deps.session,
   });
 
+  const puente = deps.puente ?? PUENTE_INERTE;
+
   const baseLlm: Llm =
     deps.llm ??
     compatLlm({
@@ -156,6 +160,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     llm,
     turns,
     voice,
+    puente,
   };
 
   for (const campaign of db.listAllCampaigns()) {
