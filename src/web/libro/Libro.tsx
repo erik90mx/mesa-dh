@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { RulebookDialog } from '@/components/rulebook/RulebookDialog';
 import { RulebookReader } from '@/components/rulebook/RulebookReader';
+import { readStored } from '@/lib/safe-storage';
 import { Enlace, urlDe } from '../router.ts';
 import '../kit/Boton.css';
 import './libro.css';
@@ -54,25 +55,18 @@ export function LibroPagina() {
   );
 }
 
-export function LibroVentana({
-  abierto,
-  alCerrar,
-  pagina,
-  ancla,
-}: {
-  abierto: boolean;
-  alCerrar: () => void;
-  pagina?: string;
-  ancla?: string;
-}) {
+export function LibroVentana({ abierto, alCerrar }: { abierto: boolean; alCerrar: () => void }) {
+  // Al reabrirlo sigue en la hoja que se consultaba; sin esto, en celular el lector vuelve al índice.
+  const [hoja, setHoja] = useState<string>();
   return (
     <RulebookDialog
       open={abierto}
       onOpenChange={(open) => {
-        if (!open) alCerrar();
+        if (open) return;
+        setHoja(readStored('mesa-dh.libro.ultima') ?? undefined);
+        alCerrar();
       }}
-      startAt={pagina}
-      startAnchor={ancla}
+      startAt={hoja}
     />
   );
 }
