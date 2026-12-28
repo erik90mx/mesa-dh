@@ -180,6 +180,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     config: cfg,
     db,
     content,
+    contentFor: () => content,
     live,
     table,
     auth,
