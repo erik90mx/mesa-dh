@@ -212,6 +212,85 @@ describe('extracción de frases', () => {
     }
   });
 
+  test('los argumentos de una llamada no heredan la posición de texto', () => {
+    const codigo = [
+      "const a = <Campo error={primerError(errores, 'name')} />;",
+      "const b = <p>{botonesArma(fisicas, 'fisica')} {botonesArma(x, 'sugerida')}</p>;",
+      "const c = <p title={avisar('Listo')}>{poner('Dos palabras')}</p>;",
+    ].join('\n');
+    const r = analiza(codigo, '/repo/src/web/X.tsx');
+    expect(r.frases.map((f) => f.clave)).toEqual(['Listo', 'Dos palabras']);
+    expect(r.codigo).toContain("primerError(errores, 'name')");
+    expect(r.codigo).toContain("botonesArma(fisicas, 'fisica')");
+    expect(r.codigo).toContain("avisar(_t('Listo'))");
+    expect(r.codigo).toContain("poner(_t('Dos palabras'))");
+  });
+
+  test('en error, una sola palabra en minúsculas sin acentos no es texto', () => {
+    const codigo = 'const a = <Campo error="network" />; const b = <Campo error="Hola mundo" />;';
+    const r = analiza(codigo, '/repo/src/web/X.tsx');
+    expect(r.frases.map((f) => f.clave)).toEqual(['Hola mundo']);
+    expect(r.codigo).toContain('error="network"');
+    expect(r.codigo).toContain("error={_t('Hola mundo')}");
+    const expresion = analiza("const a = <Campo error={'network'} />;", '/repo/src/web/X.tsx');
+    expect(expresion.frases).toEqual([]);
+  });
+
+  test('una cadena con solo mayúsculas sueltas fuera de los huecos no es frase', () => {
+    const codigo = [
+      'const a = `M ${x} ${y}`;',
+      'const b = `L ${x} ${y}`;',
+      'const c = `${a} ${b} Z`;',
+      'const d = `${a} y ${b}`;',
+      'const e = `${a} o ${b}`;',
+    ].join('\n');
+    const r = analiza(codigo, '/repo/src/web/X.ts');
+    expect(r.frases.map((f) => f.clave)).toEqual(['{0} y {1}', '{0} o {1}']);
+    expect(r.codigo).toContain('const a = `M ${x} ${y}`;');
+    expect(r.codigo).toContain('const c = `${a} ${b} Z`;');
+    expect(r.codigo).toContain("const d = _t('{0} y {1}', [a, b]);");
+    expect(r.codigo).toContain("const e = _t('{0} o {1}', [a, b]);");
+  });
+
+  test('vite-motor.mjs no se transforma pero sus cadenas con _t dan frases web', () => {
+    const dir = fs.mkdtempSync(path.join(RAIZ, '.tmp-vite-motor-'));
+    try {
+      const archivo = path.join(dir, 'src', 'puertos', 'vite-motor.mjs');
+      fs.mkdirSync(path.dirname(archivo), { recursive: true });
+      const codigo = [
+        'export const retoque = `',
+        '  _t("Hola mundo")',
+        "  _t('Adiós mundo')",
+        '`;',
+        "export const normal = 'No debe salir';",
+        'export function f() { return _t("Tampoco"); }',
+      ].join('\n');
+      fs.writeFileSync(archivo, codigo);
+      const r = analiza(codigo, archivo);
+      expect(r.codigo).toBe(codigo);
+      expect(r.frases.map((f) => [f.clave, f.linea])).toEqual([
+        ['Hola mundo', 2],
+        ['Adiós mundo', 3],
+      ]);
+      const lista = frases(dir);
+      expect(lista.map((f) => [f.clave, f.grupo, f.donde])).toEqual([
+        ['Adiós mundo', 'web', ['src/puertos/vite-motor.mjs:3']],
+        ['Hola mundo', 'web', ['src/puertos/vite-motor.mjs:2']],
+      ]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('CARD_GRANT_FEATURES no se traduce porque se compara con nameEn', () => {
+    const fuente = fs.readFileSync(path.join(RAIZ, 'src/engine/build.ts'), 'utf8');
+    expect(fuente).toContain("// idiomas: no\nconst CARD_GRANT_FEATURES = new Set(['Prepared', 'Accomplished', 'Brilliant']);");
+    const r = analiza(fuente, path.join(RAIZ, 'src/engine/build.ts'));
+    for (const clave of ['Prepared', 'Accomplished', 'Brilliant']) {
+      expect(r.frases.map((f) => f.clave)).not.toContain(clave);
+    }
+  });
+
   test('los avisos // idiomas: textos y // idiomas: no mandan en una declaración o propiedad', () => {
     const codigo = [
       '// idiomas: textos',

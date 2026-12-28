@@ -119,6 +119,7 @@ function subclassFeaturesForStep(
   return [];
 }
 
+// idiomas: no
 const CARD_GRANT_FEATURES = new Set(['Prepared', 'Accomplished', 'Brilliant']);
 
 /** Si el escalón de la subclase (1 fundamento, 2 especialización, 3 maestría) regala carta. */
