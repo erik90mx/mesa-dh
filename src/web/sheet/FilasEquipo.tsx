@@ -67,6 +67,18 @@ export function SheetGearRows({
             <span className="equipo-fila__etiqueta">{etiqueta}</span>
             {fila.detalle ? <span className="equipo-fila__detalle">{fila.detalle}</span> : null}
           </span>
+          {!dead && fila.soltable ? (
+            <BotonIcono
+              className="equipo-fila__soltar"
+              label={`Soltar ${fila.etiqueta}`}
+              variante="discreto"
+              disabled={busy}
+              onClick={() => {
+                void soltar();
+              }}
+              icono={<Trash2 size={20} strokeWidth={1.75} aria-hidden="true" />}
+            />
+          ) : null}
           {!dead && conLugar ? (
             <span className="equipo-fila__accion">
               {fila.bloqueo ? (
@@ -88,17 +100,6 @@ export function SheetGearRows({
                 </Boton>
               )}
             </span>
-          ) : null}
-          {!dead && fila.soltable ? (
-            <BotonIcono
-              label={`Soltar ${fila.etiqueta}`}
-              variante="discreto"
-              disabled={busy}
-              onClick={() => {
-                void soltar();
-              }}
-              icono={<Trash2 size={20} strokeWidth={1.75} aria-hidden="true" />}
-            />
           ) : null}
         </div>
         {esPendiente && pending ? (

@@ -446,10 +446,10 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
 
       <Equipo
         ch={ch}
+        sheet={sheet}
         ix={ix}
         propio={propio}
         peligro={peligro}
-        estresLibre={Math.max(0, sheet.stressMax - ch.marks.stress)}
         pausa={pausa}
         onGear={(gear) => {
           void editar({ gear });

@@ -4,7 +4,7 @@ import { SheetPaperdoll } from '@/components/sheet/SheetPaperdoll';
 import { DollDragGhost, useDollDrag } from '@/components/sheet/SheetDollDrag';
 import { dollDropPlace, dollLiftPlace } from '@/components/sheet/paperdoll-logic';
 import type { PendingAsk } from '@/components/sheet/SheetGearRow';
-import type { Character, CharacterView, Feature, Sheet } from '../../shared/types.ts';
+import type { Character, Feature, Sheet } from '../../shared/types.ts';
 import type { ContentIndex } from '../../engine/content.ts';
 import { gearChange, gearOf, type GearMove } from '../../engine/gear.ts';
 import {
@@ -94,9 +94,8 @@ export function filasDeEquipo(
     } else {
       const item = ch.items.find((entrada) => entrada.id === fila.id);
       const def = item?.defId ? ix.item(item.defId) : undefined;
-      const cantidad = fila.qty > 1 ? `×${fila.qty}` : null;
       const nota = item?.note?.trim() || def?.text?.trim() || null;
-      detalle = parrafos([cantidad, nota]);
+      detalle = parrafos([nota]);
       texto = parrafos([def?.text, item?.note]);
     }
 
@@ -117,37 +116,24 @@ export function filasDeEquipo(
 }
 
 export interface EquipoProps {
-  ch?: Character;
-  character?: Character;
-  view?: CharacterView;
+  ch: Character;
+  sheet: Sheet;
   ix: ContentIndex;
-  propio?: boolean;
-  peligro?: boolean;
-  estresLibre?: number;
-  pausa?: string | null;
-  sheet?: Sheet;
-  onGear?: (gear: { key: string; move: GearMove; pays?: boolean }) => void;
+  propio: boolean;
+  peligro: boolean;
+  pausa: string | null;
+  onGear: (gear: { key: string; move: GearMove; pays?: boolean }) => void;
 }
 
 function notaDeFicha(fila: FilaEquipo): string | undefined {
   if (!fila.equipped) return undefined;
   if (fila.fila.kind === 'weapon') return 'en la mano';
-  if (fila.fila.kind === 'armor') return 'puesta';
-  return 'puesto';
+  return 'en uso';
 }
 
-export function Equipo(props: EquipoProps) {
-  const ch = props.view?.character ?? props.ch ?? props.character;
-  const ix = props.ix;
+export function Equipo({ ch, sheet, ix, propio, peligro, pausa, onGear }: EquipoProps) {
   const [pending, setPending] = useState<PendingAsk | null>(null);
-  if (!ch) return null;
-
-  const propio = props.propio ?? true;
-  const peligro = props.peligro ?? false;
-  const pausa = props.pausa ?? null;
-  const sheet = props.sheet ?? props.view?.sheet;
-  const estresLibre =
-    props.estresLibre ?? Math.max(0, (sheet?.stressMax ?? 6) - ch.marks.stress);
+  const estresLibre = Math.max(0, sheet.stressMax - ch.marks.stress);
   const filas = filasDeEquipo(ch, ix, { propio, peligro, estresLibre, pausa });
   const dead = !propio;
 
@@ -163,7 +149,7 @@ export function Equipo(props: EquipoProps) {
       : null;
   const mandar = (gear: { key: string; move: GearMove }): void => {
     const fila = filaDe(gear.key);
-    props.onGear?.({
+    onGear({
       key: gear.key,
       move: gear.move,
       ...(fila?.coste === 1 ? { pays: true } : {}),
@@ -218,42 +204,43 @@ export function Equipo(props: EquipoProps) {
         <h3 id="hoja-equipo-titulo">Equipo</h3>
         <p className="equipo__oro">{textoOro(ch)}</p>
       </header>
-      <div
-        {...dollDrag.source}
-        data-doll-pack
-        data-drop={dollDrag.drag?.off ? (dollDrag.drag.over ? 'over' : 'fits') : undefined}
-        className="equipo__lista"
-      >
-        <InfoChipList items={chips} emptyText="No llevas nada." />
-      </div>
-      {dollDrag.drag && carried ? (
-        <DollDragGhost
-          x={dollDrag.drag.x}
-          y={dollDrag.drag.y}
-          over={dollDrag.drag.over}
-          icon={carried.dibujo}
-          label={carried.etiqueta}
+      <div className="motor equipo__cuerpo">
+        <div
+          {...dollDrag.source}
+          data-doll-pack
+          data-drop={dollDrag.drag?.off ? (dollDrag.drag.over ? 'over' : 'fits') : undefined}
+          className="equipo__lista"
+        >
+          <InfoChipList items={chips} emptyText="No llevas nada." />
+        </div>
+        <SheetPaperdoll
+          sheet={{ name: ch.name, equipment: filas }}
+          armor={{ armorName: null, shieldName: null }}
+          mine={propio}
+          corrects={false}
+          inCombat={peligro}
+          myTurn
+          dead={dead}
+          busy={false}
+          pending={pending}
+          onPending={setPending}
+          onGear={(gear) => mandar(gear)}
+          drag={dollDrag.drag}
+          canDrag={canDrag}
+          lifts={(fila) => liftPlace(fila) !== null}
+          dragSource={dollDrag.dollSource}
         />
-      ) : null}
-      <SheetPaperdoll
-        sheet={{ name: ch.name, equipment: filas }}
-        armor={{ armorName: null, shieldName: null }}
-        mine={propio}
-        corrects={false}
-        inCombat={peligro}
-        myTurn
-        dead={dead}
-        busy={false}
-        pending={pending}
-        onPending={setPending}
-        onGear={(gear) => mandar(gear)}
-        drag={dollDrag.drag}
-        canDrag={canDrag}
-        lifts={(fila) => liftPlace(fila) !== null}
-        dragSource={dollDrag.dollSource}
-      />
+        {dollDrag.drag && carried ? (
+          <DollDragGhost
+            x={dollDrag.drag.x}
+            y={dollDrag.drag.y}
+            over={dollDrag.drag.over}
+            icon={carried.dibujo}
+            label={carried.etiqueta}
+          />
+        ) : null}
+      </div>
     </section>
   );
 }
 
-export default Equipo;
