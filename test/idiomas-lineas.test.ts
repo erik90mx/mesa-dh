@@ -100,6 +100,81 @@ describe('lector de líneas', () => {
     expect(l.linea('Texto desconocido.')).toBe('Texto desconocido.');
   });
 
+  test('punto final en una sola frase y separador de frases en chino', () => {
+    const piezas = {
+      mesa: {
+        '{0} marca {1} PV': '{0} marks {1} HP',
+        'El DJ gana {0} de Miedo': 'The GM gains {0} Fear',
+      },
+      web: {},
+    };
+    const l = creaLector('en', piezas, new Map([['Kael', 'Kael']]));
+    expect(l.linea('Kael marca 2 PV.')).toBe('Kael marks 2 HP.');
+    expect(l.valor('Kael marca 2 PV.')).toBe('Kael marks 2 HP.');
+    const zh = creaLector(
+      'zh',
+      {
+        mesa: {
+          '{0} marca {1} PV': '{0}标记{1}PV',
+          'El DJ gana {0} de Miedo': 'DJ获得{0}恐惧',
+        },
+        web: {},
+      },
+      new Map([['Kael', 'Kael']]),
+    );
+    expect(zh.linea('Kael marca 2 PV.')).toBe('Kael标记2PV。');
+    expect(zh.linea('Kael marca 2 PV. El DJ gana 1 de Miedo.')).toBe('Kael标记2PV。DJ获得1恐惧。');
+  });
+
+  test('líneas y valores hechos de piezas se arman igual y respetan los nombres enteros', () => {
+    const catalogo = {
+      mesa: {
+        '{0} marca {1} PV': '{0} marks {1} HP',
+        'éxito con Esperanza': 'success with Hope',
+        'Dagas': 'Daggers',
+        '{0} de daño físico a {1}': '{0} physical damage to {1}',
+        'Mayor': 'Major',
+        'Grave': 'Severe',
+        '{0} debe defenderse': '{0} must defend',
+        'Desertor': 'Deserter',
+        'Aparecen': 'Appear',
+        'el de la hoja dentada': 'the fanged leaf',
+      },
+      web: {},
+    };
+    const nombres = new Map([
+      ['Kael', 'Kael'],
+      ['Zepo', 'Zepo'],
+      ['Sigrid, la de la zanja', 'Sigrid of the Ditch'],
+      ['Zepo, el de la hoja dentada', 'Zepo of the Fanged Leaf'],
+      ['Desertor de la zanja', 'Trench Deserter'],
+    ]);
+    const l = creaLector('en', catalogo, nombres);
+    expect(l.linea('Kael: éxito con Esperanza (14)')).toBe('Kael: success with Hope (14)');
+    expect(l.linea('Zepo: Dagas (21)')).toBe('Zepo: Daggers (21)');
+    expect(l.linea('Zepo: 15 de daño físico a Kael (Mayor)')).toBe(
+      'Zepo: 15 physical damage to Kael (Major)',
+    );
+    expect(l.linea('Kael debe defenderse (Mayor)')).toBe('Kael must defend (Major)');
+    expect(l.linea('Desertor ×2')).toBe('Deserter ×2');
+    expect(l.valor('Zepo: Dagas (21)')).toBe('Zepo: Daggers (21)');
+    expect(l.valor('Desertor ×2')).toBe('Deserter ×2');
+    expect(l.linea('Sigrid, la de la zanja marca 1 PV.')).toBe(
+      'Sigrid of the Ditch marks 1 HP.',
+    );
+    expect(l.linea('Eldrick Castle: 16 de daño físico a Zepo, el de la hoja dentada (Grave)')).toBe(
+      'Eldrick Castle: 16 physical damage to Zepo of the Fanged Leaf (Severe)',
+    );
+    expect(l.linea('Aparecen: Zepo, el de la hoja dentada y Desertor de la zanja ×2.')).toBe(
+      'Appear: Zepo of the Fanged Leaf and Trench Deserter ×2.',
+    );
+    expect(l.valor('Aparecen: Zepo, el de la hoja dentada y Desertor de la zanja ×2.')).toBe(
+      'Appear: Zepo of the Fanged Leaf and Trench Deserter ×2.',
+    );
+    expect(l.linea('Kael: desconocido (14)')).toBe('Kael: desconocido (14)');
+    expect(l.linea('Nadie: nada (0)')).toBe('Nadie: nada (0)');
+  });
+
   test('con caché acotada sigue respondiendo después de muchos textos', () => {
     const l = creaLector('en', base);
     for (let i = 0; i < 2050; i += 1) l.valor(`desconocido ${i}`);
