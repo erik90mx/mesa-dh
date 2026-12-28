@@ -1575,9 +1575,9 @@ export function move(
   if (refToken && refId) {
     const distance = gap(finalSquare, refToken);
     const range = rangeOfGap(distance);
-    locationLine = `${who.name} queda ${rangeName(range)} ${range === 'melee' ? 'con' : 'de'} ${rivalName(g, refId)} (a ${distance} casilla${distance === 1 ? '' : 's'}).`;
+    locationLine = `${who.name} queda ${rangeName(range)} ${range === 'melee' ? 'con' : 'de'} ${rivalName(g, refId)} (a ${distance} casilla${distance === 1 ? '' : 's'})`;
   } else {
-    locationLine = `${who.name} queda en la casilla ${finalSquare.x},${finalSquare.y}.`;
+    locationLine = `${who.name} cambia de lugar`;
   }
   lines.push(locationLine);
   event(g, 'combat', lines);

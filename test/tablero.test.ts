@@ -704,7 +704,7 @@ describe('reglas con tablero', () => {
     expect(g.c.turn.freeMoves).toBe(0);
     expect(g.c.fear).toBe(3);
     expect(g.c.turn.activated).toContain(lobo.id);
-    expect(moved.lines).toContain('Lobo queda cerca de Ana (a 5 casillas).');
+    expect(moved.lines).toContain('Lobo queda cerca de Ana (a 5 casillas)');
 
     const noFocus = makePartidaGame([ana], [], 0);
     startCombat(noFocus, [{ name: 'Bandido' }]);
@@ -721,7 +721,7 @@ describe('reglas con tablero', () => {
     expect(partial.guide).toContain('No hay foco');
     const dist2 = gap(at2, squareOfToken(board2, ana.id));
     expect(partial.lines).toContain(
-      `Lobo queda ${rangeName(rangeOfGap(dist2))} de Ana (a ${dist2} casillas).`,
+      `Lobo queda ${rangeName(rangeOfGap(dist2))} de Ana (a ${dist2} casillas)`,
     );
 
     const spent = makePartidaGame([ana], [], 2);
