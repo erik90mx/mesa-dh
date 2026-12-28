@@ -547,8 +547,9 @@ describe('retratos en el servidor', () => {
 
       const db = openDatabase(file);
       try {
-        expect(db.getMeta('schema_version')).toBe('2');
+        expect(db.getMeta('schema_version')).toBe('3');
         expect(db.getMeta('migration:2')).toBe('applied');
+        expect(db.getMeta('migration:3')).toBe('applied');
         expect(db.getCampaign('c1')!.title).toBe('Antigua');
         expect(db.getCharacter('ch1')!.name).toBe('Viejo');
         expect(db.getCharacter('ch1')!.portrait).toBe('/viejo.png');

@@ -5,7 +5,7 @@ import type { ChatMessage, ChatOptions, ChatResult, Llm, ToolCall } from './llm.
 import { LlmError, retryEffort } from './llm.ts';
 import { cleanProse, dropEcho, spokenRoll } from './prose.ts';
 import { tutear } from './tuteo.ts';
-import { fit, historyMessages, systemPrompt, turnMessage } from './context.ts';
+import { fit, historyMessages, systemPrompt, turnMessage, type NotaGrupo } from './context.ts';
 import { runTool, toolDefs } from './tools.ts';
 import type { ToolOutcome } from './tools.ts';
 import { markMentions } from '../engine/gm-moves.ts';
@@ -43,6 +43,7 @@ export interface TurnDeps {
   publish(id: string, event: LiveEvent): void;
   snapshot(id: string, kind: string): void;
   newId: () => string;
+  publicNotes?: (id: string) => NotaGrupo[];
   config?: TurnConfig;
 }
 
@@ -567,7 +568,7 @@ export function createTurns(deps: TurnDeps): Turns {
         }
         const g = deps.load(id);
         const history = deps.messages(id).filter((message) => message.seq <= doc.upTo);
-        const system = systemPrompt(g);
+        const system = systemPrompt(g, deps.publicNotes?.(id));
         const hist = historyMessages(history, g);
         const budget = deps.config?.budget ?? 60_000;
         const messages = fit({ system, history: hist, turn: doc.messages, budget });

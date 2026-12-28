@@ -1,6 +1,12 @@
 /LICENSE
 /scripts/lib/openai-tool-route.mjs
 /scripts/lib/register-alias.mjs
+/src/app/api/campaigns/[campaignId]/notes/[noteId]/route.ts
+/src/app/api/campaigns/[campaignId]/notes/route.ts
+/src/app/api/campaigns/[campaignId]/side-chat/[threadId]/members/route.ts
+/src/app/api/campaigns/[campaignId]/side-chat/[threadId]/messages/route.ts
+/src/app/api/campaigns/[campaignId]/side-chat/[threadId]/read/route.ts
+/src/app/api/campaigns/[campaignId]/side-chat/route.ts
 /src/app/campaigns/[campaignId]/DiceOverlay.tsx
 /src/app/campaigns/[campaignId]/useNarrationAudio.ts
 /src/app/globals.css
@@ -29,6 +35,10 @@
 /src/lib/chat-roles-logic.ts
 /src/lib/clipboard.ts
 /src/lib/cn.ts
+/src/lib/codex/codex-logic.ts
+/src/lib/db/chapters.ts
+/src/lib/db/notes.ts
+/src/lib/db/side-chat.ts
 /src/lib/dice-notation.ts
 /src/lib/dice/dice-box-lifecycle.ts
 /src/lib/dice/dice-dress.ts
@@ -40,9 +50,11 @@
 /src/lib/dice/roll-stage-logic.ts
 /src/lib/dm/context-probe-logic.ts
 /src/lib/dm/delivery-logic.ts
+/src/lib/dm/fact-logic.ts
 /src/lib/dm/job-control.ts
 /src/lib/dm/job-stage-logic.ts
 /src/lib/dm/model-tuning-logic.ts
+/src/lib/dm/quest-logic.ts
 /src/lib/dm/quote-logic.ts
 /src/lib/dm/sampling-logic.ts
 /src/lib/dm/speech-prose.ts

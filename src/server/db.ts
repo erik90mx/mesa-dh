@@ -65,7 +65,7 @@ export interface OpenOptions {
   dataDir?: string;
 }
 
-const MIGRATIONS: { version: number; sql: string }[] = [
+const MIGRATIONS: { version: number; sql: string; despues?: (raw: DatabaseSync) => void }[] = [
   {
     version: 1,
     sql: `
@@ -156,6 +156,85 @@ const MIGRATIONS: { version: number; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS portraits_user_at ON portraits(user_id, at DESC);
     `,
   },
+  {
+    version: 3,
+    sql: `
+      CREATE TABLE IF NOT EXISTS campaign_notes (
+        id TEXT PRIMARY KEY,
+        campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+        character_id TEXT,
+        author_user_id TEXT NOT NULL,
+        author_kind TEXT NOT NULL DEFAULT 'user',
+        visibility TEXT NOT NULL CHECK (visibility IN ('public', 'private')),
+        status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'pending')),
+        pinned INTEGER NOT NULL DEFAULT 0,
+        title TEXT NOT NULL DEFAULT '',
+        body TEXT NOT NULL,
+        seq INTEGER NOT NULL,
+        embedding BLOB,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_campaign_notes ON campaign_notes(campaign_id, seq);
+
+      CREATE TABLE IF NOT EXISTS side_threads (
+        id TEXT PRIMARY KEY,
+        campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+        kind TEXT NOT NULL CHECK (kind IN ('dm', 'group')),
+        title TEXT NOT NULL DEFAULT '',
+        created_by TEXT NOT NULL,
+        dm_key TEXT,
+        next_seq INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_side_threads_dm
+        ON side_threads(campaign_id, dm_key) WHERE dm_key IS NOT NULL;
+
+      CREATE TABLE IF NOT EXISTS side_thread_members (
+        thread_id TEXT NOT NULL REFERENCES side_threads(id) ON DELETE CASCADE,
+        user_id TEXT NOT NULL,
+        last_read_seq INTEGER NOT NULL DEFAULT 0,
+        joined_at TEXT NOT NULL,
+        PRIMARY KEY (thread_id, user_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS side_messages (
+        id TEXT PRIMARY KEY,
+        thread_id TEXT NOT NULL REFERENCES side_threads(id) ON DELETE CASCADE,
+        author_user_id TEXT NOT NULL,
+        seq INTEGER NOT NULL,
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        UNIQUE (thread_id, seq)
+      );
+    `,
+    despues(raw: DatabaseSync): void {
+      const viejo = '/dualidad/api/portraits/';
+      const nuevo = '/dh/api/portraits/';
+      for (const tabla of ['campaigns', 'characters', 'messages', 'snapshots', 'turns']) {
+        const existe = raw
+          .prepare(`SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = ?`)
+          .get(tabla) as { ok?: number } | undefined;
+        if (!existe?.ok) continue;
+        const columnas = raw.prepare(`PRAGMA table_info("${tabla}")`).all() as Array<{
+          name?: string;
+          type?: string;
+        }>;
+        for (const columna of columnas) {
+          if (!columna.name) continue;
+          const tipo = (columna.type ?? '').toUpperCase();
+          if (/BLOB|INT|REAL|FLOA|DOUB|NUM/.test(tipo)) continue;
+          const col = `"${columna.name.replaceAll('"', '""')}"`;
+          raw
+            .prepare(
+              `UPDATE "${tabla}" SET ${col} = replace(${col}, ?, ?) WHERE ${col} LIKE ?`,
+            )
+            .run(viejo, nuevo, `%${viejo}%`);
+        }
+      }
+    },
+  },
 ];
 
 function parseJson<T>(text: string): T {
@@ -203,6 +282,7 @@ export class Database {
       this.raw.exec('BEGIN IMMEDIATE;');
       try {
         this.raw.exec(migration.sql);
+        migration.despues?.(this.raw);
         this.raw
           .prepare('INSERT INTO meta(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
           .run('schema_version', String(migration.version));

@@ -37,7 +37,9 @@ import { createCampaignRoutes } from './routes/campaigns.ts';
 import { createCharacterRoutes } from './routes/characters.ts';
 import { createPlayRoutes } from './routes/play.ts';
 import { createPortraitRoutes } from './routes/portraits.ts';
-import { RUTA_BASE } from '../shared/ruta.ts';
+import { createMotorRoutes } from './routes/motor.ts';
+import { publicNotes } from './historia.ts';
+import { RUTA_BASE, RUTA_MOTOR } from '../shared/ruta.ts';
 
 export interface AppDeps {
   db?: Database | string | OpenOptions;
@@ -134,6 +136,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
       table.snapshot(id, kind);
     },
     newId,
+    publicNotes: (id) => publicNotes(db, id),
     config: { effort: cfg.llmEffort },
   });
   const voice = createVoice({ config: cfg, dataDir: cfg.dataDir });
@@ -290,6 +293,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   app.route(`${RUTA_BASE}/api`, createCharacterRoutes(context));
   app.route(`${RUTA_BASE}/api`, createPortraitRoutes(context));
   app.route(`${RUTA_BASE}/api`, createPlayRoutes(context));
+  app.route(RUTA_MOTOR, createMotorRoutes(context));
 
   app.get(`${RUTA_BASE}/selector.js`, (c) => {
     c.header('Content-Type', 'text/javascript; charset=utf-8');

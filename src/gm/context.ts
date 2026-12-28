@@ -13,6 +13,42 @@ import { repeated } from './variety.ts';
 
 const promptCache = new Map<string, string>();
 
+export interface NotaGrupo {
+  pinned?: boolean;
+  title?: string;
+  body: string;
+}
+
+export function notasGrupoBlock(notes: readonly NotaGrupo[] | undefined): string {
+  if (!notes || notes.length === 0) return '';
+  const ordered = notes
+    .map((note, index) => ({ note, index }))
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.note.pinned)) - Number(Boolean(a.note.pinned)) ||
+        a.index - b.index,
+    )
+    .map((entry) => entry.note);
+  const heading = 'Notas del grupo';
+  const lines = [heading];
+  let used = heading.length;
+  let added = 0;
+  for (const note of ordered) {
+    if (added >= 12) break;
+    const title = (note.title ?? '').replace(/\s+/g, ' ').trim();
+    const body = (note.body ?? '').trim();
+    if (!body && !title) continue;
+    const text = `- ${note.pinned ? '[fijada] ' : ''}${title ? `${title}: ` : ''}${body}`;
+    const room = 1200 - used - 1;
+    if (room <= 0) break;
+    const clipped = text.length > room ? `${text.slice(0, Math.max(0, room - 1)).trimEnd()}…` : text;
+    lines.push(clipped);
+    used += clipped.length + 1;
+    added += 1;
+  }
+  return added > 0 ? lines.join('\n') : '';
+}
+
 export function loadPrompt(name: string): string {
   const cached = promptCache.get(name);
   if (cached !== undefined) return cached;
@@ -280,7 +316,7 @@ function choicesBlock(g: Game): string {
   return lines.join('\n') || 'Sin opciones adicionales.';
 }
 
-export function systemPrompt(g: Game): string {
+export function systemPrompt(g: Game, notas?: readonly NotaGrupo[]): string {
   const blocks: string[] = [loadPrompt('sistema')];
   const campaign = g.c;
   const frame = frameDescription(campaign.frame);
@@ -297,6 +333,8 @@ export function systemPrompt(g: Game): string {
     : 'Sin personajes todavía.';
   blocks.push(`# Los personajes\n${characters}`);
   blocks.push(`# Para elegir\n${choicesBlock(g)}`);
+  const groupNotes = notasGrupoBlock(notas);
+  if (groupNotes) blocks.push(groupNotes);
   blocks.push(`# Lo que ha pasado\n${campaign.secret?.summary || 'Todavía no ha pasado nada.'}`);
   return blocks.join('\n\n');
 }
