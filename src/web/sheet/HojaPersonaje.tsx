@@ -263,13 +263,13 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
       <h3 id="hoja-recursos-titulo">Recursos</h3>
       <div className="hoja__recursos">
         {recursosDe(view).map(({ res, etiqueta, ...casillas }) => {
-          const { total, disponibles } = contarCasillas(casillas);
+          const { total, llenas, estado } = contarCasillas(casillas);
           return (
             <div key={res} className="hoja__recurso">
               <div className="hoja__recurso-fila">
                 <span className="hoja__recurso-nombre">{etiqueta}</span>
                 <span className="hoja__recurso-valor">
-                  {res === 'armor' && total === 0 ? 'Sin armadura' : `${disponibles} de ${total} disponibles`}
+                  {res === 'armor' && total === 0 ? 'Sin armadura' : `${llenas} de ${total} ${estado}`}
                   {res === 'hope' && ch.scars > 0 ? `, ${ch.scars} ${ch.scars === 1 ? 'cicatriz' : 'cicatrices'}` : ''}
                 </span>
               </div>

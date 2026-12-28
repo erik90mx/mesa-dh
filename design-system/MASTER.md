@@ -61,7 +61,7 @@ El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comun
 | `--miedo-hondo` | `#35215c` | Relleno suave de Miedo |
 | `--sangre` | `#ff7f6e` | Puntos de vida, daño, peligro |
 | `--sangre-hondo` | `#5a211b` | Relleno suave |
-| `--estres` | `#74c7e3` | Estrés |
+| `--estres` | `#de77f5` | Púrpura para el Estrés acumulado. En papel usa `#70147d` |
 | `--acero` | `#c3d0d2` | Armadura |
 | `--brote` | `#7fd1a0` | Curación, listo |
 
@@ -119,7 +119,7 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - **Campana** (`NotificationBell` del motor): el número sin leer en ficha `--hueso` con texto `--noche`. Su lista es musgo tallado con cabecera de tablón; cada novedad, un renglón de 56 px o más con icono pintado, texto y hace cuánto; la no leída lleva una raya `--hueso` a la izquierda. El aviso va en `--hueso`; cuándo fue, en `--niebla` de 13. Se viste entera en `menus.css`, aunque viva dentro de `.motor`. En celular ocupa el ancho menos 8 px por lado.
 - **Menú** (`AccountMenu` del motor): musgo tallado, 264 px; arriba, retrato, nombre en Grenze 20 `--flor` y qué cuenta es; renglones de 44 px con icono pintado de 24 y texto de 17; señalado, `--tablon-vivo`. "Cerrar sesión" va aparte, tras una línea.
 - **Dado** (`Dado`): SVG de dodecaedro visto de frente. Contorno: decágono **regular** de radio R, vértices a −90° + 36°·k. Cara central: pentágono de radio 0.618·R con vértices a −90° + 72°·k (alineados con los pares del contorno), donde va el número. Cinco caras alrededor: central k, contorno 2k, 2k+1, 2k+2, central k+1. Luz desde arriba: las dos caras altas en el tono claro, la central en el medio, las laterales en el hondo y la de abajo en el más hondo; aristas de 1.5 px en el tono hondo. Número en Grenze 700, 0.42 del tamaño. Dorado o violeta.
-- **Casillas** (`Casillas`). Las figuras llenas muestran lo que aún puede usar el personaje, con brillo arriba y sombra abajo. Los huecos oscuros con contorno representan lo gastado. Los corazones `--sangre` indican PV restantes, los triángulos `--estres` cuánto Estrés puede asumir, los rombos `--esperanza` cuánta Esperanza tiene y los escudos `--acero` cuántos usos de armadura le quedan. Al gastar se vacían desde la derecha y al recuperar vuelven a llenarse. Con 2 PV marcados de 6 se ven cuatro corazones llenos y el texto accesible dice «4 de 6 puntos de vida disponibles». Con más de 8 casillas en la franja se muestra una sola figura y el recuento («♥ 5/12», «♡ 0/12»).
+- **Casillas** (`Casillas`). Las figuras llenas tienen brillo arriba y sombra abajo. Las vacías conservan el contorno sobre un hueco oscuro. Los corazones `--sangre`, los rombos `--esperanza` y los escudos `--acero` indican PV, Esperanza y usos de armadura disponibles. Los triángulos `--estres` muestran el Estrés acumulado. Empiezan vacíos, se llenan al marcar Estrés y se vacían al liberarlo. Con 2 puntos de Estrés de 6 se ven dos triángulos llenos y el texto accesible dice «2 de 6 puntos de estrés acumulados». En el ajuste manual, + suma Estrés y − lo alivia. Con más de 8 casillas se muestra una sola figura y el recuento («♥ 5/12», «△ 0/10»).
 - **Carta** (`Carta`): de papel (`.papel`), con la banda del dominio arriba: icono, nivel y costo de recuperar en `--marfil`; nombre en Grenze 20; tipo; texto; acciones abajo. En la mano es una ficha de tablón de 44 px, teñida con el color del dominio desde el canto izquierdo.
 - **Botones**: principal, `--oro`; secundario, `--tablon` con borde `--corteza-clara` y texto `--marfil`; discreto, sin fondo ni borde; de peligro, `--sangre-hondo` con borde `--sangre`. Presionado: `--tablon-vivo` y el relieve se hunde, o 92 % de escala en la ficha. Apagado: `--hueco` con `--canto-hondo` y texto `--niebla`; ni oro ni madera, para que no parezca que se puede tocar. Trabajando conserva su material. Señalar (`:hover`) solo donde hay ratón: con el dedo se quedaría pegado (`soloRaton`, al compilar).
 - **Icono pintado** (`paintedRailIcon` del motor): en pestañas, riel y acciones del inicio. Medallón redondo de 34 px (28 en la barra inferior), borde `--corteza-clara`, fondo de musgo. En las acciones del inicio va suelto, de 38 px. Ocupado: texto que dice qué pasa ("Tirando…").
@@ -186,7 +186,7 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 │ Kael tira Agilidad y saca 17            │
 │ Éxito con Esperanza                     │
 │ Saltas la grieta y…                     │
-├    ♥♥♥♥♡♡    ▲▲▲▲△△    ◆◆◇◇◇◇    ⛨ 3   ┤ 48   toca: hoja completa
+├    ♥♥♥♥♡♡    ▲▲△△△△    ◆◆◇◇◇◇    ⛨ 3   ┤ 48   toca: hoja completa
 ├ [Espada] [No es suficiente] [Sin piedad]┤ 52   mano, se desliza
 ├ [ ¿Qué hace Kael?                   ➤ ] ┤ 60
 └ Mesa  Grupo  Combate  Mapa  Historia  … ┘ 56   pestañas

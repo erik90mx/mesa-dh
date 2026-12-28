@@ -194,8 +194,8 @@ describe('Casillas', () => {
     const estres = renderToStaticMarkup(createElement(Casillas, { tipo: 'estres', total: 6, marcadas: 2 }));
     expect(estres).toContain('d="M8 2 L15 18 L1 18 Z"');
     const compacta = renderToStaticMarkup(createElement(Casillas, { tipo: 'estres', total: 12, marcadas: 5, compacta: true }));
-    expect(compacta).toContain('aria-label="7 de 12 puntos de estrés disponibles"');
-    expect(compacta).toContain('7/12');
+    expect(compacta).toContain('aria-label="5 de 12 puntos de estrés acumulados"');
+    expect(compacta).toContain('5/12');
     expect((compacta.match(/<svg/g) ?? []).length).toBe(1);
     expect(compacta).toContain('casillas__figura--llena');
   });
@@ -204,9 +204,6 @@ describe('Casillas', () => {
     ['pv', 0, 6, 'puntos de vida'],
     ['pv', 2, 4, 'puntos de vida'],
     ['pv', 6, 0, 'puntos de vida'],
-    ['estres', 0, 6, 'puntos de estrés'],
-    ['estres', 2, 4, 'puntos de estrés'],
-    ['estres', 6, 0, 'puntos de estrés'],
     ['armadura', 0, 6, 'casillas de armadura'],
     ['armadura', 2, 4, 'casillas de armadura'],
     ['armadura', 6, 0, 'casillas de armadura'],
@@ -224,8 +221,6 @@ describe('Casillas', () => {
   test.each([
     ['pv', 4, 6, 'puntos de vida'],
     ['pv', 10, 0, 'puntos de vida'],
-    ['estres', 4, 6, 'puntos de estrés'],
-    ['estres', 10, 0, 'puntos de estrés'],
     ['armadura', 4, 6, 'casillas de armadura'],
     ['armadura', 10, 0, 'casillas de armadura'],
     ['esperanza', 4, 4, 'puntos de esperanza'],
@@ -236,6 +231,20 @@ describe('Casillas', () => {
     expect(html).toContain(`aria-label="${disponibles} de 10 ${etiqueta} disponibles"`);
     expect((html.match(/<svg/g) ?? []).length).toBe(1);
     expect(html.includes('casillas__figura--llena')).toBe(disponibles > 0);
+  });
+
+  test.each([0, 2, 6])('con %i de Estrés se llena un triángulo por cada punto acumulado', (marcadas) => {
+    const html = renderToStaticMarkup(createElement(Casillas, { tipo: 'estres', total: 6, marcadas }));
+    expect(html).toContain(`aria-label="${marcadas} de 6 puntos de estrés acumulados"`);
+    expect(html.match(/casillas__figura--llena/g) ?? []).toHaveLength(marcadas);
+    expect(html.match(/class="casillas__figura"/g) ?? []).toHaveLength(6 - marcadas);
+  });
+
+  test.each([0, 4, 10])('la vista compacta indica %i de 10 de Estrés acumulado', (marcadas) => {
+    const html = renderToStaticMarkup(createElement(Casillas, { tipo: 'estres', total: 10, marcadas, compacta: true }));
+    expect(html).toContain(`${marcadas}/10`);
+    expect(html).toContain(`aria-label="${marcadas} de 10 puntos de estrés acumulados"`);
+    expect(html.includes('casillas__figura--llena')).toBe(marcadas > 0);
   });
 });
 

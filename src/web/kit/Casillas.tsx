@@ -77,25 +77,26 @@ function FiguraCasilla({ tipo, llena }: { tipo: TipoCasillas; llena: boolean }) 
 export function contarCasillas({ tipo, total, marcadas }: CasillasProps) {
   const totalSeguro = Math.max(0, Math.trunc(total));
   const marcadasSeguras = Math.min(totalSeguro, Math.max(0, Math.trunc(marcadas)));
-  // Solo Esperanza guarda el saldo. Las demás marcas registran lo gastado.
-  const disponibles = tipo === 'esperanza' ? marcadasSeguras : totalSeguro - marcadasSeguras;
-  return { total: totalSeguro, disponibles };
+  // PV y armadura registran pérdidas. Estrés y Esperanza ya cuentan lo que tiene el personaje.
+  const llenas = tipo === 'pv' || tipo === 'armadura' ? totalSeguro - marcadasSeguras : marcadasSeguras;
+  const estado = tipo === 'estres' ? 'acumulados' : 'disponibles';
+  return { total: totalSeguro, llenas, estado };
 }
 
 export function Casillas(props: CasillasProps) {
   const { tipo, compacta = false, className = '' } = props;
-  const { total, disponibles } = contarCasillas(props);
-  const texto = `${disponibles} de ${total} ${ETIQUETA[tipo]} disponibles`;
+  const { total, llenas, estado } = contarCasillas(props);
+  const texto = `${llenas} de ${total} ${ETIQUETA[tipo]} ${estado}`;
   const clases = `casillas casillas--${tipo}${compacta ? ' casillas--compacta' : ''}${className ? ` ${className}` : ''}`;
 
   if (compacta && total > 8) {
     return (
       <span className={`${clases} casillas--numero`} role="img" aria-label={texto}>
         <span className="casillas__marca casillas__marca--numero" aria-hidden="true">
-          <FiguraCasilla tipo={tipo} llena={disponibles > 0} />
+          <FiguraCasilla tipo={tipo} llena={llenas > 0} />
         </span>
         <span className="casillas__numero" aria-hidden="true">
-          {disponibles}/{total}
+          {llenas}/{total}
         </span>
       </span>
     );
@@ -105,7 +106,7 @@ export function Casillas(props: CasillasProps) {
     <span className={clases} role="img" aria-label={texto}>
       {Array.from({ length: total }, (_, indice) => (
         <span key={indice} className="casillas__marca" aria-hidden="true">
-          <FiguraCasilla tipo={tipo} llena={indice < disponibles} />
+          <FiguraCasilla tipo={tipo} llena={indice < llenas} />
         </span>
       ))}
     </span>
