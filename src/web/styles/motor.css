@@ -492,6 +492,11 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   filter: none;
 }
 
+/* El motor alza el botón bajo el ratón; con el dedo se queda alzado y la hiedra corta el globito. */
+.mesa__barra nav > button:hover {
+  transform: none;
+}
+
 .mesa__barra nav > button > span.absolute:not(.rounded-full),
 .mesa__rail .rail-mark {
   display: none !important;
