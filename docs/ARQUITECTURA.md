@@ -28,6 +28,7 @@ import { requestCustomMessage } from '@/lib/model-client';   // modelo
 - **Notas y chat son sus rutas tal cual.** `src/server/routes/motor.ts` las importa y les presta lo que piden (sesión, base, avisos) con puertos que leen la petición en curso (`src/puertos/peticion.ts`). Sus reglas de permisos no se repiten aquí.
 - **Tipos sin arrastre.** Un panel puede tocar miles de archivos solo por sus tipos. Si un destino de `paths` termina en `.d.ts`, TypeScript usa ese resumen y Vite, Node y `motor.mjs` cargan la pieza de verdad.
 - **El cuerpo y lo que lleva.** La figura, sus lugares, el arrastre y la lista con dibujos son los de la hoja de allá (`SheetPaperdoll`, `paperdoll-logic`, `SheetDollDrag`, `InfoChipList`). Lo que preguntan a las reglas de D&D (dónde va, si está puesto, qué lo impide) lo contesta `src/puertos/equipo.ts` con nuestras filas, y `src/puertos/SheetGearRow.tsx` toma el lugar del suyo, que es D&D puro. La regla es una sola, `src/engine/gear.ts`: la usan la hoja, el servidor y el DJ.
+- **El libro es su lector con nuestras páginas.** Tapa, hojas que giran, índice, buscador y separadores son los de allá (`components/rulebook/*`). `src/server/libro.ts` arma las páginas con las formas que ese lector pide: las explicaciones salen de `content/libro/*.md`, y las fichas (clases, cartas, equipo, adversarios, entornos) de `content/base.json` y `es.json`, sin repetir texto. Buscar usa su índice, `lib/rulebook/search.ts`, en español.
 - **Si a un módulo le falta algo,** el cambio se hace allá, de forma que sirva a los dos juegos, y se actualiza el commit. Nunca una copia modificada aquí.
 
 ## Herramientas
@@ -138,6 +139,9 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST /api/portraits` | bytes de la imagen | Sube un retrato propio (JPG, PNG o WebP, hasta 1 MB; tope 40) |
 | `GET /api/portraits/:id` | | Bytes del retrato con su tipo, para cualquiera con sesión |
 | `DELETE /api/portraits/:id` | | Borra un retrato propio y lo quita de sus personajes |
+| `GET /api/rulebook` | | Índice del libro: partes, capítulos y accesos rápidos |
+| `GET /api/rulebook/pages/:id` | | Una página, con su capítulo, la anterior y la siguiente |
+| `GET /api/rulebook/search?q=` | | Hasta 40 resultados |
 
 ### Paneles de Open Game Master (`/api/motor/campaigns/:id/…`)
 
