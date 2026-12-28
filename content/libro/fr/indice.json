@@ -1,0 +1,157 @@
+{
+  "partes": [
+    {
+      "id": "jugar",
+      "numeral": "I",
+      "titulo": "Pour jouer",
+      "resumen": "Créer un personnage, lancer les dés et tout ce que tu peux choisir.",
+      "capitulos": [
+        "primeros-pasos",
+        "crear",
+        "reglas",
+        "clases",
+        "herencia",
+        "cartas",
+        "equipo",
+        "bestias"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "numeral": "II",
+      "titulo": "Pour mener",
+      "resumen": "Ce que le MJ sait faire, et ce qui te sert si un jour tu diriges.",
+      "capitulos": [
+        "dirigir"
+      ]
+    },
+    {
+      "id": "criaturas",
+      "numeral": "III",
+      "titulo": "Adversaires et environnements",
+      "resumen": "Les jetons de tout ce qui peut surgir sur le chemin. Attention : il y a des secrets ici.",
+      "capitulos": [
+        "adversarios",
+        "entornos"
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "primeros-pasos",
+      "numeral": "I",
+      "titulo": "Premiers pas",
+      "resumen": "Juste ce qu'il faut pour t'asseoir et jouer aujourd'hui."
+    },
+    {
+      "id": "crear",
+      "numeral": "II",
+      "titulo": "Créer un PJ",
+      "resumen": "De la classe aux connexions, en neuf étapes."
+    },
+    {
+      "id": "reglas",
+      "numeral": "III",
+      "titulo": "Comment jouer",
+      "resumen": "Jets, Espoir et Peur, combat, repos, mort et niveaux."
+    },
+    {
+      "id": "clases",
+      "numeral": "IV",
+      "titulo": "Classes",
+      "resumen": "Treize classes, chacune avec ses deux sous-classes."
+    },
+    {
+      "id": "herencia",
+      "numeral": "V",
+      "titulo": "Héritage",
+      "resumen": "Ascendances, communautés et transformations."
+    },
+    {
+      "id": "cartas",
+      "numeral": "VI",
+      "titulo": "Cartes de domaine",
+      "resumen": "Les dix domaines et toutes leurs cartes, par niveau."
+    },
+    {
+      "id": "equipo",
+      "numeral": "VII",
+      "titulo": "Équipement",
+      "resumen": "Armes, armures, objets, consommables et or."
+    },
+    {
+      "id": "bestias",
+      "numeral": "VIII",
+      "titulo": "Formes de bête",
+      "resumen": "En quoi un druide peut se transformer, par palier."
+    },
+    {
+      "id": "dirigir",
+      "numeral": "IX",
+      "titulo": "Mener une campagne",
+      "resumen": "Principes, mouvements, Peur, Difficultés et scènes."
+    },
+    {
+      "id": "adversarios",
+      "numeral": "X",
+      "titulo": "Adversaires",
+      "resumen": "Comment les lire, comment construire un combat et tous ses jetons."
+    },
+    {
+      "id": "entornos",
+      "numeral": "XI",
+      "titulo": "Environnements",
+      "resumen": "Des lieux et des événements qui jouent aussi."
+    },
+    {
+      "id": "creditos",
+      "numeral": "XII",
+      "titulo": "Crédits et licence",
+      "resumen": "D'où vient chaque chose."
+    }
+  ],
+  "rapidos": [
+    {
+      "etiqueta": "Tiradas",
+      "pagina": "tiradas",
+      "ancla": "resultados"
+    },
+    {
+      "etiqueta": "Esperanza y Miedo",
+      "pagina": "esperanza-y-miedo"
+    },
+    {
+      "etiqueta": "Ventaja",
+      "pagina": "ventaja"
+    },
+    {
+      "etiqueta": "Estados",
+      "pagina": "estados"
+    },
+    {
+      "etiqueta": "Umbrales de daño",
+      "pagina": "salud",
+      "ancla": "umbrales"
+    },
+    {
+      "etiqueta": "Distancias",
+      "pagina": "distancias"
+    },
+    {
+      "etiqueta": "Estrés",
+      "pagina": "estres"
+    },
+    {
+      "etiqueta": "Descansos",
+      "pagina": "descansos"
+    },
+    {
+      "etiqueta": "Muerte",
+      "pagina": "muerte"
+    },
+    {
+      "etiqueta": "Subir de nivel",
+      "pagina": "subir-de-nivel"
+    }
+  ]
+}

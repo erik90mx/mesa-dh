@@ -1,0 +1,157 @@
+{
+  "partes": [
+    {
+      "id": "jugar",
+      "numeral": "I",
+      "titulo": "Oynamak için",
+      "resumen": "Karakter oluşturma, zar atma ve seçebileceğiniz her şey.",
+      "capitulos": [
+        "primeros-pasos",
+        "crear",
+        "reglas",
+        "clases",
+        "herencia",
+        "cartas",
+        "equipo",
+        "bestias"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "numeral": "II",
+      "titulo": "Yönetmek için",
+      "resumen": "OY'nin neler yapabildiği ve bir gün siz yönetirseniz size neyin yarayacağı.",
+      "capitulos": [
+        "dirigir"
+      ]
+    },
+    {
+      "id": "criaturas",
+      "numeral": "III",
+      "titulo": "Hasımlar ve ortamlar",
+      "resumen": "Yola çıkabilecek her şeyin jetonları. Dikkat: burada sırlar var.",
+      "capitulos": [
+        "adversarios",
+        "entornos"
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "primeros-pasos",
+      "numeral": "I",
+      "titulo": "İlk adımlar",
+      "resumen": "Bugün oturup oynamak için tam da gereken."
+    },
+    {
+      "id": "crear",
+      "numeral": "II",
+      "titulo": "Karakter oluştur",
+      "resumen": "Sınıftan bağlantılara, dokuz adımda."
+    },
+    {
+      "id": "reglas",
+      "numeral": "III",
+      "titulo": "Nasıl oynanır",
+      "resumen": "Zar atışları, Umut ve Korku, savaş, dinlenmeler, ölüm ve seviyeler."
+    },
+    {
+      "id": "clases",
+      "numeral": "IV",
+      "titulo": "Sınıflar",
+      "resumen": "On üç sınıf, her biri kendi iki alt sınıfıyla."
+    },
+    {
+      "id": "herencia",
+      "numeral": "V",
+      "titulo": "Soy",
+      "resumen": "Soylar, topluluklar ve dönüşümler."
+    },
+    {
+      "id": "cartas",
+      "numeral": "VI",
+      "titulo": "Alan kartları",
+      "resumen": "On alan ve seviyeye göre tüm kartları."
+    },
+    {
+      "id": "equipo",
+      "numeral": "VII",
+      "titulo": "Ekipman",
+      "resumen": "Silahlar, zırhlar, eşyalar, sarf malzemeleri ve altın."
+    },
+    {
+      "id": "bestias",
+      "numeral": "VIII",
+      "titulo": "Canavar Formları",
+      "resumen": "Bir druid, kademeye göre neye dönüşebilir."
+    },
+    {
+      "id": "dirigir",
+      "numeral": "IX",
+      "titulo": "Bir kampanya yönetmek",
+      "resumen": "İlkeler, hamleler, Korku, Zorluklar ve sahneler."
+    },
+    {
+      "id": "adversarios",
+      "numeral": "X",
+      "titulo": "Hasımlar",
+      "resumen": "Nasıl okunacakları, nasıl bir çatışma kurulacağı ve tüm jetonları."
+    },
+    {
+      "id": "entornos",
+      "numeral": "XI",
+      "titulo": "Ortamlar",
+      "resumen": "Ayrıca oynayan yerler ve olaylar."
+    },
+    {
+      "id": "creditos",
+      "numeral": "XII",
+      "titulo": "Katkılar ve lisans",
+      "resumen": "Her şey nereden geliyor."
+    }
+  ],
+  "rapidos": [
+    {
+      "etiqueta": "Tiradas",
+      "pagina": "tiradas",
+      "ancla": "resultados"
+    },
+    {
+      "etiqueta": "Esperanza y Miedo",
+      "pagina": "esperanza-y-miedo"
+    },
+    {
+      "etiqueta": "Ventaja",
+      "pagina": "ventaja"
+    },
+    {
+      "etiqueta": "Estados",
+      "pagina": "estados"
+    },
+    {
+      "etiqueta": "Umbrales de daño",
+      "pagina": "salud",
+      "ancla": "umbrales"
+    },
+    {
+      "etiqueta": "Distancias",
+      "pagina": "distancias"
+    },
+    {
+      "etiqueta": "Estrés",
+      "pagina": "estres"
+    },
+    {
+      "etiqueta": "Descansos",
+      "pagina": "descansos"
+    },
+    {
+      "etiqueta": "Muerte",
+      "pagina": "muerte"
+    },
+    {
+      "etiqueta": "Subir de nivel",
+      "pagina": "subir-de-nivel"
+    }
+  ]
+}

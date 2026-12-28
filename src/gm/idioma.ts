@@ -134,7 +134,7 @@ export function bloqueIdioma(idioma: Idioma): string {
     `Estas instrucciones están en español, pero la historia va en ${nombre}. Todo lo que llega a los jugadores (narración, diálogos, preguntas, títulos, lugares, PNJ, misiones, notas, cuentas atrás, textos de las herramientas y sugerencias) se escribe en ${nombre} y solo en ese idioma, de forma natural y sin calcar el español.`,
     `Al jugador se le habla como dicen las notas del glosario de ${nombre}:`,
     notas,
-    `Los diálogos llevan siempre la puntuación del ${nombre}, no la raya con verbo pegado del español. Así: ${DIALOGO[idioma]}`,
+    `Los diálogos llevan siempre la puntuación del ${nombre}, no la raya con verbo pegado del español${idioma === 'fr' || idioma === 'ru' ? '' : ' ni ninguna raya (—) antes de las comillas'}. Así: ${DIALOGO[idioma]}`,
     `Las claves, ids y valores fijos de las herramientas no se traducen.`,
     `Las líneas [Mesa], [Tirada] y [Escena] llegan en español porque son del programa: se entienden y no se copian.`,
     `Lo que estas instrucciones digan del español (tuteo, regionalismos, muletillas, ejemplos) vale como intención, no como texto.`,

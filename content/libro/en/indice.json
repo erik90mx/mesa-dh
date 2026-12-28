@@ -1,0 +1,157 @@
+{
+  "partes": [
+    {
+      "id": "jugar",
+      "numeral": "I",
+      "titulo": "To play",
+      "resumen": "Create a character, roll the dice and everything you can choose.",
+      "capitulos": [
+        "primeros-pasos",
+        "crear",
+        "reglas",
+        "clases",
+        "herencia",
+        "cartas",
+        "equipo",
+        "bestias"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "numeral": "II",
+      "titulo": "To GM",
+      "resumen": "What the GM knows how to do, and what's useful to you if you ever run a game yourself.",
+      "capitulos": [
+        "dirigir"
+      ]
+    },
+    {
+      "id": "criaturas",
+      "numeral": "III",
+      "titulo": "Adversaries and environments",
+      "resumen": "Stat blocks for everything that can come out on the road. Watch out: there are secrets here.",
+      "capitulos": [
+        "adversarios",
+        "entornos"
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "primeros-pasos",
+      "numeral": "I",
+      "titulo": "Getting started",
+      "resumen": "Just enough to sit down and play today."
+    },
+    {
+      "id": "crear",
+      "numeral": "II",
+      "titulo": "Create a character",
+      "resumen": "From class to connections, in nine steps."
+    },
+    {
+      "id": "reglas",
+      "numeral": "III",
+      "titulo": "How to play",
+      "resumen": "Rolls, Hope and Fear, combat, rests, death, and levels."
+    },
+    {
+      "id": "clases",
+      "numeral": "IV",
+      "titulo": "Classes",
+      "resumen": "Thirteen classes, each with its two subclasses."
+    },
+    {
+      "id": "herencia",
+      "numeral": "V",
+      "titulo": "Heritage",
+      "resumen": "Ancestries, communities, and transformations."
+    },
+    {
+      "id": "cartas",
+      "numeral": "VI",
+      "titulo": "Domain Cards",
+      "resumen": "The ten domains and all their cards, by level."
+    },
+    {
+      "id": "equipo",
+      "numeral": "VII",
+      "titulo": "Gear",
+      "resumen": "Weapons, armor, items, consumables, and gold."
+    },
+    {
+      "id": "bestias",
+      "numeral": "VIII",
+      "titulo": "Beastforms",
+      "resumen": "What a druid can turn into, by tier."
+    },
+    {
+      "id": "dirigir",
+      "numeral": "IX",
+      "titulo": "Running a campaign",
+      "resumen": "Principles, moves, Fear, Difficulties and scenes."
+    },
+    {
+      "id": "adversarios",
+      "numeral": "X",
+      "titulo": "Adversaries",
+      "resumen": "How to read them, how to build a combat, and all their stat blocks."
+    },
+    {
+      "id": "entornos",
+      "numeral": "XI",
+      "titulo": "Environments",
+      "resumen": "Places and events that also play."
+    },
+    {
+      "id": "creditos",
+      "numeral": "XII",
+      "titulo": "Credits and license",
+      "resumen": "Where each thing comes from."
+    }
+  ],
+  "rapidos": [
+    {
+      "etiqueta": "Tiradas",
+      "pagina": "tiradas",
+      "ancla": "resultados"
+    },
+    {
+      "etiqueta": "Esperanza y Miedo",
+      "pagina": "esperanza-y-miedo"
+    },
+    {
+      "etiqueta": "Ventaja",
+      "pagina": "ventaja"
+    },
+    {
+      "etiqueta": "Estados",
+      "pagina": "estados"
+    },
+    {
+      "etiqueta": "Umbrales de daño",
+      "pagina": "salud",
+      "ancla": "umbrales"
+    },
+    {
+      "etiqueta": "Distancias",
+      "pagina": "distancias"
+    },
+    {
+      "etiqueta": "Estrés",
+      "pagina": "estres"
+    },
+    {
+      "etiqueta": "Descansos",
+      "pagina": "descansos"
+    },
+    {
+      "etiqueta": "Muerte",
+      "pagina": "muerte"
+    },
+    {
+      "etiqueta": "Subir de nivel",
+      "pagina": "subir-de-nivel"
+    }
+  ]
+}

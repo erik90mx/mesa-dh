@@ -1,0 +1,157 @@
+{
+  "partes": [
+    {
+      "id": "jugar",
+      "numeral": "I",
+      "titulo": "Zum Spielen",
+      "resumen": "Einen SC erstellen, würfeln und alles, was du wählen kannst.",
+      "capitulos": [
+        "primeros-pasos",
+        "crear",
+        "reglas",
+        "clases",
+        "herencia",
+        "cartas",
+        "equipo",
+        "bestias"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "numeral": "II",
+      "titulo": "Zum Leiten",
+      "resumen": "Was die SL kann und was dir nützt, wenn du eines Tages selbst leitest.",
+      "capitulos": [
+        "dirigir"
+      ]
+    },
+    {
+      "id": "criaturas",
+      "numeral": "III",
+      "titulo": "Widersacher und Umgebungen",
+      "resumen": "Die Token für alles, was auf den Weg kommen kann. Achtung: hier gibt es Geheimnisse.",
+      "capitulos": [
+        "adversarios",
+        "entornos"
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "primeros-pasos",
+      "numeral": "I",
+      "titulo": "Erste Schritte",
+      "resumen": "Genau das Richtige, um dich heute zum Spielen hinzusetzen."
+    },
+    {
+      "id": "crear",
+      "numeral": "II",
+      "titulo": "Charakter erstellen",
+      "resumen": "Von der Klasse zu den Verbindungen, in neun Schritten."
+    },
+    {
+      "id": "reglas",
+      "numeral": "III",
+      "titulo": "So wird gespielt",
+      "resumen": "Würfe, Hoffnung und Furcht, Kampf, Rasten, Tod und Stufen."
+    },
+    {
+      "id": "clases",
+      "numeral": "IV",
+      "titulo": "Klassen",
+      "resumen": "Dreizehn Klassen, jede mit ihren zwei Unterklassen."
+    },
+    {
+      "id": "herencia",
+      "numeral": "V",
+      "titulo": "Herkunft",
+      "resumen": "Abstammungen, Gemeinschaften und Verwandlungen."
+    },
+    {
+      "id": "cartas",
+      "numeral": "VI",
+      "titulo": "Domänenkarten",
+      "resumen": "Die zehn Domänen und alle ihre Karten, nach Stufe."
+    },
+    {
+      "id": "equipo",
+      "numeral": "VII",
+      "titulo": "Ausrüstung",
+      "resumen": "Waffen, Rüstungen, Gegenstände, Verbrauchsgegenstände und Gold."
+    },
+    {
+      "id": "bestias",
+      "numeral": "VIII",
+      "titulo": "Bestienformen",
+      "resumen": "Was ein Druide werden kann, nach Rang."
+    },
+    {
+      "id": "dirigir",
+      "numeral": "IX",
+      "titulo": "Eine Kampagne leiten",
+      "resumen": "Prinzipien, Bewegungen, Furcht, Schwierigkeiten und Szenen."
+    },
+    {
+      "id": "adversarios",
+      "numeral": "X",
+      "titulo": "Widersacher",
+      "resumen": "Wie man sie liest, wie man einen Kampf aufbaut und alle seine Tokens."
+    },
+    {
+      "id": "entornos",
+      "numeral": "XI",
+      "titulo": "Umgebungen",
+      "resumen": "Orte und Ereignisse, die auch mitspielen."
+    },
+    {
+      "id": "creditos",
+      "numeral": "XII",
+      "titulo": "Credits und Lizenz",
+      "resumen": "Woher jede Sache kommt."
+    }
+  ],
+  "rapidos": [
+    {
+      "etiqueta": "Tiradas",
+      "pagina": "tiradas",
+      "ancla": "resultados"
+    },
+    {
+      "etiqueta": "Esperanza y Miedo",
+      "pagina": "esperanza-y-miedo"
+    },
+    {
+      "etiqueta": "Ventaja",
+      "pagina": "ventaja"
+    },
+    {
+      "etiqueta": "Estados",
+      "pagina": "estados"
+    },
+    {
+      "etiqueta": "Umbrales de daño",
+      "pagina": "salud",
+      "ancla": "umbrales"
+    },
+    {
+      "etiqueta": "Distancias",
+      "pagina": "distancias"
+    },
+    {
+      "etiqueta": "Estrés",
+      "pagina": "estres"
+    },
+    {
+      "etiqueta": "Descansos",
+      "pagina": "descansos"
+    },
+    {
+      "etiqueta": "Muerte",
+      "pagina": "muerte"
+    },
+    {
+      "etiqueta": "Subir de nivel",
+      "pagina": "subir-de-nivel"
+    }
+  ]
+}

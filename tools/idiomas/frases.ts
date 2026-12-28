@@ -252,6 +252,8 @@ function construirVocabulario(ctx: ContextoFrases, textos: string[], origen: 'es
           : (destino?.correcciones?.[ingles] ?? destino?.[seccion]?.[ingles] ?? '');
         if (!xx) continue;
         if (!apareceTermino(combinado, espanol)) continue;
+        // «Hoja» es un dominio; «la hoja», no.
+        if (seccion === 'dominios' && !combinado.includes(espanol)) continue;
         agregar(espanol, xx);
       }
     }
@@ -1193,7 +1195,7 @@ export function revisaLibro(es: string, xx: string, idioma: string): string[] {
   if ((es.match(/\n/g) ?? []).length !== (xx.match(/\n/g) ?? []).length) {
     motivos.push('saltos de línea distintos');
   }
-  void idioma;
+  if (idioma !== 'es' && xx.trim() === es.trim() && /\p{Ll}{2,} \p{Ll}{2,} \p{Ll}{2,}/u.test(es)) motivos.push('quedó en español');
   return motivos;
 }
 
@@ -1419,6 +1421,7 @@ async function procesarLibro(ctx: ContextoFrases, soloInforme: boolean): Promise
         'Conserva exactamente {#anclas}, (page:…) y los (…) de los enlaces, las tablas (mismas filas y columnas), ' +
         'las listas, **, las líneas que empiezan con >, los saltos de línea, los dados y los números. ' +
         'Si aparece una marca @@CREDITO_n@@, déjala tal cual.',
+      unidad.archivo ? `El texto es del capítulo «${basename(unidad.archivo, '.md')}».` : 'Es un título o resumen del índice.',
     ];
     return bloquesSistema(ctx, [unidad.original], 'es', extra, motivo);
   };

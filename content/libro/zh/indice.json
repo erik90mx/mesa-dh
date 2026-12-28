@@ -1,0 +1,157 @@
+{
+  "partes": [
+    {
+      "id": "jugar",
+      "numeral": "I",
+      "titulo": "开始游戏",
+      "resumen": "创建角色、掷骰子，以及所有你可以选择的内容。",
+      "capitulos": [
+        "primeros-pasos",
+        "crear",
+        "reglas",
+        "clases",
+        "herencia",
+        "cartas",
+        "equipo",
+        "bestias"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "numeral": "II",
+      "titulo": "用于主持",
+      "resumen": "GM会做的事，以及哪天你自己主持时能用上的东西。",
+      "capitulos": [
+        "dirigir"
+      ]
+    },
+    {
+      "id": "criaturas",
+      "numeral": "III",
+      "titulo": "对手与环境",
+      "resumen": "所有可能出现在路上的东西的指示物。注意：这里有秘密。",
+      "capitulos": [
+        "adversarios",
+        "entornos"
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "primeros-pasos",
+      "numeral": "I",
+      "titulo": "入门",
+      "resumen": "刚好够你今天坐下来玩。"
+    },
+    {
+      "id": "crear",
+      "numeral": "II",
+      "titulo": "创建角色",
+      "resumen": "从职业到人际关系，共九个步骤。"
+    },
+    {
+      "id": "reglas",
+      "numeral": "III",
+      "titulo": "玩法",
+      "resumen": "掷骰、希望与恐惧、战斗、休息、死亡与等级。"
+    },
+    {
+      "id": "clases",
+      "numeral": "IV",
+      "titulo": "职业",
+      "resumen": "十三个职业，每个职业有两个子职业。"
+    },
+    {
+      "id": "herencia",
+      "numeral": "V",
+      "titulo": "血统",
+      "resumen": "血统、社群与转化。"
+    },
+    {
+      "id": "cartas",
+      "numeral": "VI",
+      "titulo": "领域卡牌",
+      "resumen": "十个领域及其全部卡牌，按等级。"
+    },
+    {
+      "id": "equipo",
+      "numeral": "VII",
+      "titulo": "装备",
+      "resumen": "武器、盔甲、物品、消耗品和金币。"
+    },
+    {
+      "id": "bestias",
+      "numeral": "VIII",
+      "titulo": "野兽形态",
+      "resumen": "德鲁伊按层级可变成什么。"
+    },
+    {
+      "id": "dirigir",
+      "numeral": "IX",
+      "titulo": "主持战役",
+      "resumen": "原则、动作、恐惧、难度和场景。"
+    },
+    {
+      "id": "adversarios",
+      "numeral": "X",
+      "titulo": "对手",
+      "resumen": "如何阅读它们、如何构建战斗以及它们的所有数据块。"
+    },
+    {
+      "id": "entornos",
+      "numeral": "XI",
+      "titulo": "环境",
+      "resumen": "同样参与游戏的地点与事件。"
+    },
+    {
+      "id": "creditos",
+      "numeral": "XII",
+      "titulo": "鸣谢与许可",
+      "resumen": "每样东西从哪里来。"
+    }
+  ],
+  "rapidos": [
+    {
+      "etiqueta": "Tiradas",
+      "pagina": "tiradas",
+      "ancla": "resultados"
+    },
+    {
+      "etiqueta": "Esperanza y Miedo",
+      "pagina": "esperanza-y-miedo"
+    },
+    {
+      "etiqueta": "Ventaja",
+      "pagina": "ventaja"
+    },
+    {
+      "etiqueta": "Estados",
+      "pagina": "estados"
+    },
+    {
+      "etiqueta": "Umbrales de daño",
+      "pagina": "salud",
+      "ancla": "umbrales"
+    },
+    {
+      "etiqueta": "Distancias",
+      "pagina": "distancias"
+    },
+    {
+      "etiqueta": "Estrés",
+      "pagina": "estres"
+    },
+    {
+      "etiqueta": "Descansos",
+      "pagina": "descansos"
+    },
+    {
+      "etiqueta": "Muerte",
+      "pagina": "muerte"
+    },
+    {
+      "etiqueta": "Subir de nivel",
+      "pagina": "subir-de-nivel"
+    }
+  ]
+}

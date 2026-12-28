@@ -1,0 +1,157 @@
+{
+  "partes": [
+    {
+      "id": "jugar",
+      "numeral": "I",
+      "titulo": "Для игры",
+      "resumen": "Создать персонажа, бросить кости и всё, что можно выбрать.",
+      "capitulos": [
+        "primeros-pasos",
+        "crear",
+        "reglas",
+        "clases",
+        "herencia",
+        "cartas",
+        "equipo",
+        "bestias"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "numeral": "II",
+      "titulo": "Как вести игру",
+      "resumen": "То, что умеет Мастер, и то, что пригодится вам, если однажды вы будете вести игру сами.",
+      "capitulos": [
+        "dirigir"
+      ]
+    },
+    {
+      "id": "criaturas",
+      "numeral": "III",
+      "titulo": "Противники и окружение",
+      "resumen": "Блоки статистики всего, что может встретиться на пути. Внимание: здесь есть секреты.",
+      "capitulos": [
+        "adversarios",
+        "entornos"
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "primeros-pasos",
+      "numeral": "I",
+      "titulo": "Первые шаги",
+      "resumen": "Как раз чтобы сесть играть сегодня."
+    },
+    {
+      "id": "crear",
+      "numeral": "II",
+      "titulo": "Создать персонажа игрока",
+      "resumen": "От класса к связям, в девять шагов."
+    },
+    {
+      "id": "reglas",
+      "numeral": "III",
+      "titulo": "Как играть",
+      "resumen": "Броски, Надежда и Страх, бой, отдых, смерть и уровни."
+    },
+    {
+      "id": "clases",
+      "numeral": "IV",
+      "titulo": "Классы",
+      "resumen": "Тринадцать классов, у каждого по два подкласса."
+    },
+    {
+      "id": "herencia",
+      "numeral": "V",
+      "titulo": "Наследие",
+      "resumen": "Происхождения, сообщества и трансформации."
+    },
+    {
+      "id": "cartas",
+      "numeral": "VI",
+      "titulo": "Карты домена",
+      "resumen": "Десять доменов и все их карты, по уровням."
+    },
+    {
+      "id": "equipo",
+      "numeral": "VII",
+      "titulo": "Снаряжение",
+      "resumen": "Оружие, доспехи, предметы, расходники и золото."
+    },
+    {
+      "id": "bestias",
+      "numeral": "VIII",
+      "titulo": "Формы зверя",
+      "resumen": "Во что может превратиться друид, по рангам."
+    },
+    {
+      "id": "dirigir",
+      "numeral": "IX",
+      "titulo": "Вести кампанию",
+      "resumen": "Принципы, ходы, Страх, Сложности и сцены."
+    },
+    {
+      "id": "adversarios",
+      "numeral": "X",
+      "titulo": "Противники",
+      "resumen": "Как их читать, как составить бой и все их блоки статистики."
+    },
+    {
+      "id": "entornos",
+      "numeral": "XI",
+      "titulo": "Окружения",
+      "resumen": "Места и события, которые тоже играют."
+    },
+    {
+      "id": "creditos",
+      "numeral": "XII",
+      "titulo": "Титры и лицензия",
+      "resumen": "Откуда что берётся."
+    }
+  ],
+  "rapidos": [
+    {
+      "etiqueta": "Tiradas",
+      "pagina": "tiradas",
+      "ancla": "resultados"
+    },
+    {
+      "etiqueta": "Esperanza y Miedo",
+      "pagina": "esperanza-y-miedo"
+    },
+    {
+      "etiqueta": "Ventaja",
+      "pagina": "ventaja"
+    },
+    {
+      "etiqueta": "Estados",
+      "pagina": "estados"
+    },
+    {
+      "etiqueta": "Umbrales de daño",
+      "pagina": "salud",
+      "ancla": "umbrales"
+    },
+    {
+      "etiqueta": "Distancias",
+      "pagina": "distancias"
+    },
+    {
+      "etiqueta": "Estrés",
+      "pagina": "estres"
+    },
+    {
+      "etiqueta": "Descansos",
+      "pagina": "descansos"
+    },
+    {
+      "etiqueta": "Muerte",
+      "pagina": "muerte"
+    },
+    {
+      "etiqueta": "Subir de nivel",
+      "pagina": "subir-de-nivel"
+    }
+  ]
+}
