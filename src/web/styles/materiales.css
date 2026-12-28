@@ -10,6 +10,9 @@
   --bosque: var(--papel);
   --musgo: var(--papel-hondo);
   --hueco: color-mix(in srgb, var(--papel-hondo) 70%, transparent);
+  --canto-hondo: inset 0 1px 3px rgb(0 0 0 / 0.18);
+  --panel: var(--hueco);
+  --talla: none;
   --esperanza: #7a5200;
   --miedo: #5b34a8;
   --sangre: #9c2f1f;

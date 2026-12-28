@@ -26,10 +26,20 @@
   min-width: 0;
 }
 
-.hoja-personaje__nombre {
+.hoja-personaje .hoja-personaje__nombre {
+  --hueso: var(--flor);
   margin: 0;
-  font-size: var(--tam-26);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 2.125rem;
+  font-weight: 600;
+  line-height: 0.95;
   overflow-wrap: anywhere;
+}
+
+/* En la columna de 300 px de la mesa el nombre baja un escalón. */
+.mesa__hoja .hoja-personaje__nombre {
+  font-size: 1.875rem;
 }
 
 .hoja-personaje__linea {
@@ -61,8 +71,12 @@
 }
 
 .hoja__bloque h3 {
+  --hueso: var(--flor);
   margin: 0;
+  color: var(--flor);
+  font-family: var(--fuente-titulo);
   font-size: var(--tam-20);
+  font-weight: 600;
 }
 
 .hoja__bloque h4 {
@@ -117,8 +131,9 @@
 
 .hoja__rasgo dd {
   margin: 0;
+  color: var(--flor);
   font-family: var(--fuente-titulo);
-  font-size: var(--tam-20);
+  font-size: var(--tam-26);
   font-weight: 700;
   font-variant-numeric: lining-nums;
   line-height: 1;

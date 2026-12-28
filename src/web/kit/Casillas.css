@@ -25,9 +25,20 @@
 }
 
 .casillas__figura {
-  fill: var(--transparente);
+  fill: rgb(0 0 0 / 0.35);
   stroke-width: 1.6;
   stroke-linejoin: round;
+}
+
+.casillas__canto {
+  fill: rgb(0 0 0 / 0.5);
+  stroke: none;
+}
+
+.casillas__brillo {
+  fill: rgb(255 255 255 / 0.45);
+  stroke: none;
+  pointer-events: none;
 }
 
 .casillas--pv .casillas__figura {
