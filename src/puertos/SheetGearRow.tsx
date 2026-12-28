@@ -1,9 +1,11 @@
+// Puerto de las filas del lugar abierto: las del motor son D&D puro (sintonía,
+// cargas, dos manos); estas dicen lo mismo con las reglas de esta mesa.
 import { Trash2 } from 'lucide-react';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { GameIcon } from '@/components/ui/GameIcon';
-import type { GearMove } from '../../engine/gear.ts';
-import type { FilaEquipo } from '../../puertos/equipo.ts';
-import { Boton, BotonIcono } from '../kit/index.ts';
+import type { GearMove } from '../engine/gear.ts';
+import type { FilaEquipo } from './equipo.ts';
+import { Boton, BotonIcono } from '../web/kit/index.ts';
 
 export type PendingAsk = { name: string; coste: 0 | 1 };
 
