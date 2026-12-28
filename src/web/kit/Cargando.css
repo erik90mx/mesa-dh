@@ -24,3 +24,7 @@
     animation: none;
   }
 }
+
+.app--con-cabecera .app__principal > .cargando {
+  min-height: calc(100dvh - 52px);
+}

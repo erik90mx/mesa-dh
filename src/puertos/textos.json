@@ -5,7 +5,6 @@
     "Share: make a picture of this (or your selected text) to post or send": "Comparte el mensaje o el texto que seleccionaste.",
     "Passage actions": "Acciones de la narración",
     "{name}: message actions": "Acciones del mensaje de {name}",
-    "Player": "Jugador",
     "Continue your tale": "Continúa tu aventura",
     "Enter the world": "Seguir jugando",
     "Revisit the world": "Volver a la crónica",
@@ -21,7 +20,6 @@
     "A character has two hands: a two-handed weapon takes both, and a shield takes one. A wand, staff or rod held to cast with does not stop a weapon being drawn.": "Tienes dos manos, y un arma de dos manos ocupa ambas. Puedes llevar otras dos armas guardadas. En peligro, empuñar una guardada cuesta 1 de Estrés; en calma, nada.",
     "A shield": "Un escudo o un arma ligera",
     "Active": "Activa",
-    "Begin at chapter I": "Empezar por el capítulo I",
     "Book {numeral}": "Parte {numeral}",
     "Bookmark this page": "Poner un separador en esta página",
     "Bookmarks": "Separadores",
@@ -29,11 +27,8 @@
     "Center and fit": "Centrar",
     "Chapter titles, summaries and highlights.": "Títulos, resúmenes y momentos destacados de los capítulos.",
     "Chapter {numeral}": "Capítulo {numeral}:",
-    "Clear the search": "Borrar la búsqueda",
     "Close the rulebook": "Cerrar el libro de reglas",
     "Codex": "Códice",
-    "Contents": "Contenido",
-    "Contents and search": "Contenido y búsqueda",
     "Done": "Completada",
     "Drag an item from the list above onto its place to put it on, or back onto the list to take it off. Press a place to see what goes there.": "Arrastra una cosa de la lista a su lugar para ponértela, o de vuelta a la lista para quitártela. Elige un lugar para ver qué va ahí.",
     "Drag the picture, or focus it and use the arrow keys. The slider zooms.": "Arrastra la imagen para acomodarla. Acércala con dos dedos o con la barra.",
@@ -47,14 +42,11 @@
     "Hidden": "Oculta",
     "Image is larger than {size}MB.": "La imagen pasa de {size} MB.",
     "In hand": "Arma principal",
-    "Legal information": "Información legal",
     "Magic with no place on the body": "Cosas que solo se llevan",
     "Names, bonds and the story plan": "Nombres, vínculos y el plan de la historia",
-    "Next page": "Página siguiente",
     "No limit beyond attunement.": "Puedes llevar varios.",
     "No limit beyond attunement; amulets and necklaces may be worn together.": "Puedes llevar varios.",
     "No side chats yet. Whisper a party member from their card, or start one here.": "Aún no hay chats privados. Empieza uno aquí.",
-    "Nothing in the book matches that.": "Nada en el libro coincide con eso.",
     "One cloak counts at a time; a second one worn there adds nothing unless the GM allows both.": "Una a la vez: si te pones otra, la de antes vuelve a la mochila.",
     "One item of headwear counts at a time; the GM may allow a circlet under a helmet.": "Una cosa a la vez: si te pones otra, la de antes vuelve a la mochila.",
     "One pair of bracers counts at a time.": "Un par a la vez: si te pones otro, el de antes vuelve a la mochila.",
@@ -62,15 +54,9 @@
     "One pair of gloves or gauntlets counts at a time.": "Un par a la vez: si te pones otro, el de antes vuelve a la mochila.",
     "One shield counts at a time, and it takes a hand.": "Ocupa una mano: no cabe junto a un arma de dos manos.",
     "One suit of armor counts at a time. A robe has no limit beyond attunement.": "Una armadura a la vez, y en peligro no se cambia. La túnica va encima y no cuenta como armadura.",
-    "Open the book": "Abrir el libro",
-    "Opening the book…": "Abriendo el libro…",
     "Other items": "Lo demás",
-    "Page {n}": "Página {n}",
     "Party notes and your own. Another player's private notes stay as they wrote them.": "Las notas del grupo y las tuyas. Las notas privadas de otro jugador se quedan como las escribió.",
-    "Prepared as words the GM runs": "Preparado como texto que el DJ aplica",
-    "Previous page": "Página anterior",
     "Quest titles and objectives.": "Títulos y objetivos de las misiones.",
-    "Read here; the GM runs it": "Se lee aquí; el DJ lo aplica",
     "Recaps": "Resúmenes",
     "Remove the bookmark": "Quitar el separador",
     "Search from the contents page, or open a chapter. The arrow keys turn the pages, and a bookmark keeps a page one tap away.": "Busca desde el contenido o abre un capítulo; las flechas pasan las páginas y el separador deja una página a un toque.",
@@ -81,7 +67,6 @@
     "Shield arm": "Arma secundaria",
     "Show its map": "Ver su ficha",
     "Show the map of {name}": "Ver la ficha de {name}",
-    "That page could not be found in the book.": "No se encontró esa página en el libro.",
     "The Dungeon Master's Guide, as far as the SRD opens it: hazards to run and every magic item.": "Para dirigir: los principios y movimientos del DJ, las dificultades, las escenas y los combates.",
     "The Monster Manual, as far as the SRD opens it: every stat block, the beasts, and the people of the world.": "Adversarios y entornos: sus fichas, rangos, ataques y rasgos para llevarlos a la mesa.",
     "The Player's Handbook, as far as the SRD opens it: making a hero, playing the game, and every spell.": "Para jugar: crear un personaje, tirar los dados, elegir clase y herencia, y usar cartas de dominio y equipo.",
@@ -93,7 +78,6 @@
     "The story text": "El texto de la historia",
     "Three books are bound here: the players', the Game Master's and the monsters', each holding all that the reference document opens of the Player's Handbook, the Dungeon Master's Guide and the Monster Manual.": "Está ordenado en tres partes: Para jugar, Para dirigir, y Adversarios y entornos, más los créditos y la licencia.",
     "Titles and text of the world's lore entries.": "Títulos y texto de las entradas de lore del mundo.",
-    "Turning the pages…": "Pasando las páginas…",
     "Weapons, a wand, staff or rod": "Con la que atacas",
     "What the GM and the system wrote. What players wrote stays as they wrote it.": "Lo que escribieron el DJ y el sistema. Lo que escribieron los jugadores se queda tal cual.",
     "What the world's own pages say: articles, hidden truths and notes, secrets, dated events, stubs and the names on the atlas.": "Lo que dicen las páginas del propio mundo: artículos, verdades ocultas y notas, secretos, sucesos fechados, esbozos y los nombres del atlas.",
@@ -132,7 +116,9 @@
     "The speech service could not transcribe that.": "El servicio de voz no pudo transcribir eso.",
     "Speech service unreachable. Is odm-stt running on this server?": "No se pudo conectar con el servicio de voz. ¿Está funcionando odm-stt en este servidor?",
     "Recording too long.": "La grabación es demasiado larga.",
-    "This server wants 16 kHz WAV for dictation. Reload the page and try again.": "Este servidor necesita WAV de 16 kHz para el dictado. Recarga la página e inténtalo de nuevo."
+    "This server wants 16 kHz WAV for dictation. Reload the page and try again.": "Este servidor necesita WAV de 16 kHz para el dictado. Recarga la página e inténtalo de nuevo.",
+    "Admin panel": "Panel",
+    "Rulebook": "Libro de reglas"
   },
   "contexts": {
     "New": {
@@ -141,6 +127,9 @@
     "At the table": {
       "rulebook": "A media partida",
       "rulebook.quick": "A media partida"
+    },
+    "Admin panel": {
+      "menu.adminPanel": "Panel"
     }
   },
   "plurals": {

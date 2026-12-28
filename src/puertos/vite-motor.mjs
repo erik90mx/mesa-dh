@@ -52,6 +52,12 @@ export const RETOQUES = {
     ['speaker={message.speaker} />', 'speaker={message.speaker} caret={message.draft} />', 1],
     ['items={toContextItems(menuActions)}', 'items={message.draft ? [] : toContextItems(menuActions)}', 1],
   ],
+  'NotificationBell.tsx': [
+    ['return "just now";', 'return "ahora";', 1],
+    ['return `${minutes}m ago`;', 'return `hace ${minutes} min`;', 1],
+    ['return `${hours}h ago`;', 'return `hace ${hours} h`;', 1],
+    ['return `${Math.round(hours / 24)}d ago`;', 'return `hace ${Math.round(hours / 24)} d`;', 1],
+  ],
   'MessageParts.tsx': [
     ['const fallbackName = t("Player");', 'const fallbackName = membersById.get(message.userId)?.name ?? t("Player");', 1],
     ['const ooc = message.content.startsWith("(ooc)");', 'const ooc = message.aside;', 1],

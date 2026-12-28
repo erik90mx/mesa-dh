@@ -46,6 +46,7 @@
       "@/components/AppearancePicker": ["./src/puertos/apariencia.tsx"],
       "next/link": ["./src/puertos/enlace.tsx"],
       "@/app/AuthForm": ["./src/puertos/tipos/AuthForm.d.ts"],
+      "@/app/ChangePasswordForm": ["./src/puertos/tipos/ChangePasswordForm.d.ts"],
       "@/app/settings/page": ["./src/puertos/tipos/settings-page.d.ts"],
       "@/app/admin/page": ["./src/puertos/tipos/admin-page.d.ts"],
       "@/app/friends/page": ["./src/puertos/tipos/friends-page.d.ts"],

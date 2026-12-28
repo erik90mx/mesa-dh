@@ -15,16 +15,18 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { AccountMenu } from '@/components/AccountMenu';
 import { copyText } from '@/lib/clipboard';
 import { readStored, writeStored } from '@/lib/safe-storage';
 import { Boton } from '../kit/Boton.tsx';
+import { deCuenta } from '../kit/Cabecera.tsx';
 import { Dado } from '../kit/Dado.tsx';
 import { Hoja } from '../kit/Hoja.tsx';
 import { avisar } from '../kit/Avisos.tsx';
 import { Enlace, go } from '../router.ts';
 import { dejarPartida } from '../store/dejar.ts';
 import { useMesa } from '../store/mesa.tsx';
-import { useVoice } from '../store/me.ts';
+import { cierraSesionLocal, useVoice } from '../store/me.ts';
 import { useSlice } from '../store/table.ts';
 import { AjusteManual } from './AjusteManual.tsx';
 import { NOMBRE_JUEGO, RUTA_BASE } from '../../shared/ruta.ts';
@@ -155,6 +157,7 @@ export function Barra() {
           >
             <MoreVertical size={20} strokeWidth={1.75} aria-hidden="true" />
           </button>
+          {me ? <AccountMenu user={deCuenta(me)} onLogout={cierraSesionLocal} /> : null}
         </div>
       </header>
 

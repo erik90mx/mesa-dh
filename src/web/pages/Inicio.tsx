@@ -5,7 +5,6 @@ import {
   ApiError,
   deleteCampaign,
   getCampaigns,
-  goLogin,
   patchCampaign,
 } from '../api.ts';
 import { Enlace, go } from '../router.ts';
@@ -20,7 +19,6 @@ import {
   Cargando,
   Dado,
   Hoja,
-  Retrato,
   SelectorJuego,
   avisar,
 } from '../kit/index.ts';
@@ -119,17 +117,6 @@ export default function Inicio() {
     };
   }, [recarga]);
 
-  const cuenta = me ? (
-    <span className="inicio__cuenta">
-      <Retrato src={me.avatar} nombre={me.name} tam={44} alt="" />
-      <span className="inicio__cuenta-nombre sr-only">{me.name}</span>
-    </span>
-  ) : me === null ? (
-    <Boton variante="discreto" onClick={goLogin}>
-      Entrar
-    </Boton>
-  ) : null;
-
   const abrirUnirme = (): void => {
     setCodigo('');
     setErrorCodigo(undefined);
@@ -202,7 +189,6 @@ export default function Inicio() {
       <BosquePintado variante="alto" />
       <div className="inicio__arriba">
         <SelectorJuego className="inicio__selector" />
-        {cuenta}
       </div>
       <header className="inicio__nombre">
         <h1 tabIndex={-1}>{NOMBRE_JUEGO}</h1>

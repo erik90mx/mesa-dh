@@ -1,5 +1,5 @@
 .unirme {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 52px);
 }
 
 .unirme__contenido {

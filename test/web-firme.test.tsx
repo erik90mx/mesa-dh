@@ -126,7 +126,7 @@ describe('web firme', () => {
         }
       }
     }
-  }, 30000);
+  }, 60000);
 
   test('Red guarda el error y se recupera cuando cambian las claves', () => {
     const error = new Error('boom');

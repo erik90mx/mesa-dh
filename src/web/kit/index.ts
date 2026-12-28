@@ -5,6 +5,7 @@ export type { BosquePintadoProps } from './BosquePintado.tsx';
 export { Boton } from './Boton.tsx';
 export type { BotonProps, VarianteBoton } from './Boton.tsx';
 export { BotonIcono } from './BotonIcono.tsx';
+export { Cabecera } from './Cabecera.tsx';
 export type { BotonIconoProps } from './BotonIcono.tsx';
 export { Campo } from './Campo.tsx';
 export type { CampoProps } from './Campo.tsx';

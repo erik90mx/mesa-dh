@@ -1,5 +1,5 @@
 .nueva {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 52px);
 }
 
 .nueva__contenido {

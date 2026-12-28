@@ -8,7 +8,6 @@ import './Encabezado.css';
 export interface EncabezadoProps {
   titulo: ReactNode;
   subtitulo?: ReactNode;
-  cuenta?: ReactNode;
   acciones?: ReactNode;
   volver?: string | ReactNode;
   className?: string;
@@ -17,7 +16,6 @@ export interface EncabezadoProps {
 export function Encabezado({
   titulo,
   subtitulo,
-  cuenta,
   acciones,
   volver,
   className = '',
@@ -38,7 +36,6 @@ export function Encabezado({
         </h1>
         <div className="encabezado__acciones">
           {acciones}
-          {cuenta}
         </div>
       </div>
       {subtitulo ? <div className="encabezado__subtitulo">{subtitulo}</div> : null}

@@ -28,6 +28,7 @@ import type {
   WalkInput,
 } from '../shared/api.ts';
 import { RUTA_BASE } from '../shared/ruta.ts';
+import { cierraSesionLocal } from './store/me.ts';
 
 export const API_BASE = `${RUTA_BASE}/api`;
 export const SIN_CONEXION = 'Sin conexión con la mesa. Revisa tu red e inténtalo de nuevo.';
@@ -92,35 +93,6 @@ export interface RespuestaBorradoRetrato {
   cleared: string[];
 }
 
-/** Guarda la ruta actual del juego y sale al inicio del sitio de D&D. */
-export function goLogin(): void {
-  if (typeof window === 'undefined' || !window.location) return;
-  const rutaActual = `${window.location.pathname || '/'}${window.location.search || ''}${window.location.hash || ''}`;
-  const volver = rutaActual.startsWith(RUTA_BASE)
-    ? rutaActual
-    : rutaActual === '/'
-      ? `${RUTA_BASE}/`
-      : `${RUTA_BASE}${rutaActual.startsWith('/') ? rutaActual : `/${rutaActual}`}`;
-  try {
-    const almacen =
-      (typeof window.sessionStorage !== 'undefined' ? window.sessionStorage : undefined) ??
-      (typeof sessionStorage !== 'undefined' ? sessionStorage : undefined);
-    almacen?.setItem('dh:volver', volver);
-  } catch {
-    // Sin sessionStorage la navegación sigue.
-  }
-  try {
-    if (typeof window.location.assign === 'function') window.location.assign('/');
-    else window.location.href = '/';
-  } catch {
-    try {
-      window.location.href = '/';
-    } catch {
-      // En pruebas sin navegador real no hay adonde ir.
-    }
-  }
-}
-
 export async function pedir<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
   const headers = new Headers(opciones.headers);
   if (!headers.has('accept')) headers.set('accept', 'application/json');
@@ -160,7 +132,7 @@ export async function pedir<T>(ruta: string, opciones: RequestInit = {}): Promis
   }
 
   if (respuesta.status === 401) {
-    goLogin();
+    cierraSesionLocal();
     const mensaje =
       datos && typeof datos === 'object' && 'error' in datos && typeof datos.error === 'string'
         ? datos.error
@@ -376,5 +348,4 @@ export const api = {
   deletePortrait,
   urlEventos,
   urlVoz,
-  goLogin,
 };
