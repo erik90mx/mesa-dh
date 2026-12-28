@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { motorApi, RETOQUES } from '../src/puertos/vite-motor.mjs';
+import postcss from 'postcss';
+import { motorApi, RETOQUES, soloRaton } from '../src/puertos/vite-motor.mjs';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
 
@@ -52,5 +53,22 @@ describe('retoques de vite-motor', () => {
     expect(() =>
       plugin.transform('const nada = 1;', '/repo/motor/src/app/campaigns/[campaignId]/regionPlaces.ts'),
     ).toThrow(/regionPlaces\.ts.*rgba\(20, 16, 10, 0\.8\)/s);
+  });
+});
+
+describe('el efecto de ratón, solo con ratón', () => {
+  const junto = (css: string): string => css.replace(/\s+/g, '');
+  const pasa = (css: string): string => junto(postcss([soloRaton]).process(css, { from: undefined }).css);
+
+  test('separa lo que también vale en tacto y no envuelve dos veces', () => {
+    expect(pasa('.a:hover, .a:active { color: red }')).toBe(
+      junto('.a:active { color: red } @media (hover: hover) { .a:hover { color: red } }'),
+    );
+    const ya = '@media (hover: hover) and (pointer: fine) { .c:hover { color: red } }';
+    expect(pasa(ya)).toBe(junto(ya));
+  });
+
+  test('deja entero lo que junta :hover con :active', () => {
+    expect(pasa('.d:is(:hover, :active) { color: red }')).toBe(junto('.d:is(:hover, :active) { color: red }'));
   });
 });

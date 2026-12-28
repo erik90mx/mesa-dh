@@ -57,10 +57,7 @@
 /* Controles de papel, biselados y de 44 px; con ratón, los de la barra bajan a 36. */
 :is(.rb-tool, .rb-chip, .rb-search-clear) { min-width: var(--toque); min-height: var(--toque); border-radius: var(--bisel-ficha); corner-shape: bevel; }
 .rb-tool { height: auto; font-size: var(--tam-15); }
-.rb-tool-mark[aria-pressed='true'], .rb-tool-mark[aria-pressed='true']:hover:not(:disabled) { border-color: var(--pino); background: var(--pino); color: var(--marfil); }
-@media (hover: hover) {
-  .rb-chip:hover { border-color: var(--pino); background: var(--pino); color: var(--marfil); }
-}
+.rb-tool-mark[aria-pressed='true'], .rb-tool-mark[aria-pressed='true']:hover:not(:disabled), .rb-chip:hover { border-color: var(--pino); background: var(--pino); color: var(--marfil); }
 :is(.rb-chapter-row, .rb-entry, .rb-hit, .rb-turn-link, .rb-search) { align-items: center; min-height: var(--toque); }
 .rb-turn-link, .rb-legal :is(a, .rb-xref) { display: inline-flex; align-items: center; min-height: var(--toque); }
 .rb-leader { translate: none; }

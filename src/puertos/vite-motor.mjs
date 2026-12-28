@@ -124,3 +124,25 @@ export function motorApi(rutaMotor = '/dh/api/motor') {
 
 export const viteMotor = motorApi;
 export default motorApi;
+
+/**
+ * En pantallas de tacto el efecto de ratón se queda pegado a lo último que se
+ * tocó. Todo `:hover`, propio o del motor, cuenta solo donde hay ratón.
+ */
+export const soloRaton = {
+  postcssPlugin: 'solo-raton',
+  Once(raiz, { AtRule }) {
+    raiz.walkRules((regla) => {
+      // Dentro de :is() va junto con :active o :focus, que sí valen en tacto.
+      const con = regla.selectors.filter((s) => s.replace(/:is\([^()]*\)/g, '').includes(':hover'));
+      if (!con.length) return;
+      for (let p = regla.parent; p; p = p.parent) if (p.type === 'atrule' && p.params.includes('hover')) return;
+      const media = new AtRule({ name: 'media', params: '(hover: hover)' });
+      media.append(regla.clone({ selectors: con }));
+      regla.after(media);
+      const sin = regla.selectors.filter((s) => !con.includes(s));
+      if (sin.length) regla.selectors = sin;
+      else regla.remove();
+    });
+  },
+};

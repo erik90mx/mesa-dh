@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { RUTA_BASE, RUTA_MOTOR } from './src/shared/ruta.ts';
 import { aliasVite } from './src/puertos/alias.mjs';
-import { motorApi } from './src/puertos/vite-motor.mjs';
+import { motorApi, soloRaton } from './src/puertos/vite-motor.mjs';
 import { genera } from './tools/motor.mjs';
 
 genera();
@@ -16,6 +16,7 @@ export default defineConfig({
   base: `${RUTA_BASE}/`,
   publicDir: fileURLToPath(new URL('./public', import.meta.url)),
   plugins: [motorApi(RUTA_MOTOR), react(), tailwindcss()],
+  css: { postcss: { plugins: [soloRaton] } },
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: aliasVite(),
