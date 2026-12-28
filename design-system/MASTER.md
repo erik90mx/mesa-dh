@@ -32,7 +32,7 @@ Cada superficie es de uno de estos materiales. Son variables con el valor comple
 
 - **Veta siempre velada.** La textura nunca queda desnuda bajo un texto: cada material ya trae su velo. Un color plano encima de un material es un error.
 - **Papel** se pide con la clase `.papel`: pone el fondo y cambia las variables de color para que todo lo de adentro se lea en tinta.
-- **Rama** (`.rama`): el larguero del marco como línea divisoria, 15 px (11 en la barra de pestañas), con hojas de hiedra que se asoman. Va bajo el encabezado y sobre la barra de pestañas. No separa renglones ni tarjetas.
+- **Rama** (`.rama`): el larguero del marco como línea divisoria, 15 px (11 en la barra de pestañas), con hojas de hiedra que se asoman. En celular va bajo la barra de la mesa y sobre la de pestañas; en ningún otro sitio. No separa renglones ni tarjetas.
 - **Marco de hiedra** (`ThemeOrnaments` del motor): larguero de roble con hiedra y flor de luna en las cuatro esquinas: dos grandes, arriba a la izquierda y abajo a la derecha, y dos al 62 %. Solo en la partida destacada del inicio, en la mesa de computadora y en el libro. Las cuatro esquinas van siempre cubiertas con flor.
 - **Bosque pintado** (`--arte-bosque`): abre cada pantalla detrás del título y se deshace hacia la noche. En el inicio, alto, con la puerta encendida a la vista; en las demás, una franja.
 - El arte es del tema Woodland de Open Game Master (MIT) y viaja con la aplicación: la ropa no depende de que el D&D esté encendido.
