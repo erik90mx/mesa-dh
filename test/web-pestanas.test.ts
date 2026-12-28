@@ -11,7 +11,7 @@ import {
   useCapabilities,
 } from '../src/puertos/capacidades.ts';
 import { ShareCampaignProvider, useShareCampaign } from '../src/puertos/compartir-contexto.ts';
-import { textoDeCompartir, useShare } from '../src/puertos/compartir.ts';
+import { nombreDeArchivo, textoDeCompartir, useShare } from '../src/puertos/compartir.ts';
 import { chapterCard, mapCard, passageCard } from '../src/puertos/compartir-specs.ts';
 import { useT, useTp } from '../src/puertos/idioma.ts';
 import { OfferCopies } from '../src/puertos/make-it-yours.ts';
@@ -174,6 +174,18 @@ describe('pestañas de la mesa', () => {
     expect(texto.title).toBe('Capítulo 2');
     expect(texto.text).toContain('Capítulo 2');
     expect(texto.text).toContain('La marea sube.');
+
+    expect(nombreDeArchivo('El Último Bastión')).toBe('el-ultimo-bastion.png');
+    expect(nombreDeArchivo('   ')).toBe('mapa.png');
+    expect(nombreDeArchivo('x'.repeat(80))).toBe(`${'x'.repeat(60)}.png`);
+
+    const capitulo = textoDeCompartir({
+      kind: 'card',
+      label: 'Capítulo 2',
+      spec: chapterCard({ title: 'Capítulo 2', summary: 'La marea sube.' }),
+      sources: {},
+    });
+    expect(capitulo).toEqual({ title: 'Capítulo 2', text: 'Capítulo 2\n\nLa marea sube.' });
 
     function SondaShare() {
       const { dialog } = useShare();

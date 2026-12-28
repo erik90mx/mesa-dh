@@ -168,6 +168,7 @@
 /src/lib/dm/world-arc-logic.ts
 /src/lib/dm/world-lore-logic.ts
 /src/lib/dm/written-calls.ts
+/src/lib/download.ts
 /src/lib/effects-mode.ts
 /src/lib/equipment-art-aliases.json
 /src/lib/equipment-art-logic.ts
@@ -227,6 +228,7 @@
 /src/lib/schemas/global-config.ts
 /src/lib/secure-context.ts
 /src/lib/server-env.ts
+/src/lib/share/deliver.ts
 /src/lib/shell-host.ts
 /src/lib/speech-shape.ts
 /src/lib/speech-wav.ts
