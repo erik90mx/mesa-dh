@@ -3,3 +3,9 @@
 export function matchArmor(_item: unknown): undefined {
   return undefined;
 }
+
+// En esta mesa siempre se dice qué se lleva puesto: las filas lo traen en su
+// campo equipped, sin la adivinanza de D&D para fichas viejas.
+export function wearingIsExplicit(_equipment?: unknown): boolean {
+  return true;
+}

@@ -70,6 +70,18 @@
       "@/app/campaigns/[campaignId]/BoardAreaAim": ["./src/puertos/BoardAreaAim.tsx"],
       "@/lib/srd/armor": ["./src/puertos/armor.ts"],
       "@/lib/srd/weapons": ["./src/puertos/weapons.ts"],
+      "@/components/sheet/sheet-state": ["./src/puertos/equipo.ts"],
+      "@/lib/content/item-labels": ["./src/puertos/equipo.ts"],
+      "@/lib/inventory-art-logic": ["./src/puertos/equipo.ts"],
+      "@/lib/srd/item-category-logic": ["./src/puertos/equipo.ts"],
+      "@/lib/srd/item-tags": ["./src/puertos/equipo.ts"],
+      "@/lib/srd/tack": ["./src/puertos/equipo.ts"],
+      "@/lib/srd/wear-slots": ["./src/puertos/equipo.ts"],
+      "@/components/sheet/paperdoll-logic": ["./src/puertos/tipos/paperdoll-logic.d.ts"],
+      "@/components/sheet/SheetPaperdoll": ["./src/puertos/tipos/SheetPaperdoll.d.ts"],
+      "@/components/sheet/SheetGearRow": ["./src/web/sheet/FilasEquipo.tsx"],
+      "@/components/ui/GameIcon": ["./src/puertos/tipos/GameIcon.d.ts"],
+      "@/components/ui/InfoDialog": ["./src/puertos/tipos/InfoDialog.d.ts"],
       "@/components/ui/IconRail": ["./src/puertos/tipos/IconRail.d.ts"],
       "@/*": ["./motor/src/*"]
     }

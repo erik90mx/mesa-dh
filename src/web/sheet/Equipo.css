@@ -1,0 +1,372 @@
+/* Equipo: lo que lleva el personaje, el cuerpo y el lugar abierto. */
+.equipo {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.equipo__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.equipo__cabecera h3 {
+  margin: 0;
+  font-size: var(--tam-20);
+}
+
+.equipo__oro {
+  margin: 0;
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.equipo__lista,
+.equipo__lista .stagger-pop {
+  min-width: 0;
+}
+
+.equipo [data-doll-pack] {
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche);
+}
+
+.equipo [data-doll-pack][data-drop] {
+  border-color: var(--esperanza);
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+.equipo [data-doll-pack][data-drop='over'] {
+  background: var(--esperanza-hondo);
+}
+
+.equipo .info-chip {
+  position: relative;
+  min-height: var(--toque);
+  padding: var(--espacio-1) var(--espacio-3) var(--espacio-1) var(--espacio-1);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+}
+
+.equipo .info-chip:hover {
+  border-color: var(--linea-fuerte);
+  background: var(--musgo);
+  transform: none;
+}
+
+.equipo .info-chip[data-tone='on'] {
+  border-color: var(--linea-fuerte);
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.equipo .info-chip span {
+  font-size: var(--tam-13);
+}
+
+.equipo .info-chip button {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  color: var(--niebla);
+}
+
+.equipo .info-chip button:hover {
+  color: var(--hueso);
+}
+
+/* Con el dedo, el botón de información del motor cubre toda la ficha. */
+@media (pointer: coarse) {
+  .equipo .info-chip {
+    padding-right: calc(var(--toque) + var(--espacio-2));
+  }
+
+  .equipo .info-chip > button {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: var(--toque);
+    padding: 0 var(--espacio-2);
+    background: var(--transparente);
+    color: var(--niebla);
+  }
+
+  .equipo .info-chip > button svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.equipo [data-paperdoll] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-3);
+  font-size: var(--tam-13);
+}
+
+.equipo [data-paperdoll] > * {
+  margin-top: 0 !important;
+}
+
+.equipo [data-paperdoll] p,
+.equipo [data-paperdoll] span {
+  font-size: var(--tam-13);
+  line-height: 1.3;
+}
+
+.equipo [data-paperdoll] [data-doll-drag-hint] {
+  color: var(--niebla);
+}
+
+.equipo [data-paperdoll] > div > .grid {
+  gap: var(--espacio-2);
+}
+
+.equipo [data-paperdoll] > div > .grid > div {
+  gap: var(--espacio-2);
+}
+
+.equipo [data-paperdoll] svg {
+  width: 56px;
+  height: auto;
+  max-height: 256px;
+  align-self: center;
+  color: var(--linea-fuerte);
+  fill: none;
+  stroke: currentColor;
+}
+
+.equipo [data-paperdoll] svg circle {
+  fill: var(--noche);
+  stroke: var(--linea-fuerte);
+}
+
+.equipo [data-paperdoll] svg circle[class*='fill-amber'] {
+  fill: var(--hueso);
+  stroke: var(--hueso);
+}
+
+.equipo [data-paperdoll] svg circle[class*='stroke-amber'] {
+  stroke: var(--esperanza);
+}
+
+.equipo [data-doll-place] {
+  min-height: var(--toque);
+  min-width: 0;
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+  text-align: left;
+}
+
+.equipo [data-doll-place][data-filled='true'] {
+  border-style: solid;
+  border-color: var(--linea-fuerte);
+  background: var(--bosque);
+  color: var(--hueso);
+}
+
+.equipo [data-doll-place]:not([data-filled='true']) {
+  border-style: dashed;
+  border-color: var(--linea);
+  color: var(--niebla);
+}
+
+.equipo [data-doll-place]:hover,
+.equipo [data-doll-place]:active {
+  background: var(--musgo);
+}
+
+.equipo [data-doll-place][aria-expanded='true'] {
+  border-color: var(--esperanza);
+  background: var(--esperanza-hondo);
+  color: var(--hueso);
+}
+
+.equipo [data-doll-place][data-drop='fits'] {
+  border-style: solid;
+  border-color: var(--esperanza);
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+.equipo [data-doll-place][data-drop='over'] {
+  border-style: solid;
+  border-color: var(--esperanza);
+  background: var(--esperanza-hondo);
+  color: var(--hueso);
+}
+
+.equipo [data-doll-place][data-drop='lifted'],
+.equipo [data-doll-place][data-drop='other'] {
+  opacity: 0.5;
+}
+
+.equipo [data-doll-place] > span[aria-hidden='true'] {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.equipo [data-doll-panel] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border: 1px solid var(--esperanza);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--bosque);
+  font-size: var(--tam-13);
+}
+
+.equipo [data-doll-panel] > p {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
+.equipo-fila-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  min-width: 0;
+  padding: var(--espacio-2) 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.equipo-fila-grupo:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.equipo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-width: 0;
+  font-size: var(--tam-13);
+}
+
+.equipo-fila--llevable {
+  cursor: grab;
+  user-select: none;
+}
+
+.equipo-fila__dibujo {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.equipo-fila__datos {
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+.equipo-fila__etiqueta {
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.equipo-fila__detalle {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.equipo-fila__accion {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.equipo-fila__bloqueo {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+}
+
+.equipo button {
+  min-height: var(--toque);
+  font-size: var(--tam-15);
+}
+
+.equipo .boton-icono {
+  min-width: var(--toque);
+  min-height: var(--toque);
+}
+
+.equipo-fila__pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche);
+  font-size: var(--tam-13);
+}
+
+.equipo-fila__pregunta p {
+  margin: 0;
+  color: var(--hueso);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
+.equipo-fila__pregunta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+/* En la columna estrecha la figura mide 48 px, los lados van sin dibujo y lo de abajo ocupa todo. */
+@container (max-width: 299.98px) {
+  .equipo [data-paperdoll] > div > .grid > svg {
+    width: 48px;
+    max-height: none;
+  }
+
+  .equipo [data-paperdoll] > div > .grid > div > [data-doll-place] > span[aria-hidden='true']:first-child {
+    display: none;
+  }
+
+  .equipo [data-paperdoll] > div > .grid + .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
