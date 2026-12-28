@@ -627,7 +627,8 @@ function sheetNow(g: Game, input: string, recentText: string): string {
     if (def && !detailByType.has(adversary.defId)) {
       detailByType.add(adversary.defId);
       const attack = def.attack;
-      const attackText = `${attack.name} (+${attack.bonus}, ${rangeName(attack.range)}, ${attack.damage.formula}, ${damageTypeNames(attack.damage.types)})`;
+      const bonus = attack.bonus ?? 0;
+      const attackText = `${attack.name} (${bonus < 0 ? '' : '+'}${bonus}, ${rangeName(attack.range)}, ${attack.damage.formula}, ${damageTypeNames(attack.damage.types)})`;
       const experiences = (def.experiences ?? [])
         .map((entry) => `${entry.name} +${entry.value}`)
         .join(', ');
