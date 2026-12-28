@@ -8,12 +8,20 @@ export function leerPaths() {
   return JSON.parse(fs.readFileSync(path.join(RAIZ, "tsconfig.json"), "utf8")).compilerOptions?.paths ?? {};
 }
 
+// Un destino .d.ts solo lo mira TypeScript: describe una pieza del motor sin obligarlo a
+// revisar todo lo que ella importa. Al correr se carga la pieza de verdad.
+const soloTipos = (destinos) => destinos[0].endsWith(".d.ts");
+
 export function puertos() {
   const mapa = new Map();
   for (const [clave, destinos] of Object.entries(leerPaths())) {
-    if (!clave.includes("*")) mapa.set(clave, path.resolve(RAIZ, destinos[0]));
+    if (!clave.includes("*") && !soloTipos(destinos)) mapa.set(clave, path.resolve(RAIZ, destinos[0]));
   }
   return mapa;
+}
+
+export function descritos() {
+  return new Set(Object.entries(leerPaths()).filter(([, destinos]) => soloTipos(destinos)).map(([clave]) => clave));
 }
 
 function escapar(texto) {
@@ -21,7 +29,7 @@ function escapar(texto) {
 }
 
 export function aliasVite() {
-  const entradas = Object.entries(leerPaths());
+  const entradas = Object.entries(leerPaths()).filter(([, destinos]) => !soloTipos(destinos));
   const ordenadas = [
     ...entradas.filter(([clave]) => !clave.includes("*")),
     ...entradas.filter(([clave]) => clave.includes("*")),

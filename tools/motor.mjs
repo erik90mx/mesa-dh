@@ -4,18 +4,21 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { parseSync } from "vite";
 import postcss from "postcss";
-import { puertos } from "../src/puertos/alias.mjs";
-const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos();
+import { descritos, puertos } from "../src/puertos/alias.mjs";
+const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos(), D = descritos();
 const EXT = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
-const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/src/lib/i18n/es.json", "/src/app/globals.css", "/src/app/styles/kit.css", "/src/app/styles/panels.css", "/src/app/styles/motion-app.css", "/src/types/dice-box-threejs.d.ts"];
+const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "session", "furniture", "menus", "board", "board-parts", "maps"].map((h) => `styles/${h}.css`)];
+const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/src/lib/i18n/es.json", ...CSS_MOTOR.map((h) => `/src/app/${h}`), "/src/types/dice-box-threejs.d.ts"];
 const correr = (args, opts = {}) => {
   const r = spawnSync(args[0], args.slice(1), { cwd: R, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
   if (r.status !== 0) throw new Error(`Falló ${args.join(" ")}: ${(r.stderr || r.stdout || "").trim()}`);
   return r.stdout ?? "";
 };
-function imports(archivo, codigo) {
-  const m = parseSync(archivo, codigo).module, out = (m?.staticImports ?? []).map((i) => i.moduleRequest.value);
-  for (const e of m?.staticExports ?? []) for (const x of e.entries) if (x.moduleRequest) out.push(x.moduleRequest.value);
+// Con `tipos`, lo que mira TypeScript; sin él, lo que de verdad se ejecuta.
+function imports(archivo, codigo, tipos) {
+  const deTipo = (entradas) => !tipos && entradas.length > 0 && entradas.every((x) => x.isType);
+  const m = parseSync(archivo, codigo).module, out = (m?.staticImports ?? []).filter((i) => !deTipo(i.entries)).map((i) => i.moduleRequest.value);
+  for (const e of m?.staticExports ?? []) for (const x of e.entries) if (x.moduleRequest && !deTipo([x])) out.push(x.moduleRequest.value);
   for (const d of m?.dynamicImports ?? []) { const s = codigo.slice(d.start, d.end).match(/^import\(\s*(["'])(.*?)\1\s*\)$/s); if (s) out.push(s[2]); }
   return out;
 }
@@ -44,12 +47,12 @@ function candidatos(base) {
   for (const e of [".ts", ".tsx", ".js", ".mjs", ".json"]) out.push(`${base}/index${e}`);
   return out;
 }
-function resolver(tipo, desde, spec, a) {
+function resolver(tipo, desde, spec, a, tipos) {
   const enMotor = (b) => { if (b.startsWith("../")) return null; for (const c of candidatos(b)) if (tipo === "m" ? existe(c, a) : fs.existsSync(path.join(R, c))) return [tipo, c]; return null; };
-  if (spec.startsWith("@/")) { if (P.has(spec)) return null; for (const c of candidatos(`src/${spec.slice(2)}`)) if (existe(c, a)) return ["m", c]; return null; }
+  if (spec.startsWith("@/")) { if (P.has(spec) || (tipos && D.has(spec))) return null; for (const c of candidatos(`src/${spec.slice(2)}`)) if (existe(c, a)) return ["m", c]; return null; }
   return spec.startsWith(".") ? enMotor(path.posix.normalize(path.posix.join(path.posix.dirname(desde), spec))) : null;
 }
-function recorrer(raices) {
+function recorrer(raices, tipos) {
   const a = arbol(), vistos = new Set(raices.map((r) => `p:${r}`)), motor = new Set(), cola = raices.map((r) => ["p", r]);
   const meter = (t, r) => { const k = `${t}:${r}`; if (!vistos.has(k)) { vistos.add(k); cola.push([t, r]); } };
   while (cola.length) {
@@ -57,13 +60,13 @@ function recorrer(raices) {
     if (tipo === "m") motor.add(rel);
     if (!EXT.has(path.posix.extname(rel).toLowerCase())) continue;
     const cod = tipo === "m" ? leerMotor(rel) : fs.readFileSync(path.join(R, rel), "utf8");
-    if (cod !== null) for (const s of imports(rel, cod)) { const d = resolver(tipo, rel, s, a); if (d) meter(d[0], d[1]); }
+    if (cod !== null) for (const s of imports(rel, cod, tipos)) { const d = resolver(tipo, rel, s, a, tipos); if (d) meter(d[0], d[1]); }
   }
   return motor;
 }
 export function calcularLista() {
-  const fuentes = [...listar(path.join(R, "src")), ...listar(path.join(R, "tools"))].filter((r) => !r.startsWith("src/web/motor/"));
-  return [...new Set([...recorrer(fuentes)].map((r) => `/${r}`).concat(FIJOS))].sort();
+  const fuentes = ["src", "test", "tools"].flatMap((d) => listar(path.join(R, d))).filter((r) => !r.startsWith("src/web/motor/"));
+  return [...new Set([...recorrer(fuentes, true), ...recorrer(fuentes, false)].map((r) => `/${r}`).concat(FIJOS))].sort();
 }
 export const aplicarSparse = (patrones) => {
   if (!fs.existsSync(path.join(M, ".git"))) return;
@@ -107,7 +110,6 @@ export function trae() {
   if (fijado.status === 0 && /^160000 commit /m.test(fijado.stdout)) correr(["git", "submodule", "absorbgitdirs", "motor"]);
   return lista();
 }
-const CSS_MOTOR = ["globals.css", "styles/kit.css", "styles/panels.css", "styles/motion-app.css"];
 function recortarCss(css, usadas) {
   const raiz = postcss.parse(css), movimientos = new Set();
   raiz.walkRules((regla) => {
@@ -148,7 +150,7 @@ export function genera() {
   const dir = path.join(R, "src/web/motor");
   fs.mkdirSync(dir, { recursive: true });
   const raices = listar(path.join(R, "src/web")).filter((r) => !r.startsWith("src/web/motor/"));
-  const fuente = [...recorrer(raices)].map((r) => leerMotor(r) ?? "").join("\n");
+  const fuente = [...recorrer(raices, false)].map((r) => leerMotor(r) ?? "").join("\n");
   const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}"), dic = {};
   for (const m of fuente.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)+)"/g)) { const k = JSON.parse(`"${m[1]}"`); if (es.messages?.[k]) dic[k] = es.messages[k]; }
   const orden = Object.fromEntries(Object.keys(dic).sort().map((k) => [k, dic[k]]));

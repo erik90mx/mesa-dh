@@ -5,9 +5,15 @@
 /src/app/campaigns/[campaignId]/useNarrationAudio.ts
 /src/app/globals.css
 /src/app/settings/AvatarCropDialog.tsx
+/src/app/styles/board-parts.css
+/src/app/styles/board.css
+/src/app/styles/furniture.css
 /src/app/styles/kit.css
+/src/app/styles/maps.css
+/src/app/styles/menus.css
 /src/app/styles/motion-app.css
 /src/app/styles/panels.css
+/src/app/styles/session.css
 /src/components/ui/ConfirmDialog.tsx
 /src/components/ui/Dialog.tsx
 /src/components/ui/SegmentedControl.tsx
