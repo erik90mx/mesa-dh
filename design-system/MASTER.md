@@ -15,6 +15,7 @@ Reglas de fondo:
 4. Un control existe solo cuando puede servir.
 5. Su pieza, nuestro abrigo. Antes de dibujar una pieza se busca en Open Game Master (`motor/`): si existe, se usa tal cual y aquí solo se viste.
 6. Un marco con flores por pantalla, como máximo. Si todo lleva marco, nada lo lleva.
+7. Un proyecto, dos ropas. La cuenta, las novedades, los amigos, los ajustes, el panel, el tamaño de letra y el movimiento son los mismos en D&D y en DH. El color, el material y la letra, no: cada juego conserva su tema y ninguno toca el del otro.
 
 ## Materiales
 
@@ -113,6 +114,9 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 
 ## Piezas
 
+- **Travesaño** (`Cabecera`, con `AppBrand`, `NotificationBell` y `AccountMenu` del motor): la cabecera de todas las pantallas, menos la mesa y el libro. Una viga de 52 px a todo el ancho, `--tablon` con `--canto`, sin rama ni flores. A la izquierda, el d20 y «Open Game Master» en Grenze 17 `--flor`, minúscula normal: lleva al inicio de DH. A la derecha, en este orden: enlaces de la comunidad (desde 1100 px), campana, "Cómo jugar" (solo icono hasta 639 px), nombre de la cuenta (desde 900 px) y retrato de 36 px en un blanco de 44. En 360 px cabe todo sin encimarse; el nombre del proyecto es lo único que se recorta.
+- **Campana** (`NotificationBell` del motor): el número sin leer en ficha `--hueso` con texto `--noche`. Su lista es musgo tallado con cabecera de tablón; cada novedad, un renglón de 56 px o más con icono pintado, texto y hace cuánto; la no leída lleva una raya `--hueso` a la izquierda. En celular ocupa el ancho menos 8 px por lado.
+- **Menú** (`AccountMenu` del motor): musgo tallado, 264 px; arriba, retrato, nombre en Grenze 20 `--flor` y qué cuenta es; renglones de 44 px con icono pintado de 24 y texto de 17; señalado, `--tablon-vivo`. "Cerrar sesión" va aparte, tras una línea.
 - **Dado** (`Dado`): SVG de dodecaedro visto de frente. Contorno: decágono **regular** de radio R, vértices a −90° + 36°·k. Cara central: pentágono de radio 0.618·R con vértices a −90° + 72°·k (alineados con los pares del contorno), donde va el número. Cinco caras alrededor: central k, contorno 2k, 2k+1, 2k+2, central k+1. Luz desde arriba: las dos caras altas en el tono claro, la central en el medio, las laterales en el hondo y la de abajo en el más hondo; aristas de 1.5 px en el tono hondo. Número en Grenze 700, 0.42 del tamaño. Dorado o violeta.
 - **Casillas** (`Casillas`): vida, rectángulos `--sangre`; Estrés, triángulos hacia arriba `--estres`; Esperanza, rombos `--esperanza`; armadura, escudos `--acero`. Marcado = lleno (vida y Estrés: lleno es lo gastado); vacío = contorno. Son esmalte engastado: brillo arriba, sombra abajo; las vacías, un hueco. Siempre con texto accesible ("3 de 6 puntos de vida marcados"). Con más de 8 en la franja, una sola figura llena y el número ("▮ 5/12"). Ninguna figura se repite entre recursos: se distinguen sin color.
 - **Carta** (`Carta`): de papel (`.papel`), con la banda del dominio arriba: icono, nivel y costo de recuperar en `--marfil`; nombre en Grenze 20; tipo; texto; acciones abajo. En la mano es una ficha de tablón de 44 px, teñida con el color del dominio desde el canto izquierdo.
@@ -155,7 +159,13 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 
 ## Pantallas
 
-**Inicio.** Selector y cuenta en el primer renglón; el bosque pintado con su puerta encendida y, encima, el nombre en Gotisch 80 (128 en computadora); la última partida en su marco de hiedra, con su arte, dónde quedó y un botón "Seguir jugando", visible sin desplazar en un celular de 860 de alto; cuatro tablones con icono pintado: "Nueva partida", "Unirme con un código", "Mis personajes", "Libro de reglas"; las demás partidas en lista. Vacío: una frase que explica el juego y el botón "Crear mi primera partida".
+**Entrar.** Sin sesión, cualquier dirección de DH enseña la entrada en su lugar y, al entrar, sigue donde iba. Bosque alto, nombre en Gotisch y una tarjeta de musgo tallado de 420 px con la frase "Es la misma cuenta que en D&D." y el formulario del motor. Un botón principal.
+
+**Ajustes, Panel y Amigos** (`/ajustes`, `/panel`, `/amigos`). Son las páginas de Open Game Master con nuestra ropa: travesaño, título en Gotisch y cada sección en su tarjeta de musgo tallado. Campos en `--hueco`; interruptor y opción elegida en `--oro`; la barra de guardar, viga de tablón fija abajo; lo que destruye, en `--sangre`. El índice de secciones, pastillas en celular y columna en computadora. Lo que solo cambia un juego lo dice en su título: "(solo D&D)". Nada se guarda dos veces: es el mismo ajuste.
+
+**Apariencia.** Panel al lado, sin velo, para ver el cambio al momento: tamaño de letra, movimiento y letra de lectura. No hay temas que elegir: dice que cada juego tiene el suyo.
+
+**Inicio.** El travesaño; el selector de juego; el bosque pintado con su puerta encendida y, encima, el nombre en Gotisch 80 (128 en computadora); la última partida en su marco de hiedra, con su arte, dónde quedó y un botón "Seguir jugando", visible sin desplazar en un celular de 860 de alto; cuatro tablones con icono pintado: "Nueva partida", "Unirme con un código", "Mis personajes", "Libro de reglas"; las demás partidas en lista. Vacío: una frase que explica el juego y el botón "Crear mi primera partida".
 
 **Nueva partida.** Una sola pantalla: selector de juego, marco (tarjetas con arte), "Tu idea" opcional, y plegado "Algo que no quieras ver en la historia". Botón "Crear partida".
 
@@ -163,11 +173,11 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 
 **Sala.** Mientras se junta el grupo: código para invitar con botón Copiar, quién está, qué personaje trae, y "Empezar" para quien creó la partida.
 
-**Encabezado de las demás pantallas** (`Encabezado`): franja del bosque pintado a todo el ancho, velada hacia la izquierda y hacia abajo; botón volver de tablón; nombre en Gotisch 46 (de 34 en adelante en celular). Sin rama: la niebla ya separa.
+**Encabezado de las demás pantallas** (`Encabezado`): bajo el travesaño, franja del bosque pintado a todo el ancho, velada hacia la izquierda y hacia abajo; botón volver de tablón; nombre en Gotisch 46 (de 34 en adelante en celular). Sin rama: la niebla ya separa.
 
 **Mesa, celular (427 × 860):**
 ```
-┌ ‹  La costa hundida             ◆ 4   ⋮ ┐ 52   volver, título, Miedo, más
+┌ ‹  La costa hundida         ◆ 4   ⋮   ◯ ┐ 52   volver, título, Miedo, más, cuenta
 ├ (combate) Bandido  Bandido 2  Arquera   ┤ 52   solo con adversarios
 │ ┃ El faro gime cuando la marea sube…    │
 │ ◆ Kael tira Agilidad: 17                │      nudo en el hilo
@@ -199,6 +209,11 @@ La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan 
 ## Accesibilidad
 
 Contraste 4.5:1 en texto y 3:1 en bordes que se tocan. Foco visible: 2 px `--esperanza` con 2 px de separación. Nada depende solo del color: Esperanza y Miedo siempre van con su palabra. La crónica es `role="log"` y el texto en vivo se anuncia al terminar, no letra por letra. Zoom permitido. Etiquetas visibles en todo campo.
+
+Las opciones de Apariencia se guardan en el aparato y valen para los dos juegos:
+- **Tamaño de letra**, de 90 a 150 %: crece la raíz y todo lo escrito la sigue. Ninguna pantalla se desborda de lado a 150 % en 360 px. En la barra de pestañas, si los nombres ya no caben, se queda el icono con el nombre de la activa.
+- **Letra simple** (`data-lettering="plain"`): Gotisch y Grenze ceden su lugar a Ysabeau Office.
+- **Movimiento quieto**: igual que "menos movimiento" del sistema.
 
 ## Textos
 
