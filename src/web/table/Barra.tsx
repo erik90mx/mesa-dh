@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Bed,
+  BookOpen,
   ChevronLeft,
   Dices,
   LogOut,
@@ -29,11 +30,15 @@ import { AjusteManual } from './AjusteManual.tsx';
 import { NOMBRE_JUEGO, RUTA_BASE } from '../../shared/ruta.ts';
 import './Barra.css';
 
+const LibroVentana = lazy(() => import('../libro/Libro.tsx').then((m) => ({ default: m.LibroVentana })));
+
 export function Barra() {
   const { id, me, store, view, isOwner, narrating, pending, sending, act, voz } = useMesa();
   const [explicaMiedo, setExplicaMiedo] = useState(false);
   const [masAbierto, setMasAbierto] = useState(false);
   const [ajusteAbierto, setAjusteAbierto] = useState(false);
+  // null: nadie lo ha abierto y aún no se descarga.
+  const [libro, setLibro] = useState<boolean | null>(null);
   const [dejando, setDejando] = useState(false);
   const dejandoRef = useRef(false);
   const botonMasRef = useRef<HTMLButtonElement>(null);
@@ -47,10 +52,10 @@ export function Barra() {
   const ocupadoDescanso = ocupado || Boolean(pending);
 
   useEffect(() => {
-    if (ajusteAbierto || !volverAMasRef.current) return;
+    if (ajusteAbierto || libro || !volverAMasRef.current) return;
     volverAMasRef.current = false;
     botonMasRef.current?.focus();
-  }, [ajusteAbierto]);
+  }, [ajusteAbierto, libro]);
 
   useEffect(() => {
     const leer = (): void => setDados3d(readStored('odm:dice3d') !== 'off');
@@ -112,13 +117,22 @@ export function Barra() {
   return (
     <>
       <header className="barra">
-        <Enlace to="/" className="barra__volver" aria-label="Volver al inicio" title="Volver al inicio">
+        <Enlace to="/" className="boton-icono" aria-label="Volver al inicio" title="Volver al inicio">
           <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
         </Enlace>
         <h1 className="barra__titulo" title={titulo}>
           {titulo}
         </h1>
         <div className="barra__acciones">
+          <button
+            type="button"
+            className="boton-icono boton-icono--discreto barra__libro"
+            aria-label="Libro de reglas"
+            title="Libro de reglas"
+            onClick={() => setLibro(true)}
+          >
+            <BookOpen size={20} strokeWidth={1.75} aria-hidden="true" />
+          </button>
           <button
             type="button"
             className="barra__miedo"
@@ -134,7 +148,7 @@ export function Barra() {
           <button
             ref={botonMasRef}
             type="button"
-            className="barra__icono"
+            className="boton-icono boton-icono--discreto"
             aria-label="Más acciones"
             title="Más"
             onClick={() => setMasAbierto(true)}
@@ -160,6 +174,16 @@ export function Barra() {
 
       <Hoja abierto={masAbierto} onCerrar={() => setMasAbierto(false)} titulo="Más acciones">
         <div className="barra__menu">
+          <Boton
+            variante="secundario"
+            icono={<BookOpen size={20} strokeWidth={1.75} aria-hidden="true" />}
+            onClick={() => {
+              setMasAbierto(false);
+              setLibro(true);
+            }}
+          >
+            Libro de reglas
+          </Boton>
           <section className="barra__grupo" aria-label="Descansar">
             <h3 className="barra__grupo-titulo">Descansar</h3>
             <div className="barra__fila-botones">
@@ -283,6 +307,18 @@ export function Barra() {
       >
         {ajusteAbierto ? <AjusteManual /> : null}
       </Hoja>
+
+      {libro === null ? null : (
+        <Suspense fallback={null}>
+          <LibroVentana
+            abierto={libro}
+            alCerrar={() => {
+              volverAMasRef.current = true;
+              setLibro(false);
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
