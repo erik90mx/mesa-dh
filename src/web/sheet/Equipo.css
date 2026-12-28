@@ -352,14 +352,14 @@
 .equipo .equipo__cuerpo.motor [data-doll-place][aria-expanded='true'] {
   border-style: solid !important;
   border-color: var(--esperanza) !important;
-  background: var(--esperanza-hondo) !important;
+  background: var(--tablon-elegido) !important;
   color: var(--hueso);
 }
 
 .equipo .equipo__cuerpo.motor [data-doll-place][data-drop='fits'] {
   border-style: solid !important;
   border-color: var(--esperanza) !important;
-  background: var(--esperanza-hondo) !important;
+  background: var(--tablon-elegido) !important;
   outline: var(--foco-ancho) solid var(--esperanza);
   outline-offset: var(--foco-sep);
 }
@@ -367,7 +367,7 @@
 .equipo .equipo__cuerpo.motor [data-doll-place][data-drop='over'] {
   border-style: solid !important;
   border-color: var(--esperanza) !important;
-  background: var(--esperanza-hondo) !important;
+  background: var(--tablon-elegido) !important;
   color: var(--hueso);
 }
 

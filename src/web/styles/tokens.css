@@ -85,6 +85,7 @@
   /* Materiales: el valor completo de `background`, con su velo */
   --tablon: linear-gradient(rgb(44 32 20 / 0.62), rgb(24 20 14 / 0.8)), var(--arte-roble) center / 420px;
   --tablon-vivo: linear-gradient(rgb(70 50 28 / 0.45), rgb(38 28 17 / 0.66)), var(--arte-roble) center / 420px;
+  --tablon-elegido: linear-gradient(rgb(94 66 20 / 0.66), rgb(52 37 14 / 0.8)), var(--arte-roble) center / 420px;
   --panel: linear-gradient(rgb(19 38 42 / 0.93), rgb(14 28 30 / 0.96)), var(--arte-roble) center / 520px;
   --hueco: rgb(8 17 18 / 0.85);
   --suelo:
@@ -100,6 +101,7 @@
   --canto: inset 0 1px 0 rgb(255 226 170 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.35);
   --canto-hundido: inset 0 2px 5px rgb(0 0 0 / 0.55);
   --canto-hondo: inset 0 2px 6px rgb(0 0 0 / 0.5);
+  --canto-elegido: inset 0 0 0 1px var(--esperanza), 0 2px 6px rgb(0 0 0 / 0.35);
   --canto-oro: inset 0 1px 0 #fff3cf, inset 0 -2px 0 rgb(90 58 10 / 0.45), 0 3px 10px rgb(0 0 0 / 0.4);
   --talla: inset 0 0 0 3px rgb(8 17 18 / 0.7), inset 0 0 0 4px rgb(154 109 66 / 0.35), 0 6px 18px rgb(0 0 0 / 0.28);
   --sombra-letra: 0 2px 0 rgb(0 0 0 / 0.5), 0 6px 26px rgb(0 0 0 / 0.7);

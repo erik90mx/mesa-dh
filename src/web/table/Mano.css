@@ -337,7 +337,8 @@
 
 .mano__blanco--elegido {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .mano__blanco-unico {

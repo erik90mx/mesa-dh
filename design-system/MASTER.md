@@ -23,8 +23,9 @@ Cada superficie es de uno de estos materiales. Son variables con el valor comple
 | Material | Variable | Relieve | Para qué |
 |---|---|---|---|
 | Tablón | `--tablon` | `--canto` | Lo que se toca o sostiene: botones, selector, barra, riel, pestañas, fichas de la mano |
-| Tablón encendido | `--tablon-vivo` | `--canto` | Lo mismo, señalado, presionado o elegido |
+| Tablón encendido | `--tablon-vivo` | `--canto` | Lo mismo, señalado, presionado o en uso |
 | Musgo tallado | `--panel` | `--talla` | Lo que agrupa y se lee: paneles, fichas de lista, bloques de la hoja, ventanas |
+| Tablón elegido | `--tablon-elegido` | `--canto-elegido` | Lo escogido entre varios: clase, marco, carta, blanco. Madera color miel con filo `--esperanza` |
 | Hueco | `--hueco` | `--canto-hondo` | Donde se escribe o se cuenta: campos, pozos, lugares vacíos |
 | Oro | `--oro` | `--canto-oro` | Botón principal y opción activa. Texto `--tinta` |
 | Papel | `--hoja-papel` | ninguno | Lo que se lee impreso: el libro de reglas y las cartas de dominio |

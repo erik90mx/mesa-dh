@@ -68,7 +68,8 @@
 
 .adversarios__ficha--elegido {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .adversarios__ficha--invalido {

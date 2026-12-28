@@ -93,7 +93,8 @@
 
 .nueva__marco--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .nueva__marco:has(.nueva__marco-radio:focus-visible) {

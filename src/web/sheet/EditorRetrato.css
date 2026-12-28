@@ -96,7 +96,8 @@
 
 .editor-retrato__ficha--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .editor-retrato__error {

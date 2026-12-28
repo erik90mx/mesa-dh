@@ -247,7 +247,8 @@
 
 .crear-clase--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-clase__retrato {
@@ -431,7 +432,8 @@
 
 .crear-herencia--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-herencia__cuerpo {
@@ -505,7 +507,8 @@
 
 .crear-comunidad--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-comunidad__rasgo {
@@ -543,7 +546,8 @@
 
 .crear-rasgos__valor--activo {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-rasgos__rejilla {
@@ -576,7 +580,8 @@
 
 .crear-rasgo--activo {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-rasgo__cabecera {
@@ -636,7 +641,8 @@
 
 .crear-equipo__opcion--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-equipo__nombre {
@@ -699,7 +705,8 @@
 
 .crear-carta--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear-carta__ver {
@@ -827,7 +834,8 @@
 
 .crear__chip--activo {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .crear__barra {
@@ -1287,7 +1295,8 @@
 
 .nivel__opcion--activa {
   border-color: var(--esperanza);
-  background: var(--esperanza-hondo);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
 }
 
 .nivel__opcion-meta {
