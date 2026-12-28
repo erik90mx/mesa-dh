@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { DualityOutcome, Message, RollData } from '../src/shared/types.ts';
 import { unirMensajes, normalizarMensajes } from '../src/web/store/merge.ts';
-import { tramosHilo, colorDeTirada } from '../src/web/table/Cronica.tsx';
+import { luzDeMesa, colorDeTirada } from '../src/web/table/Cronica.tsx';
 import {
   borrarBorrador,
   guardarBorrador,
@@ -66,8 +66,8 @@ function gmRoll(seq: number): Message {
   });
 }
 
-describe('hilo de la crónica', () => {
-  test('dorado tras Esperanza y violeta tras Miedo, tramo por tramo', () => {
+describe('luz de la mesa', () => {
+  test('dorado tras Esperanza y violeta tras Miedo, mensaje por mensaje', () => {
     const lista = [
       mensaje(1, 'gm'),
       tirada(2, 'successHope'),
@@ -81,7 +81,7 @@ describe('hilo de la crónica', () => {
       tirada(10, 'crit'),
       mensaje(11, 'gm'),
     ];
-    expect(tramosHilo(lista)).toEqual([
+    expect(lista.map((_, i) => luzDeMesa(lista.slice(0, i + 1)))).toEqual([
       'neutro',
       'esperanza',
       'esperanza',
@@ -96,7 +96,7 @@ describe('hilo de la crónica', () => {
     ]);
   });
 
-  test('las reacciones sin Esperanza ni Miedo conservan el tramo y una tirada del DJ es Miedo', () => {
+  test('las reacciones sin Esperanza ni Miedo conservan el color y una tirada del DJ es Miedo', () => {
     const lista = [
       tirada(1, 'successHope'),
       mensaje(2, 'gm'),
@@ -106,7 +106,7 @@ describe('hilo de la crónica', () => {
       gmRoll(6),
       mensaje(7, 'gm'),
     ];
-    expect(tramosHilo(lista)).toEqual([
+    expect(lista.map((_, i) => luzDeMesa(lista.slice(0, i + 1)))).toEqual([
       'esperanza',
       'esperanza',
       'esperanza',

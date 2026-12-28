@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { GmRollData, Message, RollData } from '../src/shared/types.ts';
-import { MensajeCronica, tramosHilo } from '../src/web/table/Cronica.tsx';
+import { MensajeCronica, luzDeMesa } from '../src/web/table/Cronica.tsx';
 import {
   DJ,
   ESPERANZA,
@@ -172,15 +172,13 @@ describe('dados en el aire', () => {
 });
 
 describe('crónica mientras los dados vuelan', () => {
-  test('la tirada en el aire no tiñe el hilo ni muestra números hasta que cae', () => {
+  test('la tirada en el aire no cambia la luz ni muestra números hasta que cae', () => {
     const tirada = mensaje(4, dual(), { id: 'vuela', text: 'Kael: éxito con Esperanza (15)' });
     despegar(tirada.id, tirada.seq);
-    expect(tramosHilo([tirada])).toEqual(['neutro']);
+    expect(luzDeMesa([tirada])).toBe('neutro');
     const html = renderToStaticMarkup(
       createElement(MensajeCronica, {
         mensaje: tirada,
-        tramo: 'neutro',
-        tramoAnterior: 'neutro',
         view: null,
       }),
     );
@@ -189,14 +187,14 @@ describe('crónica mientras los dados vuelan', () => {
     expect(html).not.toContain('15');
 
     aterrizar(tirada.seq);
-    expect(tramosHilo([tirada])).toEqual(['esperanza']);
+    expect(luzDeMesa([tirada])).toBe('esperanza');
   });
 
   test('una tirada del DJ en el aire tampoco tiñe de Miedo', () => {
     const tirada = mensaje(5, gm(), { id: 'gm-vuela' });
     despegar(tirada.id, tirada.seq);
-    expect(tramosHilo([tirada])).toEqual(['neutro']);
+    expect(luzDeMesa([tirada])).toBe('neutro');
     aterrizar(tirada.seq);
-    expect(tramosHilo([tirada])).toEqual(['miedo']);
+    expect(luzDeMesa([tirada])).toBe('miedo');
   });
 });

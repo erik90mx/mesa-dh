@@ -34,7 +34,7 @@ import { Tirada } from './Tirada.tsx';
 import { Conversacion, repartoDe } from './Conversacion.tsx';
 import './Cronica.css';
 
-export type TramoHilo = 'neutro' | 'esperanza' | 'miedo';
+export type LuzMesa = 'neutro' | 'esperanza' | 'miedo';
 
 const ICONO_EVENTO: Record<EventData['icon'], LucideIcon> = {
   hp: Heart,
@@ -54,8 +54,8 @@ const ICONO_EVENTO: Record<EventData['icon'], LucideIcon> = {
   effect: Wand2,
 };
 
-/** Color que deja una tirada en el hilo; null si no cambia el tramo anterior. */
-export function colorDeTirada(data: Message['data']): TramoHilo | null {
+/** Color de la luz de la mesa. Las reacciones sin dualidad mantienen el color anterior. */
+export function colorDeTirada(data: Message['data']): LuzMesa | null {
   if (!data) return null;
   if (data.type === 'gm') return 'miedo';
   if (data.type !== 'duality') return null;
@@ -72,57 +72,28 @@ export function colorDeTirada(data: Message['data']): TramoHilo | null {
   }
 }
 
-/** Un tramo de hilo por mensaje: dorado tras Esperanza, violeta tras Miedo. */
-export function tramosHilo(
-  mensajes: readonly Message[],
-  enVuelo?: ReadonlySet<string>,
-): TramoHilo[] {
-  const tramos: TramoHilo[] = [];
-  let actual: TramoHilo = 'neutro';
-  for (const mensaje of mensajes) {
-    if (mensaje.kind === 'roll') {
-      const volando = enVuelo ? enVuelo.has(mensaje.id) : enElAire(mensaje.id);
-      if (!volando) {
-        const cambio = colorDeTirada(mensaje.data);
-        if (cambio) actual = cambio;
-      }
-    }
-    tramos.push(actual);
+/** Solo hace falta la última tirada que cambió la luz y ya cayó. */
+export function luzDeMesa(mensajes: readonly Message[], enVuelo?: ReadonlySet<string>): LuzMesa {
+  for (let i = mensajes.length - 1; i >= 0; i--) {
+    const mensaje = mensajes[i]!;
+    if (mensaje.kind !== 'roll' || (enVuelo?.has(mensaje.id) ?? enElAire(mensaje.id))) continue;
+    const color = colorDeTirada(mensaje.data);
+    if (color) return color;
   }
-  return tramos;
-}
-
-/** Los mensajes visibles, sus tramos y los dados en vuelo; memo por mensajes. */
-export function useHiloCronica(mensajes: readonly Message[]): {
-  visibles: Message[];
-  tramos: TramoHilo[];
-  enAire: ReadonlySet<string>;
-} {
-  const enAire = useEnElAire();
-  const visibles = useMemo(() => juntaNotas(mensajes), [mensajes]);
-  const tramos = useMemo(() => tramosHilo(visibles, enAire), [visibles, enAire]);
-  return { visibles, tramos, enAire };
+  return 'neutro';
 }
 
 export interface MensajeProps {
   mensaje: Message;
-  tramo: TramoHilo;
-  tramoAnterior: TramoHilo;
   view: ReturnType<typeof useMesa>['view'];
   enAire?: boolean;
   mesa?: ReturnType<typeof repartoDe>;
 }
 
-export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, mesa }: MensajeProps) {
-  const datosHilo = {
-    'data-tramo': tramo,
-    'data-tramo-antes': tramoAnterior,
-    ...(tramo !== tramoAnterior ? { 'data-cambio': 'true' } : {}),
-  };
+export function MensajeCronica({ mensaje, view, enAire, mesa }: MensajeProps) {
   if (mensaje.kind === 'gm' || mensaje.kind === 'player' || mensaje.kind === 'aside') {
     return (
-      <article className={`cronica__msg cronica__msg--${mensaje.kind}`} {...datosHilo}>
-        <span className="cronica__rail" aria-hidden="true" />
+      <article className={`cronica__msg cronica__msg--${mensaje.kind}`}>
         <div className="cronica__contenido motor">
           <Conversacion mensaje={mensaje} mesa={mesa ?? repartoDe(view)} />
         </div>
@@ -133,10 +104,7 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, me
   if (mensaje.kind === 'roll') {
     if (enAire ?? enElAire(mensaje.id)) {
       return (
-        <article className="cronica__msg cronica__msg--roll" {...datosHilo}>
-          <span className="cronica__rail" aria-hidden="true">
-            <span className="cronica__nudo" />
-          </span>
+        <article className="cronica__msg cronica__msg--roll">
           <div className="cronica__contenido">
             <p className="cronica__ruedan">Los dados ruedan…</p>
           </div>
@@ -145,10 +113,7 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, me
     }
     const datos = mensaje.data;
     return (
-      <article className="cronica__msg cronica__msg--roll" {...datosHilo}>
-        <span className="cronica__rail" aria-hidden="true">
-          <span className="cronica__nudo" />
-        </span>
+      <article className="cronica__msg cronica__msg--roll">
         <div className="cronica__contenido">
           {datos && (datos.type === 'duality' || datos.type === 'gm') ? (
             <Tirada data={datos} breve />
@@ -167,8 +132,7 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, me
     const icono = evento?.icon ?? 'journal';
     const Icono = ICONO_EVENTO[icono] ?? ICONO_EVENTO.journal;
     return (
-      <article className="cronica__msg cronica__msg--event" {...datosHilo} data-evento={icono}>
-        <span className="cronica__rail" aria-hidden="true" />
+      <article className="cronica__msg cronica__msg--event" data-evento={icono}>
         <div className="cronica__contenido">
           <div className="cronica__evento">
             {lineas.map((linea, indice) => (
@@ -186,8 +150,7 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, me
   if (mensaje.kind === 'scene') {
     const escena = mensaje.data && mensaje.data.type === 'scene' ? mensaje.data : null;
     return (
-      <article className="cronica__msg cronica__msg--scene" {...datosHilo}>
-        <span className="cronica__rail" aria-hidden="true" />
+      <article className="cronica__msg cronica__msg--scene">
         <div className="cronica__contenido">
           {escena ? (
             <section className="cronica__escena">
@@ -220,8 +183,7 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, me
 
   if (mensaje.kind === 'chapter') {
     return (
-      <article className="cronica__msg cronica__msg--chapter" {...datosHilo}>
-        <span className="cronica__rail" aria-hidden="true" />
+      <article className="cronica__msg cronica__msg--chapter">
         <div className="cronica__contenido">
           <h2 className="cronica__capitulo">{mensaje.text}</h2>
         </div>
@@ -230,8 +192,7 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, me
   }
 
   return (
-    <article className="cronica__msg cronica__msg--gm" {...datosHilo}>
-      <span className="cronica__rail" aria-hidden="true" />
+    <article className="cronica__msg cronica__msg--gm">
       <div className="cronica__contenido">
         <Texto texto={mensaje.text} />
       </div>
@@ -253,8 +214,8 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
   const live = useSlice(store, (estado) => estado.live);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const posicionRef = useRef(0);
-  const { visibles, tramos, enAire } = useHiloCronica(messages);
-  const ultimoTramo: TramoHilo = tramos.length > 0 ? tramos[tramos.length - 1]! : 'neutro';
+  const enAire = useEnElAire();
+  const visibles = useMemo(() => juntaNotas(messages), [messages]);
   const ultimoSeq = messages.length > 0 ? messages[messages.length - 1]!.seq : 0;
   const total = messages.length;
   const liveTexto = live?.text ?? '';
@@ -429,7 +390,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
         tabIndex={0}
         onScroll={alDesplazar}
       >
-        <div className="cronica__hilo">
+        <div className="cronica__mensajes">
           {hasMore ? (
             <div className="cronica__anteriores">
               <button
@@ -442,7 +403,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
               </button>
             </div>
           ) : null}
-          {visibles.map((mensaje, indice) => (
+          {visibles.map((mensaje) => (
             <Red
               key={mensaje.id}
               tipo="mensaje"
@@ -450,8 +411,6 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
             >
               <MensajeCronica
                 mensaje={mensaje}
-                tramo={tramos[indice] ?? 'neutro'}
-                tramoAnterior={indice > 0 ? tramos[indice - 1] ?? 'neutro' : 'neutro'}
                 view={view}
                 mesa={mesa}
                 enAire={enAire.has(mensaje.id)}
@@ -459,16 +418,14 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
             </Red>
           ))}
           {liveTexto ? (
-            <article className="cronica__msg cronica__msg--gm cronica__msg--vivo" data-tramo={ultimoTramo} aria-hidden="true">
-              <span className="cronica__rail" aria-hidden="true" />
+            <article className="cronica__msg cronica__msg--gm cronica__msg--vivo" aria-hidden="true">
               <div className="cronica__contenido motor" inert>
                 <Conversacion borrador={liveTexto} mesa={mesa} />
               </div>
             </article>
           ) : null}
           {narrating && !liveTexto ? (
-            <article className="cronica__msg cronica__msg--pensando" data-tramo={ultimoTramo}>
-              <span className="cronica__rail" aria-hidden="true" />
+            <article className="cronica__msg cronica__msg--pensando">
               <div className="cronica__contenido cronica__pensando">
                 <LoaderCircle className="cronica__giro" size={16} strokeWidth={1.75} aria-hidden="true" />
                 <span>El DJ piensa…</span>

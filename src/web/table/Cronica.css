@@ -17,7 +17,7 @@
   outline-offset: -2px;
 }
 
-.cronica__hilo {
+.cronica__mensajes {
   width: 100%;
   max-width: var(--renglon);
   margin: 0 auto;
@@ -25,68 +25,9 @@
 }
 
 .cronica__msg {
-  --hilo-color: var(--linea);
-  --hilo-antes: var(--hilo-color);
-  --nudo-y: 12px;
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  column-gap: var(--espacio-3);
   content-visibility: auto;
   overflow-clip-margin: 2px;
   contain-intrinsic-size: auto 72px;
-}
-
-.cronica__msg[data-tramo='esperanza'] {
-  --hilo-color: var(--esperanza);
-}
-
-.cronica__msg[data-tramo='miedo'] {
-  --hilo-color: var(--miedo);
-}
-
-.cronica__msg[data-tramo-antes='neutro'] {
-  --hilo-antes: var(--linea);
-}
-
-.cronica__msg[data-tramo-antes='esperanza'] {
-  --hilo-antes: var(--esperanza);
-}
-
-.cronica__msg[data-tramo-antes='miedo'] {
-  --hilo-antes: var(--miedo);
-}
-
-.cronica__rail {
-  position: relative;
-  z-index: 0;
-  display: block;
-}
-
-.cronica__rail::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  bottom: -1px;
-  left: 50%;
-  z-index: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background: var(--hilo-color);
-}
-
-.cronica__msg--roll[data-cambio] .cronica__rail::before {
-  background: linear-gradient(
-    to bottom,
-    var(--hilo-antes) 0,
-    var(--hilo-antes) var(--nudo-y),
-    var(--hilo-color) var(--nudo-y),
-    var(--hilo-color) 100%
-  );
-}
-
-.cronica__msg--vivo .cronica__rail::before,
-.cronica__msg--pensando .cronica__rail::before {
-  animation: cronica-pulso 1.4s ease-in-out infinite;
 }
 
 .cronica__msg--vivo .cronica__contenido {
@@ -94,9 +35,6 @@
 }
 
 .cronica__contenido {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
   padding-bottom: var(--espacio-4);
 }
 
@@ -215,23 +153,6 @@
   line-height: 1.4;
 }
 
-.cronica__nudo {
-  position: absolute;
-  top: var(--nudo-y);
-  left: 50%;
-  z-index: 2;
-  width: 12px;
-  height: 12px;
-  transform: translate(-50%, -50%) rotate(45deg);
-  border: 2px solid var(--hilo-color);
-  background: var(--noche);
-  box-shadow: none;
-}
-
-.cronica__msg--roll .cronica__contenido {
-  padding-top: 0;
-}
-
 .cronica__msg--event .cronica__contenido {
   padding-top: var(--espacio-1);
 }
@@ -339,7 +260,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacio-3);
-  margin: 0 0 var(--espacio-4) var(--espacio-6);
+  margin: 0 0 var(--espacio-4);
   padding: var(--espacio-3);
   border: 1px solid var(--sangre);
   border-radius: var(--bisel-panel);
@@ -440,16 +361,6 @@
   font-weight: 700;
 }
 
-@keyframes cronica-pulso {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @keyframes cronica-girar {
   to {
     transform: rotate(360deg);
@@ -457,19 +368,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cronica__msg--vivo .cronica__rail::before,
-  .cronica__msg--pensando .cronica__rail::before,
   .cronica__giro {
     animation: none;
   }
 }
 
-
 .cronica__cuota {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-3);
-  margin: 0 0 var(--espacio-4) var(--espacio-6);
+  margin: 0 0 var(--espacio-4);
   padding: var(--espacio-3);
   border: 1px solid var(--linea);
   border-radius: var(--bisel-panel);

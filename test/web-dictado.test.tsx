@@ -18,6 +18,13 @@ vi.mock('../src/web/store/mesa.tsx', () => ({
     id: 'mesa',
     store: { get: () => ({ messages: [] }) },
     me: { id: 'u1', name: 'Ana' },
+    mine: {
+      character: {
+        name: 'Bria', portrait: '/bria.webp', marks: { hp: 1, stress: 0, armor: 0 }, hope: 2,
+        level: 1, levelsPending: 1, conditions: [{ id: 'c1', name: 'Vulnerable' }],
+      },
+      sheet: { hpMax: 6, stressMax: 6, hopeMax: 6, armorMax: 3 },
+    },
     view: { id: 'mesa', members: [{ userId: 'u1' }, { userId: 'u2' }], turn: { suggestions: [] } },
     narrating: false,
     sending: false,
@@ -43,6 +50,7 @@ vi.mock('@/app/campaigns/[campaignId]/PushToTalk', () => ({
 }));
 
 import { Caja, agregarDictado } from '../src/web/table/Caja.tsx';
+import { FranjaPersonaje } from '../src/web/table/FranjaPersonaje.tsx';
 import { micBlockMessage } from '../src/puertos/seguridad-microfono.ts';
 
 function capacidades(stt: boolean): ClientCapabilities {
@@ -60,6 +68,26 @@ function capacidades(stt: boolean): ClientCapabilities {
 
 afterEach(() => {
   estado.caps = null;
+});
+
+describe('personaje activo en la mesa', () => {
+  test('la caja pregunta por el personaje de la jugadora', () => {
+    const html = renderToStaticMarkup(createElement(Caja));
+    expect(html).toContain('placeholder="¿Qué hace Bria?"');
+    expect(html).toContain('aria-label="¿Qué hace Bria?"');
+  });
+
+  test('la franja conserva los recursos y avisos sin mostrar el retrato ni el nombre', () => {
+    const html = renderToStaticMarkup(createElement(FranjaPersonaje));
+    expect(html).toContain('aria-label="Abrir hoja de Bria"');
+    expect(html).not.toContain('<img');
+    expect(html.replace(/<[^>]*>/g, '')).not.toContain('Bria');
+    for (const recurso of ['PV', 'Estrés', 'Esperanza', 'Armadura']) {
+      expect(html).toContain(`title="${recurso}"`);
+    }
+    expect(html).toContain('Vulnerable');
+    expect(html).toContain('Sube a nivel 2');
+  });
 });
 
 describe('dictado en la caja', () => {

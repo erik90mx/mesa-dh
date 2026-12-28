@@ -6,7 +6,7 @@ import type { CampaignView, CharacterView, ContentPack } from '../src/shared/typ
 import { indexContent, mergeSpanish } from '../src/engine/content.ts';
 import type { ContentIndex } from '../src/engine/content.ts';
 import { juegaAlAzar } from '../tools/azar.ts';
-import { MensajeCronica, tramosHilo } from '../src/web/table/Cronica.tsx';
+import { MensajeCronica } from '../src/web/table/Cronica.tsx';
 import { PanelEspera } from '../src/web/table/PanelEspera.tsx';
 import { Adversarios } from '../src/web/table/Adversarios.tsx';
 import { Grupo } from '../src/web/table/Grupo.tsx';
@@ -94,13 +94,10 @@ describe('web firme', () => {
     for (let semilla = 1; semilla <= 40; semilla++) {
       const { mensajes, vistas } = juegaAlAzar(semilla, 60);
       const vistaBase = vistas[0] ?? null;
-      const tramos = tramosHilo(mensajes);
       for (let i = 0; i < mensajes.length; i++) {
         const html = renderToStaticMarkup(
           createElement(MensajeCronica, {
             mensaje: mensajes[i]!,
-            tramo: tramos[i] ?? 'neutro',
-            tramoAnterior: i > 0 ? tramos[i - 1] ?? 'neutro' : 'neutro',
             view: vistaBase,
           }),
         );
@@ -154,8 +151,6 @@ describe('web firme', () => {
     const htmlEvento = renderToStaticMarkup(
       createElement(MensajeCronica, {
         mensaje: evento,
-        tramo: 'neutro',
-        tramoAnterior: 'neutro',
         view: null,
       }),
     );
@@ -164,8 +159,6 @@ describe('web firme', () => {
     const htmlRaro = renderToStaticMarkup(
       createElement(MensajeCronica, {
         mensaje: raro,
-        tramo: 'neutro',
-        tramoAnterior: 'neutro',
         view: null,
       }),
     );

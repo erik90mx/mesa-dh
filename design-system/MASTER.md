@@ -6,7 +6,7 @@ Fuente de verdad de toda la interfaz. Hermana de Open Game Master, no gemela. Aq
 
 Alguien puso una mesa de roble en medio del bosque y ahí se cuenta la historia. Todo lo que se toca es madera; todo lo que se lee es musgo oscuro o papel; la hiedra solo crece en las piezas que importan.
 
-Dos dados mandan, Esperanza y Miedo, y la pantalla lo cuenta con una pieza: **el hilo**. Una línea vertical acompaña la crónica y se tiñe según la última tirada: dorada tras Esperanza, violeta tras Miedo. La **luz del claro** la sigue: el resplandor que cae sobre la mesa toma el color de la última tirada.
+La **luz del claro** toma el color de la última tirada con dualidad. Es dorada tras Esperanza y violeta tras Miedo. La crónica aprovecha todo el ancho entre los márgenes de la mesa.
 
 Reglas de fondo:
 1. La historia manda. En celular, cada otra cosa es una franja delgada que se abre al tocarla. El adorno vive en los bordes, nunca detrás de un renglón de lectura.
@@ -110,7 +110,7 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - Con "menos movimiento", o con "Dados 3D" apagado: sin dados ni velo; el resultado aparece.
 - El libro es el otro momento de espectáculo: la tapa se abre y la hoja gira, con los tiempos del motor. Se puede saltar tocando.
 - La luz del claro cambia de color en 900 ms, solo con `opacity`.
-- Nada se mueve solo, excepto el pulso del hilo mientras el DJ piensa y seis luciérnagas en el bosque del inicio (`opacity` y `transform`, 7 a 13 s). Con "menos movimiento" no existen.
+- Solo se mueven por sí solas las seis luciérnagas del bosque del inicio (`opacity` y `transform`, 7 a 13 s). Con "menos movimiento" no existen.
 
 ## Piezas
 
@@ -179,13 +179,13 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 ```
 ┌ ‹  La costa hundida         ◆ 4   ⋮   ◯ ┐ 52   volver, título, Miedo, más, cuenta
 ├ (combate) Bandido  Bandido 2  Arquera   ┤ 52   solo con adversarios
-│ ┃ El faro gime cuando la marea sube…    │
-│ ◆ Kael tira Agilidad: 17                │      nudo en el hilo
-│   éxito con Esperanza                   │
-│ ┃ Saltas la grieta y…                   │
-├ ◯ Kael  ▮▮▯▯▯▯  ▲▲△△△△  ◆◆◇◇◇◇  ⛨ 3   ┤ 48   toca: hoja completa
+│ El faro gime cuando la marea sube…      │
+│ Kael tira Agilidad y saca 17            │
+│ Éxito con Esperanza                     │
+│ Saltas la grieta y…                     │
+├    ▮▮▯▯▯▯    ▲▲△△△△    ◆◆◇◇◇◇    ⛨ 3   ┤ 48   toca: hoja completa
 ├ [Espada] [No es suficiente] [Sin piedad]┤ 52   mano, se desliza
-├ [ ¿Qué haces?                       ➤ ] ┤ 60
+├ [ ¿Qué hace Kael?                   ➤ ] ┤ 60
 └ Mesa  Grupo  Combate  Mapa  Historia  … ┘ 56   pestañas
 ```
 La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan las franjas de personaje, mano y pestañas. Cuando hay una tirada, daño, descanso o muerte pendiente, su panel reemplaza mano y caja.
@@ -194,7 +194,9 @@ La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan 
 
 **Combate, celular.** El tablero toma el lugar de la crónica; todo lo demás sigue igual, así que se puede atacar o escribir viendo el mapa. Bajo el tablero, solo lo último que dijo el DJ, en dos renglones a todo lo ancho; tocarlo regresa a la crónica. Ni leyenda, ni sugerencias del DJ (esperan en Mesa), ni más botones: el alto es para el mapa. Un toque en una casilla enseña el camino y el botón "Caminar aquí"; un segundo toque en la misma casilla camina. Un toque en un adversario abre su ficha con lo que se le puede hacer.
 
-**Celular acostado** (horizontal, hasta 540 px de alto y menos de 1100 de ancho). Dos columnas a todo el ancho: a la izquierda la crónica o el tablero, con todo el alto; a la derecha (de 300 a 380), adversarios, personaje, mano y caja, con la caja abajo. Una tirada, daño, descanso o muerte pendiente toma el lugar de mano y caja y se desplaza sola. Pestañas de 44, con icono y nombre en el mismo renglón. Lo último que dijo el DJ, en un renglón. El mapa de la región cabe completo sin desplazar la página. Las sugerencias del DJ siguen en un renglón que se desliza, y el botón "Entre jugadores" se queda con su icono. Acostado, y en vertical con 380 px o menos, el nombre del personaje va arriba de sus recursos.
+**Celular acostado** (horizontal, hasta 540 px de alto y menos de 1100 de ancho). Dos columnas a todo el ancho: a la izquierda la crónica o el tablero, con todo el alto; a la derecha (de 300 a 380), adversarios, personaje, mano y caja, con la caja abajo. Una tirada, daño, descanso o muerte pendiente toma el lugar de mano y caja y se desplaza sola. Pestañas de 44, con icono y nombre en el mismo renglón. Lo último que dijo el DJ, en un renglón. El mapa de la región cabe completo sin desplazar la página. Las sugerencias del DJ siguen en un renglón que se desliza, y el botón "Entre jugadores" se queda con su icono.
+
+**Franja de recursos.** Las marcas de PV, Estrés, Esperanza y armadura van centradas. Las condiciones y los avisos de nivel aparecen encima cuando corresponda. Al tocar la franja se abre la hoja. La caja de entrada pregunta «¿Qué hace Kael?» con el nombre del personaje activo.
 
 **Hoja de personaje.** Arriba, retrato, nombre y una línea con clase, subclase, nivel y pronombre; enseguida lo que se usa jugando: recursos, rasgos, defensa, ataques y equipo. El aspecto y las respuestas de la creación van al final, en "Historia y notas". Jugando, los seis rasgos van en tres columnas del ancho de su palabra.
 
@@ -206,7 +208,7 @@ La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan 
 
 **Historia.** Capítulos, Códice, Misiones, Cronología, Hechos y Cuentas. Todo se llena solo con lo que pasa en la partida: nadie captura nada.
 
-**Tirada pendiente.** Los dos dados quietos y sin número; debajo, qué se tira y contra qué ("Agilidad +2 contra 14"); fichas de Experiencias ("Rastrear +2, gasta 1 Esperanza"); botón "Tirar". Después los dados 3D caen, sale el resultado abajo y el nudo entra al hilo.
+**Tirada pendiente.** Los dos dados quietos y sin número; debajo, qué se tira y contra qué ("Agilidad +2 contra 14"); fichas de Experiencias ("Rastrear +2, gasta 1 Esperanza"); botón "Tirar". Al caer los dados 3D aparece el resultado abajo y se actualiza la luz de la mesa.
 
 ## Accesibilidad
 

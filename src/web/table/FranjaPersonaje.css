@@ -9,12 +9,13 @@
 
 .franja__boton {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--espacio-2);
+  justify-content: center;
+  gap: 2px;
   width: 100%;
-  min-height: 46px;
-  height: 46px;
-  padding: 0 var(--orilla);
+  min-height: calc(var(--mesa-franja) - 2px);
+  padding: 2px var(--orilla);
   border: 0;
   background: var(--transparente);
   color: var(--hueso);
@@ -28,78 +29,54 @@
   background: var(--tablon-vivo);
 }
 
-.franja__identidad {
+.franja__estado {
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 1px;
-  min-width: 0;
-  flex: 1 1 80px;
-}
-
-.franja__linea-superior {
-  display: flex;
-  align-items: baseline;
   gap: var(--espacio-2);
-  min-width: 0;
-}
-
-.franja__nombre {
-  overflow: hidden;
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-15);
-  font-weight: 600;
-  line-height: 1.1;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.franja__nivel {
-  flex: 0 0 auto;
-  color: var(--brote);
-  font-size: var(--tam-13);
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.franja__condiciones {
-  display: flex;
-  gap: var(--espacio-1);
-  min-width: 0;
-  overflow: hidden;
+  max-width: 100%;
   color: var(--niebla);
   font-size: var(--tam-13);
   line-height: 1.1;
   white-space: nowrap;
 }
 
-.franja__condicion {
-  flex: 0 0 auto;
+.franja__nivel {
+  color: var(--brote);
 }
 
-/* Sin la altura de línea heredada, que a 360 px subía el nombre hasta el filo. */
-.franja__recurso {
-  display: flex;
-  flex: 0 0 auto;
+.franja__condicion {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .franja__recursos {
   display: flex;
   align-items: center;
+  justify-content: space-evenly;
   gap: var(--espacio-2);
-  flex: 0 1 auto;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.franja__recurso {
+  display: flex;
   min-width: 0;
-  overflow: hidden;
 }
 
 .franja__recursos .casillas {
   flex-wrap: nowrap;
+  min-width: 0;
   gap: 2px;
 }
 
 .franja__recursos .casillas__marca {
-  width: 10px;
-  height: 16px;
+  width: 12px;
+  height: 18px;
+  min-width: 0;
+}
+
+.franja__recurso:has(.casillas--numero) {
+  flex-shrink: 0;
 }
 
 .franja__recursos .casillas--numero {
@@ -107,41 +84,6 @@
   min-height: 20px;
   padding: 0 var(--espacio-1);
   font-size: var(--tam-13);
-}
-
-@media (max-width: 380px), (orientation: landscape) and (max-height: 540px) and (max-width: 880px) {
-  .franja__recursos {
-    gap: var(--espacio-1);
-  }
-
-  .franja__recursos .casillas__marca {
-    width: 8px;
-  }
-}
-
-/* Angosto o acostado, el nombre va arriba de los recursos: en un renglón no caben los dos. */
-@media (max-width: 380px), (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
-  .franja__boton {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: center;
-    gap: 2px var(--espacio-2);
-  }
-
-  .franja__boton > :first-child {
-    grid-row: 1 / span 2;
-  }
-
-  .franja__identidad {
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: baseline;
-    gap: var(--espacio-2);
-  }
-
-  .franja__recursos {
-    gap: var(--espacio-1);
-  }
 }
 
 .elegir {

@@ -147,31 +147,25 @@ export function FranjaPersonaje() {
 
   return (
     <>
-      <section className="franja" aria-label={`Personaje ${character.name}`}>
+      <section className="franja" aria-label="Recursos del personaje">
         <button
           type="button"
           className="franja__boton"
           onClick={() => setAbierto(true)}
           aria-label={`Abrir hoja de ${character.name}`}
         >
-          <Retrato src={retratoDe(character)} nombre={character.name} tam={32} />
-          <span className="franja__identidad">
-            <span className="franja__linea-superior">
-              <span className="franja__nombre">{character.name}</span>
+          {character.levelsPending > 0 || condiciones.length > 0 ? (
+            <span className="franja__estado">
               {character.levelsPending > 0 ? (
                 <span className="franja__nivel">Sube a nivel {nivelPendiente}</span>
               ) : null}
+              {condiciones.map((condicion) => (
+                <span key={condicion.id} className="franja__condicion" title={condicion.until || condicion.name}>
+                  {condicion.name}
+                </span>
+              ))}
             </span>
-            {condiciones.length > 0 ? (
-              <span className="franja__condiciones">
-                {condiciones.map((condicion) => (
-                  <span key={condicion.id} className="franja__condicion" title={condicion.until || condicion.name}>
-                    {condicion.name}
-                  </span>
-                ))}
-              </span>
-            ) : null}
-          </span>
+          ) : null}
           <span className="franja__recursos">
             <span className="franja__recurso" title="PV">
               <Casillas tipo="pv" total={sheet.hpMax} marcadas={character.marks.hp} compacta />

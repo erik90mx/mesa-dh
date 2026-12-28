@@ -5,7 +5,8 @@ import { useMesa } from '../store/mesa.tsx';
 import { useSlice } from '../store/table.ts';
 import { Barra } from './Barra.tsx';
 import { Caja } from './Caja.tsx';
-import { Cronica, useHiloCronica, type TramoHilo } from './Cronica.tsx';
+import { Cronica, luzDeMesa } from './Cronica.tsx';
+import { useEnElAire } from './tirada3d.ts';
 import { Dados } from './Dados.tsx';
 import { ElegirPersonaje, FranjaPersonaje } from './FranjaPersonaje.tsx';
 import { Red } from '../kit/Red.tsx';
@@ -103,8 +104,8 @@ export function Mesa() {
   const conectado = useSlice(store, (estado) => estado.connected);
   const side = useSlice(store, (estado) => estado.side);
   const mensajes = useSlice(store, (estado) => estado.messages);
-  const { tramos } = useHiloCronica(mensajes);
-  const tramo: TramoHilo = tramos.length > 0 ? tramos[tramos.length - 1]! : 'neutro';
+  const enAire = useEnElAire();
+  const luz = useMemo(() => luzDeMesa(mensajes, enAire), [mensajes, enAire]);
   const medidas = useMedidasVista();
   const t = useT();
   const jugando = view?.status === 'playing';
@@ -272,7 +273,7 @@ export function Mesa() {
   return (
     <ShareCampaignProvider value={{ campaignId: id, campaignName: view?.title ?? '' }}>
       <div className={clasesMesa} style={estilo}>
-        <div className="mesa__luz" data-tramo={tramo} aria-hidden="true" />
+        <div className="mesa__luz" data-tramo={luz} aria-hidden="true" />
         {ancha ? <ThemeOrnaments surface="table" /> : null}
         {!conectado ? (
           <div className="mesa__reconectando" role="status" aria-label="Reconectando con la mesa">

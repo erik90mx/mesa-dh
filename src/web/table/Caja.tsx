@@ -119,7 +119,7 @@ function esTactil(): boolean {
 }
 
 export function Caja() {
-  const { id, store, me, view, narrating, sending, act, voz } = useMesa();
+  const { id, store, me, mine, view, narrating, sending, act, voz } = useMesa();
   const [texto, setTexto] = useState(() => leerBorrador(id));
   const [aside, setAside] = useState(false);
   const [sinTeclado, setSinTeclado] = useState(false);
@@ -131,6 +131,9 @@ export function Caja() {
   const sugerencias = (view?.turn.suggestions ?? []).filter((s) => s.trim()).slice(0, 3);
   const mostrarEntre = (view?.members.length ?? 0) >= 2;
   const esAside = aside && mostrarEntre;
+  const indicacion = esAside
+    ? 'Solo lo leen los jugadores'
+    : `¿Qué hace ${mine?.character.name.trim() || 'tu personaje'}?`;
 
   useEffect(() => {
     guardarBorrador(id, texto);
@@ -191,7 +194,7 @@ export function Caja() {
 
   useEffect(() => {
     ajustarAltura();
-  }, [texto, ajustarAltura]);
+  }, [texto, indicacion, ajustarAltura]);
 
   const cambiar = (evento: ChangeEvent<HTMLTextAreaElement>): void => {
     voz.stop();
@@ -327,8 +330,8 @@ export function Caja() {
         <textarea
           ref={areaRef}
           className="caja__texto"
-          aria-label={esAside ? 'Solo lo leen los jugadores' : '¿Qué haces?'}
-          placeholder={esAside ? 'Solo lo leen los jugadores' : '¿Qué haces?'}
+          aria-label={indicacion}
+          placeholder={indicacion}
           rows={1}
           maxLength={4000}
           value={texto}
