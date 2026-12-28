@@ -558,6 +558,11 @@ describe('limpieza parcial y opciones', () => {
       expect(result.model).toBe('narrador');
       expect(auxCalls).toBe(1);
       expect(narradorCalls).toBe(1);
+      await expect(
+        llm.chat([{ role: 'user', content: 'hola' }], { role: 'utility', permite: () => false }),
+      ).rejects.toThrow();
+      expect(auxCalls).toBe(2);
+      expect(narradorCalls).toBe(1);
     } finally {
       await aux.close();
       await narrador.close();

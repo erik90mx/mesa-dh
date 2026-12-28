@@ -34,6 +34,8 @@ export interface ChatOptions {
   effort?: string;
   purpose?: string;
   role?: PapelDestino;
+  /** Si dice que no, el narrador no entra a suplir al modelo auxiliar. */
+  permite?: (destino: Destino) => boolean;
   signal?: AbortSignal;
   onText?: (delta: string) => void;
   maxMs?: number;
@@ -269,7 +271,7 @@ export function compatLlm(options: CompatLlmOptions): Llm {
         } catch {
           throw error;
         }
-        if (mismoDestino(inicial, narrador)) throw error;
+        if (mismoDestino(inicial, narrador) || opts.permite?.(narrador) === false) throw error;
         return await intentar(narrador, 'story');
       }
     },

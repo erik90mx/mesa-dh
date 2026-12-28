@@ -62,6 +62,7 @@ export function trackedLlm(base: Llm, db: Database, puente: Puente = PUENTE_INER
             throw new LlmError(PAGO_SOLO_ADMINS, { retry: false });
           }
         }
+        opciones = { ...opciones, permite: (otro) => !otro.pagado };
       }
       let result: ChatResult | undefined;
       try {
