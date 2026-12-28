@@ -290,6 +290,8 @@ function promptRelleno(ctx: ContextoFrases): string {
   }
   return texto
     .replaceAll('{IDIOMA}', NOMBRE_IDIOMA_EN[ctx.idioma] ?? ctx.idioma)
+    .replaceAll('{TRAIT}', ctx.glosario.terminos.trait ?? 'trait')
+    .replaceAll('{FEATURE}', ctx.glosario.terminos.feature ?? 'feature')
     .replaceAll('{NOTAS}', ctx.glosario.notas ?? '');
 }
 
