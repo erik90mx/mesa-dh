@@ -1,5 +1,6 @@
 import type { Context } from 'hono';
 import { Hono } from 'hono';
+import type { Campaign } from '../../shared/types.ts';
 import type { AppEnv } from '../auth.ts';
 import type { AppContext } from '../context.ts';
 import { conPeticion } from '../../puertos/peticion.ts';
@@ -38,23 +39,23 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     return { member } as const;
   }
 
-  function characterNames(campaignId: string): Map<string, string> {
+  function characterNames(campaign: Campaign): Map<string, string> {
     return new Map(
-      context.db
-        .listCharactersByCampaign(campaignId)
-        .map((character) => [character.id, character.name]),
+      context.db.listParty(campaign).map((character) => [character.id, character.name]),
     );
   }
 
-  function viewerCharacterIds(campaignId: string, userId: string): string[] {
-    const campaign = context.db.getCampaign(campaignId);
+  function viewerCharacterIds(campaign: Campaign, userId: string): string[] {
+    const party = context.db.listParty(campaign);
     const ids = new Set<string>();
-    for (const character of context.db.listCharactersByCampaign(campaignId)) {
+    for (const character of party) {
       if (character.userId === userId) ids.add(character.id);
     }
-    for (const member of campaign?.members ?? []) {
+    for (const member of campaign.members) {
       if (member.userId !== userId || !member.characterId) continue;
-      const character = context.db.getCharacter(member.characterId);
+      const character =
+        party.find((entry) => entry.id === member.characterId) ??
+        context.db.getCharacter(member.characterId);
       if (character?.userId === userId) ids.add(character.id);
     }
     return [...ids];
@@ -85,7 +86,7 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     return c.json(
       historia.codex(
         campaign,
-        viewerCharacterIds(campaign.id, result.member.user.id),
+        viewerCharacterIds(campaign, result.member.user.id),
       ),
     );
   });
@@ -98,8 +99,8 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
       campaign,
       c.req.param('kind'),
       c.req.param('entryId'),
-      viewerCharacterIds(campaign.id, result.member.user.id),
-      characterNames(campaign.id),
+      viewerCharacterIds(campaign, result.member.user.id),
+      characterNames(campaign),
     );
     if (!entry) return c.json({ error: 'No existe esa entrada.' }, 404);
     return c.json({ entry });
@@ -140,7 +141,7 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     const result = await campaignOf(c);
     if ('failure' in result) return result.failure;
     const campaign = result.member.campaign;
-    return c.json(historia.relationships(campaign, characterNames(campaign.id)));
+    return c.json(historia.relationships(campaign, characterNames(campaign)));
   });
 
   router.get('/campaigns/:campaignId/pact', async (c) => {

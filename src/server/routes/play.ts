@@ -5,7 +5,6 @@ import { gap, walkable } from '../../engine/board.ts';
 import { refreshBoard, rivalBlockers } from '../../engine/table-board.ts';
 import { resolveDeath } from '../../engine/death.ts';
 import { event, removePending } from '../../engine/game.ts';
-import { leave } from '../../engine/leave.ts';
 import type { Game } from '../../engine/game.ts';
 import { adjust } from '../../engine/gm-moves.ts';
 import { grantLevel } from '../../engine/levels.ts';
@@ -36,9 +35,10 @@ import { HttpError, readJson } from '../http.ts';
 import { touchSession } from '../session.ts';
 import { withUsageScope } from '../usage.ts';
 import { avisarMiembros } from '../avisos.ts';
-
+import { freeSeat, quietTable } from '../seats.ts';
 
 const BUSY = 'El DJ está narrando; espera un momento.';
+const FINISHED = 'Esta partida ya terminó. La historia queda para leerla.';
 
 function isBusy(context: AppContext, id: string, g: Game): boolean {
   return (
@@ -105,6 +105,7 @@ interface CampaignState {
 
 function campaignState(context: AppContext, id: string, userId: string): CampaignState {
   const campaign = context.table.requireMember(id, userId);
+  if (campaign.status === 'finished') throw new HttpError(409, FINISHED);
   const g = context.table.loadTable(id);
   if (!g) throw new HttpError(404, 'La partida no existe.');
   return { campaign, g };
@@ -568,7 +569,7 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
     const user = c.get('user')!;
     const id = c.req.param('id');
     const targetId = c.req.param('userId');
-    const { campaign, g } = campaignState(context, id, user.id);
+    const campaign = context.table.requireMember(id, user.id);
     if (targetId !== user.id && campaign.ownerId !== user.id) {
       throw new HttpError(403, 'Solo quien creó la partida puede sacar a otro miembro.');
     }
@@ -577,6 +578,15 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
     }
     const member = campaign.members.find((entry) => entry.userId === targetId);
     if (!member) throw new HttpError(404, 'Ese miembro no está en la partida.');
+    if (campaign.status === 'finished') {
+      context.table.updateTable(id, (gg) => {
+        gg.c.members = gg.c.members.filter((entry) => entry.userId !== targetId);
+      });
+      context.live.disconnect(id, targetId);
+      return c.json({ ok: true });
+    }
+    const g = context.table.loadTable(id);
+    if (!g) throw new HttpError(404, 'La partida no existe.');
     assertFree(context, id, g);
 
     let guide: string | null = null;
@@ -586,24 +596,15 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
       if (gg.c.ownerId === targetId) {
         throw new HttpError(409, 'Quien creó la partida no puede salirse; puede borrarla.');
       }
-      const characterId = freshMember.characterId;
-      const tracked = characterId ? gg.pcs.get(characterId) : undefined;
-      const character =
-        tracked ?? (characterId ? context.db.getCharacter(characterId) : null) ?? undefined;
-      const name = character?.name ?? freshMember.name;
-      if (characterId) {
-        const left = leave(gg, characterId);
-        if (left?.guide) guide = left.guide;
-      }
+      const freed = freeSeat(context, gg, freshMember);
+      const name = freed.character?.name ?? freshMember.name;
       gg.c.members = gg.c.members.filter((entry) => entry.userId !== targetId);
-      if (character && character.campaignId === id) {
-        character.campaignId = null;
-        character.updatedAt = gg.now || context.now();
-        context.db.saveCharacter(character);
-        if (tracked) gg.pcs.delete(tracked.id);
-      }
       if (gg.c.status === 'playing') {
         event(gg, 'journal', [`${name} se va de la historia`]);
+      }
+      if (freed.guide) {
+        if (gg.pcs.size === 0) quietTable(context, gg);
+        else guide = freed.guide;
       }
     });
 

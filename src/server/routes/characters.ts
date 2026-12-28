@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { applyLevel, createCharacter } from '../../engine/build.ts';
 import { moveGear, swapCard, toggle } from '../../engine/actions.ts';
+import { copyCharacter } from '../../engine/copy.ts';
 import { gearChange } from '../../engine/gear.ts';
 import { sheetOf } from '../../engine/sheet.ts';
 import type { Character, CharacterView, LevelRecord } from '../../shared/types.ts';
@@ -176,6 +177,17 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     );
     context.db.insertCharacter(character);
     return c.json(characterView(context, character));
+  });
+
+  router.post('/characters/:id/copy', (c) => {
+    const user = c.get('user')!;
+    const character = ownCharacter(context, c.req.param('id'), user.id);
+    const copy = copyCharacter(character, context.content.ix, {
+      id: context.newId(),
+      now: context.now(),
+    });
+    context.db.insertCharacter(copy);
+    return c.json(characterView(context, copy));
   });
 
   router.patch('/characters/:id', async (c) => {

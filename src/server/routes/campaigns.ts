@@ -2,8 +2,8 @@ import { randomInt } from 'node:crypto';
 import { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
 import { clipRecap } from '@/lib/recap';
+import { copyCharacter, restAtHome } from '../../engine/copy.ts';
 import { event } from '../../engine/game.ts';
-import { leave } from '../../engine/leave.ts';
 import { cardOf, viewOf } from '../../engine/view.ts';
 import type {
   Campaign,
@@ -23,9 +23,11 @@ import type { AppContext } from '../context.ts';
 import { HttpError, readJson } from '../http.ts';
 import { withUsageScope } from '../usage.ts';
 import { enviarAvisos, marcarVistos } from '../avisos.ts';
+import { freeSeat, quietTable } from '../seats.ts';
 
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 const BUSY = 'El DJ está narrando; espera un momento.';
+const FINISHED = 'Esta partida ya terminó. La historia queda para leerla.';
 
 function answerTurn(context: AppContext, id: string, guide: string, upTo: number): void {
   void withUsageScope({ campaignId: id }, () => context.turns.answer(id, guide, upTo)).catch(
@@ -129,7 +131,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
       .map((campaign) => {
         const pcs = new Map<string, Character>(
           context.db
-            .listCharactersByCampaign(campaign.id)
+            .listParty(campaign)
             .map((character) => [character.id, character]),
         );
         return cardOf(campaign, pcs, user.id, context.content.retratos, lastRecap(context, campaign));
@@ -176,10 +178,11 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     return c.json(view);
   });
 
-  router.delete('/campaigns/:id', (c) => {
+  router.delete('/campaigns/:id', async (c) => {
     const user = c.get('user')!;
     const id = c.req.param('id');
     const campaign = context.table.requireOwner(id, user.id);
+    await context.turns.cancel(id);
     const now = context.now();
     const characters = context.db.listCharactersByCampaign(id);
     context.db.tx(() => {
@@ -201,6 +204,12 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     const input = await readJson(c, joinSchema);
     const campaign = context.db.getCampaignByCode(input.code);
     if (!campaign) throw new HttpError(404, 'No hay ninguna partida con ese código.');
+    if (
+      campaign.status === 'finished' &&
+      !campaign.members.some((member) => member.userId === user.id)
+    ) {
+      throw new HttpError(409, 'Esa partida ya terminó.');
+    }
     const now = context.now();
     let joined = false;
     context.table.updateTable(campaign.id, (g) => {
@@ -245,23 +254,27 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
   router.post('/campaigns/:id/seat', async (c) => {
     const user = c.get('user')!;
     const id = c.req.param('id');
-    context.table.requireMember(id, user.id);
+    const memberCampaign = context.table.requireMember(id, user.id);
+    if (memberCampaign.status === 'finished') throw new HttpError(409, FINISHED);
     const input = await readJson(c, seatSchema);
-    const character = context.db.getCharacter(input.characterId);
-    if (!character || character.userId !== user.id) {
+    const original = context.db.getCharacter(input.characterId);
+    if (!original || original.userId !== user.id) {
       throw new HttpError(404, 'El personaje no existe.');
     }
-    if (character.status === 'dead' || character.status === 'retired') {
-      throw new HttpError(409, `${character.name} ya terminó su historia.`);
-    }
-    if (character.campaignId && character.campaignId !== id) {
-      const old = context.db.getCampaign(character.campaignId);
-      if (old) {
-        throw new HttpError(409, `${character.name} está jugando en «${old.title}».`);
+    if (!input.copy) {
+      if (original.status === 'dead' || original.status === 'retired') {
+        throw new HttpError(409, `${original.name} ya terminó su historia.`);
+      }
+      if (original.campaignId && original.campaignId !== id) {
+        const old = context.db.getCampaign(original.campaignId);
+        if (old) {
+          throw new HttpError(409, `${original.name} está jugando en «${old.title}».`);
+        }
       }
     }
     const before = context.table.loadTable(id);
     if (!before) throw new HttpError(404, 'La partida no existe.');
+    if (before.c.status === 'finished') throw new HttpError(409, FINISHED);
     if (
       before.c.status === 'preparing' ||
       context.turns.isBusy(id) ||
@@ -277,33 +290,47 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     context.table.updateTable(id, (g) => {
       const member = g.c.members.find((entry) => entry.userId === user.id);
       if (!member) throw new HttpError(404, 'La partida no existe.');
-      const sameCharacter = member.characterId === character.id;
+      if (g.c.status === 'finished') throw new HttpError(409, FINISHED);
+      let seated = original;
+      if (input.copy) {
+        seated = copyCharacter(original, g.ix, { id: context.newId(), now });
+        context.db.insertCharacter(seated);
+      }
+      const returning = member.previous?.characterId === seated.id;
+      if (!input.copy && seated.campaignId !== id && !returning) {
+        restAtHome(seated, g.ix);
+      }
+      const sameCharacter = member.characterId === seated.id;
       const previousId =
-        member.characterId && member.characterId !== character.id ? member.characterId : null;
+        member.characterId && member.characterId !== seated.id ? member.characterId : null;
       if (previousId) {
-        const previous = g.pcs.get(previousId) ?? context.db.getCharacter(previousId);
-        const left = leave(g, previousId);
-        if (g.c.status === 'playing' && left?.guide) guide = left.guide;
+        const freed = freeSeat(context, g, member);
+        const previous = freed.character;
+        guide = freed.guide;
         if (g.c.status === 'playing') {
-          seatEvent = `${previous?.name ?? previousId} sale de la historia; llega ${character.name}`;
+          const ended =
+            previous && (previous.status === 'dead' || previous.status === 'retired');
+          seatEvent = ended
+            ? `${seated.name} se une a la historia`
+            : `${previous?.name ?? previousId} sale de la historia; llega ${seated.name}`;
         }
-        if (previous && previous.campaignId === id) {
-          previous.campaignId = null;
-          previous.updatedAt = now;
-          context.db.saveCharacter(previous);
-        }
-        if (g.pcs.has(previousId)) g.pcs.delete(previousId);
       } else if (!sameCharacter && g.c.status === 'playing') {
-        seatEvent = `${character.name} se une a la historia`;
+        seatEvent = `${seated.name} se une a la historia`;
       }
 
-      const others = [...g.pcs.values()].filter((entry) => entry.id !== character.id);
-      const highest = others.reduce((max, entry) => Math.max(max, entry.level), 0);
-      character.campaignId = id;
-      character.updatedAt = now;
-      if (highest > character.level) character.levelsPending = highest - character.level;
-      g.pcs.set(character.id, character);
-      member.characterId = character.id;
+      const others = [...g.pcs.values()].filter((entry) => entry.id !== seated.id);
+      let highest = others.reduce((max, entry) => Math.max(max, entry.level), 0);
+      if (g.c.status === 'playing' && member.previous) {
+        highest = Math.max(highest, member.previous.level);
+      }
+      seated.campaignId = id;
+      seated.updatedAt = now;
+      if (highest > seated.level) {
+        // Nunca menos de los que ya traía ganados.
+        seated.levelsPending = Math.max(seated.levelsPending ?? 0, highest - seated.level);
+      }
+      g.pcs.set(seated.id, seated);
+      member.characterId = seated.id;
       member.lastSeenAt = now;
       if (seatEvent) event(g, 'journal', [seatEvent]);
     });
@@ -313,6 +340,94 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
       const upTo = context.db.lastSeq(id);
       answerTurn(context, id, guide, upTo);
     }
+    return c.json(view);
+  });
+
+  router.delete('/campaigns/:id/seat', (c) => {
+    const user = c.get('user')!;
+    const id = c.req.param('id');
+    const campaign = context.table.requireMember(id, user.id);
+    if (campaign.status === 'finished') throw new HttpError(409, FINISHED);
+    const before = context.table.loadTable(id);
+    if (!before) throw new HttpError(404, 'La partida no existe.');
+    if (
+      before.c.status === 'preparing' ||
+      context.turns.isBusy(id) ||
+      before.c.turn.status === 'thinking' ||
+      before.c.turn.status === 'writing'
+    ) {
+      throw new HttpError(409, BUSY);
+    }
+    const member = before.c.members.find((entry) => entry.userId === user.id);
+    const hasCharacter =
+      Boolean(member?.characterId) ||
+      [...before.pcs.values()].some((pc) => pc.userId === user.id);
+    if (!hasCharacter) {
+      throw new HttpError(409, 'No tienes personaje en esta partida.');
+    }
+
+    let guide: string | null = null;
+    context.table.updateTable(id, (g) => {
+      const fresh = g.c.members.find((entry) => entry.userId === user.id);
+      if (!fresh) throw new HttpError(404, 'La partida no existe.');
+      const freed = freeSeat(context, g, fresh);
+      if (
+        g.c.status === 'playing' &&
+        freed.character &&
+        (freed.character.status === 'alive' || freed.character.status === 'down')
+      ) {
+        event(g, 'journal', [`${freed.character.name} sale de la historia`]);
+      }
+      if (freed.guide) {
+        if (g.pcs.size === 0) quietTable(context, g);
+        else guide = freed.guide;
+      }
+    });
+
+    const view = context.table.view(id);
+    if (guide) {
+      const upTo = context.db.lastSeq(id);
+      answerTurn(context, id, guide, upTo);
+    }
+    return c.json(view);
+  });
+
+  router.post('/campaigns/:id/finish', (c) => {
+    const user = c.get('user')!;
+    const id = c.req.param('id');
+    const campaign = context.table.requireOwner(id, user.id);
+    if (campaign.status === 'finished') throw new HttpError(409, FINISHED);
+    if (campaign.status === 'lobby' || campaign.status === 'preparing') {
+      throw new HttpError(409, 'La partida todavía no empieza; puedes borrarla.');
+    }
+    const before = context.table.loadTable(id);
+    if (!before) throw new HttpError(404, 'La partida no existe.');
+    if (
+      context.turns.isBusy(id) ||
+      before.c.turn.status === 'thinking' ||
+      before.c.turn.status === 'writing'
+    ) {
+      throw new HttpError(409, BUSY);
+    }
+    context.table.updateTable(id, (g) => {
+      if (g.c.status === 'finished') throw new HttpError(409, FINISHED);
+      event(g, 'journal', ['Aquí termina la historia']);
+      g.c.turn.status = 'idle';
+      g.c.turn.pending = null;
+      g.c.turn.queue = [];
+      g.c.turn.suggestions = [];
+      g.c.turn.error = null;
+      g.c.turn.freeMoves = 0;
+      g.c.turn.activated = [];
+      g.c.turn.spotlight = 'players';
+      g.c.scene.board = null;
+      if (g.c.scene.kind === 'combat') g.c.scene.kind = 'exploration';
+      for (const pc of g.pcs.values()) pc.campaignId = null;
+      g.c.party = structuredClone([...g.pcs.values()]);
+      g.c.status = 'finished';
+      context.db.deleteTurn(g.c.id);
+    });
+    const view = context.table.view(id);
     return c.json(view);
   });
 

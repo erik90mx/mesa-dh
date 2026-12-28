@@ -568,6 +568,10 @@ export class Database {
     return rows.map((row) => this.characterFromRow(row));
   }
 
+  listParty(campaign: Campaign): Character[] {
+    return campaign.party ?? this.listCharactersByCampaign(campaign.id);
+  }
+
   // ---------------------------------------------------------------- portraits
 
   insertPortrait(portrait: Portrait): void {

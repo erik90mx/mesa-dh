@@ -129,7 +129,7 @@ export function createTable(deps: TableDeps): TableApi {
     const campaign = db.getCampaign(id);
     if (!campaign) return null;
     const pcs = new Map<string, Character>();
-    for (const character of db.listCharactersByCampaign(id)) {
+    for (const character of db.listParty(campaign)) {
       pcs.set(character.id, character);
     }
     return {
@@ -203,6 +203,7 @@ export function createTable(deps: TableDeps): TableApi {
     result = db.tx(() => {
       const g = loadTable(id);
       if (!g) throw new HttpError(404, 'La partida no existe.');
+      const hadParty = Array.isArray(g.c.party);
       const originalPcs = new Map<string, string>();
       for (const [pcId, pc] of g.pcs) originalPcs.set(pcId, JSON.stringify(pc));
       const previousVersion = g.c.version ?? 1;
@@ -227,12 +228,14 @@ export function createTable(deps: TableDeps): TableApi {
       db.saveCampaign(g.c);
       syncMembers(g.c);
 
-      for (const [pcId, pc] of g.pcs) {
-        const before = originalPcs.get(pcId);
-        const after = JSON.stringify(pc);
-        if (before === after) continue;
-        pc.updatedAt = stamp;
-        db.upsertCharacter(pc);
+      if (!hadParty) {
+        for (const [pcId, pc] of g.pcs) {
+          const before = originalPcs.get(pcId);
+          const after = JSON.stringify(pc);
+          if (before === after) continue;
+          pc.updatedAt = stamp;
+          db.upsertCharacter(pc);
+        }
       }
 
       let seq = db.lastSeq(id);
