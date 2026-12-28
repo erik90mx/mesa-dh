@@ -29,7 +29,7 @@ function Contenido() {
     return (
       <div style={{ padding: 'var(--orilla)' }}>
         <Vacio
-          titulo="Esta partida no existe o no eres parte de ella."
+          titulo="Esta partida ya no existe o no eres parte de ella."
           accion={
             <Boton variante="principal" onClick={() => go('/')}>
               Ir al inicio

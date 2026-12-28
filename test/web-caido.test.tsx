@@ -198,6 +198,8 @@ vi.mock('../motor/src/lib/use-capabilities.ts', async (importOriginal) => {
 
 import { Caja } from '../src/web/table/Caja.tsx';
 import { Mesa } from '../src/web/table/Mesa.tsx';
+import { PanelDescanso } from '../src/web/table/PanelEspera.tsx';
+import { useMesa } from '../src/web/store/mesa.tsx';
 
 beforeEach(() => {
   estado.mineStatus = 'down';
@@ -263,5 +265,38 @@ describe('caja con el personaje inconsciente', () => {
     expect(html).not.toContain('Abrir la puerta');
     expect(html).not.toContain('Correr');
     expect(html).not.toContain('A la casilla marcada');
+  });
+});
+
+describe('panel de descanso', () => {
+  const panel = (choices: Record<string, null>) => {
+    const { view, mine, act } = useMesa();
+    return renderToStaticMarkup(
+      createElement(PanelDescanso, {
+        pending: { type: 'rest', id: 'r1', rest: 'long', callId: null, choices },
+        view: view!,
+        objetivo: mine,
+        characterId: undefined,
+        isOwner: true,
+        act,
+        sending: false,
+        onResponder: () => undefined,
+      }),
+    );
+  };
+
+  test('a solas y sin elegir no dice que ya eligieron todos ni ofrece terminar sin esperar', () => {
+    const html = panel({ kael: null });
+    expect(html).toContain('Confirmar');
+    expect(html).not.toContain('Ya eligieron todos');
+    expect(html).not.toContain('Terminar sin esperar');
+  });
+
+  test('con otra persona pendiente la nombra y deja terminar sin esperar', () => {
+    estado.companions = [{ id: 'mira', name: 'Mira', status: 'alive' }];
+    estado.members = 2;
+    const html = panel({ kael: null, mira: null });
+    expect(html).toContain('Falta ');
+    expect(html).toContain('Terminar sin esperar');
   });
 });

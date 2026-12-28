@@ -16,7 +16,7 @@ export interface TableStore {
 }
 
 const REINTENTOS = [1000, 2000, 5000, 10000];
-const NO_EXISTE = 'Esta partida no existe o no eres parte de ella.';
+const NO_EXISTE = 'Esta partida ya no existe o no eres parte de ella.';
 
 export function createTable(id: string): TableStore {
   let estado: TableState = estadoInicialTabla();

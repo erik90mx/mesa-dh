@@ -728,7 +728,7 @@ export function PanelDescanso({
           </Boton>
         ) : null}
       </div>
-      {bloqueFaltan}
+      {faltan.length > 0 ? bloqueFaltan : null}
     </div>
   );
 }
