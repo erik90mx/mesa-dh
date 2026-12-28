@@ -37,7 +37,6 @@ import { touchSession } from '../session.ts';
 import { withUsageScope } from '../usage.ts';
 import { avisarMiembros } from '../avisos.ts';
 import { freeSeat, quietTable } from '../seats.ts';
-import { idiomaDe } from '../../idiomas/servidor.ts';
 
 const BUSY = 'El DJ está narrando; espera un momento.';
 const FINISHED = 'Esta partida ya terminó. La historia queda para leerla.';
@@ -706,7 +705,7 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
           context.contentFor(idioma).ix,
           [],
           context.config.llmEffort,
-          idiomaDe(c.req.raw),
+          idioma,
         ),
       );
       return c.json(result);
