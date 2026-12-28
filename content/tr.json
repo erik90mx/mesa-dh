@@ -2010,7 +2010,7 @@
       "Hırsız"
     ],
     "motives": "Kaç, kâr et, çal, duman at",
-    "name": "Pürüzlü Bıçak Haydudu",
+    "name": "Tırtıklı Bıçak Haydudu",
     "text": "Çetesinin ikonik bıçaklarından birini taşıyan pelerinli kurnaz bir suçlu."
   },
   "5LwX4m8ziY3F1ZGC": {
@@ -2292,7 +2292,7 @@
       "Müzik"
     ],
     "motives": "İnançsızlığı bastır, sesleri yükselt",
-    "name": "Kutsal Koro",
+    "name": "Mukaddes Koro",
     "text": "Şarkıları dinsel hayranlık gözyaşları döktüren, kanatlı insansılardan oluşan göksel bir ordu."
   },
   "69reUZ5tv3splqyO": {
@@ -4177,11 +4177,11 @@
     "name": "Eksik Organlar"
   },
   "BFWN2cObMdlk9uVz": {
-    "name": "Ayağa Kalk",
+    "name": "Yeniden Ayağa Kalk",
     "text": "Ağır hasar aldığında, şiddeti bir eşik azaltmak için **bir Stres işaretleyebilirsin**."
   },
   "BFWN2cObMdlk9uVz:feature": {
-    "name": "Ayağa Kalk",
+    "name": "Yeniden Ayağa Kalk",
     "text": "Ağır hasar aldığında, şiddeti bir eşik azaltmak için **bir Stres işaretleyebilirsin**."
   },
   "BFwU3ErPaajUSMUz": {
@@ -4586,7 +4586,7 @@
       "Açık Tehditler"
     ],
     "motives": "Kıskıvrak yakala, gözdağı ver, kazanç sağla, çal",
-    "name": "Pürüzlü Bıçak Dizkıran",
+    "name": "Tırtıklı Bıçak Dizkıranı",
     "text": "Büyük bir sopa taşıyan heybetli bir kavgacı."
   },
   "CBecTlgyUBFxgoi5": {
@@ -8435,7 +8435,7 @@
       "Büyülü Bilgi"
     ],
     "motives": "Komuta et, lanetle, kâr et",
-    "name": "Pürüzlü Bıçak Büyücüsü",
+    "name": "Tırtıklı Bıçak Büyücüsü",
     "text": "Büyülü gereçlerle süslenmiş bir pelerin içinde, asa taşıyan bir haydut; düşmanlarını bunaltmak için lanetler kullanır."
   },
   "McdncxmO9K1YNP7Y": {
@@ -11928,7 +11928,7 @@
     "name": "Gizemli Sis"
   },
   "WQYrz7LfARoiV7hl": {
-    "name": "Şeytanın Kenarı"
+    "name": "İblisin Kılıcı"
   },
   "WQYrz7LfARoiV7hl:disturbing": {
     "name": "Rahatsız Edici",
@@ -13316,7 +13316,7 @@
     "text": "Aşağıdaki fırtınayı seçin ve uzak menzildeki tüm hedeflere karşı bir **Büyü Zarı** atın. Başarılı olduğunuz hedefler, OY kendi turunda bu büyüyü sona erdirmek için bir Korku harcayana kadar etkilerini yaşar.\n\n- **Kar Fırtınası:** **2d20+8** büyü hasarı verin ve hedefler geçici olarak *Savunmasız* olur."
   },
   "ZrRGNjGCgZTTfgDG": {
-    "name": "Essek'in Asası"
+    "name": "Essek'in Değneği"
   },
   "ZrRGNjGCgZTTfgDG:timebending": {
     "name": "Zaman Bükücü",
@@ -13507,7 +13507,7 @@
       "Yerel Bilgi"
     ],
     "motives": "Zorbalık et, komuta et, kâr et, takviye et",
-    "name": "Pürüzlü Bıçak Teğmeni",
+    "name": "Tırtıklı Bıçak Teğmeni",
     "text": "Kaliteli deriler içinde, güçlü sesli ve kurnaz bakışlı deneyimli bir haydut."
   },
   "aUqRifqR5JXXa1dN": {
@@ -13515,7 +13515,7 @@
     "text": "Uzun dinlenme başına bir kez, size karşı yapılan başarılı bir saldırıdan sonra hasarı yarıya indirmek için bu yüzüğü etkinleştirebilirsiniz."
   },
   "aV3KUHtXXR86PRMh": {
-    "name": "Ayağa Kalk",
+    "name": "Yeniden Ayağa Kalk",
     "text": "Ağır hasar aldığında, şiddeti bir eşik azaltmak için **bir Stres işaretleyebilirsin**."
   },
   "aVCtG2x7n86Y2cmb": {
@@ -14110,7 +14110,7 @@
     "text": "Ahtapot'un mürekkep püskürtmesini sağlamak için **Bir Stres işaretleyin**. Karada mürekkep, çok yakın menzildeki zemini kaplar. O alandan geçen her yaratık, Çeviklik Tepki Zarı'nda başarılı olmalıdır ya da kayıp düşer ve alandan çıkana kadar *Savunmasız* olur. Bu özellik Ahtapot su altındayken kullanılırsa, bunun yerine çok yakın menzildeki bir alanı dolduran ve görüş hattını kapatan bir karanlık bulutu oluşturur."
   },
   "bw9WO9lxkM9bWZxQ": {
-    "name": "Gelişmiş Deniz Kılıcı"
+    "name": "Gelişmiş Pala"
   },
   "bwqmvRSWdnkxaHLl": {
     "name": "Büyü Zarı"
@@ -14949,7 +14949,7 @@
     "text": "Bu silah şu istatistiklerle de kullanılabilir — İçgüdü, yakın dövüş, d8 büyülü"
   },
   "eCVgwpuPOwG5jV0H": {
-    "name": "Cyrurgien'in Neşteri"
+    "name": "Cerrahın Neşteri"
   },
   "eCVgwpuPOwG5jV0H:scary": {
     "name": "Korkutucu",
@@ -15861,7 +15861,7 @@
     "name": "Zırh Aşındırma"
   },
   "gv82jmiMn6bmHmci": {
-    "name": "Saat Mekanizmalı Tatar Yayı"
+    "name": "Saat Mekanizmalı Arbalet"
   },
   "gv82jmiMn6bmHmci:quick": {
     "name": "Çabuk",
@@ -18057,7 +18057,7 @@
   "ms6nuOl3NFkhPj1k": {
     "attack": "Aşındırıcı Yalancı Ayak",
     "motives": "Kafasını karıştır, dikkatini dağıt, bunalt",
-    "name": "Dış Diyarların Bozucusu",
+    "name": "Dış Diyarlar Bozucusu",
     "text": "Görünüşe göre renkli ışıktan yapılmış, değişen, biçimsiz bir kütle."
   },
   "muouYqVhSxKflJkl": {
@@ -20513,7 +20513,7 @@
   "tyBOpLfigAhI9bU3": {
     "attack": "Uzun Bıçak",
     "motives": "Kurbanlar yakala, avı izole et, saflarda yüksel",
-    "name": "Tarikat Dişi",
+    "name": "Kült Dişi",
     "text": "Profesyonel bir suikastçıdan tarikatçıya dönüşmüş biri."
   },
   "tyGB6wRKjYdIBK1i": {

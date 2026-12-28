@@ -239,7 +239,7 @@
     "text": "Cette chevillière rend tes pas silencieux tant que tu ne te déplaces pas plus vite qu'à la vitesse de marche."
   },
   "0ey4kM9ssj2otHvb": {
-    "name": "Mise à Terre",
+    "name": "Mise à terre",
     "text": "**Marque un Stress** pour te déplacer au corps à corps d'une cible et effectuer un jet d'attaque contre elle. En cas de réussite, tu obtiens un bonus de +2 à ta Compétence pour cette attaque et la cible doit marquer un Stress."
   },
   "0fn7rVLwBnyCyvTA": {
@@ -543,7 +543,7 @@
     "name": "Dépenser de la Peur"
   },
   "1TLpFsp3PLDsqoTw": {
-    "name": "Recette de potion de vigueur mineure",
+    "name": "Recette de potion d'endurance mineure",
     "text": "Comme action de repos, tu peux utiliser l'os d'une créature pour fabriquer une Potion d'endurance mineure."
   },
   "1TPFCJEgXEpXti7l": {
@@ -578,7 +578,7 @@
       "Sprinter"
     ],
     "examples": "Cobra, serpent à sonnette, Vipère, etc.",
-    "name": "Serpent Frappeur"
+    "name": "Serpent frappeur"
   },
   "1YxbPc8C0X64w1JN": {
     "name": "Implacable (3)",
@@ -900,7 +900,7 @@
     "text": "Cette arme peut aussi être utilisée avec ces statistiques — Présence, corps à corps, d8 + 4 magique"
   },
   "2KlTnfzO03vneVS8": {
-    "name": "Morsure Venimeuse",
+    "name": "Morsure venimeuse",
     "text": "Quand tu réussis une attaque contre une cible à portée corps à corps, la cible devient temporairement Empoisonnée. Une créature empoisonnée subit **1d10** dégâts physiques directs chaque fois qu'elle agit."
   },
   "2LCF6lSnWFqNiPs5": {
@@ -1083,7 +1083,7 @@
     "name": "Lancer"
   },
   "2kKkV9zhfvqA2vlt": {
-    "name": "Frappe Entravante"
+    "name": "Frappe entravante"
   },
   "2kv7bVMaveULmJIE": {
     "name": "Montures de creuset",
@@ -1094,7 +1094,7 @@
     "text": "Quand le Dragon volcanique : Fléau en fusion subit des dégâts majeurs, lance un **d10**. Sur un résultat de 8 ou plus, le Dragon volcanique : Fléau en fusion souffle un flot de lave devant lui à portée lointaine. Toutes les cibles dans cette zone doivent faire un jet de réaction d'Agilité. Les cibles qui échouent subissent **2d10+4** dégâts physiques, marquent **1d4** Stress et sont Vulnérables jusqu'à ce qu'elles effacent un Stress. Les cibles qui réussissent subissent la moitié des dégâts et doivent marquer un Stress."
   },
   "2mZaz1jTPjAQK6ZM": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "2nXz4ilAY4xuhKLm": {
     "attack": "Morsure",
@@ -1201,7 +1201,7 @@
       "Se faufiler"
     ],
     "examples": "Guépard, Lion, Panthère, etc.",
-    "name": "Prédateur Bondissant"
+    "name": "Prédateur bondissant"
   },
   "33xlM2ph77SSUfBs": {
     "name": "Attaque"
@@ -1262,7 +1262,7 @@
     "name": "Poser une question"
   },
   "3F3GvruTdowsgQAU": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "3Fwj28UxUcdMifoi": {
     "name": "Traitement de faveur",
@@ -1465,7 +1465,7 @@
     "name": "Dépenser de la Peur"
   },
   "3oUnlLqQyd0zDHMD": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "3p1qfHy5uHe4H2hB": {
     "name": "Lancer"
@@ -1565,7 +1565,7 @@
     "text": "Tu peux enfoncer ce pieu dans le sol et faire une proclamation. Jusqu'à ton prochain repos, une créature à portée lointaine du pieu qui transgresse cette proclamation doit marquer un Stress. Le pieu dure jusqu'à ton prochain repos, puis il se brise."
   },
   "459aNwv1u6Z96MA8": {
-    "name": "Hurler à la Lune",
+    "name": "Hurler à la lune",
     "text": "**Marque un Stress** pour forcer chaque PJ à portée lointaine à faire un jet de réaction de Présence (15). Les cibles qui échouent perdent un Espoir. Gagne une Peur pour chaque Espoir perdu. Si un PJ n'a pas d'Espoir, il doit marquer un Stress et devenir *Vulnérable* jusqu'à ce qu'il fasse un jet avec Espoir."
   },
   "45ywf6Juwz4mmn9j": {
@@ -1817,7 +1817,7 @@
     "text": "Le Crâne est résistant aux dégâts magiques."
   },
   "4rtdJw7LSUvCzsSm": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "4skXuiYVQGCEGyfP": {
     "name": "Drain d'essence",
@@ -1959,7 +1959,7 @@
       "Pister"
     ],
     "examples": "Brachiosaure, Tyrannosaure, etc.",
-    "name": "Lézard Terrible"
+    "name": "Lézard terrible"
   },
   "5BKK7pDRjRAgN3Nm": {
     "attack": "Poing spongieux",
@@ -1998,7 +1998,7 @@
     "text": "Quand une créature *Enchaînée* inflige des dégâts, la cible de son attaque marque un PV de moins que normalement. Tu ne peux pas avoir plus d'une créature *Enchaînée* à la fois."
   },
   "5L3mq00RlEDPC0oQ": {
-    "name": "Dépenser Focus"
+    "name": "Dépenser du Focus"
   },
   "5L6fC80VfbPfGmcA": {
     "name": "Ne peut pas mentir",
@@ -2010,7 +2010,7 @@
       "Voleur"
     ],
     "motives": "S'échapper, profiter, voler, lancer de la fumée",
-    "name": "Bandit du couteau dentelé",
+    "name": "Bandit du Couteau dentelé",
     "text": "Un criminel rusé en cape, portant l'un des couteaux emblématiques du gang."
   },
   "5LwX4m8ziY3F1ZGC": {
@@ -2073,7 +2073,7 @@
     "text": "Le Bandit du couteau dentelé grimpe aussi facilement qu'il court."
   },
   "5Vxm8LyBHE1GYbsv": {
-    "name": "Boulet de Canon"
+    "name": "Boulet de canon"
   },
   "5WMAc3HBUDdoD20H": {
     "name": "La matière est illusion"
@@ -2571,7 +2571,7 @@
     "name": "Dépenser de la Peur"
   },
   "6pSw0TNcqS5hRJz3": {
-    "name": "Morsure Venimeuse",
+    "name": "Morsure venimeuse",
     "text": "**Dépense une Peur** pour attaquer un PJ au corps à corps. En cas de réussite, inflige **4d4+4** dégâts physiques et empoisonne la cible jusqu'à ce qu'elle réussisse un jet de Force (20). Tant qu'elle est Empoisonnée, la cible doit lancer un **d6** avant de faire un jet d'action. Sur un résultat de 4 ou moins, la cible doit marquer un Stress."
   },
   "6pc8O9csOhmCFMz4": {
@@ -3033,7 +3033,7 @@
     "name": "Attaque"
   },
   "85XrqDvLP30YOO43": {
-    "name": "Frappe Entravante",
+    "name": "Frappe entravante",
     "text": "**Marquer un Stress** pour faire une attaque contre une cible à portée de corps à corps. En cas de réussite, inflige **3d4+10** dégâts physiques directs et la rends *Vulnérable* jusqu'à ce qu'elle efface au moins 1 PV."
   },
   "866b2jjyzXP8nPRQ": {
@@ -3045,7 +3045,7 @@
     "text": "**Marque un Stress** pour lancer un **d6**. Le Mage utilise l'action correspondante :\n\n- 1–2 : Faille dimensionnelle. Choisis une cible à portée lointaine. La cible se téléporte en un point que tu choisis à portée proche de sa position d'origine et subit **2d6** dégâts magiques directs tandis que son corps et son esprit se réassemblent.\n- 3–4 : Dilatation du temps. Choisis un groupe de PJ à portée lointaine. Chaque cible est Ralenti jusqu'à ce qu'elle fasse un jet avec Espoir. Tant qu'elle est Ralenti, une cible est *Vulnérable* et doit marquer un Stress quand elle se déplace.\n- 5–6 : Visions discordantes. Fais une attaque contre jusqu'à trois cibles à portée proche. Les cibles contre lesquelles le Mage réussit subissent **2d8** dégâts magiques directs."
   },
   "86gWkEtite8etStL": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "872Fq88Hitwc6f3W": {
     "name": "Attaque"
@@ -3297,7 +3297,7 @@
       "Protéger"
     ],
     "examples": "Tatou, pangolin, tortue, etc.",
-    "name": "Sentinelle Blindée"
+    "name": "Sentinelle blindée"
   },
   "8pd0EHvyNlsLwZk5": {
     "name": "Dépenser de la Peur"
@@ -3327,7 +3327,7 @@
     "text": "Lorsque les PJ ont pénétré sans autorisation, blasphémé ou offensé le clergé, tu peux **dépenser une Peur** pour invoquer un Haut Séraphin et 1d4 Gardes à lame à portée proche du prêtre principal afin de renforcer leur volonté."
   },
   "8u0HkK3WgtU9lWYs": {
-    "name": "Frappe Entravante",
+    "name": "Frappe entravante",
     "text": "Quand tu réussis une attaque contre une cible à portée corps à corps, tu peux **marquer un Stress** pour rendre la cible temporairement *Vulnérable*."
   },
   "8uGwunoXJxiNqC5B": {
@@ -3410,7 +3410,7 @@
       "Pister"
     ],
     "examples": "Alligator, crocodile, monstre de Gila, etc.",
-    "name": "Lézard Puissant"
+    "name": "Lézard puissant"
   },
   "95QxNZwgyEm1LqdG": {
     "name": "Syndicat",
@@ -3530,7 +3530,7 @@
     "text": "Gagne un bonus à ton Esquive égal à la moitié de ton Agilité."
   },
   "9QkZSeuEKgXtlpHc": {
-    "name": "Foulée Massive",
+    "name": "Foulée massive",
     "text": "Tu peux te déplacer jusqu'à portée lointaine sans lancer de dés. Tu ignores les terrains difficiles (à la discrétion du MJ) en raison de ta taille."
   },
   "9SO2ov36lFH2YV0S": {
@@ -3590,7 +3590,7 @@
     "text": "Tu peux transférer la souffrance d'une créature à une autre. Une fois par repos, marque n'importe quel nombre de PV sur une créature consentante au corps à corps pour effacer un nombre égal de PV sur une autre créature consentante au corps à corps."
   },
   "9dAy5Pd1zPr7Tda8": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "9dFvcM1i3bxG3BSA": {
     "name": "Forteresse sauvage",
@@ -3716,7 +3716,7 @@
     "text": "Fais un **Jet d'Instinct (12)** pour utiliser ton réseau mycélien afin de parler avec d'autres membres de ton ascendance. En cas de réussite, tu peux communiquer à n'importe quelle distance."
   },
   "9uGvYN7h6mlUAsiQ": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "9wOawkTonaRY4Sw2": {
     "name": "Brigandine légendaire"
@@ -3801,7 +3801,7 @@
       "Se faufiler"
     ],
     "examples": "Mygale, Araignée-loup, etc.",
-    "name": "Arachnide Rôdeur"
+    "name": "Arachnide rôdeur"
   },
   "A4yI2RENCuLk6mg9": {
     "name": "Invoquer des tourmenteurs",
@@ -4441,7 +4441,7 @@
     "text": "Quand tu obtiens le résultat maximum sur un dé de dégâts, la cible doit marquer un Stress."
   },
   "BuKQ4yMAFebxj83k": {
-    "name": "Mise à Terre",
+    "name": "Mise à terre",
     "text": "Tu obtiens un bonus de +2 à ta Compétence pour cette attaque et la cible doit marquer un Stress."
   },
   "BuL6ndgaiJtjaM2T": {
@@ -4586,7 +4586,7 @@
       "Menaces dévoilées"
     ],
     "motives": "Saisir, intimider, profiter, voler",
-    "name": "Brise-genou au couteau dentelé",
+    "name": "Brise-genou du Couteau dentelé",
     "text": "Un bagarreur imposant portant une grande massue."
   },
   "CBecTlgyUBFxgoi5": {
@@ -4637,7 +4637,7 @@
       "Sprinter"
     ],
     "examples": "Cerf, Gazelle, Chèvre, etc.",
-    "name": "Brouteur Agile"
+    "name": "Brouteur agile"
   },
   "CJtnIPvyAmv6PFsu": {
     "attack": "Bec et serres",
@@ -4930,7 +4930,7 @@
     "name": "Marquer une case d'armure"
   },
   "D73fS1iM4SZPFimu": {
-    "name": "Tisseur de Toile",
+    "name": "Tisseur de toile",
     "text": "Tu peux créer une solide matière de toile utile autant pour l'aventure que pour le combat. La toile est assez résistante pour supporter une créature. Tu peux temporairement *Entraver* une cible à portée proche en réussissant un jet de Finesse contre elle."
   },
   "D7BTCUV5DOXmqC0l": {
@@ -5531,7 +5531,7 @@
     "text": "Compte à rebours (Boucle 1d6). Quand la Mouche scintillante juvénile subit des dégâts pour la première fois, active le compte à rebours. Quand il se déclenche, la Mouche scintillante juvénile souffle un gaz hallucinogène sur toutes les cibles devant elle jusqu'à portée lointaine. Les cibles doivent réussir un jet de réaction d'Instinct ou être tourmentées par des hallucinations terrifiantes. Les cibles dont la Mouche scintillante juvénile connaît les peurs ont un désavantage à ce jet. Les cibles qui échouent doivent marquer un Stress et perdre un Espoir."
   },
   "EmFTp9wzT6MHSaNz": {
-    "name": "Bouclier"
+    "name": "Targe"
   },
   "EmFTp9wzT6MHSaNz:deflecting": {
     "name": "Déflexion",
@@ -5960,7 +5960,7 @@
     "name": "Attaque groupée"
   },
   "Fp4Gb6o5Ac9nAv9a": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "Fq76Ws72FOecLook": {
     "name": "Expérience hors du corps",
@@ -6272,7 +6272,7 @@
     "text": "**Dépenser un Espoir** pour te déplacer jusqu'à portée lointaine sans lancer de dés."
   },
   "Gi26Zk9VqlAAgx3E": {
-    "name": "Coutelas méridien"
+    "name": "Sabre d'abordage méridien"
   },
   "Gi26Zk9VqlAAgx3E:dueling": {
     "name": "Duel",
@@ -6484,7 +6484,7 @@
     "name": "Boule de feu - explosion"
   },
   "HJbQcKWcFZ9NoFxs": {
-    "name": "Frappes Dévastatrices",
+    "name": "Frappes dévastatrices",
     "text": "Lorsque tu infliges des dégâts graves à une cible au corps à corps, tu peux **marquer un Stress** pour l'obliger à marquer un PV supplémentaire."
   },
   "HKh73AHxImdgxgTg": {
@@ -7058,7 +7058,7 @@
       "Pister"
     ],
     "examples": "Dauphin, orque, Requin, etc.",
-    "name": "Prédateur Aquatique"
+    "name": "Prédateur aquatique"
   },
   "ItHCEXGyY7KY3ODo": {
     "name": "Volumineux",
@@ -7235,10 +7235,10 @@
     "name": "Attaque"
   },
   "JRCE5826Yhh09aaI": {
-    "name": "Poser une Question"
+    "name": "Poser une question"
   },
   "JRCE5826Yhh09aaI:FNKQlWQcArSorMPK:mZ4Wlqtss2FlNNvL": {
-    "name": "Poser une Question"
+    "name": "Poser une question"
   },
   "JRSGc3ozDnKCAvCj": {
     "name": "Encombrer",
@@ -7785,14 +7785,14 @@
     "text": "Quand tu effectues une attaque, tu peux marquer un Stress pour cibler une autre créature à portée."
   },
   "Ky3rZD3sJMXYZOBC": {
-    "name": "Frappe Mordante",
+    "name": "Frappe mordante",
     "text": "Lorsque tu réussis une attaque contre une cible au corps à corps, tu peux **dépenser un Espoir** pour emprisonner cet adversaire dans tes mâchoires, le rendant temporairement *Entravé* et *Vulnérable*."
   },
   "Ky5wcwBqgm5bJCK1": {
     "name": "Marquer du Stress"
   },
   "Kz85MBLkNbcZB3Us": {
-    "name": "Affaire Inachevée",
+    "name": "Affaire inachevée",
     "text": "Travaille avec ton MJ pour décider quel but ou quel désir te maintient lié au Royaume mortel. Lorsque tu l'accomplis, tu traverses le voile de la mort."
   },
   "KzEDeofyjxeg3pV5": {
@@ -8435,7 +8435,7 @@
       "Savoir magique"
     ],
     "motives": "Injonction, maléfice, profit",
-    "name": "Maudisseur des Couteaux dentelés",
+    "name": "Maudisseur du Couteau dentelé",
     "text": "Un bandit armé d'un bâton, vêtu d'une cape ornée d'accessoires magiques, qui utilise des malédictions pour tourmenter ses ennemis."
   },
   "McdncxmO9K1YNP7Y": {
@@ -9844,7 +9844,7 @@
     "text": "Tu peux boire cette potion pour te débarrasser de ta couche externe de peau et guérir une cicatrice."
   },
   "QQtQ77tos8ijTHag": {
-    "name": "Raptor Mortel",
+    "name": "Raptor mortel",
     "text": "Tu peux voler à volonté et te déplacer jusqu'à portée lointaine dans le cadre de ton action. Lorsque tu te déplaces en ligne droite pour arriver au corps à corps d'une cible depuis au moins une portée proche et que tu effectues une attaque contre cette cible dans la même action, tu peux relancer tous les dés de dégâts qui ont obtenu un résultat inférieur à ta Compétence."
   },
   "QTTgKnhpNE2XHz4u": {
@@ -9865,7 +9865,7 @@
     "text": "**Dépense 2 Peurs** pour libérer un tourbillon glacé devant le Jeune dragon de glace à portée proche. Toutes les cibles dans cette zone doivent faire un Jet de réaction d'Agilité. Les cibles qui échouent subissent **4d6+5** dégâts magiques et sont Entravées par la glace jusqu'à ce qu'elles se libèrent avec un jet de Force réussi. Les cibles qui réussissent doivent marquer 2 Stress ou subir la moitié des dégâts."
   },
   "QWp62rFUuDVqGqOe": {
-    "name": "Dépenser Focus"
+    "name": "Dépenser du Focus"
   },
   "QX5loby3qcu9IWlc": {
     "name": "Redoutant"
@@ -10036,7 +10036,7 @@
     "text": "**Déviation arcanique :** Une fois par repos long, **dépense un Espoir** pour annuler les dégâts d'une attaque qui te cible toi ou un allié à portée très proche.\n\n**Verrou temporel :** Cible un objet à portée lointaine. Cet objet s'arrête dans le temps et l'espace exactement là où il se trouve jusqu'à ton prochain repos. Si une créature tente de le déplacer, fais un **Jet d'incantation** contre elle pour maintenir ce sort.\n\n**Mur de flammes :** Fais un **Jet d'incantation (15)**. En cas de réussite, crée un mur temporaire de flammes magiques entre deux points à portée lointaine. Toutes les créatures sur son trajet doivent choisir de quel côté se trouver, et tout ce qui traverse ensuite le mur subit **4d10+3** dégâts magiques."
   },
   "R0ksO0eFBotqJVB6": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "R5GYUalYXLLFRlNl": {
     "name": "Prise d'étranglement",
@@ -10127,7 +10127,7 @@
     "text": "Tant que tu es Agrippé, tu es *Entravé* et *Vulnérable* jusqu'à ce que tu te libères avec un jet réussi de Force ou de Finesse."
   },
   "RM8wHu5GIF6zfF7V": {
-    "name": "Os Creux",
+    "name": "Os creux",
     "text": "Tu subis un malus de -2 à tes seuils de dégâts."
   },
   "RNbAdBZM6gDNaRPn": {
@@ -10139,7 +10139,7 @@
     "name": "Dépenser de la Peur"
   },
   "ROVFeyrE1kkZ4Vou": {
-    "name": "Main de Gloire",
+    "name": "Main de gloire",
     "text": "Tant que ce bloc de statistiques porte 1 jeton ou plus, le Faiseur de chandelles est Caché."
   },
   "RPBABgpMFJK9YNQh": {
@@ -10336,7 +10336,7 @@
     "text": "Tu dois **dépenser une Peur** pour placer le Minotaure destructeur sous le projecteur. Sous le projecteur, il peut effectuer son attaque standard contre toutes les cibles à portée."
   },
   "S03wpIyK6S6qENlu": {
-    "name": "Poids de la Divinité",
+    "name": "Poids de la divinité",
     "text": "Lorsque tu échoues à un jet, tu dois marquer un Stress ou le MJ gagne une Peur."
   },
   "S0O1eZWhSWCeBD57": {
@@ -10682,7 +10682,7 @@
     "text": "Les PJ ne peuvent pas se déplacer dans le cadre d'un jet d'action sans réussir un jet de réaction d'Agilité."
   },
   "StabkQ3BzWRZa8Tz": {
-    "name": "Défense Physique",
+    "name": "Défense physique",
     "text": "Tu obtiens un bonus de +3 à tes seuils de dégâts."
   },
   "SuaYNEUO9U9TIZWb": {
@@ -11091,7 +11091,7 @@
     "text": "Tu subis l'état Ébranlé jusqu'à ce que tu obtiennes un résultat avec Espoir. Quand la Bête-chat réussit une attaque contre toi, elle lance les dégâts deux fois et garde le meilleur résultat, puis efface la condition Ébranlé sur toi."
   },
   "TsJSGjecybUfKfpP": {
-    "name": "Pacte du Courroucé",
+    "name": "Pacte du courroucé",
     "text": "Joue le Pacte du Courroucé si tu veux détruire ceux qui agissent contre toi."
   },
   "TsP9PodACCdp2Gz5": {
@@ -11834,7 +11834,7 @@
   },
   "WAbxCf2An8qmxyJ1": {
     "examples": "Chimère, Cocatrix, Manticore, etc.",
-    "name": "Hybride Mythique"
+    "name": "Hybride mythique"
   },
   "WAkxLnKbtic1O6pC": {
     "name": "Venomancien",
@@ -12287,11 +12287,11 @@
       "Intrusion"
     ],
     "motives": "Embuscade, dissimulation, division, profit",
-    "name": "Ombre au couteau dentelé",
+    "name": "Ombre du Couteau dentelé",
     "text": "Un vaurien agile portant un couteau maléfique et utilisant la magie des ombres pour isoler les cibles."
   },
   "XFmEC0kDQJNrGbtr": {
-    "name": "Carapace Blindée",
+    "name": "Carapace blindée",
     "text": "Ton extérieur durci te donne une résistance aux dégâts physiques."
   },
   "XFpF0FfTdqCjbHHF": {
@@ -12724,14 +12724,14 @@
       "Pister"
     ],
     "examples": "Coyote, Hyène, Loup, etc.",
-    "name": "Prédateur de Meute"
+    "name": "Prédateur de meute"
   },
   "YMhiEmt31R0s5MH0": {
     "name": "Cercle de puissance",
     "text": "Tant que tu es dans ce cercle, toi et tes alliés bénéficiez d'un bonus de +2 aux seuils de dégâts, aux jets d'attaque et à l'Esquive. Retire un jeton chaque fois que toi ou un allié dans le cercle faites un jet d'action ou esquivez une attaque. Ce sort dure jusqu'à ce que le dernier jeton soit retiré ou que tu quittes le cercle."
   },
   "YNKHEFQ4ucGr4Rmc": {
-    "name": "Frappe Entravante",
+    "name": "Frappe entravante",
     "text": "Jusqu'à ce qu'elle efface au moins 1 PV."
   },
   "YNMhgBZW8ndrCjIp": {
@@ -13200,7 +13200,7 @@
     "text": "-1 à l'Esquive"
   },
   "ZYbdXaWVj2zdcmaK": {
-    "name": "Peau Épaisse",
+    "name": "Peau épaisse",
     "text": "Tu obtiens un bonus de +2 à tes seuils de dégâts."
   },
   "ZYfigAyUdDUteczO": {
@@ -13292,7 +13292,7 @@
     "text": "Son joueur doit te dire qui son PJ trouverait le plus digne de confiance. L'appendice céphalique du Trompeur se transforme en cette personne et gagne la capacité de parler avec sa voix."
   },
   "ZoUJy8EOm9mVXuAw": {
-    "name": "Peau Épaisse",
+    "name": "Peau épaisse",
     "text": "Tu obtiens un bonus de +2 à tes seuils de dégâts."
   },
   "Zp2S2EnLS5Iv3XuT": {
@@ -13390,7 +13390,7 @@
     "text": "**Marquer un Stress** et cible un groupe à portée lointaine. Toutes les cibles doivent réussir un jet de réaction d'Agilité ou subir **1d8+2** dégâts magiques. Tu gagnes une Peur pour chaque cible qui a marqué des PV avec cette attaque."
   },
   "a7Qvmm14nx9BCysA": {
-    "name": "Proie Insaisissable",
+    "name": "Proie insaisissable",
     "text": "Quand un jet d'attaque contre toi devrait réussir, tu peux **marquer un Stress** et lancer un **d4**. Ajoute le résultat à ton Esquive contre cette attaque."
   },
   "a7kCdiEj9a5k4WFD": {
@@ -13507,7 +13507,7 @@
       "Savoir local"
     ],
     "motives": "Intimider, commander, profiter, renforcer",
-    "name": "Lieutenant des Couteaux dentelés",
+    "name": "Lieutenant du Couteau dentelé",
     "text": "Un bandit aguerri en cuir de qualité, avec une voix forte et des yeux rusés."
   },
   "aUqRifqR5JXXa1dN": {
@@ -13592,7 +13592,7 @@
       "Sprinter"
     ],
     "examples": "Loup redoutable, vélociraptor, tigre à dents de sabre, etc.",
-    "name": "Grand Prédateur"
+    "name": "Grand prédateur"
   },
   "afz1zt0dMBQwanI0": {
     "name": "Écrasement de queue",
@@ -13741,7 +13741,7 @@
       "Localiser"
     ],
     "examples": "Aigle géant, Faucon, etc.",
-    "name": "Grande Bête Ailée"
+    "name": "Grande bête ailée"
   },
   "b4fl1uw4coFPlcYk": {
     "name": "Plante de la Lune",
@@ -14013,7 +14013,7 @@
       "Savoir infini"
     ],
     "motives": "Changer l’environnement, condamner, décourager, écarter",
-    "name": "Oracle de la Perdition",
+    "name": "Oracle de la perdition",
     "text": "Un immortel imposant et incarnation du destin, maudit pour ne voir que les mauvais résultats."
   },
   "bemKmwjBtbEFVWXM": {
@@ -14224,7 +14224,7 @@
     "text": "Révéler un étranger qui dissimule son identité, tapi dans une alcôve ombragée."
   },
   "cBJueH89gNvvDKfQ": {
-    "name": "Tisseur de Toile"
+    "name": "Tisseur de toile"
   },
   "cBfwk5Lx3DR9QQy4": {
     "name": "Marquer du Stress"
@@ -14549,7 +14549,7 @@
     "name": "Totem d'un mentor"
   },
   "d3q8lfeiEMyTjusT": {
-    "name": "Chasse en Meute",
+    "name": "Chasse en meute",
     "text": "Quand tu réussis une attaque contre la même cible qu'un allié qui agit juste avant toi, ajoute un **d8** à ton jet de dégâts."
   },
   "d5Dc2646UO6CnCY9": {
@@ -14949,7 +14949,7 @@
     "text": "Cette arme peut aussi être utilisée avec ces statistiques — instinct, corps à corps, d8 magique"
   },
   "eCVgwpuPOwG5jV0H": {
-    "name": "Scalpel de cyrurgien"
+    "name": "Scalpel de chirurgien"
   },
   "eCVgwpuPOwG5jV0H:scary": {
     "name": "Effrayant",
@@ -15602,10 +15602,10 @@
     "text": "Tu es Immobilisé jusqu'à ce que tu t'échappes avec un jet de Force réussi. Tant que tu es Immobilisé, tu es *Entravé* et subis **1d12** dégâts magiques supplémentaires de la part des attaques du Masque Muerte."
   },
   "g1nxHBuHbeRc60qc": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "g3oU6TuFtE3izvOJ": {
-    "name": "Élémentaire majeur de l'eau",
+    "name": "Élémentaire d'eau supérieur",
     "text": "**Dépense 1 Peur** pour révéler la batterie vivante de la Mégatempête. Invoque un Élémentaire majeur de l'eau à portée lointaine d'un PJ, puis mets-le immédiatement sous le projecteur. Jusqu'à ce que cet adversaire soit vaincu, le compte à rebours « Front de tempête » ne décrémente pas. Quand cet adversaire est vaincu, la Mégatempête prend fin.\n\nCette créature a-t-elle invoqué la tempête pour ses propres desseins, ou sert-elle une entité encore plus grande ? Pourquoi a-t-elle désigné cet endroit pour la destruction ?"
   },
   "g3sQoxS6sL3mut3u": {
@@ -16242,7 +16242,7 @@
     "text": "Quand la Meute de chiens démoniaques a marqué la moitié ou plus de ses PV, son attaque standard inflige 2d4+1 dégâts physiques à la place."
   },
   "hs9vWE92QQQx15ET": {
-    "name": "Défense Physique",
+    "name": "Défense physique",
     "text": "Tu obtiens un bonus de +3 à tes seuils de dégâts."
   },
   "hsEwoHkNr2qVwm2H": {
@@ -16503,7 +16503,7 @@
     "name": "Dague"
   },
   "iT32YnMZVl0RjBMm": {
-    "name": "Capacités Hybrides",
+    "name": "Capacités hybrides",
     "text": "Pour te transformer en cette créature, **marque un Stress supplémentaire**. Choisis deux options de Forme animale parmi les paliers 1 à 2. Choisis un total de quatre avantages et deux capacités parmi ces options."
   },
   "iT3pDkKEtPTqM8kw": {
@@ -16866,7 +16866,7 @@
       "Naviguer"
     ],
     "examples": "Dragon, Ptérodactyle, Roc, Wyverne, etc.",
-    "name": "Chasseur Aérien Mythique"
+    "name": "Chasseur aérien mythique"
   },
   "jVY198vniaTSlgsX": {
     "name": "Perdre l'Espoir"
@@ -16879,11 +16879,11 @@
     "text": "En vol, l'Aigle géant peut lâcher une cible Entravée qu'il tient. Lorsqu'elle est lâchée, la cible n'est plus Entravée mais commence à tomber. Si sa chute n'est pas empêchée lors de la prochaine action des PJ, la cible subit **2d20** dégâts physiques lorsqu'elle atterrit."
   },
   "jYUBi7yLHap5ljpa": {
-    "name": "Déchiquetage Féroce",
+    "name": "Déchiquetage féroce",
     "text": "Lorsque tu réussis une attaque contre une cible, tu peux **dépenser un Espoir** pour la rendre temporairement Vulnérable et obtenir un bonus de +1 à ta Compétence pour cette attaque."
   },
   "jYUBi7yLHap5ljpa:afbMt4Ld6nY3mw0N": {
-    "name": "Déchiquetage Féroce",
+    "name": "Déchiquetage féroce",
     "text": "Lorsque tu réussis une attaque contre une cible, tu peux **dépenser un Espoir** pour la rendre temporairement Vulnérable et obtenir un bonus de +1 à ta Compétence pour cette attaque."
   },
   "jYrhRu55qtGTZgnO": {
@@ -16960,7 +16960,7 @@
     "text": "Tu peux briser ce bâton contre le sol pour inverser une transformation ou un effet magique à portée lointaine."
   },
   "jp5KpPRBFBOIs46Q": {
-    "name": "Boulet de Canon",
+    "name": "Boulet de canon",
     "text": "**Marque un Stress** pour permettre à un allié de te lancer ou de te projeter sur un adversaire. Pour ce faire, l'allié effectue un jet d'attaque en utilisant l'Agilité ou la Force (son choix) contre une cible à portée proche. En cas de réussite, l'adversaire subit **d12+2** dégâts physiques en utilisant la Compétence du lanceur. Tu peux **dépenser un Espoir** pour cibler un adversaire supplémentaire à portée très proche du premier. La deuxième cible subit la moitié des dégâts infligés à la première cible."
   },
   "jphnMZjnS2FkOH3s": {
@@ -17115,7 +17115,7 @@
     "text": "Une créature démoniaque dissimulée, aux longs membres, d'où suintent des ombres."
   },
   "kE9BQUrMetyVIMw4": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "kECUBjkHOxnSOVqE": {
     "name": "Dépenser de l'Espoir"
@@ -17165,7 +17165,7 @@
   },
   "kObobka52JdpWBSu": {
     "examples": "Options améliorées de palier 1 ou 2)",
-    "name": "Bête Mythique"
+    "name": "Bête mythique"
   },
   "kPU663WndRB8rJ4V": {
     "name": "Jet de faim"
@@ -17450,7 +17450,7 @@
     "name": "Lancer le compte à rebours"
   },
   "lFYB6s51xECMdYaB": {
-    "name": "Dépenser Faveur"
+    "name": "Dépenser de la Faveur"
   },
   "lG0OJTYWZGsCcKVw": {
     "name": "Peur soudaine",
@@ -17806,7 +17806,7 @@
       "Effrayer"
     ],
     "examples": "Ours, taureau, élan, etc.",
-    "name": "Bête Puissante"
+    "name": "Bête puissante"
   },
   "m8qmsssYQ3uFHkil": {
     "name": "Esprit sans protection",
@@ -17838,7 +17838,7 @@
     "name": "Cercle"
   },
   "mHoqQT10ANKnO3oT": {
-    "name": "Hors du Temps",
+    "name": "Hors du temps",
     "text": "Tant qu'ils sont ici, les PJ ne peuvent pas utiliser leurs capacités et aptitudes. Chaque joueur doit placer ses cartes de domaine dans sa réserve."
   },
   "mHuqYsV0a2MYnLej": {
@@ -17930,7 +17930,7 @@
       "Effrayer"
     ],
     "examples": "Épervier, chouette, corbeau, etc.",
-    "name": "Bête Ailée"
+    "name": "Bête ailée"
   },
   "mZGaBlk8JBcXVCrw": {
     "name": "3. Rune arcanique (jet d'incantation)"
@@ -18045,7 +18045,7 @@
   },
   "mqP6z4Wg4K3oDAom": {
     "examples": "Options de palier 1 améliorées",
-    "name": "Bête Légendaire"
+    "name": "Bête légendaire"
   },
   "mqZSae8J9d7o3lon": {
     "name": "Châtiment",
@@ -18137,7 +18137,7 @@
     "text": "Lorsque tu échoues à une attaque, tu peux **marquer 1 Stress** pour infliger les dégâts de l'arme en utilisant la moitié de ta Compétence."
   },
   "nDQZdIF2epKlhauX": {
-    "name": "Carapace Blindée",
+    "name": "Carapace blindée",
     "text": "Ton extérieur durci te donne une résistance aux dégâts physiques. De plus, **marque une case d'armure** pour rentrer dans ta carapace. Tant que tu es dans ta carapace, les dégâts physiques sont réduits d'un nombre égal à ta valeur d'armure (après application de la résistance), mais tu ne peux pas effectuer d'autres actions sans quitter cette forme."
   },
   "nDm8RkYXzxv1KBmQ": {
@@ -18632,7 +18632,7 @@
     "text": "Ajoute ta Compétence à un jet d'incantation."
   },
   "oY1nxZ5s4xZPCxU7": {
-    "name": "Capacités Hybrides",
+    "name": "Capacités hybrides",
     "text": "Pour te transformer en cette créature, **marque 2 Stress supplémentaires**. Choisis trois options de Forme animale parmi les paliers 1–3. Choisis un total de cinq avantages et trois capacités parmi ces options."
   },
   "oY69NN4rYxoRE4hl": {
@@ -19379,7 +19379,7 @@
       "Sprinter"
     ],
     "examples": "Éléphant, Mammouth, Rhinocéros, etc.",
-    "name": "Béhémoth Massif"
+    "name": "Béhémoth massif"
   },
   "qkWS8NduN1NUBsg9": {
     "name": "Festin frénétique",
@@ -19483,7 +19483,7 @@
       "Savoir divin"
     ],
     "motives": "Faire respecter le dogme, voler, prononcer le jugement, châtier",
-    "name": "Haut Séraphin",
+    "name": "Haut séraphin",
     "text": "Un champion divin, à la tête d'une armée sacrée de guerriers qui appliquent la volonté de leur dieu."
   },
   "r2XblKJyZyamOOXq": {
@@ -19518,11 +19518,11 @@
     "name": "Envoûter"
   },
   "r6NekgZkMcHz2OUq": {
-    "name": "Avatar de la Terreur",
+    "name": "Avatar de la terreur",
     "text": "**Marque un Stress** pour te transformer en une créature portée par la peur. Sous cette forme, tu gagnes un bonus de **1d6** à tes jets de dégâts pour chaque Peur dans la réserve du MJ. De plus, tu gagnes un Espoir quand le MJ dépense une Peur pour mettre sous le projecteur un adversaire à portée très proche.\n\nAvant de faire un jet d'action, tu dois dépenser un Espoir. Si tu ne peux pas, tu reprends ta forme normale."
   },
   "r6NekgZkMcHz2OUq:feature": {
-    "name": "Avatar de la Terreur",
+    "name": "Avatar de la terreur",
     "text": "**Marque un Stress** pour te transformer en une créature portée par la peur. Sous cette forme, tu gagnes un bonus de **1d6** à tes jets de dégâts pour chaque Peur dans la réserve du MJ. De plus, tu gagnes un Espoir quand le MJ dépense une Peur pour mettre sous le projecteur un adversaire à portée très proche.\n\nAvant de faire un jet d'action, tu dois dépenser un Espoir. Si tu ne peux pas, tu reprends ta forme normale."
   },
   "r6cIIiBlorTe28Ol": {
@@ -19627,7 +19627,7 @@
   },
   "rRUtgcUjimlpPhnn": {
     "examples": "Griffon, sphinx, etc.",
-    "name": "Hybride Légendaire"
+    "name": "Hybride légendaire"
   },
   "rS4lYkBM58wW9KwC": {
     "name": "Foudre"
@@ -19946,7 +19946,7 @@
   "sRn4bqerfARvhgSV": {
     "attack": "Décharge de distorsion",
     "motives": "Confondre, déstabiliser, transmogrifier",
-    "name": "Élémentaire du chaos mineur",
+    "name": "Élémentaire de chaos mineur",
     "text": "Une masse scintillante de magie incontrôlable."
   },
   "sTHDvAggf1nUX4Ai": {
@@ -20712,7 +20712,7 @@
     "text": "**Marque un Stress** pour forcer tous les PJ à portée lointaine à faire un jet de réaction de Présence (13). Les cibles qui échouent perdent un Espoir et tu gagnes une Peur pour chacune. Les cibles qui réussissent doivent marquer un Stress."
   },
   "uW3853pViM9VAfHb": {
-    "name": "Frappe Venimeuse",
+    "name": "Frappe venimeuse",
     "text": "Effectue une attaque contre n'importe quel nombre de cibles à portée très proche. En cas de réussite, une cible est temporairement Empoisonnée. Une créature empoisonnée subit **1d10** dégâts physiques directs à chaque fois qu'elle agit."
   },
   "uWMHqoOSWJrddNPS": {
@@ -21293,7 +21293,7 @@
     "text": "Tu as un désavantage aux jets d'Agilité jusqu'à ce que tu effaces au moins 1 PV."
   },
   "wHWKdgOayBwRB8R3": {
-    "name": "Lance de cristal"
+    "name": "Épieu de cristal"
   },
   "wIlkGuUddWSUp4nN": {
     "name": "Utiliser"
@@ -21376,7 +21376,7 @@
       "Pister"
     ],
     "examples": "Calmar géant, Baleine, etc.",
-    "name": "Bête Aquatique Épique"
+    "name": "Bête aquatique épique"
   },
   "wUQFsRtww18naYaq": {
     "name": "Restauration",
@@ -21669,7 +21669,7 @@
   "xIICT6tEdnA7dKDV": {
     "attack": "Vague déferlante",
     "motives": "Déferler, disperser, noyer",
-    "name": "Élémentaire majeur de l'eau",
+    "name": "Élémentaire d'eau supérieur",
     "text": "Une immense vague vivante qui s'abat sur les ennemis."
   },
   "xIWHvlsLjznMLrGX": {
@@ -21763,7 +21763,7 @@
     "name": "Dégâts"
   },
   "xVgmXhj2YgeqS1KK": {
-    "name": "Os Creux",
+    "name": "Os creux",
     "text": "Tu subis un malus de -2 à tes seuils de dégâts."
   },
   "xYACTiZzApmCXXmf": {
@@ -21940,7 +21940,7 @@
     "text": "Tu peux briser cet orbe pour que la zone à portée très lointaine apparaisse comme une nuit de clair de lune pendant les 24 prochaines heures."
   },
   "y3EsJuInxE7juNXT": {
-    "name": "Frappe Mordante"
+    "name": "Frappe mordante"
   },
   "y3hfTPfZhMognyaJ": {
     "name": "Épée large légendaire"
@@ -22445,7 +22445,7 @@
       "Sprinter"
     ],
     "examples": "Chameau, cheval, zèbre, etc.",
-    "name": "Marcheur Puissant"
+    "name": "Marcheur puissant"
   },
   "zSLx52U4Yltqx8F1": {
     "name": "Masse améliorée"

@@ -242,9 +242,9 @@
     "Legendary Focus Runes": "传奇聚焦符文",
     "Advanced Glowing Rings": "高级发光环",
     "Legendary Glowing Rings": "传奇发光环",
-    "Improved Grappler": "改良擒拿",
-    "Advanced Grappler": "高级擒拿",
-    "Legendary Grappler": "传奇擒拿",
+    "Improved Grappler": "改良钩爪",
+    "Advanced Grappler": "高级钩爪",
+    "Legendary Grappler": "传奇钩爪",
     "Improved Greatstaff": "改良巨杖",
     "Advanced Greatstaff": "高级巨杖",
     "Legendary Greatstaff": "传奇巨杖",
@@ -298,6 +298,18 @@
     "Legendary Chainmail Armor": "传奇锁子甲",
     "Legendary Mage Robes": "传奇法师长袍",
     "Improved Grindletooth Venom": "改良磨牙毒液",
-    "Cutlass": "水手弯刀"
+    "Cutlass": "水手弯刀",
+    "Grapnel": "爪锚",
+    "Grappler": "钩爪",
+    "Jagged Knife Hexer": "锯齿刀咒师",
+    "Jagged Knife Kneebreaker": "锯齿刀碎膝者",
+    "Jagged Knife Shadow": "锯齿刀暗影",
+    "Cult Adept": "教团修士",
+    "Outer Realms Thrall": "外域仆役",
+    "Zombie Pack": "僵尸群",
+    "Minor Stamina Potion": "次级耐力药水",
+    "Minor Health Potion Recipe": "次级生命药水配方",
+    "Hallowed Choir": "圣化唱诗班",
+    "Improved Arcane Shard": "改良奥术碎片"
   }
 }

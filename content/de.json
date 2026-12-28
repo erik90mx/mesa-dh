@@ -760,7 +760,7 @@
       "Heimlichkeit"
     ],
     "motives": "Hinterhalt, verstecken, Profit, Stellung wechseln",
-    "name": "Zackenmesser-Scharfschütze",
+    "name": "Scharfschütze des Gezackten Messers",
     "text": "Ein schlaksiger Bandit, der aus der Deckung mit einem Kurzbogen angreift."
   },
   "21CYHEkNQBzKDrKF": {
@@ -3867,7 +3867,7 @@
     "text": "Wenn du bei einem Gewandtheitswurf erfolgreich bist, um dich aus weiter oder sehr weiter Reichweite in Nahkampfreichweite mit einem oder mehreren Zielen zu bewegen, kannst du **einen Stress markieren**, um allen Zielen in Nahkampfreichweite **1d12** physischen Schaden zuzufügen."
   },
   "AA7bmiwv00lshPrC": {
-    "name": "Großer Arkaner Splitter",
+    "name": "Großer arkaner Splitter",
     "text": "Du kannst einen Finesse-Wurf ablegen, um diesen Splitter auf eine Gruppe von Gegnern in weiter Reichweite zu werfen. Ziele, gegen die dir der Wurf gelingt, erleiden 4d20 magischen Schaden."
   },
   "ABKEuVoS34ndfCRZ": {
@@ -4489,7 +4489,7 @@
       "Dieb"
     ],
     "motives": "Entkommen, Profit schlagen, Rauch werfen",
-    "name": "Zackenmesser-Handlanger",
+    "name": "Handlanger des Gezackten Messers",
     "text": "Ein Dieb in schlichter Kleidung mit kleinen Dolchen, begierig darauf, sich zu beweisen."
   },
   "C0ZOi3wElD7zOGfx": {
@@ -4586,7 +4586,7 @@
       "Offene Drohungen"
     ],
     "motives": "Packen, einschüchtern, Profit machen, stehlen",
-    "name": "Zackenmesser-Kniebrecher",
+    "name": "Kniebrecher des Gezackten Messers",
     "text": "Ein imposanter Raufbold mit einer großen Keule."
   },
   "CBecTlgyUBFxgoi5": {
@@ -6256,7 +6256,7 @@
     "advantageOn": [
       "Aktionswürfe zum Klettern auf steilen Oberflächen"
     ],
-    "name": "Enterhaken",
+    "name": "Kletterhaken",
     "text": "Du erhältst Vorteil auf Aktionswürfe zum Klettern auf steilen Oberflächen."
   },
   "Gf9ux8Vo2LGfEr6e": {
@@ -10224,7 +10224,7 @@
     "text": "Um dich in diese Kreatur zu verwandeln, **markiere einen zusätzlichen Stress**. Wähle zwei beliebige Tiergestalt-Optionen aus den Rängen 1–2. Wähle insgesamt vier Vorteile und zwei Merkmale aus diesen Optionen."
   },
   "RcYICit5t9dnMhzi": {
-    "name": "Enterhaken",
+    "name": "Kletterhaken",
     "text": "Du erhältst Vorteil auf Aktionswürfe zum Klettern auf steilen Oberflächen."
   },
   "Rd1B09tEhxNMb0cM": {
@@ -12287,7 +12287,7 @@
       "Eindringen"
     ],
     "motives": "Hinterhalt, verbergen, teilen, profitieren",
-    "name": "Gezackter Messerschatten",
+    "name": "Schatten des Gezackten Messers",
     "text": "Ein flinker Schurke mit einem finsteren Messer, der Schattenmagie nutzt, um Ziele zu isolieren."
   },
   "XFmEC0kDQJNrGbtr": {
@@ -13507,7 +13507,7 @@
       "Ortskenntnis"
     ],
     "motives": "Schikanieren, befehligen, profitieren, verstärken",
-    "name": "Leutnant der Gezackten Messer",
+    "name": "Leutnant des Gezackten Messers",
     "text": "Ein erfahrener Bandit in hochwertigem Leder mit einer starken Stimme und gerissenen Augen."
   },
   "aUqRifqR5JXXa1dN": {
@@ -18214,7 +18214,7 @@
     "text": "Der Dullahan ist *Verwundbar*, solange er nicht auf seinem Pferd sitzt."
   },
   "nQTo6mNoPTEVBtkm": {
-    "name": "Verbesserter Arkaner Splitter",
+    "name": "Verbesserter arkaner Splitter",
     "text": "Du kannst einen Finesse-Wurf ablegen, um diesen Splitter auf eine Gruppe von Gegnern in weiter Reichweite zu werfen. Ziele, gegen die dir der Wurf gelingt, erleiden 2d20 magischen Schaden."
   },
   "nRAyoC0fOzXPDa4z": {
@@ -19946,7 +19946,7 @@
   "sRn4bqerfARvhgSV": {
     "attack": "Warp-Stoß",
     "motives": "Verwirren, destabilisieren, verwandeln",
-    "name": "Kleines Chaoselementar",
+    "name": "Kleiner Chaoselementar",
     "text": "Eine gleißende Masse unkontrollierbarer Magie."
   },
   "sTHDvAggf1nUX4Ai": {
@@ -20513,7 +20513,7 @@
   "tyBOpLfigAhI9bU3": {
     "attack": "Langes Messer",
     "motives": "Opfer gefangen nehmen, Beute isolieren, in den Rängen aufsteigen",
-    "name": "Kult-Fang",
+    "name": "Reißzahn des Kults",
     "text": "Ein Berufskiller, der zum Kultisten wurde."
   },
   "tyGB6wRKjYdIBK1i": {

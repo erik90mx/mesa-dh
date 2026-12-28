@@ -136,6 +136,33 @@ function idDeFragmento(plan: PlanTraduccion, clave: string): string {
 
 // ------------------------------------------------------------ ejecución
 
+/** Un nombre corregido cambia también en los textos que lo mencionan (si el inglés lo menciona). */
+function renombrarMenciones(
+  plan: ReturnType<typeof extraerPlan>,
+  resultados: ReadonlyMap<string, ResultadoCache>,
+  correcciones: Record<string, string>,
+  traducciones: Map<string, string>,
+): void {
+  const cambios: Array<{ en: string; viejo: RegExp; nuevo: string }> = [];
+  for (const [clave, frag] of plan.fragmentos) {
+    const nuevo = Object.hasOwn(correcciones, frag.texto) ? correcciones[frag.texto] : undefined;
+    const viejo = resultados.get(clave)?.xx;
+    if (!nuevo || !viejo || viejo === nuevo) continue;
+    const suelto = `(?<![\\p{L}\\p{N}])${escaparRegex(viejo)}(?![\\p{L}\\p{N}])`;
+    cambios.push({ en: frag.texto, viejo: new RegExp(/\p{Script=Han}/u.test(viejo) ? escaparRegex(viejo) : suelto, 'gu'), nuevo });
+  }
+  cambios.sort((a, b) => b.en.length - a.en.length);
+  for (const [clave, frag] of plan.fragmentos) {
+    if (Object.hasOwn(correcciones, frag.texto)) continue;
+    let texto = traducciones.get(clave);
+    if (texto === undefined) continue;
+    for (const { en, viejo, nuevo } of cambios) {
+      if (frag.texto.includes(en)) texto = texto.replace(viejo, () => nuevo);
+    }
+    traducciones.set(clave, texto);
+  }
+}
+
 export async function ejecutarContenido(opciones: OpcionesContenido): Promise<ResultadoContenido> {
   const inicio = (opciones.ahora ?? Date.now)();
   const rootDir = opciones.rootDir ?? resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -524,6 +551,7 @@ export async function ejecutarContenido(opciones: OpcionesContenido): Promise<Re
     const resultado = resultados.get(clave);
     if (resultado) traducciones.set(clave, resultado.xx);
   }
+  renombrarMenciones(plan, resultados, correcciones, traducciones);
 
   const { es } = construirEs(plan, traducciones);
   const salidaPath = join(rootDir, 'content', `${idioma}.json`);
