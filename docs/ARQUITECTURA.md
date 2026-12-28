@@ -1,6 +1,6 @@
 # Arquitectura
 
-Mesa DH: partidas compatibles con Daggerheart™, con DJ de IA. Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master), en la misma dirección y bajo `/dh/`. De allá usa la sesión, el arte, la voz y los componentes de interfaz. El motor de reglas es propio: el de allá está hecho para D&D 5e.
+Mesa DH: partidas compatibles con Daggerheart™, con DJ de IA. Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master), en la misma dirección y bajo `/dh/`. De allá usa la cuenta, la configuración, las novedades, el arte, la voz y los componentes de interfaz. El motor de reglas es propio: el de allá está hecho para D&D 5e.
 
 ## Principios
 
@@ -31,6 +31,26 @@ import { requestCustomMessage } from '@/lib/model-client';   // modelo
 - **El libro es su lector con nuestras páginas.** Tapa, hojas que giran, índice, buscador y separadores son los de allá (`components/rulebook/*`). `src/server/libro.ts` arma las páginas con las formas que ese lector pide: las explicaciones salen de `content/libro/*.md`, y las fichas (clases, cartas, equipo, adversarios, entornos) de `content/base.json` y `es.json`, sin repetir texto. Buscar usa su índice, `lib/rulebook/search.ts`, en español.
 - **Si a un módulo le falta algo,** el cambio se hace allá, de forma que sirva a los dos juegos, y se actualiza el commit. Nunca una copia modificada aquí.
 
+## Un proyecto, dos juegos
+
+La cuenta, los amigos, los bloqueos, las novedades y la configuración del servidor son una sola cosa y viven en Open Game Master. Mesa DH las usa; no guarda copia. Partidas, personajes y tema de color son de cada juego.
+
+**Las páginas.** Cabecera, menú de la cuenta, campana, entrada, Ajustes, Panel y Amigos son sus componentes, montados bajo `/dh/` con nuestra ropa. Hablan con su API de siempre (`/api/…`): es la misma dirección y la misma cookie, así que guardar desde un juego es guardar en los dos. Los enlaces pasan por `src/puertos/rutas.ts`, que sabe qué página de allá tiene gemela aquí (`/settings` es `/ajustes`); lo que no la tiene abre la suya.
+
+**El puente.** Lo que el navegador no puede pasar entre servidores (claves, permisos, avisos) va por `despliegue/puente/puente.mjs`, un módulo sin dependencias que Open Game Master carga al arrancar con `node --import`. Abre un socket Unix en una carpeta compartida, nunca un puerto, y contesta JSON:
+
+| Petición | Da | Para qué |
+|---|---|---|
+| `GET /ajustes` | `{ version, config, env, admins, bloqueos }` | Modelo, voz, permisos, quién administra y quién bloqueó a quién |
+| `POST /avisos` | `{ puestos }` | Novedades de DH en la misma campana |
+| `POST /avisos/vistos` | `{ vistos }` | Marca leídas las de una partida al abrirla |
+| `POST /uso` | `{ anotados }` | Consumo de IA y voz de DH en la pestaña Uso del Panel |
+
+- `env` solo lleva variables de una lista fija (modelo, voz y sus claves). La llave que cifra la base nunca sale.
+- `src/server/puente.ts` lo consulta antes de cada llamada al modelo o a la voz (guarda lo leído 1.5 s) y lo entrega a dos puertos, `getGlobalConfig()` y `serverEnv()`. De ahí en adelante deciden los mismos módulos que allá: qué modelo, qué dirección, qué creatividad, qué voz.
+- Si el puente no contesta, vale lo último que se leyó; si nunca contestó, los ajustes propios de este contenedor (`LLM_*`, `TTS_*`). Una partida nunca espera un aviso ni se cae por él.
+- Si el módulo falta o está roto, Open Game Master arranca igual.
+
 ## Herramientas
 
 Node 24 ejecuta TypeScript directo (solo sintaxis borrable: sin `enum`, `namespace` ni propiedades en el constructor) e importa con extensión `.ts`. Hono 5 y `@hono/node-server` 2, `node:sqlite`, zod 4, React 19, Vite 8, Vitest 5, TypeScript 7, oxlint, y `lucide-react` para los iconos. Los módulos prestados piden además Tailwind 4, Radix Dialog, `react-easy-crop` y `@3d-dice/dice-box-threejs`. Nada más. Identificadores en inglés; comentarios, mensajes y textos en español con tú (nunca voseo). Los comentarios dicen por qué, no qué.
@@ -50,7 +70,7 @@ Node 24 ejecuta TypeScript directo (solo sintaxis borrable: sin `enum`, `namespa
 | `content/` | `base.json` (inglés normalizado), `es.json` (traducción por id) y `arte.json`. |
 | `tools/` | Convertidor, traductor, validador, maqueta, ensayo del DJ y `motor.mjs`. |
 | `public/` | Letras, icono y el selector que se muestra en el otro juego. |
-| `despliegue/` | Imagen, compose, guion de despliegue y parche del selector. |
+| `despliegue/` | Imagen, compose, guion de despliegue, parche del selector y puente. |
 | `fuentes/` | Datos bajados; fuera de git. Ver `docs/FUENTES.md`. |
 
 ## Motor (`src/engine`)
@@ -100,7 +120,7 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | Ruta | Cuerpo | Hace |
 |---|---|---|
 | `GET /api/health` | | `{ ok, version }`, sin sesión |
-| `GET /api/me` | | `{ user: User \| null, voice: boolean }`; `voice` dice si hay servidor de voz |
+| `GET /api/me` | | `{ user: User \| null, voice: boolean }`; `voice` dice si hay servidor de voz. `?fresco=1` no usa la sesión guardada |
 | `GET /api/content` | | Contenido para jugadores (sin adversarios ni entornos), con ETag |
 | `GET /api/frames` | | Marcos de campaña |
 | `GET /api/campaigns` | | `CampaignCard[]` |
@@ -139,6 +159,8 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST /api/portraits` | bytes de la imagen | Sube un retrato propio (JPG, PNG o WebP, hasta 1 MB; tope 40) |
 | `GET /api/portraits/:id` | | Bytes del retrato con su tipo, para cualquiera con sesión |
 | `DELETE /api/portraits/:id` | | Borra un retrato propio y lo quita de sus personajes |
+| `GET /api/amigos/partidas` | | Partidas propias a las que se puede invitar |
+| `POST /api/amigos/invita` | `{ friendUserId, campaignId }` | Invita a una amistad: le llega a la campana con el enlace para unirse |
 | `GET /api/rulebook` | | Índice del libro: partes, capítulos y accesos rápidos |
 | `GET /api/rulebook/pages/:id` | | Una página, con su capítulo, la anterior y la siguiente |
 | `GET /api/rulebook/search?q=` | | Hasta 40 resultados |
@@ -155,7 +177,7 @@ Solo miembros de la partida; a los demás, 404. Nada secreto sale por aquí: ni 
 | `GET pact`, `news`, `dm/clocks` | Vacías: aquí no existen, o van por la vista |
 | `notes`, `side-chat` y lo que cuelga de ellas | Rutas de Open Game Master, sobre nuestras tablas |
 
-**Sin sesión:** el sitio de D&D no tiene página de entrada aparte: la entrada es su inicio (`/`). La web guarda la ruta actual en `sessionStorage['dh:volver']` y va a `/`; `selector.js` regresa ahí al entrar.
+**Sin sesión:** cualquier dirección de DH enseña la entrada en su lugar, con el formulario de Open Game Master. La dirección no cambia: al entrar aparece la página pedida.
 
 **Sesión:** la cookie `odm_session` (o `Authorization: Bearer`) se reenvía a `GAME_URL/api/auth/me`; la respuesta se guarda 60 s por hash del token.
 

@@ -44,6 +44,52 @@ services:
 
 Para quitarlo, borra esas líneas y recrea el contenedor.
 
+## Una sola configuración
+
+El Panel y los Ajustes son los mismos en los dos juegos. Para que lo que se elige ahí (modelo, voz, permisos) valga también en DH, y para que sus novedades lleguen a la misma campana, los dos contenedores comparten una carpeta privada con un socket. Nada se abre a la red.
+
+```bash
+mkdir -m 700 /ruta/privada/puente      # del mismo usuario que corre los contenedores (1000)
+```
+
+En el compose de Open Game Master:
+
+```yaml
+services:
+  open-dungeon-master:
+    environment:
+      ODM_PUENTE: /run/odm-puente/odm.sock
+    volumes:
+      - /ruta/a/mesa-dh/despliegue/parche-juegos:/odm-juegos:ro
+      - /ruta/a/mesa-dh/despliegue/puente:/odm-puente:ro
+      - /ruta/privada/puente:/run/odm-puente
+    command: ["sh", "-c", "node /odm-juegos/parche.mjs; node --check /odm-puente/puente.mjs && set -- --import /odm-puente/puente.mjs; exec node \"$$@\" server.js"]
+```
+
+En `despliegue/compose.casa.yml` de este lado:
+
+```yaml
+services:
+  mesa-dh:
+    environment:
+      ODM_PUENTE: /run/odm-puente/odm.sock
+    volumes:
+      - /ruta/privada/puente:/run/odm-puente:ro
+```
+
+`docker logs open-dungeon-master | grep puente` dice si quedó abierto. Por esa carpeta pasan las claves de IA y voz: que nadie más la lea.
+
+Sin puente, DH usa las variables `LLM_*` y `TTS_*` de la tabla de arriba y no manda novedades; todo lo demás funciona. Con puente, esas variables solo valen mientras Open Game Master no conteste.
+
+| Compartido | De cada juego |
+|---|---|
+| Cuenta, foto, contraseña, amigos, bloqueos | Partidas y personajes |
+| Novedades de la campana | Tema de color y letras |
+| Modelo de texto y auxiliar, creatividad, claves | Reglas y su libro |
+| Voz del DJ y dictado | Respaldos: el del Panel guarda solo D&D; DH guarda los suyos |
+| Quién puede crear partidas y usar IA de pago | Imágenes, sonido ambiente, chat de voz y agentes: solo D&D |
+| Tamaño de letra y movimiento (en cada aparato) | |
+
 ## Órdenes
 
 ```bash
