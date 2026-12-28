@@ -1,0 +1,33 @@
+{
+  "partes": [
+    { "id": "jugar", "numeral": "I", "titulo": "Para jugar", "resumen": "Crear un personaje, tirar los dados y todo lo que puedes elegir.", "capitulos": ["primeros-pasos", "crear", "reglas", "clases", "herencia", "cartas", "equipo", "bestias"] },
+    { "id": "dirigir", "numeral": "II", "titulo": "Para dirigir", "resumen": "Lo que el DJ sabe hacer, y lo que te sirve si un día diriges tú.", "capitulos": ["dirigir"] },
+    { "id": "criaturas", "numeral": "III", "titulo": "Adversarios y entornos", "resumen": "Las fichas de todo lo que puede salir al camino. Ojo: aquí hay secretos.", "capitulos": ["adversarios", "entornos"] }
+  ],
+  "capitulos": [
+    { "id": "primeros-pasos", "numeral": "I", "titulo": "Primeros pasos", "resumen": "Lo justo para sentarte a jugar hoy." },
+    { "id": "crear", "numeral": "II", "titulo": "Crear un personaje", "resumen": "De la clase a las conexiones, en nueve pasos." },
+    { "id": "reglas", "numeral": "III", "titulo": "Cómo se juega", "resumen": "Tiradas, Esperanza y Miedo, combate, descansos, muerte y niveles." },
+    { "id": "clases", "numeral": "IV", "titulo": "Clases", "resumen": "Trece clases, cada una con sus dos subclases." },
+    { "id": "herencia", "numeral": "V", "titulo": "Herencia", "resumen": "Ascendencias, comunidades y transformaciones." },
+    { "id": "cartas", "numeral": "VI", "titulo": "Cartas de dominio", "resumen": "Los diez dominios y todas sus cartas, por nivel." },
+    { "id": "equipo", "numeral": "VII", "titulo": "Equipo", "resumen": "Armas, armaduras, objetos, consumibles y oro." },
+    { "id": "bestias", "numeral": "VIII", "titulo": "Formas de bestia", "resumen": "En qué se puede convertir un druida, por rango." },
+    { "id": "dirigir", "numeral": "IX", "titulo": "Dirigir una partida", "resumen": "Principios, movimientos, Miedo, Dificultades y escenas." },
+    { "id": "adversarios", "numeral": "X", "titulo": "Adversarios", "resumen": "Cómo leerlos, cómo armar un combate y todas sus fichas." },
+    { "id": "entornos", "numeral": "XI", "titulo": "Entornos", "resumen": "Lugares y sucesos que también juegan." },
+    { "id": "creditos", "numeral": "XII", "titulo": "Créditos y licencia", "resumen": "De dónde sale cada cosa." }
+  ],
+  "rapidos": [
+    { "etiqueta": "Tiradas", "pagina": "tiradas", "ancla": "resultados" },
+    { "etiqueta": "Esperanza y Miedo", "pagina": "esperanza-y-miedo" },
+    { "etiqueta": "Ventaja", "pagina": "ventaja" },
+    { "etiqueta": "Estados", "pagina": "estados" },
+    { "etiqueta": "Umbrales de daño", "pagina": "salud", "ancla": "umbrales" },
+    { "etiqueta": "Distancias", "pagina": "distancias" },
+    { "etiqueta": "Estrés", "pagina": "estres" },
+    { "etiqueta": "Descansos", "pagina": "descansos" },
+    { "etiqueta": "Muerte", "pagina": "muerte" },
+    { "etiqueta": "Subir de nivel", "pagina": "subir-de-nivel" }
+  ]
+}
