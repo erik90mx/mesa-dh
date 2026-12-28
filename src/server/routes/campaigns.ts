@@ -21,6 +21,7 @@ import type { AppEnv } from '../auth.ts';
 import type { AppContext } from '../context.ts';
 import { HttpError, readJson } from '../http.ts';
 import { withUsageScope } from '../usage.ts';
+import { enviarAvisos, marcarVistos } from '../avisos.ts';
 
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 const BUSY = 'El DJ está narrando; espera un momento.';
@@ -122,6 +123,12 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
 
   router.post('/campaigns', async (c) => {
     const user = c.get('user')!;
+    if (user.canCreate === false) {
+      throw new HttpError(
+        403,
+        'En este servidor las partidas las abre un administrador. Pídele un código para unirte.',
+      );
+    }
     const input = await readJson(c, campaignCreateSchema);
     const now = context.now();
     const campaign = newCampaign(context, user, input, now);
@@ -179,6 +186,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     const campaign = context.db.getCampaignByCode(input.code);
     if (!campaign) throw new HttpError(404, 'No hay ninguna partida con ese código.');
     const now = context.now();
+    let joined = false;
     context.table.updateTable(campaign.id, (g) => {
       const existing = g.c.members.find((member) => member.userId === user.id);
       if (existing) {
@@ -196,9 +204,25 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
           characterId: null,
           lastSeenAt: now,
         });
+        joined = true;
       }
     });
     const view = context.table.view(campaign.id);
+    if (
+      joined &&
+      campaign.ownerId !== user.id &&
+      !context.live.conectado(campaign.id, campaign.ownerId)
+    ) {
+      enviarAvisos(context.puente, [
+        {
+          userId: campaign.ownerId,
+          kind: 'dh_friend_joined',
+          body: `${user.name} se unió a «${view?.title ?? campaign.title}».`,
+          href: `/dh/partida/${campaign.id}`,
+          campaignId: campaign.id,
+        },
+      ]);
+    }
     return c.json(view);
   });
 
@@ -298,6 +322,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     context.table.requireMember(id, user.id);
     const initialView = context.table.view(id);
     if (!initialView) throw new HttpError(404, 'La partida no existe.');
+    marcarVistos(context.puente, user.id, id);
     const initialPage = context.table.pageMessages(id, null, 40);
 
     c.header('X-Accel-Buffering', 'no');

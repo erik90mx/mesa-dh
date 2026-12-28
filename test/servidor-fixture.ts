@@ -19,8 +19,11 @@ export interface FakeCall {
 export interface GameUser {
   id: string | number;
   username: string;
-  avatar: string | null;
+  avatar: string | { url: string } | null;
   isAdmin: boolean;
+  canCreateCampaigns?: boolean;
+  deletionDueAt?: string | null;
+  mustChangePassword?: boolean;
 }
 
 export interface FakeGame {
@@ -84,6 +87,7 @@ export function fakeGame(): FakeGame {
 
 export interface TestAppOptions {
   game?: FakeGame;
+  puente?: import('../src/server/puente-tipos.ts').Puente;
 }
 
 export function makeTestApp(options: TestAppOptions = {}) {
@@ -96,6 +100,7 @@ export function makeTestApp(options: TestAppOptions = {}) {
     content,
     live,
     fetch: game.fetch,
+    puente: options.puente,
     config: { llmApiKey: 'CLAVE_SECRETA_NO_SALIR' },
   });
   return { app, db, live, table, game, content };

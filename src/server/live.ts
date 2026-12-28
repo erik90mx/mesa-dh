@@ -143,6 +143,15 @@ export class LiveHub {
     if (!campaignId) return this.connections.length;
     return this.channels.get(campaignId)?.size ?? 0;
   }
+
+  conectado(campaignId: string, userId: string): boolean {
+    const set = this.channels.get(campaignId);
+    if (!set) return false;
+    for (const connection of set) {
+      if (connection.userId === userId) return true;
+    }
+    return false;
+  }
 }
 
 export function createLive(options?: LiveOptions): LiveHub {

@@ -35,6 +35,7 @@ import type { AppContext } from '../context.ts';
 import { HttpError, readJson } from '../http.ts';
 import { touchSession } from '../session.ts';
 import { withUsageScope } from '../usage.ts';
+import { avisarMiembros } from '../avisos.ts';
 
 
 const BUSY = 'El DJ está narrando; espera un momento.';
@@ -217,6 +218,18 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
       begin: async (campaignId: string, input: string) => {
         const beginUpTo = context.db.lastSeq(campaignId);
         await context.turns.begin(campaignId, input, beginUpTo);
+      },
+      onReady: (campaignId: string) => {
+        const loaded = context.table.loadTable(campaignId);
+        if (!loaded) return;
+        avisarMiembros(
+          context.puente,
+          context.live,
+          loaded.c,
+          'dh_lista',
+          `La partida «${loaded.c.title}» está lista para empezar.`,
+          `/dh/partida/${campaignId}`,
+        );
       },
     };
     void withUsageScope({ campaignId: id }, () => prepareCampaign(prepareDeps, id)).catch(

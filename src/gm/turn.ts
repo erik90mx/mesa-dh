@@ -46,6 +46,7 @@ export interface TurnDeps {
   snapshot(id: string, kind: string): void;
   newId: () => string;
   publicNotes?: (id: string) => NotaGrupo[];
+  onTurnClosed?: (id: string, info: { first: boolean }) => void;
   config?: TurnConfig;
 }
 
@@ -434,7 +435,7 @@ export function createTurns(deps: TurnDeps): Turns {
     void updateMemory(deps, id).catch(() => {});
   };
 
-  const closeTurn = (id: string, gen: number): void => {
+  const closeTurn = (id: string, gen: number, doc: TurnDoc): void => {
     if (!alive(id, gen)) return;
     mutate(id, (g) => {
       g.c.turn.status = 'idle';
@@ -445,6 +446,13 @@ export function createTurns(deps: TurnDeps): Turns {
     });
     save(id, null);
     streams.delete(id);
+    if (typeof deps.onTurnClosed === 'function') {
+      try {
+        deps.onTurnClosed(id, { first: doc.input === INITIAL_PLAY });
+      } catch {
+        // Un gancho de novedades nunca puede tumbar el turno.
+      }
+    }
     let needsSuggestions = false;
     try {
       const g = deps.load(id);
@@ -562,13 +570,13 @@ export function createTurns(deps: TurnDeps): Turns {
           if (queuedOutcome === 'end') {
             if (askRollAndContinue(id, doc, gen)) continue;
             if (nudgeAndContinue(id, doc, gen)) continue;
-            closeTurn(id, gen);
+            closeTurn(id, gen, doc);
             return;
           }
           continue;
         }
         if (doc.rounds >= MAX_ROUNDS) {
-          closeTurn(id, gen);
+          closeTurn(id, gen, doc);
           return;
         }
         const g = deps.load(id);
@@ -650,7 +658,7 @@ export function createTurns(deps: TurnDeps): Turns {
           if (outcome === 'end') {
             if (askRollAndContinue(id, doc, gen)) continue;
             if (nudgeAndContinue(id, doc, gen)) continue;
-            closeTurn(id, gen);
+            closeTurn(id, gen, doc);
             return;
           }
           continue;
@@ -663,13 +671,13 @@ export function createTurns(deps: TurnDeps): Turns {
             continue;
           }
           if (askRollAndContinue(id, doc, gen)) continue;
-          closeTurn(id, gen);
+          closeTurn(id, gen, doc);
           return;
         }
 
         if (askRollAndContinue(id, doc, gen)) continue;
         if (nudgeAndContinue(id, doc, gen)) continue;
-        closeTurn(id, gen);
+        closeTurn(id, gen, doc);
         return;
       }
     } catch (error) {

@@ -45,35 +45,66 @@ function readCookie(header: string | undefined, name: string): string | null {
   return null;
 }
 
+/** La sesión de quien pide, lista para reenviarla al otro juego; null si no trae ninguna. */
+export function sesionDe(c: Context): Record<string, string> | null {
+  const cookie = readCookie(c.req.header('cookie'), 'odm_session');
+  if (cookie) return { cookie: `odm_session=${cookie}` };
+  const authorization = c.req.header('authorization')?.trim();
+  return authorization ? { authorization } : null;
+}
+
+function normalizeAvatar(raw: unknown): string | null {
+  if (typeof raw === 'string') return raw || null;
+  const url = (raw as { url?: unknown } | null | undefined)?.url;
+  return typeof url === 'string' ? url || null : null;
+}
+
+function canCreateFrom(record: Record<string, unknown>): boolean | undefined {
+  if ('canCreateCampaigns' in record) return record.canCreateCampaigns !== false;
+  if (typeof record.canCreate === 'boolean') return record.canCreate;
+  return undefined;
+}
+
+function deletionDueAtFrom(record: Record<string, unknown>): string | null | undefined {
+  if (!('deletionDueAt' in record)) return undefined;
+  return typeof record.deletionDueAt === 'string' ? record.deletionDueAt : null;
+}
+
 function normalizeSessionUser(raw: unknown): User | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const record = raw as Record<string, unknown>;
   if (record.id === undefined || record.id === null) return null;
-  const avatar = record.avatar;
   const name =
     typeof record.name === 'string'
       ? record.name
       : typeof record.username === 'string'
         ? record.username
         : '';
-  return {
+  const user: User = {
     id: String(record.id),
     name,
-    avatar: typeof avatar === 'string' ? avatar : null,
+    avatar: normalizeAvatar(record.avatar),
     isAdmin: Boolean(record.isAdmin ?? record.admin ?? false),
   };
+  const deletionDueAt = deletionDueAtFrom(record);
+  if (deletionDueAt !== undefined) user.deletionDueAt = deletionDueAt;
+  const canCreate = canCreateFrom(record);
+  if (canCreate !== undefined) user.canCreate = canCreate;
+  return user;
 }
 
 function normalizeGameUser(raw: unknown): User | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const record = raw as Record<string, unknown>;
   if (record.id === undefined || record.id === null) return null;
-  const avatar = record.avatar;
   return {
     id: String(record.id),
     name: typeof record.username === 'string' ? record.username : '',
-    avatar: typeof avatar === 'string' ? avatar : null,
+    avatar: normalizeAvatar(record.avatar),
     isAdmin: Boolean(record.isAdmin ?? false),
+    deletionDueAt: deletionDueAtFrom(record) ?? null,
+    canCreate: canCreateFrom(record) ?? true,
+    mustChangePassword: record.mustChangePassword === true,
   };
 }
 
@@ -90,19 +121,15 @@ export function createAuth(options: AuthOptions): AuthService {
       const custom = await options.resolve(c);
       return custom ? normalizeSessionUser(custom) : null;
     }
-    const cookieToken = readCookie(c.req.header('cookie'), 'odm_session');
-    const authorization = c.req.header('authorization')?.trim() || null;
-    if (!cookieToken && !authorization) return null;
+    const headers = sesionDe(c);
+    if (!headers) return null;
 
-    const token = cookieToken ?? authorization!;
+    const token = headers.cookie ?? headers.authorization!;
     const key = createHash('sha256').update(token).digest('hex');
     const cached = cache.get(key);
-    const time = now();
-    if (cached && cached.expires > time) return cached.user;
-
-    const headers: Record<string, string> = {};
-    if (cookieToken) headers.cookie = `odm_session=${cookieToken}`;
-    else if (authorization) headers.authorization = authorization;
+    // Al salir de Ajustes se pide `/me?fresco=1`: el nombre o la foto acaban de cambiar.
+    const fresco = c.req.query('fresco') === '1' && c.req.path.endsWith('/me');
+    if (cached && cached.expires > now() && !fresco) return cached.user;
 
     let response: Response;
     try {
