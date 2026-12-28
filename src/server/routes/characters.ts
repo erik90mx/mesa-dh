@@ -5,7 +5,7 @@ import { moveGear, swapCard, toggle } from '../../engine/actions.ts';
 import { copyCharacter } from '../../engine/copy.ts';
 import { gearChange } from '../../engine/gear.ts';
 import { sheetOf } from '../../engine/sheet.ts';
-import type { ContentIndex } from '../../engine/content.ts';
+import { itemsNamed, type ContentIndex } from '../../engine/content.ts';
 import type { Character, CharacterView, LevelRecord } from '../../shared/types.ts';
 import type { Idioma } from '../../idiomas/idioma.ts';
 import { idiomaDe } from '../../idiomas/servidor.ts';
@@ -53,9 +53,11 @@ function characterView(
   character: Character,
   idioma: Idioma,
 ): CharacterView & { id: string } {
+  const ix = context.contentFor(idioma).ix;
+  const shown: Character = { ...character, items: itemsNamed(character.items, ix) };
   const base: CharacterView = {
-    character,
-    sheet: sheetOf(character, context.contentFor(idioma).ix),
+    character: shown,
+    sheet: sheetOf(shown, ix),
   };
   return { ...base, id: character.id };
 }
@@ -108,7 +110,9 @@ function validatePatch(character: Character, patch: CharacterPatchInput, ix: Con
     }));
   }
 
-  const nextItems = patch.items ? patch.items.map((item) => ({ ...item })) : character.items;
+  const nextItems = patch.items
+    ? itemsNamed(patch.items.map((item) => ({ ...item })), ix)
+    : character.items;
   const candidate: Character = {
     ...character,
     cards: nextCards,
@@ -145,7 +149,7 @@ function validatePatch(character: Character, patch: CharacterPatchInput, ix: Con
   }
 }
 
-function applyPatch(character: Character, patch: CharacterPatchInput): void {
+function applyPatch(character: Character, patch: CharacterPatchInput, ix: ContentIndex): void {
   if (patch.name !== undefined) character.name = patch.name;
   if (patch.pronouns !== undefined) character.pronouns = patch.pronouns;
   if (patch.look !== undefined) character.look = patch.look;
@@ -159,7 +163,7 @@ function applyPatch(character: Character, patch: CharacterPatchInput): void {
     }));
   }
   if (patch.items !== undefined) {
-    character.items = patch.items.map((item) => ({ ...item }));
+    character.items = itemsNamed(patch.items.map((item) => ({ ...item })), ix);
   }
   if (patch.toggles !== undefined) character.toggles = [...patch.toggles];
   if (patch.tokens !== undefined) character.tokens = { ...patch.tokens };
@@ -271,7 +275,9 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
           if (patch.look !== undefined) pc.look = patch.look;
           if (patch.portrait !== undefined) pc.portrait = patch.portrait;
           if (patch.notes !== undefined) pc.story.notes = patch.notes;
-          if (patch.items !== undefined) pc.items = patch.items.map((item) => ({ ...item }));
+          if (patch.items !== undefined) {
+            pc.items = itemsNamed(patch.items.map((item) => ({ ...item })), ixGuardado);
+          }
           if (gear) moveGear(g, pc.id, gear.key, gear.move);
           if (patch.cards) {
             const desired = new Map(patch.cards.map((card) => [card.id, card.loadout]));
@@ -308,7 +314,7 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
       return c.json(characterView(context, updated, idiomaPeticion));
     }
     validatePatch(character, patch, ixGuardado);
-    applyPatch(character, patch);
+    applyPatch(character, patch, ixGuardado);
     if (gear) {
       const result = gearChange(character, ixGuardado, gear.key, gear.move, {
         danger: false,

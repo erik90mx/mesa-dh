@@ -9,8 +9,18 @@ import { createTable } from '../src/server/table.ts';
 import type { AppContext } from '../src/server/context.ts';
 import type { Aviso, Puente } from '../src/server/puente-tipos.ts';
 import type { ChatResult, Llm } from '../src/gm/llm.ts';
-import type { ContentPack, Campaign, CampaignView, CharacterView } from '../src/shared/types.ts';
+import type {
+  ContentPack,
+  Campaign,
+  CampaignView,
+  CharacterView,
+  JournalEntry,
+  Message,
+} from '../src/shared/types.ts';
 import type { Idioma } from '../src/idiomas/idioma.ts';
+import { creaTraductor } from '../src/idiomas/servidor.ts';
+import { itemsNamed } from '../src/engine/content.ts';
+import * as historia from '../src/server/historia.ts';
 import { avisarMiembros } from '../src/server/avisos.ts';
 import { createApp } from '../src/server/app.ts';
 import { loadContent, makeContent } from '../src/server/content.ts';
@@ -39,6 +49,15 @@ vi.mock('../src/idiomas/servidor.ts', async (importOriginal) => {
         'La partida no existe.': 'The campaign does not exist.',
         'Beto se unió a «Mesa».': 'Beto joined “Mesa”.',
         'Aviso en inglés': 'English notice',
+        'Capítulo {0}': 'Chapter {0}',
+        'Capítulo 3': 'Chapter 3',
+        Escena: 'Scene',
+        'En curso.': 'Ongoing.',
+        Cumplida: 'Fulfilled',
+        'Fracasó': 'Failed',
+        '{0} Lo saben: {1}.': '{0} Known by: {1}.',
+        'El faro gime…': 'The lighthouse moans…',
+        'devoción': 'devotion',
       },
       web: {},
     },
@@ -950,6 +969,409 @@ describe('idioma de la historia, mesa y personajes', () => {
     expect(esRes.status).toBe(200);
     const classEs = content.ix.cls(draft.classId)!;
     expect(prompt).toContain(classEs.name);
+    db.close();
+    live.close();
+  });
+});
+
+describe('historia en el idioma de quien lee y nombres de objetos', () => {
+  test('capítulos, cronología, misiones y hechos se traducen solo en lo que escribe el programa', async () => {
+    const { app, db, live } = makeTestApp();
+    const campaign = await createCampaign(app, 'tok-ana', 'Historia traducida');
+    const journalEntry = (
+      partial: Partial<JournalEntry> & Pick<JournalEntry, 'id' | 'kind' | 'title'>,
+    ): JournalEntry => ({
+      text: '',
+      state: '',
+      knownBy: '',
+      secret: false,
+      portrait: null,
+      updatedAt: '2024-01-01T00:00:00.000Z',
+      ...partial,
+    });
+    const messages: Message[] = [
+      {
+        id: 's1',
+        seq: 1,
+        kind: 'scene',
+        userId: null,
+        characterId: null,
+        text: 'El faro gime…',
+        data: { type: 'scene', title: 'Capítulo 3', place: 'Costa', image: null },
+        at: '2024-01-04T10:00:00.000Z',
+      },
+      {
+        id: 's2',
+        seq: 2,
+        kind: 'scene',
+        userId: null,
+        characterId: null,
+        text: '',
+        data: { type: 'scene', title: '', place: '', image: null },
+        at: '2024-01-05T10:00:00.000Z',
+      },
+    ];
+    db.tx(() => {
+      const doc = db.getCampaign(campaign.id)!;
+      doc.chapter = { number: 3, title: '' };
+      doc.chapters = [
+        {
+          number: 1,
+          title: '',
+          summary: '',
+          moments: [],
+          closedAt: '2024-01-10T00:00:00.000Z',
+        },
+        {
+          number: 2,
+          title: 'Capítulo 3',
+          summary: '',
+          moments: [],
+          closedAt: '2024-02-10T00:00:00.000Z',
+        },
+      ];
+      doc.journal = [
+        journalEntry({
+          id: 'p1',
+          kind: 'place',
+          title: 'Costa',
+          role: 'Costa',
+          text: 'El faro gime…',
+          seen: [1],
+          createdAt: '2024-01-03T10:00:00.000Z',
+          updatedAt: '2024-01-03T10:00:00.000Z',
+        }),
+        journalEntry({
+          id: 'n1',
+          kind: 'npc',
+          title: 'Marta',
+          role: 'Herrera',
+          text: 'Atiende el faro.',
+          seen: [2],
+          bonds: [
+            {
+              characterId: 'x',
+              tier: 'devoted',
+              why: 'La salvó',
+              history: [],
+            },
+          ],
+        }),
+        journalEntry({
+          id: 'qdone',
+          kind: 'quest',
+          title: 'Misión cumplida',
+          text: 'Ve al faro.',
+          state: 'done',
+          seen: [1],
+        }),
+        journalEntry({
+          id: 'qfailed',
+          kind: 'quest',
+          title: 'Misión fallida',
+          text: 'Cae.',
+          state: 'failed',
+          seen: [1],
+        }),
+        journalEntry({
+          id: 'qdj',
+          kind: 'quest',
+          title: 'Capítulo 3',
+          text: 'Texto del DJ.',
+          state: 'open',
+          seen: [1],
+        }),
+        journalEntry({
+          id: 'f1',
+          kind: 'fact',
+          title: 'Hecho',
+          text: 'Algo pasó.',
+          knownBy: 'Ana y Beto',
+        }),
+        journalEntry({
+          id: 'f2',
+          kind: 'fact',
+          title: 'Silencioso',
+          text: 'Nada más.',
+        }),
+      ];
+      db.saveCampaign(doc);
+      for (const message of messages) db.insertMessage(campaign.id, message);
+    });
+
+    const doc = db.getCampaign(campaign.id)!;
+    const tEn = creaTraductor('en', {
+      mesa: {
+        'Capítulo {0}': 'Chapter {0}',
+        'Capítulo 3': 'Chapter 3',
+        Escena: 'Scene',
+        'En curso.': 'Ongoing.',
+        Cumplida: 'Fulfilled',
+        'Fracasó': 'Failed',
+        '{0} Lo saben: {1}.': '{0} Known by: {1}.',
+        'El faro gime…': 'The lighthouse moans…',
+        'devoción': 'devotion',
+      },
+      web: {},
+    });
+
+    const chaptersEn = historia.chapters(doc, tEn);
+    expect(chaptersEn.chapters.map((item) => item.title)).toEqual([
+      'Chapter 1',
+      'Capítulo 3',
+      '',
+    ]);
+    const chaptersEs = historia.chapters(doc);
+    expect(chaptersEs.chapters.map((item) => item.title)).toEqual([
+      'Capítulo 1',
+      'Capítulo 3',
+      '',
+    ]);
+
+    const rowsEn = historia.timeline(doc, messages, tEn).rows;
+    expect(rowsEn.every((row) => row.when.startsWith('Chapter '))).toBe(true);
+    expect(rowsEn.find((row) => row.id === 'chapter-1')!.title).toBe('Chapter 1');
+    expect(rowsEn.find((row) => row.id === 'chapter-2')!.title).toBe('Capítulo 3');
+    expect(rowsEn.find((row) => row.id === 'chapter-open-3')).toMatchObject({
+      title: 'Chapter 3',
+      detail: 'Ongoing.',
+      when: 'Chapter 3',
+    });
+    expect(rowsEn.find((row) => row.id === 'scene-s1')).toMatchObject({
+      title: 'Capítulo 3',
+      detail: 'Costa. The lighthouse moans…',
+      when: 'Chapter 1',
+    });
+    expect(rowsEn.find((row) => row.id === 'scene-s2')!.title).toBe('Scene');
+    expect(rowsEn.find((row) => row.id === 'quest-qdone')!.detail).toContain('Fulfilled');
+    expect(rowsEn.find((row) => row.id === 'quest-qfailed')!.detail).toContain('Failed');
+    const djQuest = rowsEn.find((row) => row.id === 'quest-qdj')!;
+    expect(djQuest.title).toBe('Capítulo 3');
+    expect(djQuest.detail).toContain('Texto del DJ.');
+
+    const rowsEs = historia.timeline(doc, messages).rows;
+    expect(rowsEs.every((row) => row.when.startsWith('Capítulo '))).toBe(true);
+    expect(rowsEs.find((row) => row.id === 'chapter-1')!.title).toBe('Capítulo 1');
+    expect(rowsEs.find((row) => row.id === 'chapter-2')!.title).toBe('Capítulo 3');
+    expect(rowsEs.find((row) => row.id === 'chapter-open-3')).toMatchObject({
+      title: 'Capítulo 3',
+      detail: 'En curso.',
+      when: 'Capítulo 3',
+    });
+    expect(rowsEs.find((row) => row.id === 'scene-s1')).toMatchObject({
+      title: 'Capítulo 3',
+      detail: 'Costa. El faro gime…',
+    });
+    expect(rowsEs.find((row) => row.id === 'scene-s2')!.title).toBe('Escena');
+    expect(rowsEs.find((row) => row.id === 'quest-qdone')!.detail).toBe('Ve al faro. Cumplida.');
+    expect(rowsEs.find((row) => row.id === 'quest-qfailed')!.detail).toBe('Cae. Fracasó.');
+
+    const questsEn = historia.quests(doc);
+    expect(questsEn.quests.find((item) => item.id === 'qdj')!.title).toBe('Capítulo 3');
+    expect(questsEn.quests.find((item) => item.id === 'qdone')!.status).toBe('done');
+    expect(questsEn.quests.find((item) => item.id === 'qdone')!.objectives[0]!.text).toBe(
+      'Ve al faro.',
+    );
+
+    const factsEn = historia.facts(doc, tEn);
+    expect(factsEn.map((item) => item.fact)).toEqual([
+      'Algo pasó. Known by: Ana y Beto.',
+      'Nada más.',
+    ]);
+    expect(historia.facts(doc).map((item) => item.fact)).toEqual([
+      'Algo pasó. Lo saben: Ana y Beto.',
+      'Nada más.',
+    ]);
+
+    const relEn = historia.relationships(doc, new Map([['x', 'Kael']]), tEn);
+    expect(relEn.relationships[0]).toMatchObject({
+      characterName: 'Kael',
+      subjectName: 'Marta',
+      tierLabel: 'devotion',
+    });
+    expect(historia.relationships(doc, new Map([['x', 'Kael']])).relationships[0]).toMatchObject({
+      tierLabel: 'devoción',
+    });
+
+    const motorEn = await app.request(
+      `/dh/api/motor/campaigns/${campaign.id}/chapters`,
+      { headers: authHeaders('tok-ana', { 'x-odm-locale': 'en' }) },
+    );
+    expect(motorEn.status).toBe(200);
+    expect(((await motorEn.json()) as { chapters: { title: string }[] }).chapters[0]!.title).toBe(
+      'Chapter 1',
+    );
+    const motorFacts = await app.request(`/dh/api/motor/campaigns/${campaign.id}/facts`, {
+      headers: authHeaders('tok-ana', { 'x-odm-locale': 'en' }),
+    });
+    expect(
+      ((await motorFacts.json()) as { facts: { fact: string }[] }).facts[0]!.fact,
+    ).toBe('Algo pasó. Known by: Ana y Beto.');
+    const motorEs = await app.request(`/dh/api/motor/campaigns/${campaign.id}/facts`, {
+      headers: authHeaders('tok-ana'),
+    });
+    expect(
+      ((await motorEs.json()) as { facts: { fact: string }[] }).facts[0]!.fact,
+    ).toBe('Algo pasó. Lo saben: Ana y Beto.');
+    live.close();
+  });
+
+  test('itemsNamed usa la definición, conserva referencias y no toca objetos sin defId', () => {
+    const pack = miniPack();
+    const esLoaded = makeContent(pack, { es: textosEs, idioma: 'es' });
+    const enLoaded = makeContent(pack, { es: null, idioma: 'en' });
+    const original = [
+      { id: 'a', defId: 'item', name: 'Potion', qty: 1, note: '' },
+      { id: 'b', defId: 'wpn', name: 'Sword', qty: 1, note: '' },
+      { id: 'c', defId: 'arm', name: 'Leather', qty: 1, note: '' },
+      { id: 'd', defId: null, name: 'Reliquia', qty: 1, note: '' },
+      { id: 'e', defId: 'no-existe', name: 'Misterio', qty: 1, note: '' },
+    ];
+    const named = itemsNamed(original, esLoaded.ix);
+    expect(named).not.toBe(original);
+    expect(named.map((item) => item.name)).toEqual([
+      'Poción',
+      'Espada',
+      'Cuero',
+      'Reliquia',
+      'Misterio',
+    ]);
+    expect(named[3]).toBe(original[3]);
+    expect(named[4]).toBe(original[4]);
+    expect(original.map((item) => item.name)).toEqual([
+      'Potion',
+      'Sword',
+      'Leather',
+      'Reliquia',
+      'Misterio',
+    ]);
+    expect(itemsNamed(named, esLoaded.ix)).toBe(named);
+    const custom = [named[3]!];
+    expect(itemsNamed(custom, enLoaded.ix)).toBe(custom);
+  });
+
+  test('PATCH de items y sentar usan el idioma que toca y guardan lo que corresponde', async () => {
+    const db = openDatabase(':memory:');
+    const live = createLive();
+    const app = createApp({
+      db,
+      live,
+      fetch: fakeGame().fetch,
+      config: { llmApiKey: 'x' },
+      webDir: tempDir(),
+    });
+    const en = loadContent({ idioma: 'en' });
+    const es = content;
+    const nombre = (
+      ix: typeof es.ix,
+      defId: string,
+    ): string | undefined =>
+      ix.item(defId)?.name ?? ix.weapon(defId)?.name ?? ix.armor(defId)?.name;
+
+    const char = await createCharacter(app, 'tok-ana', 'Kael');
+    const initial = db.getCharacter(char.id)!;
+    const defined = initial.items.find((item) => item.defId && nombre(es.ix, item.defId) !== nombre(en.ix, item.defId))!;
+    expect(defined).toBeTruthy();
+    const expectedEs = nombre(es.ix, defined.defId!)!;
+    const expectedEn = nombre(en.ix, defined.defId!)!;
+    expect(expectedEs).not.toBe(expectedEn);
+    db.tx(() => {
+      const stored = db.getCharacter(char.id)!;
+      stored.items.push({
+        id: 'custom-1',
+        defId: null,
+        name: 'Reliquia rara',
+        qty: 1,
+        note: '',
+      });
+      db.saveCharacter(stored);
+    });
+
+    const campaignEs = await createCampaign(app, 'tok-ana', 'Mesa española');
+    const seatEs = await app.request(`/dh/api/campaigns/${campaignEs.id}/seat`, {
+      method: 'POST',
+      headers: authHeaders('tok-ana', { 'content-type': 'application/json' }),
+      body: JSON.stringify({ characterId: char.id }),
+    });
+    expect(seatEs.status).toBe(200);
+
+    const storedEs = db.getCharacter(char.id)!;
+    const itemsEn = storedEs.items.map((item) => {
+      if (!item.defId) return { ...item };
+      const name = nombre(en.ix, item.defId);
+      return name ? { ...item, name } : { ...item };
+    });
+    const patch = await app.request(`/dh/api/characters/${char.id}`, {
+      method: 'PATCH',
+      headers: authHeaders('tok-ana', {
+        'content-type': 'application/json',
+        'x-odm-locale': 'en',
+      }),
+      body: JSON.stringify({ items: itemsEn }),
+    });
+    expect(patch.status).toBe(200);
+    const patchedView = (await patch.json()) as CharacterView;
+    expect(patchedView.character.items.find((item) => item.defId === defined.defId)!.name).toBe(
+      expectedEn,
+    );
+    const storedAfterPatch = db.getCharacter(char.id)!;
+    expect(storedAfterPatch.items.find((item) => item.defId === defined.defId)!.name).toBe(
+      expectedEs,
+    );
+    expect(storedAfterPatch.items.find((item) => item.id === 'custom-1')!.name).toBe(
+      'Reliquia rara',
+    );
+
+    const createdEnCampaign = await app.request('/dh/api/campaigns', {
+      method: 'POST',
+      headers: authHeaders('tok-ana', { 'content-type': 'application/json' }),
+      body: JSON.stringify({
+        title: 'Mesa inglesa',
+        frame: 'libre',
+        premise: 'Idea',
+        avoid: '',
+        language: 'en',
+      }),
+    });
+    const campaignEn = (await createdEnCampaign.json()) as CampaignView;
+    const char2 = await createCharacter(app, 'tok-ana', 'Nima');
+    db.tx(() => {
+      const stored = db.getCharacter(char2.id)!;
+      stored.items.push({
+        id: 'custom-2',
+        defId: null,
+        name: 'Amuleto propio',
+        qty: 1,
+        note: '',
+      });
+      db.saveCharacter(stored);
+    });
+    const beforeSeat = db.getCharacter(char2.id)!;
+    const seatEn = await app.request(`/dh/api/campaigns/${campaignEn.id}/seat`, {
+      method: 'POST',
+      headers: authHeaders('tok-ana', { 'content-type': 'application/json' }),
+      body: JSON.stringify({ characterId: char2.id }),
+    });
+    expect(seatEn.status).toBe(200);
+    const storedEn = db.getCharacter(char2.id)!;
+    for (const item of storedEn.items) {
+      if (!item.defId) continue;
+      const expected = nombre(en.ix, item.defId);
+      if (expected) expect(item.name).toBe(expected);
+    }
+    expect(
+      storedEn.items.some(
+        (item) =>
+          beforeSeat.items.find((before) => before.id === item.id)?.name !== item.name,
+      ),
+    ).toBe(true);
+    expect(storedEn.items.find((item) => item.id === 'custom-2')!.name).toBe('Amuleto propio');
+    expect(
+      storedEn.items.some(
+        (item) => item.id !== 'custom-2' && item.defId === null && item.name === 'Amuleto propio',
+      ),
+    ).toBe(false);
+
     db.close();
     live.close();
   });
