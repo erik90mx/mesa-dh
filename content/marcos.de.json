@@ -1,0 +1,26 @@
+{
+  "witherwild": {
+    "name": "Die Welkwildnis",
+    "text": "Ein Heer riss der Eulengöttin, die über die Jahreszeiten herrschte, ein Auge aus. Seitdem ist endloser Frühling, und der Wald wächst, bis er ganze Dörfer verschlingt."
+  },
+  "heroica": {
+    "name": "Straßen und Legenden",
+    "text": "Helle Fantasy: lange Straßen, Dörfer mit seltsamen Sorgen, Ruinen, die noch atmen, und Freunde, die man sich verdienen muss."
+  },
+  "oscura": {
+    "name": "Die letzte Lampe",
+    "text": "Düstere Fantasy: lange Nächte, teuer bezahlte Abmachungen und ein kleines Licht, das zu hüten sich lohnt."
+  },
+  "intriga": {
+    "name": "Masken und Gezeiten",
+    "text": "Intrigen in einer Stadt der Kanäle: Familien, Gilden und Geheimnisse. Gekämpft wird wenig, und in einem Gespräch steht alles auf dem Spiel."
+  },
+  "piratas": {
+    "name": "Meer ohne Karte",
+    "text": "Ein altes Schiff, eine noch schlimmere Mannschaft und ein Archipel, der bei jedem Vollmond seinen Ort wechselt."
+  },
+  "libre": {
+    "name": "Deine eigene Idee",
+    "text": "Erzähl mir, was ihr spielen wollt, und ich baue die Welt daraus."
+  }
+}

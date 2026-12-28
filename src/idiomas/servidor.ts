@@ -32,7 +32,14 @@ export function traductorDe(idioma: Idioma): Traductor {
   let hecho = traductores.get(idioma);
   if (!hecho) {
     const ruta = new URL(`../../content/idiomas/${idioma}.json`, import.meta.url);
-    const catalogo = idioma !== 'es' && existsSync(ruta) ? (JSON.parse(readFileSync(ruta, 'utf8')) as Catalogo) : SIN_CATALOGO;
+    let catalogo: Catalogo = SIN_CATALOGO;
+    if (idioma !== 'es') {
+      try {
+        if (existsSync(ruta)) catalogo = JSON.parse(readFileSync(ruta, 'utf8')) as Catalogo;
+      } catch {
+        catalogo = SIN_CATALOGO;
+      }
+    }
     traductores.set(idioma, (hecho = creaTraductor(idioma, catalogo)));
   }
   return hecho;

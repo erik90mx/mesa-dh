@@ -74,6 +74,7 @@ export function toDirection(raw: unknown): PlaceDirection | null {
   return null;
 }
 
+// idiomas: no
 export function toDistance(raw: unknown): PlaceDistance | null {
   const direct = normalizeDistance(raw);
   if (direct) return direct;

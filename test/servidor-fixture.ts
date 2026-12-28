@@ -88,19 +88,21 @@ export function fakeGame(): FakeGame {
 export interface TestAppOptions {
   game?: FakeGame;
   puente?: import('../src/server/puente-tipos.ts').Puente;
+  webDir?: string;
 }
 
 export function makeTestApp(options: TestAppOptions = {}) {
   const db = openDatabase(':memory:');
   const live = createLive();
   const game = options.game ?? fakeGame();
-  const table = createTable({ db, content, live });
+  const table = createTable({ db, content, contentFor: () => content, live });
   const app = createApp({
     db,
     content,
     live,
     fetch: game.fetch,
     puente: options.puente,
+    webDir: options.webDir,
     config: { llmApiKey: 'CLAVE_SECRETA_NO_SALIR' },
   });
   return { app, db, live, table, game, content };

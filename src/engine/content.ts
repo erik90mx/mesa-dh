@@ -12,6 +12,7 @@ import type {
   EffectDef,
   EnvironmentDef,
   Feature,
+  InventoryItem,
   ItemDef,
   SubclassDef,
   TransformationDef,
@@ -292,11 +293,26 @@ function applyTranslations(value: unknown, es: Record<string, Record<string, unk
   for (const entry of Object.values(object)) applyTranslations(entry, es);
 }
 
-export function mergeSpanish(
+export function itemsNamed(items: InventoryItem[], ix: ContentIndex): InventoryItem[] {
+  let changed = false;
+  const out = items.map((item) => {
+    if (!item.defId) return item;
+    const def = ix.item(item.defId) ?? ix.weapon(item.defId) ?? ix.armor(item.defId);
+    if (!def || def.name === item.name) return item;
+    changed = true;
+    return { ...item, name: def.name };
+  });
+  return changed ? out : items;
+}
+
+export function mergeTexts(
   base: ContentPack,
-  es: Record<string, { name?: string; text?: string; [campo: string]: unknown }>,
+  texts: Record<string, { name?: string; text?: string; [campo: string]: unknown }>,
 ): ContentPack {
   const copy = cloneValue(base);
-  applyTranslations(copy, es as Record<string, Record<string, unknown>>);
+  applyTranslations(copy, texts as Record<string, Record<string, unknown>>);
   return copy;
 }
+
+/** Nombre anterior; se conserva para no romper a quienes ya lo importan. */
+export const mergeSpanish = mergeTexts;

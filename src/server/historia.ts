@@ -26,6 +26,7 @@ import { conPeticion } from '../puertos/peticion.ts';
 import { chapterForDate } from '../engine/chapters.ts';
 import type { Database } from './db.ts';
 import { laminaDeLugar, laminaDePersona } from './laminas.ts';
+import { traductorDe, type Traductor } from '../idiomas/servidor.ts';
 
 export type NombresPersonajes = ReadonlyMap<string, string>;
 
@@ -212,7 +213,7 @@ export function places(campaign: Campaign) {
 
 // ---------------------------------------------------------------- capítulos
 
-export function chapters(campaign: Campaign) {
+export function chapters(campaign: Campaign, t: Traductor = traductorDe('es')) {
   const closed: Chapter[] = [...(campaign.chapters ?? [])]
     .sort((a, b) => a.number - b.number)
     .map((record: ChapterRecord) => {
@@ -222,7 +223,7 @@ export function chapters(campaign: Campaign) {
         id: `chapter-${index}`,
         campaignId: campaign.id,
         index,
-        title: record.title.trim() || `Capítulo ${index}`,
+        title: record.title.trim() || t`Capítulo ${index}`,
         summary: record.summary ?? '',
         highlights: [...(record.moments ?? [])],
         seqStart: 0,
@@ -471,7 +472,11 @@ export function clocks(_campaign: Campaign) {
 // ---------------------------------------------------------------- cronología, hechos y vínculos
 
 // Lo que añade la cronología a una misión que ya terminó.
-const DESENLACE: Partial<Record<QuestStatus, string>> = { done: 'Cumplida', failed: 'Fracasó' };
+function desenlace(status: QuestStatus, t: Traductor): string | undefined {
+  if (status === 'done') return t('Cumplida');
+  if (status === 'failed') return t('Fracasó');
+  return undefined;
+}
 
 function chapterForEntry(campaign: Campaign, entry: JournalEntry): number {
   const seen = (entry.seen ?? []).filter((value) => Number.isFinite(value));
@@ -492,7 +497,11 @@ function timeOf(value: string | undefined): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-export function timeline(campaign: Campaign, messages: Message[] = []) {
+export function timeline(
+  campaign: Campaign,
+  messages: Message[] = [],
+  t: Traductor = traductorDe('es'),
+) {
   type Draft = {
     chapter: number;
     chapterRow: boolean;
@@ -514,12 +523,12 @@ export function timeline(campaign: Campaign, messages: Message[] = []) {
       serial: serial++,
       kind: 'chapter',
       id: `chapter-${chapter.number}`,
-      title: chapter.title.trim() || `Capítulo ${chapter.number}`,
+      title: chapter.title.trim() || t`Capítulo ${chapter.number}`,
       detail: chapter.summary ?? '',
     });
   }
   const openNumber = campaign.chapter?.number ?? ((closed.at(-1)?.number ?? 0) + 1);
-  const openTitle = campaign.chapter?.title?.trim() || `Capítulo ${openNumber}`;
+  const openTitle = campaign.chapter?.title?.trim() || t`Capítulo ${openNumber}`;
   drafts.push({
     chapter: openNumber,
     chapterRow: true,
@@ -528,7 +537,7 @@ export function timeline(campaign: Campaign, messages: Message[] = []) {
     kind: 'chapter',
     id: `chapter-open-${openNumber}`,
     title: openTitle,
-    detail: 'En curso.',
+    detail: t('En curso.'),
   });
 
   let boundaryChapter: number | null = null;
@@ -542,17 +551,19 @@ export function timeline(campaign: Campaign, messages: Message[] = []) {
     }
     if (message.kind !== 'scene') continue;
     const data = message.data && message.data.type === 'scene' ? message.data : null;
-    const title = data?.title?.trim() || message.text?.trim() || 'Escena';
+    const dataTitle = data?.title?.trim() ?? '';
+    const rawText = message.text?.trim() ?? '';
+    const rawTitle = dataTitle || rawText;
     const place = data?.place?.trim() ?? '';
-    const text = message.text?.trim() ?? '';
     const composite = place
-      ? [`${title} — ${place}`, `${title} - ${place}`, `${title}: ${place}`]
-      : [title];
-    const textPart =
-      text && text !== title && text !== place && !composite.includes(text)
-        ? text.replace(/\s+—\s+/g, '. ')
+      ? [`${rawTitle} — ${place}`, `${rawTitle} - ${place}`, `${rawTitle}: ${place}`]
+      : [rawTitle];
+    const rawTextPart =
+      rawText && rawText !== rawTitle && rawText !== place && !composite.includes(rawText)
+        ? rawText.replace(/\s+—\s+/g, '. ')
         : '';
-    const detail = sentenceJoin([place, textPart]);
+    const title = dataTitle || (rawText ? t.linea(rawText) : t('Escena'));
+    const detail = sentenceJoin([place, rawTextPart ? t.linea(rawTextPart) : '']);
     const chapter = boundaryChapter ?? chapterForDate(campaign, message.at);
     drafts.push({
       chapter,
@@ -579,7 +590,7 @@ export function timeline(campaign: Campaign, messages: Message[] = []) {
     for (const entry of visibleEntries(campaign, spec.kind)) {
       const detail =
         spec.kind === 'quest'
-          ? sentenceJoin([entry.text, DESENLACE[questStatus(entry.state)]])
+          ? sentenceJoin([entry.text, desenlace(questStatus(entry.state), t)])
           : sentenceJoin([entry.role, entry.text]);
       const createdAt = entry.createdAt ?? entry.updatedAt;
       drafts.push({
@@ -607,16 +618,16 @@ export function timeline(campaign: Campaign, messages: Message[] = []) {
     kind: draft.kind,
     title: draft.title,
     detail: draft.detail,
-    when: `Capítulo ${draft.chapter}`,
+    when: t`Capítulo ${draft.chapter}`,
     order: index + 1,
   }));
   return { rows };
 }
 
-export function facts(campaign: Campaign): WorldFact[] {
+export function facts(campaign: Campaign, t: Traductor = traductorDe('es')): WorldFact[] {
   return visibleEntries(campaign, 'fact').map((entry) => {
     const known = entry.knownBy?.trim();
-    const text = known ? `${entry.text} Lo saben: ${known}.` : entry.text;
+    const text = known ? t`${entry.text} Lo saben: ${known}.` : entry.text;
     const createdAt = entry.createdAt ?? entry.updatedAt;
     return {
       id: entry.id,
@@ -636,7 +647,11 @@ export function facts(campaign: Campaign): WorldFact[] {
   });
 }
 
-export function relationships(campaign: Campaign, names?: NombresPersonajes) {
+export function relationships(
+  campaign: Campaign,
+  names?: NombresPersonajes,
+  t: Traductor = traductorDe('es'),
+) {
   const list: Array<Record<string, unknown>> = [];
   for (const entry of visibleEntries(campaign, 'npc')) {
     for (const bond of entry.bonds ?? []) {
@@ -652,7 +667,7 @@ export function relationships(campaign: Campaign, names?: NombresPersonajes) {
         subjectName: entry.title,
         subjectKind: 'npc',
         tier,
-        tierLabel: NOMBRE_TRATO[tier],
+        tierLabel: t(NOMBRE_TRATO[tier]),
         romance: 'none',
         status: 'active',
         apartChapters: 0,

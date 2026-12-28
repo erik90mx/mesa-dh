@@ -92,6 +92,7 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - **Grenze Gotisch** (variable, `grenze-gotisch.woff2`, `--fuente-gotica`): el nombre de cada pantalla, de la partida, del capítulo, de la escena, del personaje en su hoja y los títulos del libro. 600, interlínea 0.95 a 1.05, color `--flor` (en papel, `--pino`). Nunca por debajo de 26 px, ni en botones, etiquetas, datos o números sueltos.
 - **Grenze** (variable, `grenze.woff2`): lo demás que titula: secciones, nombres en listas, botones y números que importan. 600; totales en 700 con `lnum`.
 - **Ysabeau Office** (variable, y su cursiva): todo lo que se lee, incluida la crónica.
+- **Otros idiomas**: las tres familias traen un archivo `-ext` con las letras de turco y las que faltan de francés; Ysabeau Office, además, uno `-cirilico`. En ruso los títulos van en Ysabeau Office 700 (Grenze no tiene cirílico) y en chino, en la serif y la sans del aparato. Se bajan solo cuando la página las usa.
 - Escala: 13, 15, 17 (crónica y cuerpo), 20, 26, 34, 46, 64, 80 y 128 px, en rem (las dos últimas, solo el nombre en el inicio: celular y computadora). Nunca menos de 13. Crónica 17/1.62; con 1100 px o más, 18.
 - Frases en minúscula normal. Nada de MAYÚSCULAS con espaciado, ni rótulos sobre títulos, ni puntos medios entre datos: se escriben frases ("Capítulo 2, nivel 3").
 - Renglón de texto: 68 caracteres como máximo.

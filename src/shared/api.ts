@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DOMAINS, RANGES, TRAITS } from './types.ts';
 import type { CharacterDraft, RestMove } from './types.ts';
+import { IDIOMAS, type Idioma } from '../idiomas/idioma.ts';
 
 const texto = (max: number, min = 0) => {
   let schema = z.string().trim().max(max, `El texto puede tener como mucho ${max} letras.`);
@@ -144,7 +145,7 @@ export const campaignCreateSchema = z.object({
   frame: texto(60, 1),
   premise: texto(2000),
   avoid: texto(2000).default(''),
-  language: z.enum(['es', 'en', 'fr', 'de', 'zh', 'tr', 'ru']).optional(),
+  language: z.enum(IDIOMAS as [Idioma, ...Idioma[]]).optional(),
 });
 export type CampaignCreateInput = z.infer<typeof campaignCreateSchema>;
 
@@ -161,10 +162,15 @@ export const campaignPatchSchema = z
   .object({
     title: texto(60, 1).optional(),
     avoid: texto(2000).optional(),
+    language: z.enum(IDIOMAS as [Idioma, ...Idioma[]]).optional(),
   })
-  .refine((value) => value.title !== undefined || value.avoid !== undefined, {
-    message: 'Indica qué quieres cambiar de la partida.',
-  });
+  .refine(
+    (value) =>
+      value.title !== undefined || value.avoid !== undefined || value.language !== undefined,
+    {
+      message: 'Indica qué quieres cambiar de la partida.',
+    },
+  );
 export type CampaignPatchInput = z.infer<typeof campaignPatchSchema>;
 
 export const seatSchema = z.object({

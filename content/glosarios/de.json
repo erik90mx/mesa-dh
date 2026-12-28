@@ -224,5 +224,28 @@
     "Vampire": "Vampir",
     "Werewolf": "Werwolf"
   },
-  "correcciones": {}
+  "correcciones": {
+    "Improved Brightsword": "Verbessertes Glanzschwert",
+    "Legendary Enchanted Chakram": "Legendäres verzaubertes Chakram",
+    "Improved Fighting Cloak": "Verbesserter Kampfmantel",
+    "Advanced Fighting Cloak": "Fortgeschrittener Kampfmantel",
+    "Legendary Fighting Cloak": "Legendärer Kampfmantel",
+    "Improved Greatsword": "Verbesserter Zweihänder",
+    "Advanced Greatsword": "Fortgeschrittener Zweihänder",
+    "Legendary Greatsword": "Legendärer Zweihänder",
+    "Improved Hallowed Axe": "Verbesserte geweihte Axt",
+    "Advanced Hallowed Axe": "Fortgeschrittene geweihte Axt",
+    "Legendary Hallowed Axe": "Legendäre geweihte Axt",
+    "Advanced Returning Blade": "Fortgeschrittene Rückkehrklinge",
+    "Improved Twisted Dagger": "Verbesserter gewundener Dolch",
+    "Advanced Twisted Dagger": "Fortgeschrittener gewundener Dolch",
+    "Legendary Twisted Dagger": "Legendärer gewundener Dolch",
+    "Advanced Banded Armor": "Fortgeschrittene Bandrüstung",
+    "Legendary Banded Armor": "Legendäre Bandrüstung",
+    "Advanced Brigandine Armor": "Fortgeschrittene Brigantinenrüstung",
+    "Advanced Chainmail Armor": "Fortgeschrittene Kettenrüstung",
+    "Advanced Gambeson Armor": "Fortgeschrittene Gambeson-Rüstung",
+    "Advanced Mage Robes": "Fortgeschrittene Magierroben",
+    "Advanced Scale Mail Armor": "Fortgeschrittene Schuppenrüstung"
+  }
 }

@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
 import { clipRecap } from '@/lib/recap';
 import { copyCharacter, restAtHome } from '../../engine/copy.ts';
+import { itemsNamed } from '../../engine/content.ts';
 import { event } from '../../engine/game.ts';
 import { cardOf, viewOf } from '../../engine/view.ts';
 import type {
@@ -24,6 +25,8 @@ import { HttpError, readJson } from '../http.ts';
 import { withUsageScope } from '../usage.ts';
 import { enviarAvisos, marcarVistos } from '../avisos.ts';
 import { freeSeat, quietTable } from '../seats.ts';
+import type { Idioma } from '../../idiomas/idioma.ts';
+import { idiomaDe, traductorDe } from '../../idiomas/servidor.ts';
 
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 const BUSY = 'El DJ está narrando; espera un momento.';
@@ -49,7 +52,7 @@ function newCode(context: AppContext): string {
 function newCampaign(
   context: AppContext,
   user: { id: string; name: string; avatar: string | null },
-  input: { title?: string; frame: string; premise: string; avoid: string },
+  input: { title?: string; frame: string; premise: string; avoid: string; language: Idioma },
   now: string,
 ): Campaign {
   const id = context.newId();
@@ -69,6 +72,7 @@ function newCampaign(
     frame: input.frame,
     premise: input.premise,
     avoid: input.avoid,
+    language: input.language,
     cover: frame?.cover ?? '',
     status: 'lobby',
     members: [member],
@@ -149,12 +153,17 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     }
     const input = await readJson(c, campaignCreateSchema);
     const now = context.now();
-    const campaign = newCampaign(context, user, input, now);
+    const campaign = newCampaign(
+      context,
+      user,
+      { ...input, language: input.language ?? idiomaDe(c.req.raw) },
+      now,
+    );
     context.db.tx(() => {
       context.db.insertCampaign(campaign);
       context.db.addMember(campaign.id, user.id);
     });
-    return c.json(viewOf(campaign, new Map(), context.content.ix));
+    return c.json(viewOf(campaign, new Map(), context.contentFor(campaign.language ?? 'es').ix));
   });
 
   router.get('/campaigns/:id', (c) => {
@@ -171,6 +180,12 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     context.table.requireOwner(id, user.id);
     const patch = await readJson(c, campaignPatchSchema);
     context.table.updateTable(id, (g) => {
+      if (patch.language !== undefined) {
+        if (g.c.status !== 'lobby') {
+          throw new HttpError(400, 'El idioma de la historia se elige antes de empezar.');
+        }
+        g.c.language = patch.language;
+      }
       if (patch.title !== undefined) g.c.title = patch.title;
       if (patch.avoid !== undefined) g.c.avoid = patch.avoid;
     });
@@ -247,7 +262,9 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
         {
           userId: campaign.ownerId,
           kind: 'dh_friend_joined',
-          body: `${user.name} se unió a «${view?.title ?? campaign.title}».`,
+          body: traductorDe(campaign.language ?? 'es').linea(
+            `${user.name} se unió a «${view?.title ?? campaign.title}».`,
+          ),
           href: `/dh/partida/${campaign.id}`,
           campaignId: campaign.id,
         },
@@ -328,6 +345,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
       if (g.c.status === 'playing' && member.previous) {
         highest = Math.max(highest, member.previous.level);
       }
+      seated.items = itemsNamed(seated.items, g.ix);
       seated.campaignId = id;
       seated.updatedAt = now;
       if (highest > seated.level) {

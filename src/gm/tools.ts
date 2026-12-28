@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import { z } from 'zod';
 import type { ActionRef, Character, Square } from '../shared/types.ts';
 import { BOND_TIERS } from '../shared/types.ts';

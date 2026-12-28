@@ -12,6 +12,7 @@ import { startRest, chooseRest, finishRest } from '../../engine/rest.ts';
 import { attack, help, resolveRoll, unroll } from '../../engine/roll-flow.ts';
 import { defend } from '../../engine/hits.ts';
 import { suggestCharacter } from '../../gm/helper.ts';
+import { idiomaDe } from '../../idiomas/servidor.ts';
 import { LlmError } from '../../gm/llm.ts';
 import { prepareCampaign } from '../../gm/prepare.ts';
 import type { TurnDoc } from '../../gm/turn.ts';
@@ -694,15 +695,17 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
   router.post('/characters/suggest', async (c) => {
     const user = c.get('user')!;
     const body = await readJson(c, suggestSchema);
+    const idioma = idiomaDe(c.req.raw);
     try {
       const result = await withUsageScope({ purpose: 'personaje', userId: user.id }, () =>
         suggestCharacter(
           context.llm,
           body.draft,
           body.want,
-          context.content.ix,
+          context.contentFor(idioma).ix,
           [],
           context.config.llmEffort,
+          idioma,
         ),
       );
       return c.json(result);

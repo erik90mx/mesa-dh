@@ -1,0 +1,26 @@
+{
+  "witherwild": {
+    "name": "The Witherwild",
+    "text": "An army tore an eye from the owl goddess who ruled the seasons. It has been endless spring ever since, and the forest grows until it swallows whole villages."
+  },
+  "heroica": {
+    "name": "Roads and Legends",
+    "text": "Bright fantasy: long roads, villages with odd troubles, ruins that still breathe, and friends you have to earn."
+  },
+  "oscura": {
+    "name": "The Last Lamp",
+    "text": "Dark fantasy: long nights, bargains that cost dearly, and one small light worth keeping alive."
+  },
+  "intriga": {
+    "name": "Masks and Tides",
+    "text": "Intrigue in a city of canals: families, guilds, and secrets. Little fighting, and everything at stake in a single conversation."
+  },
+  "piratas": {
+    "name": "Sea Without a Map",
+    "text": "An old ship, a worse crew, and an archipelago that moves every full moon."
+  },
+  "libre": {
+    "name": "Your own idea",
+    "text": "Tell me what you want to play and I'll build the world from there."
+  }
+}

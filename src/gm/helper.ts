@@ -1,8 +1,11 @@
+// idiomas: no en este archivo
 import type { CharacterDraft } from '../shared/types.ts';
 import type { ContentIndex } from '../engine/content.ts';
 import { withRetry } from './llm.ts';
 import type { ChatMessage, Llm, ToolDef } from './llm.ts';
 import { loadPrompt } from './context.ts';
+import { bloqueIdioma, recordatorioIdioma } from './idioma.ts';
+import type { Idioma } from '../idiomas/idioma.ts';
 
 export const CHARACTER_LIMITS = {
   nombre: 40,
@@ -171,6 +174,7 @@ export async function suggestCharacter(
   ix: ContentIndex,
   names: string[] = [],
   effort?: string,
+  idioma: Idioma = 'es',
 ): Promise<SuggestedCharacter> {
   const fields = requestedFields(want);
   const rawDraft = draft as Record<string, unknown>;
@@ -178,16 +182,24 @@ export async function suggestCharacter(
   const connections = Array.isArray(rawDraft.connections) ? rawDraft.connections : [];
   const answerLimit = backgrounds.length + connections.length > 0 ? backgrounds.length + connections.length : 8;
   const tool = personajeTool(fields);
+  const idiomaBlock = bloqueIdioma(idioma);
+  const reminder = recordatorioIdioma(idioma);
+  const baseUser = [
+    'Completa solo lo pedido para este personaje.',
+    `Campos pedidos: ${fields.join(', ')}.`,
+    '',
+    draftInfo(draft, ix, names),
+  ].join('\n');
   const messages: ChatMessage[] = [
-    { role: 'system', content: loadPrompt('personaje') },
+    {
+      role: 'system',
+      content: idiomaBlock
+        ? `${loadPrompt('personaje')}\n\n${idiomaBlock}`
+        : loadPrompt('personaje'),
+    },
     {
       role: 'user',
-      content: [
-        'Completa solo lo pedido para este personaje.',
-        `Campos pedidos: ${fields.join(', ')}.`,
-        '',
-        draftInfo(draft, ix, names),
-      ].join('\n'),
+      content: reminder ? `${baseUser}\n\n${reminder}` : baseUser,
     },
   ];
   const result = await withRetry(llm).chat(messages, {

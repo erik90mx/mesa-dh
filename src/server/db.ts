@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -359,6 +360,7 @@ export class Database {
     const doc = parseJson<Campaign>(row.doc);
     doc.version = Number(row.version) || doc.version || 1;
     doc.updatedAt = row.updated_at || doc.updatedAt;
+    if (!doc.language) doc.language = 'es';
     return doc;
   }
 

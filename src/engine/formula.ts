@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import type { Formula, RolledDie } from '../shared/types.ts';
 import { RuleError } from './error.ts';
 

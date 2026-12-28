@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 const STOPWORDS = new Set([
   // Artículos y determinantes
   'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'lo', 'al', 'del',
