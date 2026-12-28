@@ -38,6 +38,7 @@ import { createCharacterRoutes } from './routes/characters.ts';
 import { createPlayRoutes } from './routes/play.ts';
 import { createPortraitRoutes } from './routes/portraits.ts';
 import { createMotorRoutes } from './routes/motor.ts';
+import { createLibroRoutes } from './routes/libro.ts';
 import { publicNotes } from './historia.ts';
 import { RUTA_BASE, RUTA_MOTOR } from '../shared/ruta.ts';
 
@@ -192,8 +193,11 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
       if (path === `${RUTA_BASE}/api/content` || path === `${RUTA_BASE}/api/frames`) {
         c.res.headers.set('Cache-Control', 'private, no-cache');
       } else if (path.startsWith(`${RUTA_BASE}/api/`)) {
+        const rutaLibro =
+          path === `${RUTA_BASE}/api/rulebook` ||
+          new RegExp(`^${RUTA_BASE}/api/rulebook/pages/[^/]+$`).test(path);
         const keepCache =
-          (/\/voice\/[^/]+$/.test(path) || /\/portraits\/[^/]+$/.test(path)) &&
+          (rutaLibro || /\/voice\/[^/]+$/.test(path) || /\/portraits\/[^/]+$/.test(path)) &&
           c.res.headers.has('Cache-Control');
         if (!keepCache) {
           c.res.headers.set('Cache-Control', 'no-store');
@@ -292,6 +296,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   app.route(`${RUTA_BASE}/api`, createCampaignRoutes(context));
   app.route(`${RUTA_BASE}/api`, createCharacterRoutes(context));
   app.route(`${RUTA_BASE}/api`, createPortraitRoutes(context));
+  app.route(`${RUTA_BASE}/api`, createLibroRoutes(context));
   app.route(`${RUTA_BASE}/api`, createPlayRoutes(context));
   app.route(RUTA_MOTOR, createMotorRoutes(context));
 
