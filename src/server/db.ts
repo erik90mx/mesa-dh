@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { backup, DatabaseSync } from 'node:sqlite';
 import type { Campaign, Character, Message } from '../shared/types.ts';
+import { rellenaLugares } from './relleno.ts';
 
 export interface CampaignRow {
   id: string;
@@ -231,6 +232,39 @@ const MIGRATIONS: { version: number; sql: string; despues?: (raw: DatabaseSync) 
               `UPDATE "${tabla}" SET ${col} = replace(${col}, ?, ?) WHERE ${col} LIKE ?`,
             )
             .run(viejo, nuevo, `%${viejo}%`);
+        }
+      }
+      const hayCampanas = raw
+        .prepare(`SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'campaigns'`)
+        .get() as { ok?: number } | undefined;
+      const hayMensajes = raw
+        .prepare(`SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'messages'`)
+        .get() as { ok?: number } | undefined;
+      if (!hayCampanas?.ok || !hayMensajes?.ok) return;
+      const partidas = raw
+        .prepare(`SELECT id, doc FROM campaigns WHERE deleted_at IS NULL AND status <> ?`)
+        .all('lobby') as unknown as { id: string; doc: string }[];
+      const leerEscenas = raw.prepare(
+        `SELECT doc, at FROM messages
+         WHERE campaign_id = ? AND kind = 'scene' AND undone = 0 ORDER BY seq ASC`,
+      );
+      const guardar = raw.prepare('UPDATE campaigns SET doc = ? WHERE id = ?');
+      for (const fila of partidas) {
+        try {
+          const campaign = parseJson<Campaign>(fila.doc);
+          if (campaign.status === 'lobby') continue;
+          const filas = leerEscenas.all(fila.id) as unknown as { doc: string; at: string }[];
+          const escenas = filas.map((filaMensaje) => {
+            const mensaje = parseJson<Partial<Message>>(filaMensaje.doc);
+            const data = mensaje.data as { place?: unknown } | null | undefined;
+            const place = typeof data?.place === 'string' ? data.place : '';
+            return { place, at: mensaje.at || filaMensaje.at };
+          });
+          if (rellenaLugares(campaign, escenas, () => randomUUID())) {
+            guardar.run(JSON.stringify(campaign), fila.id);
+          }
+        } catch {
+          // Una partida con el documento roto no frena la migración de las demás.
         }
       }
     },
