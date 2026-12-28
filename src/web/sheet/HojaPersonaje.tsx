@@ -280,6 +280,10 @@ function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
     </section>
   );
 
+  const historia = [{ q: 'Aspecto', a: ch.look }, ...ch.story.background, ...ch.story.connections].filter(
+    (entrada) => entrada.a.trim(),
+  );
+
   return (
     <section className={`hoja-personaje${mesa ? ' hoja-personaje--mesa' : ''}`} aria-label="Hoja de personaje">
       <header className="hoja-personaje__cabecera">
@@ -296,12 +300,9 @@ function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
         )}
         <div className="hoja-personaje__identidad">
           <h2 className="hoja-personaje__nombre">{ch.name || 'Sin nombre'}</h2>
-          <p className="hoja-personaje__linea">{lineaPersonaje(view, ix)}</p>
-          {ch.pronouns || ch.look ? (
-            <p className="hoja-personaje__aspecto">
-              {[ch.pronouns, ch.look].filter(Boolean).join('. ')}
-            </p>
-          ) : null}
+          <p className="hoja-personaje__linea">
+            {[lineaPersonaje(view, ix), ch.pronouns].filter(Boolean).join(', ')}
+          </p>
         </div>
       </header>
 
@@ -640,28 +641,14 @@ function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
 
       <section className="hoja__bloque" aria-labelledby="hoja-historia-titulo">
         <h3 id="hoja-historia-titulo">Historia y notas</h3>
-        {ch.story.background.some((entrada) => entrada.a.trim()) ? (
+        {historia.length > 0 ? (
           <div className="hoja__historia">
-            {ch.story.background
-              .filter((entrada) => entrada.a.trim())
-              .map((entrada, indice) => (
-                <div key={`${entrada.q}-${indice}`} className="hoja__historia-item">
-                  <p className="hoja__historia-q">{entrada.q}</p>
-                  <p>{entrada.a}</p>
-                </div>
-              ))}
-          </div>
-        ) : null}
-        {ch.story.connections.some((entrada) => entrada.a.trim()) ? (
-          <div className="hoja__historia">
-            {ch.story.connections
-              .filter((entrada) => entrada.a.trim())
-              .map((entrada, indice) => (
-                <div key={`${entrada.q}-${indice}`} className="hoja__historia-item">
-                  <p className="hoja__historia-q">{entrada.q}</p>
-                  <p>{entrada.a}</p>
-                </div>
-              ))}
+            {historia.map((entrada, indice) => (
+              <div key={`${entrada.q}-${indice}`} className="hoja__historia-item">
+                <p className="hoja__historia-q">{entrada.q}</p>
+                <p>{entrada.a}</p>
+              </div>
+            ))}
           </div>
         ) : null}
         <div

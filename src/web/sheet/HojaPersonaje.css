@@ -46,14 +46,6 @@
   font-weight: 400;
 }
 
-.hoja-personaje__aspecto {
-  margin: 0;
-  color: var(--niebla);
-  font-size: var(--tam-15);
-  line-height: 1.4;
-  max-width: var(--renglon);
-}
-
 .hoja__bloque {
   display: flex;
   flex-direction: column;
@@ -109,6 +101,15 @@
 .hoja-personaje--mesa .hoja__rasgo dt {
   white-space: nowrap;
   overflow-wrap: normal;
+}
+
+/* Con columnas iguales «Conocimiento» no cabe en los 300 px de la hoja: cada una mide según su palabra. */
+.hoja-personaje--mesa .hoja__rasgos {
+  grid-template-columns: repeat(3, auto);
+}
+
+.hoja-personaje--mesa .hoja__rasgo {
+  padding-inline: 0;
 }
 
 .hoja__rasgo dd {

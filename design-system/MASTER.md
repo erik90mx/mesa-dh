@@ -127,6 +127,8 @@ La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan 
 
 **Celular acostado** (horizontal, hasta 540 px de alto y menos de 1100 de ancho). Dos columnas a todo el ancho: a la izquierda la crónica o el tablero, con todo el alto; a la derecha (de 300 a 380), adversarios, personaje, mano y caja, con la caja abajo. Una tirada, daño, descanso o muerte pendiente toma el lugar de mano y caja y se desplaza sola. Pestañas de 44, con icono y nombre en el mismo renglón. Lo último que dijo el DJ, en un renglón. El mapa de la región cabe completo sin desplazar la página.
 
+**Hoja de personaje.** Arriba, retrato, nombre y una línea con clase, subclase, nivel y pronombre; enseguida lo que se usa jugando: recursos, rasgos, defensa, ataques. El aspecto y las respuestas de la creación van al final, en "Historia y notas". Jugando, los seis rasgos van en tres columnas del ancho de su palabra.
+
 **Mesa, desde 1100 px.** Hoja (300, desde 1240), crónica (hasta 720), panel (de 340 a 620) y riel (76). Cada columna se desplaza sola. Al empezar una pelea el panel cambia a Combate y crece; al terminar regresa a lo que estaba. De 700 a 1099 se usa la mesa de celular, centrada.
 
 **Historia.** Capítulos, Códice, Misiones, Cronología, Hechos y Cuentas. Todo se llena solo con lo que pasa en la partida: nadie captura nada.
