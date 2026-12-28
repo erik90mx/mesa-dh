@@ -4,6 +4,7 @@ import { scriptedLlm, LlmError } from '../src/gm/llm.ts';
 import { indexContent } from '../src/engine/content.ts';
 import { makePartidaPack, makePc } from './motor-partida-fixture.ts';
 import { createFakeBase, gameWith } from './dj-base.ts';
+import { startCombat } from '../src/engine/gm-moves.ts';
 import { suggestCharacter, CHARACTER_LIMITS } from '../src/gm/helper.ts';
 import { prepareCampaign, INITIAL_PLAY } from '../src/gm/prepare.ts';
 import { createTurns } from '../src/gm/turn.ts';
@@ -257,6 +258,65 @@ describe('herramientas del DJ', () => {
       expect(pending.threat?.onSave).toBe('half');
       expect(pending.threat?.conditions[0]?.id).toBe('restrained');
     }
+  });
+
+  test('tolera claves en singular o plural cuando el valor se acomoda', () => {
+    const { game } = setup();
+    const base = {
+      rasgo: 'Agilidad',
+      dificultad: 12,
+      motivo: 'Saltar',
+      tipo: 'accion',
+    };
+    const singular = runTool(game, {
+      id: 'sp1',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({ ...base, personaje: 'Kael' }),
+    });
+    expect(singular.failed).toBeUndefined();
+    expect(singular.waits).toBe(true);
+    const pending = game.c.turn.pending;
+    expect(pending?.type).toBe('roll');
+    if (pending?.type === 'roll') expect(pending.characterId).toBe('pc1');
+
+    const groupGame = setup().game;
+    startCombat(groupGame, [{ name: 'Rata gigante', count: 2 }]);
+    const rats = groupGame.c.scene.adversaries.map((entry) => entry.id);
+    const plural = runTool(groupGame, {
+      id: 'sp2',
+      name: 'ataque_en_grupo',
+      arguments: JSON.stringify({ adversarios: rats, objetivos: ['Kael'] }),
+    });
+    expect(plural.failed).toBeUndefined();
+    expect(plural.result).toContain('Kael');
+
+    const twoGame = setup().game;
+    startCombat(twoGame, [{ name: 'Rata gigante', count: 2 }]);
+    const twoRats = twoGame.c.scene.adversaries.map((entry) => entry.id);
+    const two = runTool(twoGame, {
+      id: 'sp3',
+      name: 'ataque_en_grupo',
+      arguments: JSON.stringify({ adversarios: twoRats, objetivos: ['Kael', 'Nia'] }),
+    });
+    expect(two.failed).toBe(true);
+    expect(JSON.parse(two.result).error).toContain('sobra «objetivos»');
+
+    const both = runTool(game, {
+      id: 'sp4',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({ ...base, personaje: 'Kael', personajes: ['Kael'] }),
+    });
+    expect(both.failed).toBe(true);
+    expect(JSON.parse(both.result).error).toContain('sobra «personaje»');
+
+    const invented = runTool(game, {
+      id: 'sp5',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({ ...base, personajes: 'Kael', personajil: 'Kael' }),
+    });
+    expect(invented.failed).toBe(true);
+    expect(JSON.parse(invented.result).error).toContain('sobra «personajil»');
+
   });
 
   test('parámetros que faltan o sobran dan error con nombre y lista de válidos', () => {

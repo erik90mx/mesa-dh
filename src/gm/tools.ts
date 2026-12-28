@@ -503,18 +503,56 @@ function getAtPath(obj: Record<string, unknown>, path: Array<string | number>): 
   return current;
 }
 
+function normalizeKeys<S extends z.ZodRawShape>(
+  schema: z.ZodObject<S>,
+  raw: Record<string, unknown>,
+): Record<string, unknown> {
+  // El modelo a veces confunde singular y plural; corregir la clave evita una vuelta extra.
+  const shape = schema.shape as unknown as Record<string, z.ZodType>;
+  const taken = new Set(Object.keys(raw));
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (key in shape) {
+      out[key] = value;
+      continue;
+    }
+    const aliases = [
+      key.endsWith('es') ? key.slice(0, -2) : '',
+      key.endsWith('s') ? key.slice(0, -1) : '',
+      `${key}s`,
+      `${key}es`,
+    ];
+    let placed = false;
+    for (const alias of aliases) {
+      if (!alias || taken.has(alias) || !(alias in shape)) continue;
+      const field = shape[alias]!;
+      const candidates = [value, [value], ...(Array.isArray(value) && value.length === 1 ? [value[0]] : [])];
+      const index = candidates.findIndex((candidate) => field.safeParse(candidate).success);
+      if (index < 0) continue;
+      taken.add(alias);
+      out[alias] = candidates[index];
+      placed = true;
+      break;
+    }
+    if (!placed) out[key] = value;
+  }
+  return out;
+}
+
 function parseTool<S extends z.ZodRawShape>(
   schema: z.ZodObject<S>,
   raw: Record<string, unknown>,
   tool: string,
 ): z.infer<z.ZodObject<S>> {
   const valid = Object.keys(schema.shape);
-  for (const key of Object.keys(raw)) {
+  // El modelo a veces confunde singular y plural; corregir la clave evita una vuelta extra.
+  const input = normalizeKeys(schema, raw);
+  for (const key of Object.keys(input)) {
     if (!(key in schema.shape)) {
       throw new RuleError(`Argumentos inválidos en ${tool}: sobra «${key}». Válidos: ${valid.join(', ')}.`);
     }
   }
-  const parsed = schema.safeParse(raw);
+  const parsed = schema.safeParse(input);
   if (parsed.success) return parsed.data;
   const issue = parsed.error.issues[0];
   if (issue?.code === 'unrecognized_keys') {
@@ -522,7 +560,7 @@ function parseTool<S extends z.ZodRawShape>(
     throw new RuleError(`Argumentos inválidos en ${tool}: sobra «${key}». Válidos: ${valid.join(', ')}.`);
   }
   const path = issue?.path?.length ? issue.path.join('.') : 'argumentos';
-  const missing = issue?.code === 'invalid_type' && getAtPath(raw, (issue.path ?? []) as Array<string | number>) === undefined;
+  const missing = issue?.code === 'invalid_type' && getAtPath(input, (issue.path ?? []) as Array<string | number>) === undefined;
   if (missing) {
     throw new RuleError(`Argumentos inválidos en ${tool}: falta «${path}». Válidos: ${valid.join(', ')}.`);
   }
