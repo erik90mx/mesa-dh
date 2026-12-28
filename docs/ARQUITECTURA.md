@@ -20,7 +20,7 @@ import { Sheet } from '@/components/ui/Sheet';          // ventana
 import { requestCustomMessage } from '@/lib/model-client';   // modelo
 ```
 
-- **Solo lo que se usa.** `motor.lista` enumera los archivos que alcanzan nuestros imports (unos 95); `npm run motor` baja esos y nada más. Se regenera con `npm run motor:lista` y una prueba avisa si quedó vieja.
+- **Solo lo que se usa.** `motor.lista` enumera los archivos que alcanzan nuestros imports (unos 310); `npm run motor` baja esos y nada más. Se regenera con `npm run motor:lista` y una prueba avisa si quedó vieja.
 - **Un alias, una lista.** Los `paths` de `tsconfig.json` los leen Vite, Vitest y Node (`src/puertos/alias.mjs`; en el servidor, `--import ./src/puertos/registro.mjs`).
 - **Puertos.** Lo que allá depende de su base de datos o de funciones que aquí no existen se cambia por un archivo chico en `src/puertos/`, con la misma firma: ajustes en memoria, idioma español y módulos sin uso. Un puerto es un alias exacto y gana sobre `@/*`.
 - **Su módulo, nuestro abrigo.** `tools/motor.mjs` recorta su CSS a las clases que usan esos módulos (`src/web/motor/`, generado y fuera de git), y `styles/motor.css` cambia su paleta por la nuestra. Las reglas están en `design-system/MASTER.md`.
