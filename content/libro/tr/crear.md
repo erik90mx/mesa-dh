@@ -23,14 +23,14 @@ OK'inizin **mirası** iki öğeyi birleştirir: **soy** ve **topluluk.**
 
 OK'nizin fiziksel, zihinsel ve sosyal yeterliliğini temsil eden altı niteliği vardır:
 
-- **Çeviklik** (Hızlanmak, zıplamak, manevra yapmak vb. için kullanın). Yüksek bir Çeviklik, ayaklarınızın hızlı, zor arazide çevik ve tehlikeye hızlı tepki veren biri olduğunuz anlamına gelir. Bir ipe hızla tırmanmak, sipere doğru koşmak veya çatıdan çatıya atlamak için Çeviklik zar atışı yaparsınız.
-- **Güç** (Kaldırmak, parçalamak, zorlamak vb. için kullanın). Yüksek bir Güç, fiziksel gücünüzü ve dayanıklılığınızı sınayan becerilerde daha iyi olduğunuz anlamına gelir. Bir kapıyı devirmek, ağır nesneleri kaldırmak veya üzerinize gelen bir düşmana karşı yerinizi korumak için Güç zar atışı yaparsınız.
-- **İncelik** (Kontrol etmek, saklanmak, kurcalamak vb. için kullanın). Yüksek bir İncelik, hassasiyet, gizlilik veya azami kontrol gerektiren görevlerde becerikli olduğunuz anlamına gelir. Hassas aletler kullanmak, fark edilmeden hareket etmek veya isabetli vurmak için İncelik zar atışı yaparsınız.
-- **İçgüdü** (Algılamak, hissetmek, yön bulmak vb. için kullanın). Yüksek bir İçgüdü, çevrenize dair keskin bir duyuya ve doğal bir sezgiye sahip olduğunuz anlamına gelir. Tehlikeyi algılamak, çevrenizdeki dünyada ayrıntıları fark etmek veya kaygan bir düşmanın izini sürmek için İçgüdü zar atışı yaparsınız.
-- **Duruş** (Büyülemek, rol yapmak, kandırmak vb. için kullanın). Yüksek bir Duruş, güçlü bir kişiliğe ve sosyal durumlarda kolaylığa sahip olduğunuz anlamına gelir. Durumunuzu açıklamak, bir düşmanı korkutmak veya bir kalabalığın dikkatini çekmek için Duruş zar atışı yaparsınız.
-- **Bilgi** (Hatırlamak, analiz etmek, anlamak vb. için kullanın). Yüksek bir Bilgi, başkalarının bilmediği bilgileri bildiğiniz ve çıkarım ve akıl yürütme yoluyla zihninizi nasıl kullanacağınızı anladığınız anlamına gelir. Olguları yorumlamak, örüntüleri açıkça görmek veya önemli bilgileri hatırlamak için Bilgi zar atışı yaparsınız.
+- **Çeviklik** (Depar atmak, zıplamak, manevra yapmak vb. için kullanın). Yüksek Çeviklik, hızlı ayaklı, zor arazide çevik ve tehlikeye hızlı tepki veren biri olduğunuz anlamına gelir. Bir halata hızla tırmanmak, siper almaya koşmak veya damdan dama atlamak için Çeviklik zarı atarsınız.
+- **Güç** (Kaldırmak, parçalamak, zorlamak vb. için kullanın). Yüksek Güç, fiziksel gücünüzü ve dayanıklılığınızı sınayan başarılarda daha iyi olduğunuz anlamına gelir. Bir kapıyı kırmak, ağır nesneleri kaldırmak veya üzerinize gelen bir düşmana karşı yerinizi korumak için Güç zarı atarsınız.
+- **İncelik** (Kontrol etmek, saklanmak, kurcalamak vb. için kullanın). Yüksek İncelik, hassasiyet, gizlilik veya azami kontrol gerektiren görevlerde becerikli olduğunuz anlamına gelir. İnce aletleri kullanmak, fark edilmeden geçmek veya hassas bir vuruş yapmak için İncelik zarı atarsınız.
+- **İçgüdü** (Algılamak, hissetmek, yön bulmak vb. için kullanın). Yüksek İçgüdü, çevrenize dair keskin bir algıya ve doğal bir sezgiye sahip olduğunuz anlamına gelir. Tehlikeyi algılamak, çevrenizdeki dünyada ayrıntıları fark etmek veya ele avuca sığmayan bir düşmanı izlemek için İçgüdü zarı atarsınız.
+- **Duruş** (Büyülemek, rol yapmak, kandırmak vb. için kullanın). Yüksek Duruş, güçlü bir kişiliğe ve sosyal durumlarda rahatlığa sahip olduğunuz anlamına gelir. Savınızı ortaya koymak, bir düşmanı sindirmek veya bir kalabalığın dikkatini çekmek için Duruş zarı atarsınız.
+- **Bilgi** (Hatırlamak, analiz etmek, anlamak vb. için kullanın). Yüksek Bilgi, başkalarının bilmediği bilgilere sahip olduğunuz ve tümdengelim ile çıkarım yoluyla zihninizi nasıl kullanacağınızı anladığınız anlamına gelir. Olguları yorumlamak, örüntüleri açıkça görmek veya önemli bilgileri hatırlamak için Bilgi zarı atarsınız.
 
-“Bir nitelikle zar attığınızda”, o niteliğin değiştiricisi zar atışının toplamına eklenir. +2, +1, +1, +0, +0, −1 değiştiricilerini OK'nizin niteliklerine istediğiniz sırayla atayın.
+“Bir nitelikle zar attığınızda”, o niteliğin modifikatörü zar toplamına eklenir. Modifikatörleri +2, +1, +1, +0, +0, −1 olarak OK'nizin niteliklerine istediğiniz sırayla atayın.
 
 ## 4. Eksikleri not edin {#datos}
 

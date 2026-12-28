@@ -12,18 +12,18 @@ Her hasım, belirli bir **kademedeki** OK'lere karşı gelmek üzere tasarlanmı
 
 ## Tür {#tipo}
 
-Hasım türü, kademesiyle birlikte görünür. Bir hasmın **türü**, bir çatışmadaki rolünü temsil eder. Hasım türleri şunlardır:
+Hasımın türü, kademesinin yanında görünür. Bir hasmın **türü**, çatışmada oynadığı rolü temsil eder. Hasım türleri şunlardır:
 
-- **Zorbalar:** dayanıklıdır; güçlü saldırılar yaparlar.
-- **Sürüler:** tek bir birim gibi birlikte hareket eden özdeş yaratık gruplarıdır. Bir sürünün istatistik bloğunda her CP'nin temsil ettiği yaratık sayısı “X/CP” ile belirtilir. Örneğin, 2/CP ve 3 CP'lik bir sürü, altı kişilik bir grubu temsil eder.
-- **Liderler:** diğer hasımlara komuta eder ve onları çağırırlar.
-- **Minyonlar:** ortadan kaldırması kolaydır, ancak grup halinde tehlikelidirler.
-- **Uzaktan:** yakın karşılaşmalarda kırılgandırlar, ancak uzaktan çok hasar verirler.
-- **Pusucular:** manevra yapar ve hasımlarını pusuya düşürmek için fırsatları değerlendirirler.
-- **Sosyal:** savaş yerine konuşma zorlukları sunarlar.
-- **Yalnızlar:** destekli ya da desteksiz, tüm bir grup için zorlu bir meydan okuma sunarlar.
-- **Standart:** hikâyede gruplarını temsil ederler.
-- **Destekler:** müttefiklerini güçlendirir ve hasımlarını engellerler.
+- **Eziciler:** dayanıklıdır; güçlü saldırılar yapar.
+- **Sürüler:** tek bir birim gibi birlikte hareket eden özdeş yaratık gruplarıdır. Bir sürünün istatistik bloğunda her bir CP'nin temsil ettiği yaratık sayısı “X/CP” ile belirtilir. Örneğin, 2/CP'lik 3 CP'ye sahip bir sürü, altı yaratıktan oluşan bir grubu temsil eder.
+- **Liderler:** diğer hasımlara komuta eder ve onları çağırır.
+- **Minyonlar:** ortadan kaldırması kolaydır, ancak kalabalıkta tehlikelidir.
+- **Uzaktan:** yakın dövüşte kırılgandır, ancak uzaktan çok hasar verir.
+- **Pusucular:** manevra yapar ve rakiplerini pusuya düşürmek için fırsatları değerlendirir.
+- **Sosyaller:** savaş yerine konuşma zorlukları sunar.
+- **Yalnızlar:** destekli ya da desteksiz, tüm bir gruba zorlu bir meydan okuma sunar.
+- **Standart:** hikâyede gruplarını temsil eder.
+- **Destekler:** müttefiklerini güçlendirir ve rakiplerini engeller.
 
 ## Açıklama {#descripcion}
 
@@ -67,7 +67,7 @@ OY, bir hasmın ilgili Deneyimini ekleyip saldırı zarını artırmak ya da ona
 
 Etkinleştirmek için 1 Korku harcanan büyük etki yaratan efektler.
 
-## Nitelik örnekleri {#ejemplos-de-rasgos}
+## Özellik örnekleri {#ejemplos-de-rasgos}
 
 ### Eylemler {#acciones}
 

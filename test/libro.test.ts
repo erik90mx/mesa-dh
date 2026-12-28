@@ -186,7 +186,7 @@ describe('libro de reglas', () => {
     for (const tier of [1, 2, 3, 4]) {
       expect(armaduras).toContain(`## Rango ${tier} {#rango-${tier}}`);
     }
-    expect(armaduras).toContain('| Armadura | Valor | Umbrales | Rasgo especial |');
+    expect(armaduras).toContain('| Armadura | Valor base | Umbrales | Rasgo especial |');
     expect(armaduras).toContain('| Armadura brigantina | 3 | 6 / 12 |');
 
     const armas = libro.pagina('armas-principales-1')!.page.md;
@@ -203,10 +203,10 @@ describe('libro de reglas', () => {
     const mdArmaduras = copia.pagina('armaduras')!.page.md;
     const tablasArmadura = parseBook(mdArmaduras).filter((bloque) => bloque.kind === 'table');
     expect(tablasArmadura[0]).toMatchObject({
-      head: ['Armadura', 'Valor', 'Umbrales'],
+      head: ['Armadura', 'Valor base', 'Umbrales'],
     });
     expect(tablasArmadura[1]).toMatchObject({
-      head: ['Armadura', 'Valor', 'Umbrales', 'Rasgo especial'],
+      head: ['Armadura', 'Valor base', 'Umbrales', 'Rasgo especial'],
     });
     const mdArmas = copia.pagina('armas-principales-1')!.page.md;
     const tablaArmas = parseBook(mdArmas).find((bloque) => bloque.kind === 'table');

@@ -106,6 +106,7 @@ function resourceEntry(
   return { resource, name };
 }
 
+// idiomas: textos
 export function tokenNameOf(ix: ContentIndex | undefined, featureId: string, fallback = 'fichas'): string {
   if (!ix) return fallback;
   const found = findFeatureInPack(ix.pack, featureId);

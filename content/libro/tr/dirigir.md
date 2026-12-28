@@ -26,18 +26,18 @@ Bu üç liste oyundan en iyi şekilde yararlanmanıza yardımcı olur. İlkeler 
 - **Reddetmek yerine yeniden çerçeveleyin.** Bir oyuncunun katkısı hikâyeyle çelişiyorsa, onu yeniden çerçevelemek için oyuncuyla birlikte çalışın.
 - **Anlar ve kurgularla çalışın.** Bir sahneyi çerçevelerken, hangi anların tadını çıkarmaya değer olduğuna ve hangilerinin uzatılmaması gerektiğine karar verin.
 
-## Kaçınılması gereken hatalar {#tropiezos}
+## Kaçınılması gereken tuzaklar {#tropiezos}
 
-- **Kahramanların rolünü azaltmak.** Bir zar atışı iyi sonuçlanmazsa, OK'nin beceriksizliği yerine bir hasmın yeteneğinin, çevresel etkenlerin veya beklenmedik sürprizlerin bunu nasıl etkilediğini gösterin.
+- **Kahramanların önüne geçmek.** Bir zar atışı iyi sonuçlanmazsa, OK'in yetersizliği yerine bir hasmın yeteneğinin, çevresel etkenlerin veya beklenmedik sürprizlerin onu nasıl etkilediğini gösterin.
 - **Oyunculara her zaman ne atacaklarını söylemek.** Oyuncuların bir zorlukla nasıl yüzleşeceğine karar vermesine izin verin.
-- **Sahnelerin uzamasına izin vermek.** Durumu sarsın veya bir sahne sona erdiğinde, grubun enerjisi düşerken ya da insanlar aynı şeyler etrafında dönüp dururken kesin.
-- **Tek çözümler.** Bir sorunun tek doğru yanıtına saplanıp kalmayın. Oyuncuların zekice bir fikri varsa, işe yaramasını sağlayın.
-- **Fazla plan yapmak.** Hazırlık zamanınızı senaryolu sahneler yazmak yerine durumlar uydurmak için kullanın. Oyuncular sizi şaşırtırsa, seçeneklerinizi iyice düşünmek için bir dinlenme yapın.
+- **Sahnelerin uzamasına izin vermek.** Durumu sarsın veya bir sahne sona erdiğinde, grubun enerjisi düşerken ya da insanlar aynı şeyleri dönüp dolaşıp konuşurken kesin.
+- **Tek çözümler.** Bir soruna tek bir doğru yanıtla takıntı yapmayın. Oyuncuların yaratıcı bir fikri varsa, işe yaramasını sağlayın.
+- **Fazla plan yapmak.** Hazırlık zamanınızı senaryolu sahneler yazmak yerine durumlar icat etmek için kullanın. Oyuncular sizi şaşırtırsa, seçeneklerinizi iyice düşünmek için biraz ara verin.
 - **Korku biriktirmek.** Fırsatınız olduğunda Korku harcayın. Oyuncular her zaman daha fazlasını üretecektir.
 
 # OY ne zaman zar atar {#cuando-tira-el-dj}
 
-OY'nin Dualite zarları yoktur; bunun yerine, OY zarı denen tek bir d20 atar.
+OY'nin İkilik Zarları yoktur; bunun yerine OY zarı adı verilen tek bir d20 atar.
 
 ## Hasım saldırı zarları {#tiradas-de-ataque-de-adversarios}
 
@@ -47,20 +47,20 @@ Bir saldırı zarında doğal 20 atarsan, zar otomatik olarak başarılı olur v
 
 **Not:** *bir hasmın tepki zarındaki kritik başarı otomatik olarak başarılı olur, ancak ek bir avantaj sağlamaz.*
 
-## Eylem zarlarına ilişkin yönlendirme {#orientacion-sobre-las-tiradas-de-accion}
+## Eylem zarları için yönlendirme {#orientacion-sobre-las-tiradas-de-accion}
 
-Bir oyuncu oyun sırasında yapmak istediği bir eylemi tarif ettikten sonra, sahnenin nasıl ilerleyeceğini belirlemek için bir eylem zarının gerekli olup olmadığına karar verebilirsiniz. Oyuncuya ne sunacağınızı belirlemek için bu kılavuzu kullanın; duruma en uygun seçeneği seçin:
+Bir oyuncu oyun sırasında yapmak istediği bir eylemi tarif ettikten sonra, sahnenin nasıl ilerleyeceğini belirlemek için bir eylem zarının gerekli olduğuna karar verebilirsiniz. Oyuncuya ne sunacağınızı belirlemek için bu kılavuzu kullanın; duruma en iyi uyan seçeneği seçin:
 
-- Zarın gerekli olup olmadığını belirleyin; OK'in Deneyimlerini ya da geçmişini, altında hareket ettiği baskıyı ve olası sonuçları dikkate alın.
-- Bir eylem zarında neyin tehlikede olduğunu, oyuncu zarı atmadan önce belirleyin.
-- Kaçınılmaz sonuçları iletin.
-- İsterseniz, oyuncuya ilginç bir sonucu, bir bedeli ya da bir komplikasyonu kabul etmesi karşılığında bir eylem zarını atlaması fırsatını sunabilirsiniz.
+- Zarın gerekli olup olmadığını; Deneyimleri veya OK'in geçmişini, içinde bulunduğu baskıyı ve olası sonuçları dikkate alarak belirleyin.
+- Bir eylem zarında risk altında olanları oyuncu zarı atmadan önce belirleyin.
+- Kaçınılmaz sonuçları bildirin.
+- İsterseniz, oyuncuya ilginç bir sonucu, bir bedeli veya bir komplikasyonu kabul etmesi karşılığında bir eylem zarından vazgeçme fırsatı sunabilirsiniz.
 
-# OY Hareketleri {#movimientos-del-dj}
+# OY hamleleri {#movimientos-del-dj}
 
-OY olarak, oyuncuların eylemlerine yanıt olarak hikâyeyi değiştiren **OY hareketleriniz** vardır. OY hareketleri belirli büyüler ya da etkilerle sınırlı değildir: bir OY hareketi yaptığınızda, eylemi hikâyenin gerektirdiği gibi tarif edebilirsiniz.
+OY olarak, hikâyeyi oyuncuların eylemlerine yanıt olarak değiştiren **OY hamleleriniz** vardır. OY hamleleri büyüler veya belirli etkilerle sınırlı değildir: bir OY hamlesi yaptığınızda, eylemi hikâyenin gerektirdiği gibi betimleyebilirsiniz.
 
-OY hareketleri **OY sıraları** sırasında gerçekleşir. Bir OY sırası, odak size geçtiğinde başlar ve odak oyunculara döndüğünde sona erer.
+OY hamleleri **OY sıraları** sırasında gerçekleşir. Bir OY sırası, odak size geçtiğinde başlar ve odak oyunculara döndüğünde sona erer.
 
 ## Bir OY hamlesi ne zaman yapılır {#cuando-hacer-un-movimiento}
 
@@ -291,11 +291,11 @@ Bir hasımın eylemi OY'nin **birden çok hedefe saldırı** yapmasına izin ver
 
 | Zar sonucu | İlerleme artışı | Sonuç artışı |
 | --- | --- | --- |
-| Korku'yla başarısız | Artış yok | 3 artar |
-| Umut'la başarısız | Artış yok | 2 artar |
-| Korku'yla başarı | 1 artar | 1 artar |
-| Umut'la başarı | 2 artar | Artış yok |
-| Kritik başarı | 3 artar | Artış yok |
+| Korkuyla başarısız | İlerleme yok | 3 ilerler |
+| Umutla başarısız | İlerleme yok | 2 ilerler |
+| Korkuyla başarılı | 1 ilerler | 1 ilerler |
+| Umutla başarılı | 2 ilerler | İlerleme yok |
+| Kritik başarı | 3 ilerler | İlerleme yok |
 
 ## Varyantlar {#variantes}
 
@@ -405,13 +405,13 @@ Bir OK yere düşerse, aldığı hasarı belirlemek için aşağıdakileri kıla
 
 Bir OK tehlikeli bir hızla bir nesneye ya da başka bir OK'ye çarparsa, 1d20+5 doğrudan fiziksel hasar alır.
 
-## Su altında hareket etme ve savaşma {#moverse-y-combatir-bajo-el-agua}
+## Su altında hareket ve savaş {#moverse-y-combatir-bajo-el-agua}
 
-Varsayılan olarak, saldırgan su altındayken yapılan saldırı atışları dezavantajlıdır.
+Varsayılan olarak, saldırgan su altındayken yapılan saldırı zar atışları dezavantajlıdır.
 
-Su altında nefes alamayan yaratıklar için, nefeslerini ne kadar tutabileceklerini takip etmek üzere standart bir geri sayım (3) kullanın. OK her eylem yaptığında geri sayımı ilerletin. Ayrıca, su altındayken bir atışta başarısız olurlarsa veya Korku ile atış yaparlarsa, onu bir kez daha ilerletmek için OY hareketinizi harcayabilirsiniz; Korku ile başarısız olurlarsa iki kez.
+Su altında nefes alamayan yaratıklar için nefeslerini ne kadar tutabileceklerini takip etmek üzere standart bir geri sayım (3) kullanın. OK her eylem yaptığında geri sayımı ilerletin. Ayrıca, su altındayken bir zar atışında başarısız olurlarsa veya Korku ile zar atarlarsa, geri sayımı bir kez daha ilerletmek için OY hamlenizi harcayabilirsiniz; Korku ile başarısız bir sonuç aldılarsa iki kez.
 
-Geri sayım sona erdiğinde, su altındaki OK her eylem yaptığında 1 Stres işaretlemelidir.
+Geri sayım bittiğinde, su altındaki OK her eylem yaptığında 1 Stres işaretlemelidir.
 
 ## OK'ler arası çatışmalar {#conflictos-entre-personajes}
 
@@ -506,22 +506,22 @@ Basit projeler, bir oyuncu Proje üzerinde çalışma hamlesini her kullandığ�
 
 ## Uzun aralar {#pausas}
 
-Hikâyeyi uzun bir dönem boyunca ilerlettiğinizde, zamanın geçişini göstermek için montajlar kullanın. Her OK için 1d6 Korku kazanır, uzun vadeli geri sayımları uygun şekilde ilerletirsiniz.
+Hikâyeyi uzun bir döneme doğru ilerlettiğinizde, zamanın geçişini göstermek için montajlar kullanın. Her OK için 1d6 Korku kazanırsınız ve uzun vadeli geri sayımları uygun şekilde ilerletirsiniz.
 
 # Kampanya çerçeveleri {#marcos-de-campana}
 
 Bir kampanya çerçevesi, masada belirli bir hikâye türünü desteklemek için ilham, araçlar ve mekanikler sunar.
 
-Her kampanya çerçevesinin, mekaniklerinin oyunun temel kurallarından ne kadar ayrıldığını veya bunları ne kadar genişlettiğini gösteren bir karmaşıklık seviyesi vardır.
+Her kampanya çerçevesinin, mekaniklerinin oyunun temel kurallarından ne kadar saptığını veya onları ne kadar genişlettiğini gösteren bir karmaşıklık seviyesi vardır.
 
 Her kampanya çerçevesi aşağıdaki bölümleri içerir.
 
 - Oyunculara sunulacak bir **öneri**
-- **Ton, atmosfer, temalar ve referanslar** konusunda öneriler ve yönlendirme
+- **Ton, atmosfer, temalar ve referanslar** hakkında öneriler ve yönlendirme
 - Kampanyanın **arka planına** genel bir bakış
-- **Toplulukları, soyları ve sınıfları** senaryoya yerleştirmek için yönlendirme
+- **Toplulukları, kökenleri ve sınıfları** senaryoya yerleştirmeye yönelik yönlendirme
 - Oyuncuların ve OY'nin kampanya boyunca odaklanması gereken **ilkeler**
-- Senaryonun benzersiz **farklılıkları**
+- Senaryonun kendine özgü **ayrımları**
 - Kampanyayı başlatmak için bir **başlangıç olayı**
 - Kampanya boyunca kullanılacak **özel mekanikler**
-- Sıfır oturumunda **dikkate alınacak sorular**
+- Sıfırıncı oturumda **dikkate alınacak sorular**

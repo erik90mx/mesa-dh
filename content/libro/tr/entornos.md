@@ -33,7 +33,7 @@ Ortamın içindeki insanları itip çekme biçimi veya yolu.
 
 ### Zorluk {#dificultad}
 
-Çevreyi veya unsurlarını aşmak, onlara karşı koymak ya da direnmek için yapılan eylem zarı atışlarının standart Zorluk değeri.
+Ortamı veya unsurlarını aşmak, onlara karşı koymak ya da direnmek için yapılan aksiyon atışlarının standart Zorluğu.
 
 ### Potansiyel hasımlar {#adversarios-potenciales}
 

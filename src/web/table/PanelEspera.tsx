@@ -69,7 +69,7 @@ function GrupoEncabezado({ pending, view }: { pending: PendingRoll; view: Campai
       ? null
       : nombres.length === 1
         ? `Falta que ${nombres[0]} reaccione.`
-        : `Faltan por reaccionar: ${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}.`;
+        : `Faltan por reaccionar: ${enLista(nombres, IDIOMA)}.`;
   return (
     <div className="espera__grupo">
       <p className="espera__grupo-titulo">Tirada de grupo, la encabeza {lider}</p>
@@ -240,7 +240,7 @@ export function PanelTirada({ pending, view, objetivo, esMio, characterId, act, 
       ) : null}
       {ayudantes.length > 0 ? (
         <p className="espera__linea-mods">
-          {ayudantes.length === 1 ? 'Ayudó' : 'Ayudaron'} {ayudantes.join(', ')}.
+          {ayudantes.length === 1 ? `Ayudó ${ayudantes[0]}.` : `Ayudaron ${enLista(ayudantes, IDIOMA)}.`}
         </p>
       ) : null}
 
@@ -534,8 +534,9 @@ export function PanelDescanso({
     <div className="espera__faltan">
       {faltan.length > 0 ? (
         <p className="espera__nota">
-          {faltan.length === 1 ? 'Falta' : 'Faltan'}{' '}
-          {enLista(faltan.map((id) => nombreDeUsuario(id)), IDIOMA)}.
+          {faltan.length === 1
+            ? `Falta ${nombreDeUsuario(faltan[0]!)}.`
+            : `Faltan ${enLista(faltan.map((id) => nombreDeUsuario(id)), IDIOMA)}.`}
         </p>
       ) : (
         <p className="espera__nota">Ya eligieron todos.</p>

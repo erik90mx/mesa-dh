@@ -98,7 +98,7 @@ describe('libro en siete idiomas', () => {
     const huella = createHash('sha256')
       .update(JSON.stringify({ contenido: libro.contenido, paginas }))
       .digest('hex');
-    expect(huella).toBe('a398f72b80e1a8e0f33962953870965b21f242c181f9872f0749dc720d7f0a0a');
+    expect(huella).toBe('7ddc3699d5560c1b1b3744a7fecc10a2ab8948953513c4c65c614727670a2441');
   });
 
   test('con un traductor falso todo texto de libro.ts va envuelto y los ids no cambian', () => {

@@ -1,5 +1,8 @@
 // Textos de la interfaz: turnos, fechas relativas y listas de nombres.
 import type { CampaignCard, CampaignStatus, CampaignView, TurnState } from '../shared/types.ts';
+import { IDIOMA } from '../idiomas/cliente.ts';
+import { etiquetaDe } from '../idiomas/idioma.ts';
+import { enLista } from '../idiomas/texto.ts';
 
 export interface TurnLabelCard {
   status?: CampaignStatus | string;
@@ -40,13 +43,20 @@ function aFecha(valor: string | number | Date): Date | null {
   return Number.isNaN(fecha.getTime()) ? null : fecha;
 }
 
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] as const;
+const ETIQUETA_FECHAS = IDIOMA === 'es' ? 'es-MX' : etiquetaDe(IDIOMA);
 
 function fechaCorta(fecha: Date, base: Date): string {
-  const dia = fecha.getDate();
-  const mes = MESES[fecha.getMonth()] ?? '';
-  const anio = fecha.getFullYear() === base.getFullYear() ? '' : ` ${fecha.getFullYear()}`;
-  return `${dia} ${mes}${anio}`;
+  const otroAnio = fecha.getFullYear() !== base.getFullYear();
+  return new Intl.DateTimeFormat(ETIQUETA_FECHAS, {
+    day: 'numeric',
+    month: 'short',
+    ...(otroAnio ? { year: 'numeric' } : {}),
+  }).format(fecha);
+}
+
+function relativa(cantidad: number, unidad: 'minute' | 'hour' | 'day'): string {
+  const numeric = unidad === 'day' && Math.abs(cantidad) === 1 ? 'auto' : 'always';
+  return new Intl.RelativeTimeFormat(ETIQUETA_FECHAS, { numeric }).format(cantidad, unidad);
 }
 
 /** Hace cuánto pasó algo: "hace un momento", "hace 3 horas", "ayer", "12 dic". */
@@ -58,34 +68,23 @@ export function fechaRelativa(
   const base = aFecha(ahora);
   if (!objetivo || !base) return '';
   const diferencia = base.getTime() - objetivo.getTime();
-  const futuro = diferencia < 0;
-  const ms = Math.abs(diferencia);
-  const segundos = Math.floor(ms / 1000);
+  const signo = diferencia < 0 ? 1 : -1;
+  const segundos = Math.floor(Math.abs(diferencia) / 1000);
 
-  const conPrefijo = (unidad: string): string => (futuro ? `en ${unidad}` : `hace ${unidad}`);
-
-  if (segundos < 60) return futuro ? 'en un momento' : 'hace un momento';
+  if (segundos < 60) return signo > 0 ? 'en un momento' : 'hace un momento';
   const minutos = Math.floor(segundos / 60);
-  if (minutos < 60) {
-    return conPrefijo(minutos === 1 ? '1 minuto' : `${minutos} minutos`);
-  }
+  if (minutos < 60) return relativa(signo * minutos, 'minute');
   const horas = Math.floor(minutos / 60);
-  if (horas < 24) {
-    return conPrefijo(horas === 1 ? '1 hora' : `${horas} horas`);
-  }
+  if (horas < 24) return relativa(signo * horas, 'hour');
   const dias = Math.floor(horas / 24);
-  if (dias === 1) return futuro ? 'mañana' : 'ayer';
-  if (dias < 7) return conPrefijo(`${dias} días`);
+  if (dias < 7) return relativa(signo * dias, 'day');
   return fechaCorta(objetivo, base);
 }
 
 /** Une nombres como en una conversación: "Ana, Beto y Caro". */
 export function listaNombres(nombres: readonly (string | null | undefined)[]): string {
   const limpios = nombres.map((nombre) => (nombre ?? '').trim()).filter(Boolean);
-  if (limpios.length === 0) return '';
-  if (limpios.length === 1) return limpios[0]!;
-  if (limpios.length === 2) return `${limpios[0]} y ${limpios[1]}`;
-  return `${limpios.slice(0, -1).join(', ')} y ${limpios[limpios.length - 1]}`;
+  return enLista(limpios, IDIOMA);
 }
 
 /** "Capítulo 2, nivel 3" */

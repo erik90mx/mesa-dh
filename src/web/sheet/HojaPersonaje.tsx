@@ -22,7 +22,7 @@ import { editCharacter as apiEditar } from '../api.ts';
 import { recursosDe } from '../recursos.ts';
 import { useContent } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
-import { NOMBRE_DISTANCIA, NOMBRE_RASGO } from '../labels.ts';
+import { NOMBRE_DANO, NOMBRE_DISTANCIA, NOMBRE_RASGO } from '../labels.ts';
 import { IDIOMA } from '../../idiomas/cliente.ts';
 import { enLista } from '../../idiomas/texto.ts';
 import { RetratoEditable } from './EditorRetrato.tsx';
@@ -271,7 +271,11 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
               <div className="hoja__recurso-fila">
                 <span className="hoja__recurso-nombre">{etiqueta}</span>
                 <span className="hoja__recurso-valor">
-                  {res === 'armor' && total === 0 ? 'Sin armadura' : `${llenas} de ${total} ${estado}`}
+                  {res === 'armor' && total === 0
+                    ? 'Sin armadura'
+                    : estado === 'acumulados'
+                      ? `${llenas} de ${total} acumulados`
+                      : `${llenas} de ${total} disponibles`}
                   {res === 'hope' && ch.scars > 0 ? `, ${ch.scars} ${ch.scars === 1 ? 'cicatriz' : 'cicatrices'}` : ''}
                 </span>
               </div>
@@ -418,7 +422,7 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
                   <span className="hoja__ataque-dano">{attack.damageText}</span>
                 </div>
                 <p className="hoja__ataque-datos">
-                  {textoAtaqueRasgo(attack)}, {NOMBRE_DISTANCIA[attack.range] ?? attack.range}, {enLista(attack.types.map((tipo) => (tipo === 'magical' ? 'mágico' : 'físico')), IDIOMA)}
+                  {textoAtaqueRasgo(attack)}, {NOMBRE_DISTANCIA[attack.range] ?? attack.range}, {enLista(attack.types.map((tipo) => NOMBRE_DANO[tipo]), IDIOMA)}
                 </p>
               </li>
             ))}

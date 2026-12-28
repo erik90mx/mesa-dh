@@ -202,6 +202,7 @@ export function spotlightAfter(outcome: DualityOutcome | null): 'players' | 'gm'
   }
 }
 
+// idiomas: textos
 export function outcomeName(outcome: DualityOutcome | null): string {
   switch (outcome) {
     case 'crit':

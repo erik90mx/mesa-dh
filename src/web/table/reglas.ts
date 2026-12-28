@@ -333,6 +333,7 @@ export interface DatosMano {
   view?: CampaignView | null;
 }
 
+// idiomas: textos
 const ETIQUETA_USOS: Record<string, string> = {
   scene: 'escena',
   shortRest: 'descanso corto',

@@ -275,6 +275,7 @@ function etiquetaBlanco(
   if (!entrada) return null;
   const personaje = entrada.character;
   const marcados = personaje.marks?.hp ?? 0;
+  // idiomas: textos
   const estado =
     personaje.status === 'dead'
       ? 'muerto'

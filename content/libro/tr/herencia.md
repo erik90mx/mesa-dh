@@ -1,47 +1,47 @@
-# Soylar {#sobre-las-ascendencias}
+# Kökenler {#sobre-las-ascendencias}
 
-**Soylar**, OK'nuzun soyunu temsil eder; bu soy fiziksel görünümünü ve bazı özel yeteneklere erişimini etkiler. Aşağıdaki bölüm oyundaki her soyu ve o soyun üyelerinin genellikle paylaştığı özellikleri açıklar; ancak her oyuncu, OK'nun soyunun “standart” veya “ortalama” ifadesiyle ne kadar uyumlu olduğuna kendisi karar verir.
+**Kökenler**, OK'inizin soyunu temsil eder; bu soy, fiziksel görünüşünü ve bazı özel yeteneklere erişimini etkiler. Sonraki bölüm oyundaki her kökeni ve o kökenin üyelerinin genellikle paylaştığı özellikleri açıklar; ancak her oyuncu, OK'inin kökeninin “standart” ya da “ortalama” ifadesiyle ne kadar uyumlu olduğuna kendisi karar verir.
 
-Oyunda “halklar” terimi tüm soyları kastetmek için kullanılır; çünkü her soydan insanlar benzersiz özelliklere ve kültürlere, ayrıca kişi olma durumuna sahiptir.
+Oyunda “halklar” terimi tüm kökenleri belirtmek için kullanılır; çünkü her soydan insanlar benzersiz özelliklere ve kültürlere, ayrıca kişi olma niteliğine sahiptir.
 
-Bazı soylar “insansı” terimiyle tanımlanır. Bu, oyunda ayrı bir soy olan “İnsanlarla” herhangi bir genetik ilişki ima etmez. Bunun yerine, insanların kendi anatomilerinde tanıyacağı fiziksel özellikler bütününe atıfta bulunur; iki ayak üzerinde yürüme, dik duruş, yüz düzeni ve daha fazlası gibi. Bu özellikler soya ve kişiye göre değişir; ancak “insansı” yararlı bir referans çerçevesi olmaya devam etmelidir.
+Bazı kökenler “insansı” terimiyle tanımlanır. Bu, oyunda ayrı bir köken olan “insanlarla” herhangi bir genetik ilişki ima etmez. Bunun yerine, insanların kendi anatomilerinde tanıyacağı iki ayak üzerinde yürüme, dik duruş, yüz hatları ve benzeri fiziksel özellikler bütününü ifade eder. Bu özellikler kökene ve kişiye göre değişir; yine de “insansı” yararlı bir referans çerçevesi olmaya devam etmelidir.
 
-## Soy özellikleri {#rasgos}
+## Köken özellikleri {#rasgos}
 
-Her soy iki **soy özelliği** verir. Bazı özellikler (uçabilme gibi) bir soyun anatomisine dolaylı olarak bağlı olsa da, oyuncular karakterlerinin fiziksel biçimini belirler. Karakterinizin konseptine uymayan herhangi bir örtük özelliği yeniden yorumlamak için OY ile çalışın.
+Her köken iki **köken özelliği** verir. Bazı özellikler (uçma yeteneği gibi) bir kökenin anatomisine örtük olarak bağlı olsa da, oyuncular karakterlerinin fiziksel biçimini belirler. Karakterinizin konseptine uymayan herhangi bir örtük özelliği yeniden yorumlamak için OY ile çalışın.
 
-Birden fazla soyu birleştiren bir karakter yaratmak istiyorsanız, aşağıdaki “Karışık soy”a bakın.
+Birden fazla kökeni birleştiren bir karakter yaratmak istiyorsanız, aşağıdaki “Karma Köken”e bakın.
 
-## Karma soy {#mixta}
+## Karma köken {#mixta}
 
-Oyun dünyasındaki aileler, orada yaşayan halklar ve kültürler kadar benzersizdir. Herhangi bir kişinin görünüşü ve yetenekleri kan, büyü, yakınlık veya çeşitli diğer etkenlerle şekillenebilir.
+Oyun dünyasındaki aileler, onu mesken tutan halklar ve kültürler kadar benzersizdir. Herhangi bir kişinin görünüşü ve yetenekleri kan, büyü, yakınlık ya da çeşitli başka etkenlerle şekillenebilir.
 
-OK'niz birden fazla soydan geliyorsa ve bunu oyunda mekanik olarak temsil etmek istiyorsanız şu adımları izleyin:
+OK'inizin birden fazla kökenden geldiğine karar verirseniz ve bunu oyunda mekanik olarak temsil etmek isterseniz şu adımları izleyin:
 
-1. **Soy kombinasyonunu belirleyin:** OK oluştururken bir soy seçtiğinizde, OK'nizin karakter sayfasındaki Kalıtım bölümünde nasıl tanımlandığını not edin. Örneğin, OK'niz hem Goblinlerden hem de Orklardan geliyorsa soyunu tanımlamak için “Goblin-Ork” gibi melez bir terim kullanabilir, yalnızca kendinizi daha çok ait gördüğünüz soyu not edebilir (ör. yalnızca “Goblin” ya da yalnızca “Ork”), veya “dişçik” gibi yeni bir terim uydurabilirsiniz.
-2. **Soy özelliklerini seçin:** OK'nizin soy hattındaki soylardan iki özellik seçmek için OY ile birlikte çalışın. Bir soyun ilk özelliğini ve diğerinin ikinci özelliğini seçmelisiniz. İkisini de diğer kartlarınızla ya da karakter sayfanızın yanında saklayabileceğiniz bir karta not edin.
+1. **Köken bileşimini belirleyin:** Karakter yaratımı sırasında bir köken seçerken, OK'inizin OK sayfasının Miras bölümünde kendini nasıl tanımladığını yazın. Örneğin, OK'iniz hem Goblin hem de Ork soyundan geliyorsa kökenini tanımlamak için “Goblin-Ork” gibi melez bir terim kullanabilir, yalnızca en çok özdeşleştiğiniz kökeni yazabilir (örn. yalnızca “Goblin” ya da yalnızca “Ork”) veya “dişçik” gibi yeni bir terim uydurabilirsiniz.
+2. **Köken özelliklerini seçin:** OK'inizin soyundaki kökenlerden iki özellik seçmek için OY ile çalışın. Bir kökenin ilk özelliğini, diğerinin ikinci özelliğini seçmelisiniz. Her ikisini de diğer kartlarınızla ya da OK sayfanızın yanında saklayabileceğiniz bir karta yazın.
 
-*Örneğin, bir Goblin-Ork yaratırsanız “Sağlam Ayaklar” ve “Dişler” özelliklerini ya da “Dayanıklı” ve “Tehlike Sezgisi” özelliklerini alabilirsiniz. “Sağlam Ayaklar” ve “Dayanıklı” özelliklerini aynı anda alamazsınız, çünkü ikisi de ilgili soy kartlarında listelenen ilk özelliklerdir.*
+*Örneğin, bir Goblin-Ork yaratırsanız “Sağlam Ayaklar” ve “Köpek Dişleri” özelliklerini ya da “Dayanıklı” ve “Tehlike Sezgisi” özelliklerini alabilirsiniz. “Sağlam Ayaklar” ve “Dayanıklı” özelliklerini aynı anda alamazsınız, çünkü her ikisi de ilgili köken kartlarında listelenen ilk özelliklerdir.*
 
-OK'nizin kalıtımı ikiden fazla soy içerebilir, ancak yine de yalnızca iki soydan özellik seçersiniz. Ek soyları görünüşü veya kişisel geçmişiyle temsil edebilirsiniz.
+OK'inizin mirası ikiden fazla köken içerebilir, ancak yine de yalnızca iki kökenden özellik seçersiniz. Ek kökenleri görünüşü ya da kişisel geçmişiyle temsil edebilirsiniz.
 
 # Topluluklar {#sobre-las-comunidades}
 
-Topluluklar, OK'nizin yetiştirilmesinde en çok etkisi olan **kültür, sınıf** ya da **köken ortamı**nın önemli bir yönünü temsil eder.
+Topluluklar, OK'inizin yetiştirilmesinde en çok etkili olan **kültür, sınıf** ya da **köken ortamının** kilit bir yönünü temsil eder.
 
-OK'nizin topluluğu ona bir **topluluk özelliği.** verir. Her topluluk kartı ayrıca OK'nizin kişiliğini, akranlarıyla ilişkisini, yetiştirilme tarzına tutumunu veya grubun geri kalanıyla ilişki kurma davranışını oluşturmak için ilham olarak kullanabileceğiniz altı sıfat içerir.
+OK'inizin topluluğu ona bir **topluluk özelliği** kazandırır. Her topluluk kartı ayrıca, OK'inizin kişiliğini, akranlarıyla ilişkisini, yetiştirilme tarzına yaklaşımını ya da grubun geri kalanıyla ilişki kurma biçimini yaratmak için ilham olarak kullanabileceğiniz altı sıfat içerir.
 
 # Dönüşümler {#sobre-las-transformaciones}
 
-Dönüşümler, OK'nizde ve onun dünyayla nasıl etkileşime girdiğinde temel bir değişimi temsil eder. Bir OK'nin kimliğinin isteğe bağlı yönleridir; OY bunları bir kampanya sırasında anlatının parçası olarak verebilir ya da kendi takdirine göre OK oluşturma sırasında bir seçenek olarak sunabilir.
+Dönüşümler, OK'inizde ve dünyayla etkileşiminde temel bir değişimi temsil eder. Bir OK'in kimliğinin isteğe bağlı yönleridir; OY bunları bir kampanya sırasında anlatının bir parçası olarak verebilir ya da kendi takdirine göre karakter yaratımı sırasında bir seçenek olarak sunabilir.
 
-Dönüşümler hem mekanik bir fayda hem de bir dezavantaj sağlar. Bir dönüşüm kartı almak, takas kavramını kabul etmenizi gerektirir: faydayı elde etmek için yükü üstlenmek. Bu nedenle, oyuncuların ilgili olduğunda dönüşümlerinin olumsuz etkilerini OY'lere hatırlatmasını öneririz; bu, dönüşüm hikâyesini yerine getirmeye ve güçlendirmeye yardımcı olur.
+Dönüşümler hem mekanik bir fayda hem de bir dezavantaj sağlar. Bir dönüşüm kartı almak, takas kavramını kabul etmenizi gerektirir: faydayı elde etmek için yükü üstlenmek. Bu nedenle oyuncuların, dönüşümün hikâyesini yerine getirmeye ve güçlendirmeye yardımcı olmak için ilgili olduğunda OY'lere dönüşümlerinin olumsuz etkilerini hatırlatmalarını öneririz.
 
-Dönüşüm kartları aktif destenizin maksimumuna dahil değildir. OK'niz bir dönüşüm edindiğinde, kartı OK'nizin kalıtımının bir parçasıymış gibi aktif destenize ekleyin. Bu dönüşümün OK'nizi fiziksel ve psikolojik olarak nasıl değiştirdiğini düşünün; ilhama ihtiyacınız varsa her dönüşüm size yardımcı olacak sorular içerir.
+Dönüşüm kartları aktif destenizin azami sayısına dahil edilmez. OK'iniz bir dönüşüm kazandığında, kartı OK'inizin mirasının bir parçasıymış gibi aktif destenize ekleyin. Bu dönüşümün OK'inizi fiziksel ve psikolojik olarak nasıl değiştirdiğini düşünün; ilhama ihtiyacınız varsa her dönüşüm size yardımcı olacak sorular içerir.
 
-OK'nize eklemek istediğiniz ve bir dönüşüm kartının özel özelliklerinin ötesine geçen ayrıntılar varsa, bunların kampanyanızın anlatısında nasıl ortaya çıkabileceğini keşfetmek için OY'nizle birlikte çalışın.
+Bir dönüşüm kartının özel özelliklerinin ötesine geçen ve OK'inize dahil etmek istediğiniz ayrıntılar varsa, kampanyanızın anlatısında nasıl ortaya çıkabileceklerini keşfetmek için OY'nizle çalışın.
 
-Bir OK birden fazla dönüşüme sahip olamaz.
+Bir OK'in birden fazla dönüşümü olamaz.
 
 ## Bir dönüşüm verme {#otorgar}
 

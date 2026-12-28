@@ -10,11 +10,12 @@ export interface CasillasProps {
   className?: string;
 }
 
-const ETIQUETA: Record<TipoCasillas, string> = {
-  pv: 'puntos de vida',
-  estres: 'puntos de estrés',
-  esperanza: 'puntos de esperanza',
-  armadura: 'casillas de armadura',
+/** Frases enteras, para que cada idioma las arme a su modo. */
+const CUENTA: Record<TipoCasillas, (llenas: number, total: number) => string> = {
+  pv: (llenas, total) => `${llenas} de ${total} puntos de vida disponibles`,
+  estres: (llenas, total) => `${llenas} de ${total} puntos de estrés acumulados`,
+  esperanza: (llenas, total) => `${llenas} de ${total} puntos de esperanza disponibles`,
+  armadura: (llenas, total) => `${llenas} de ${total} casillas de armadura disponibles`,
 };
 
 const ORIGEN_BRILLO: Record<TipoCasillas, number> = {
@@ -85,8 +86,8 @@ export function contarCasillas({ tipo, total, marcadas }: CasillasProps) {
 
 export function Casillas(props: CasillasProps) {
   const { tipo, compacta = false, className = '' } = props;
-  const { total, llenas, estado } = contarCasillas(props);
-  const texto = `${llenas} de ${total} ${ETIQUETA[tipo]} ${estado}`;
+  const { total, llenas } = contarCasillas(props);
+  const texto = CUENTA[tipo](llenas, total);
   const clases = `casillas casillas--${tipo}${compacta ? ' casillas--compacta' : ''}${className ? ` ${className}` : ''}`;
 
   if (compacta && total > 8) {

@@ -27,7 +27,7 @@ export interface SheetGearRowsProps {
 }
 
 function verboDe(fila: FilaEquipo): string {
-  if (fila.fila.kind === 'weapon') return fila.equipped ? 'Guardar' : 'Empuñar';
+  if (fila.fila.kind === 'weapon') return fila.equipped ? 'Guardarla' : 'Empuñar';
   return fila.equipped ? 'Quitarte' : 'Ponerte';
 }
 

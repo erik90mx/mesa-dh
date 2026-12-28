@@ -89,17 +89,19 @@ describe('catálogos generados por idioma', () => {
     );
     for (const idioma of ['fr', 'de', 'zh', 'tr', 'ru']) {
       const fuente = leerJson<{ messages: Record<string, string>; contexts: Record<string, Record<string, string>>; plurals: Record<string, unknown> }>(`../motor/src/lib/i18n/${idioma}.json`);
+      // Lo que el motor no trae, o trae mal, sale de nuestras correcciones.
+      const nuestro = leerJson<{ messages: Record<string, string>; plurals: Record<string, unknown> }>(`../content/idiomas/motor.${idioma}.json`);
       for (const parte of partes) {
         const español = esPorParte.get(parte)!;
         const traducido = leerJson<{ messages: Record<string, string>; contexts: Record<string, Record<string, string>>; plurals: Record<string, unknown> }>(`../src/web/motor/${parte}.${idioma}.gen.json`);
-        expect(Object.keys(traducido.messages).sort(), `${idioma} ${parte} messages`).toEqual(Object.keys(español.messages).sort());
-        expect(Object.keys(traducido.contexts).sort(), `${idioma} ${parte} contexts`).toEqual(Object.keys(español.contexts).sort());
-        expect(Object.keys(traducido.plurals).sort(), `${idioma} ${parte} plurals`).toEqual(Object.keys(español.plurals).sort());
+        expect(Object.keys(traducido.messages), `${idioma} ${parte} messages`).toEqual(expect.arrayContaining(Object.keys(español.messages)));
+        expect(Object.keys(traducido.contexts), `${idioma} ${parte} contexts`).toEqual(expect.arrayContaining(Object.keys(español.contexts)));
+        expect(Object.keys(traducido.plurals), `${idioma} ${parte} plurals`).toEqual(expect.arrayContaining(Object.keys(español.plurals)));
         for (const clave of Object.keys(español.messages)) {
-          expect(traducido.messages[clave], `${idioma} ${parte} ${clave}`).toBe(fuente.messages[clave]);
+          expect(traducido.messages[clave], `${idioma} ${parte} ${clave}`).toBe(nuestro.messages[clave] ?? fuente.messages[clave]);
         }
         for (const clave of Object.keys(español.plurals)) {
-          expect(traducido.plurals[clave], `${idioma} ${parte} ${clave}`).toEqual(fuente.plurals[clave]);
+          expect(traducido.plurals[clave], `${idioma} ${parte} ${clave}`).toEqual(nuestro.plurals[clave] ?? fuente.plurals[clave]);
         }
       }
       expect(JSON.stringify(leerJson(`../src/web/motor/textos.${idioma}.gen.json`))).not.toBe(

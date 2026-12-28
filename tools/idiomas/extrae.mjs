@@ -17,7 +17,8 @@ const ATRIBUTOS_TEXTO = new Set([
 
 const ATRIBUTOS_NO = new Set([
   'className', 'id', 'role', 'type', 'style', 'href', 'to', 'src', 'key',
-  'aria-labelledby', 'aria-controls', 'variante', 'tono', 'tipo', 'glifo', 'field',
+  'aria-labelledby', 'aria-controls', 'aria-live', 'aria-relevant', 'rel', 'target',
+  'autoComplete', 'inputMode', 'enterKeyHint', 'variante', 'tono', 'tipo', 'glifo', 'field',
 ]);
 
 const METODOS_NO = new Set([

@@ -29,6 +29,7 @@ export const EJEMPLOS_RASGO: Record<Trait, string> = {
   knowledge: 'Recordar, analizar, descifrar, invocar',
 };
 
+// idiomas: textos
 export const NOMBRE_DISTANCIA: Record<Range | 'self', string> = {
   melee: 'cuerpo a cuerpo',
   veryClose: 'muy cerca',
@@ -51,11 +52,13 @@ export const NOMBRE_DOMINIO: Record<Domain, string> = {
   valor: 'Valor',
 };
 
+// idiomas: textos
 export const NOMBRE_DANO: Record<DamageType, string> = {
   physical: 'físico',
   magical: 'mágico',
 };
 
+// idiomas: textos
 export const NOMBRE_RESULTADO: Record<DualityOutcome, string> = {
   crit: 'crítico',
   successHope: 'éxito con Esperanza',

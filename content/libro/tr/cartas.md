@@ -1,6 +1,6 @@
 # Alanlar, aktif deste ve kasa {#dominios}
 
-On alan vardır; her biri, belirli bir temayı ifade eden özel nitelikler veya özel yetenekler kazandıran bir kart koleksiyonundan oluşur.
+On alan vardır; her biri belirli bir temayı ifade eden özel nitelikler veya özel yetenekler veren bir kart koleksiyonundan oluşur.
 
 ## Her sınıfın alanları {#clases}
 
@@ -46,15 +46,15 @@ Her alan kartı altı öğe içerir:
 
 ### Aktif deste ve kasa {#mano-y-boveda}
 
-**Aktif desteniz**, OK'nizin oyun sırasında etkilerini kullanabileceği, edinilmiş kartların tamamıdır. Aynı anda aktif destenizde en fazla beş alan kartı bulundurabilirsiniz. Altı veya daha fazla alan kartı edindiğinizde, beşini aktif destenizde tutmak için seçmelisiniz; diğerleri **kasanızda sayılır.** Kasadaki kartlar etkisizdir ve kampanyayı etkilemez.
+**Aktif desteniz**, OK'nizin oyun sırasında etkilerini kullanabileceği edinilmiş kartlar kümesidir. Aynı anda aktif destenizde en fazla beş alan kartı bulundurabilirsiniz. Altı veya daha fazla alan kartı edindiğinizde, aktif destenizde tutmak için beşini seçmelisiniz; diğerleri **kasanızda.** Kasadaki kartlar etkisizdir ve kampanyayı etkilemez.
 
-**Not:** *Alt sınıf, soy ve topluluk kartlarınız aktif destenizin sınırına sayılmaz ve her zaman etkin ve kullanılabilirdir.*
+**Not:** *Alt sınıf, köken ve topluluk kartlarınız aktif destenizin üst sınırına sayılmaz ve her zaman etkin ve kullanılabilirdir.*
 
-Bir dinlenmenin başında, dinlenme eylemlerini kullanmadan önce, aktif desteniz en fazla beş kart sınırını aşmamak koşuluyla kartları aktif desteniz ile kasanız arasında serbestçe taşıyabilirsiniz.
+Bir dinlenmenin başında, dinlenme eylemlerini kullanmadan önce, aktif desteniz ile kasanız arasında kartları serbestçe taşıyabilirsiniz; yeter ki aktif desteniz beş kartlık üst sınırını aşmasın.
 
-Başka herhangi bir anda kasanızdan aktif destenize bir kart taşımak için, kasadaki kartın **geri çağırma bedeli** kadar Stres işaretlemelisiniz (kartın sağ üst köşesinde, şimşek simgesinin yanında bulunur). Aktif desteniz zaten doluysa, yer açmak için aktif destenizden kasanıza da bir kart taşımalısınız; ancak bunu bedelsiz yapabilirsiniz.
+Kasanızdaki bir kartı başka herhangi bir anda aktif destenize taşımak için, kasadaki kartın **geri çağırma bedeli**ne (kartın sağ üst köşesinde, şimşek simgesinin yanında yer alır) eşit miktarda Stres işaretlemelisiniz. Aktif desteniz zaten doluysa, yer açmak için aktif destenizden kasanıza da bir kart taşımalısınız; ancak bunu bedelsiz yapabilirsiniz.
 
-Seviye atladığınızda yeni bir alan kartı kazandığınızda, onu hemen bedelsiz olarak aktif destenize taşıyabilirsiniz. Aktif desteniz zaten doluysa, yer açmak için aktif destenizden kasanıza da bir kart taşımalısınız.
+Seviye atlarken yeni bir alan kartı kazandığınızda, onu hemen aktif destenize bedelsiz taşıyabilirsiniz. Aktif desteniz zaten doluysa, yer açmak için aktif destenizden kasanıza da bir kart taşımalısınız.
 
 ### Kullanım sınırları {#limites-de-uso}
 

@@ -354,6 +354,7 @@ const TRAIT_NAMES: Record<Trait, string> = {
   knowledge: 'Conocimiento',
 };
 
+// idiomas: textos
 const RANGE_NAMES: Record<Range, string> = {
   melee: 'cuerpo a cuerpo',
   veryClose: 'muy cerca',
@@ -384,6 +385,7 @@ export function rangeName(range: Range | string): string {
   return aliases[key] ?? range;
 }
 
+// idiomas: textos
 export function damageTypeName(type: DamageType): string {
   return type === 'physical' ? 'físico' : type === 'magical' ? 'mágico' : type;
 }

@@ -476,7 +476,7 @@ function mdTransformacion(
   const anclas = creadorAnclas();
   const salida: string[] = [transformacion.text.trim(), ''];
   if (transformacion.features.length > 0) {
-    salida.push(`## ${t('Rasgos')} {#${anclas('rasgos')}}`, '');
+    salida.push(`## ${t('Rasgos especiales')} {#${anclas('rasgos')}}`, '');
     for (const rasgo of transformacion.features) {
       salida.push(`### ${rasgo.name} {#${anclas(nombreEs(rasgo.id, rasgo.name))}}`, '');
       salida.push(textoFeature(rasgo), '');
@@ -530,11 +530,11 @@ function mdArmaduras(armaduras: ArmorDef[], t: Traductor, etiqueta: string): str
     salida.push(
       ...(conEspecial
         ? [
-            `| ${t('Armadura')} | ${t('Valor')} | ${t('Umbrales')} | ${t('Rasgo especial')} |`,
+            `| ${t('Armadura')} | ${t('Valor base')} | ${t('Umbrales')} | ${t('Rasgo especial')} |`,
             '| --- | --- | --- | --- |',
           ]
         : [
-            `| ${t('Armadura')} | ${t('Valor')} | ${t('Umbrales')} |`,
+            `| ${t('Armadura')} | ${t('Valor base')} | ${t('Umbrales')} |`,
             '| --- | --- | --- |',
           ]),
     );

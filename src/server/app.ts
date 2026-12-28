@@ -428,7 +428,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     return c.body(body, 200, {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-cache',
-      Vary: 'Cookie, Accept-Language',
+      Vary: ['Cookie', 'Accept-Language'].join(', '),
       'Content-Length': String(Buffer.byteLength(body)),
     });
   };

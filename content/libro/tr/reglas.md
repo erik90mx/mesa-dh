@@ -50,34 +50,34 @@ Odak, sahneler geliştikçe masada kendiliğinden dolaşır; mekanik bir tetikle
 
 ## Tur sırası ve eylemler {#turnos}
 
-Oyunun turları geleneksel ve katı bir biçim izlemez: açık bir inisiyatif mekaniği yoktur ve OK'lerin, odak başka birine geçmeden önce yapabilecekleri sabit sayıda eylemleri veya gerçekleştirebilecekleri sabit sayıda işleri yoktur. Odağı olan bir oyuncu OK'inin ne yaptığını anlatır ve odak şuraya geçer:
+Oyun turları geleneksel ve katı bir biçim izlemez: açık bir inisiyatif mekaniği yoktur ve OK'lerin odak başka birine geçmeden önce yapabilecekleri sabit sayıda eylem ya da gerçekleştirebilecekleri sabit sayıda şey yoktur. Odağı olan bir oyuncu OK'inin ne yaptığını anlatır ve odak şuna geçer:
 
 - Etkinleştirilen bir mekaniğin işaret ettiği kişi veya şey
-- Hikâyenin doğal olarak sıradaki odaklayacağı kişi veya şey
-- Bir süredir odağı olmayan bir OK
+- Hikâyenin doğal olarak sırada odaklayacağı kişi veya şey
+- Bir süredir odağı almamış bir OK
 
-> **İsteğe bağlı: turları jetonlarla saymak**
-> Grubunuz daha geleneksel bir eylem ekonomisini tercih ediyorsa, bir oyuncunun kaç kez odak aldığının hesabını tutmak için jeton kullanabilirsiniz: bir oturum veya sahnenin başında her oyuncu OK sayfasına belirli sayıda jeton ekler (3 öneririz) ve her eylem yaptığında bir jeton çıkarır. Odak jetonu olmayan birine geçecekse, onun yerine başka birine geçer. Tüm oyuncular mevcut jetonlarının hepsini kullandığında, her biri OK sayfasını öncekiyle aynı sayıda jetonla yeniden doldurur ve sonra oynamaya devam ederler.
+> **İsteğe bağlı: turları jetonlarla sayma**
+> Grubunuz daha geleneksel bir eylem ekonomisi tercih ediyorsa, bir oyuncunun kaç kez odak aldığını takip etmek için jeton kullanabilirsiniz: bir oturum veya sahnenin başında her oyuncu karakter sayfasına belirli sayıda jeton ekler (3 öneririz) ve her eylem yaptığında bir jeton çıkarır. Odak jetonu olmayan birine geçecekse bunun yerine başka birine geçer. Tüm oyuncular mevcut jetonlarının tamamını kullandığında, her biri karakter sayfasını öncekiyle aynı sayıda jetonla yeniden doldurur ve sonra oynamaya devam eder.
 
 # Eylem zarları {#tiradas}
 
-Bir OK, hikâyeyi ilerletmek için bir şey yaptığında —başka bir OK ile konuşmak, çevreyle etkileşime girmek, bir saldırı yapmak, bir büyü yapmak veya bir sınıf özelliği kullanmak gibi— bir hareket yapıyordur.
+Bir OK hikâyeyi ilerletmek için bir şey yaptığında —başka bir OK ile konuşmak, ortamla etkileşime girmek, saldırı yapmak, büyü yapmak veya sınıf özelliği kullanmak gibi— bir hamle yapıyordur.
 
-Başarısı önemsiz olacak veya başarısızlığı sıkıcı olacak her hareket otomatik olarak başarılı olur, ancak başarması zor veya denemesi riskli olan her hareket bir **eylem zarı.** etkinleştirir.
+Başarısı önemsiz olacak veya başarısızlığı sıkıcı olacak her hamle otomatik olarak başarılı olur; ancak başarması zor veya denenmesi riskli olan her hamle bir **eylem zarı** etkinleştirir.
 
-## Dualite zarları ve sonuçları {#resultados}
+## İkilik Zarları ve sonuçları {#resultados}
 
-Tüm eylem zarları, **Dualite zarları** adı verilen bir çift d12 gerektirir. Bunlar, biri Umut'u diğeri Korku'yu temsil eden, görsel olarak farklı iki on iki yüzlü zardır.
+Tüm eylem zarları **İkilik Zarları** adı verilen bir çift d12 gerektirir. Görsel olarak birbirinden farklı iki on iki yüzlü zardır; biri Umut'u, diğeri Korku'yu temsil eder.
 
-Eylem zarı atmak için Dualite zarlarını atarsınız, sonuçları toplarsınız, ilgili değiştiricileri uygularsınız ve sonucu belirlemek için toplamı bir Zorluk sayısıyla karşılaştırırsınız:
+Bir eylem zarı atmak için İkilik Zarlarını atarsınız, sonuçları toplarsınız, ilgili değiştiricileri uygularsınız ve sonucu belirlemek için toplamı bir Zorluk sayısıyla karşılaştırırsınız:
 
-- **Umut'la Başarı:** Toplamınız Zorluk'a eşit veya ondan yüksekse VE Umut zarınız Korku zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Umut'la Başarı” elde ettiniz. Başarılı olursunuz ve 1 Umut kazanırsınız; odak oyuncularda kalır.
-- **Korku'yla Başarı:** Toplamınız Zorluk'a eşit veya ondan yüksekse VE Korku zarınız Umut zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Korku'yla Başarı” elde ettiniz. Bir bedel veya komplikasyonla başarılı olursunuz, ancak OY 1 Korku kazanır ve ardından odağı alır.
-- **Umut'la Başarısızlık:** Toplamınız Zorluk'tan düşükse VE Umut zarınız Korku zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Umut'la Başarısızlık” elde ettiniz. Daha küçük bir sonuçla başarısız olursunuz ve 1 Umut kazanırsınız; ardından odak OY'ye geçer.
-- **Korku'yla Başarısızlık:** Toplamınız Zorluk'tan düşükse VE Korku zarınız Umut zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Korku'yla Başarısızlık” elde ettiniz. Daha büyük bir sonuçla başarısız olursunuz ve OY 1 Korku kazanır; ardından odak OY'ye geçer.
-- **Kritik başarı:** Dualite zarları aynı sonucu gösteriyorsa, bir “Kritik başarı” (“kritik”) elde ettiniz. Bir bonusla otomatik olarak başarılı olursunuz, 1 Umut kazanırsınız ve 1 Stres kaldırırsınız. Bir saldırı zarıysa, kritik hasar verirsiniz.
+- **Umut'la Başarı:** Toplamınız Zorluğa eşit veya ondan yüksekse VE Umut zarınız Korku zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Umut'la Başarı” elde ettiniz. Başarılı olursunuz ve 1 Umut kazanırsınız, odak oyuncularda kalır.
+- **Korku'yla Başarı:** Toplamınız Zorluğa eşit veya ondan yüksekse VE Korku zarınız Umut zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Korku'yla Başarı” elde ettiniz. Bir bedel veya komplikasyonla başarılı olursunuz, ancak OY 1 Korku kazanır ve ardından odağı alır.
+- **Umut'la Başarısızlık:** Toplamınız Zorluktan düşükse VE Umut zarınız Korku zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Umut'la Başarısızlık” elde ettiniz. Küçük bir sonuçla başarısız olursunuz ve 1 Umut kazanırsınız; ardından odak OY'ye geçer.
+- **Korku'yla Başarısızlık:** Toplamınız Zorluktan düşükse VE Korku zarınız Umut zarınızdan daha yüksek bir sonuç gösteriyorsa, bir “Korku'yla Başarısızlık” elde ettiniz. Daha büyük bir sonuçla başarısız olursunuz ve OY 1 Korku kazanır; ardından odak OY'ye geçer.
+- **Kritik başarı:** İkilik Zarları aynı sonucu gösteriyorsa, bir “Kritik başarı” (“kritik”) elde ettiniz. Bir bonusla otomatik olarak başarılı olursunuz, 1 Umut kazanırsınız ve 1 Stres kaldırırsınız. Bu bir saldırı zarıysa, kritik hasar verirsiniz.
 
-**Not:** *Bir Kritik başarı “Umut'la” bir zar olarak sayılır.*
+**Not:** *Bir Kritik başarı “Umut'la” yapılan bir zar olarak sayılır.*
 
 Eylem zarını çözdükten sonra masa, sonucu anlatıya dokumak için birlikte çalışır ve oyun devam eder.
 
@@ -95,7 +95,7 @@ Bazı eylemler ve etkiler açıklamalarında zar atışına hangi niteliğin uyg
 
 ### 2. Zorluğu Belirleyin {#2-determina-la-dificultad}
 
-Bazı eylemler ve özel nitelikler, açıklamalarında Zorluğun ne olduğunu belirtir. Belirtmiyorsa OY, Zorluğu duruma göre belirler. OY, Zorluğu masayla paylaşıp paylaşmamayı seçebilir. Her durumda OY, eylemde bulunan oyuncuya başarısız olmanın olası sonuçlarını bildirmelidir.
+Bazı eylemler ve özel özellikler, açıklamalarında Zorluğun ne olduğunu belirtir. Belirtmiyorsa OY, duruma göre Zorluğu belirler. OY, Zorluğu masayla paylaşıp paylaşmamayı seçebilir. Her durumda OY, hareket eden oyuncuya başarısız olmanın olası sonuçlarını bildirmelidir.
 
 ### 3. Ek zarları ve değiştiricileri uygulayın {#3-aplica-dados-y-modificadores-adicionales}
 
@@ -103,11 +103,11 @@ Sırası gelen oyuncu bir Deneyim kullanıp kullanmayacağına veya başka etkil
 
 **Not:** *Bir eylem, yetenek veya özel özellik açıkça izin vermedikçe, oyuncu herhangi bir Deneyim, ek zar veya başka bir değiştirici kullanımını zar atmadan önce bildirmelidir.*
 
-### 4. Zarı atın {#4-tira-los-dados}
+### 4. Zar atın {#4-tira-los-dados}
 
-Hareket eden oyuncu tüm zar havuzunu atar ve sonuçları “[toplam sonuç] [Umut/Korku] ile” biçiminde ya da Dualite zarları aynı gelirse “Kritik başarı!” diye duyurur.
+Sırası gelen oyuncu tüm zar havuzunu atar ve sonuçları “[toplam sonuç] [Umut/Korku] ile” biçiminde ya da İkilik Zarları aynı geldiyse “Kritik başarı!” diye duyurur.
 
-*Örnek: Bir oyuncu ilgili nitelikte +1 ile ve başka değiştiriciler olmadan bir eylem zarı atar; Dualite zarlarını atar ve Umut zarında 5, Korku zarında 7 alır, ardından şöyle duyurur: “Korku ile 13 aldım!”*
+*Örnek: Bir oyuncu ilgili nitelikte +1 ile ve başka değiştiriciler olmadan bir eylem zarı atar; İkilik Zarlarını atar ve Umut zarında 5, Korku zarında 7 alır, ardından “Korku ile 13 attım!” diye duyurur.*
 
 ### 5. Sonucu çözün {#5-resuelve-el-resultado}
 
@@ -147,25 +147,25 @@ Bazı zarların kendine özgü koşulları vardır ya da eylem zarı prosedürü
 
 ## Nitelik zarları {#tiradas-de-rasgo}
 
-Hangi OK niteliğinin uygulanacağını belirten bir eylem zarı **nitelik zarı** olarak adlandırılır. Özel bir özellik veya etkinin metninde, bir nitelik zarı “[Nitelik] Zarı (Zorluk)” biçiminde belirtilir (örneğin, “Çeviklik Zarı (12)”). Bir etkinin metni bir nitelik zarının Zorluğunu belirtmiyorsa, OY Zorluğu koşullara göre belirler.
+Hangi OK niteliğinin uygulanacağını belirten bir eylem zarına **nitelik zarı.** denir. Bir özellik veya etkinin metninde, nitelik zarı “Nitelik Zarı [Nitelik] (Zorluk)” biçiminde anılır (örneğin, “Çeviklik Zarı (12)”). Bir etkinin metni bir nitelik zarının Zorluğunu belirtmiyorsa, OY Zorluğu koşullara göre belirler.
 
-Bir nitelik zarını etkileyen özel özellikler ve etkiler, aynı niteliği kullanan herhangi bir eylem zarını da etkiler; buna saldırı zarları, Büyü Zarları ve standart eylem zarları da dahildir.
+Bir nitelik zarını etkileyen özellikler ve etkiler, aynı niteliği kullanan her eylem zarını da etkiler; saldırı zarları, Büyü Zarları ve standart eylem zarları dahil.
 
-**Örnek:** Katari'nin bir Çeviklik zarını yeniden atmasına izin veren “Kedi İçgüdüleri” soy özelliği, tehlikeli araziden geçmek için Çeviklik kullanan standart bir eylem zarında ya da Çeviklik kullanan bir silahla yapılan bir saldırı zarında kullanılabilir.
+**Örnek:** Katari'nin köken özelliği “Kedi İçgüdüleri”, Katari'nin bir Çeviklik zarını yeniden atmasını sağlar; tehlikeli araziden geçmek için Çeviklik kullanan standart bir eylem zarında veya Çeviklik kullanan bir silahla yapılan saldırı zarında kullanılabilir.
 
-## Büyü zarları {#tiradas-de-conjuro}
+## Büyü Zarları {#tiradas-de-conjuro}
 
-**Büyü Zarları**, büyü niteliğini kullanmanı gerektiren nitelik zarlarıdır. Büyü niteliğin varsa, bunu alt sınıfın belirler.
+**Büyü Zarları**, büyü niteliğinizi kullanmanızı gerektiren nitelik zarlarıdır. Büyü niteliğiniz varsa onu alt sınıfınız belirler.
 
-Büyü Zarları yalnızca bir OK, bir büyü zarı gerektiren özel bir nitelik kullandığında yapılır. Başarılı bir Büyü Zarı, etkiyi özel nitelikte açıklandığı gibi etkinleştirir.
+Büyü Zarları yalnızca bir OK, bunlardan birini gerektiren bir özellik kullandığında atılır. Başarılı bir Büyü Zarı, etkiyi özellikte anlatıldığı gibi etkinleştirir.
 
 ***Notlar:***
 
-*Bir hedefe zarar verebilecek bir Büyü Zarı da saldırı zarı sayılır.*
+*Bir hedefe hasar verebilen bir Büyü Zarı da saldırı zarı sayılır.*
 
-*Bir büyü yaptığında, metin sana etkinin ne zaman sona erdiğini söyler. OY, geçici bir etkiyi sona erdirmek için 1 Korku harcayabilir. Büyün ne zaman sona ereceğini belirtmiyorsa, senin seçtiğin zaman ya da hikâyenin doğal bir anında sona erer. Büyünü zamanından önce sona erdirmeyi seçebilirsin.*
+*Bir büyü yaptığınızda, metin size etkinin ne zaman sona ereceğini söyler. OY, geçici bir etkiyi sona erdirmek için 1 Korku harcayabilir. Büyünüz ne zaman sona ereceğini belirtmiyorsa, seçtiğinizde ya da hikâyenin doğal bir anında sona erer. Büyünüzü erken sona erdirmeyi seçebilirsiniz.*
 
-*Aynı anda birden fazla büyü yapabilir ve bunların etkilerini sürdürebilirsin.*
+*Aynı anda birden fazla büyünün etkisini başlatıp sürdürebilirsiniz.*
 
 ## Tepki zarları {#tiradas-de-reaccion}
 
@@ -183,38 +183,38 @@ Birden fazla OK birlikte hareket ettiğinde, grup bir OK seçer; bu OK **eyleme 
 
 ## Takım Zarları {#tiradas-en-equipo}
 
-Her oyuncu, oturumda bir kez, 3 Umut harcayarak kendi OK'i ile başka bir OK arasında bir **Takım Zarı** başlatabilir. Oyuncular, eylemlerini benzersiz ve heyecan verici bir şekilde nasıl birleştirdiklerini tarif etmek için birlikte çalışır. Her iki oyuncu ayrı eylem zarları atar; zarın sonucunu çözmeden önce, iki eyleme de uygulamak için zarlardan birini seçin. Umut'lu bir zarda, katılan tüm OK'ler 1 Umut kazanır. Korku'lu bir zarda, OY katılan her OK için 1 Korku jetonu kazanır.
+Her oyuncu, oturumda bir kez, kendi OK'i ile başka bir OK arasında 3 Umut harcayarak bir **Takım Zarı** başlatabilir. Oyuncular, eylemlerini benzersiz ve heyecan verici bir şekilde nasıl birleştirdiklerini anlatmak için birlikte çalışır. İki oyuncu da ayrı eylem zarları atar; zar sonucunu çözmeden önce, iki eyleme de uygulamak üzere zarlardan birini seçerler. Umut gelen bir zarda, katılan tüm OK'ler 1 Umut kazanır. Korku gelen bir zarda, OY katılan her OK için 1 Korku jetonu kazanır.
 
-Bir Takım Zarı'ndaki bir saldırı zarı başarılı olursa, iki oyuncu da hasar zarı atar ve verilen hasarı belirlemek için toplam sonuçları toplar; bu hasar daha sonra tek bir kaynaktan gelmiş gibi ele alınır. Saldırılar farklı hasar türleri verirse, oyuncular hangi türün verileceğini seçer.
+Bir Takım Zarının saldırı zarı başarılı olursa, iki oyuncu da hasar zarı atar ve verilen hasarı belirlemek için toplamları toplar; bu hasar daha sonra tek bir kaynaktan gelmiş gibi ele alınır. Saldırılar farklı hasar türleri verirse, oyuncular hangi türü vereceklerini seçer.
 
 ***Notlar:***
 
-*Eylem zarlarını sayan herhangi bir geri sayım veya özel özellik için bir Takım Zarı tek bir eylem zarı sayılır.*
+*Bir Takım Zarı, eylem zarlarını sayan herhangi bir geri sayım veya özellik için tek bir eylem zarı sayılır.*
 
-*Her oyuncu oturum başına yalnızca bir Takım Zarı başlatabilse de, bir OK birden fazla Takım Zarına katılabilir.*
+*Her oyuncu oturumda yalnızca bir Takım Zarı başlatabilse de, bir OK birden fazla Takım Zarına katılabilir.*
 
 # Avantaj ve dezavantaj {#ventaja}
 
-Bazı özel özellikler ve etkiler, bir eylem veya tepki zarında avantaj veya dezavantajla atmanıza izin verir:
+Bazı özellikler ve etkiler, bir eylem veya tepki zarında avantaj ya da dezavantajla zar atmanıza izin verir:
 
-- **Avantaj**, başarı olasılığınızı artırmak için değerlendirdiğiniz bir fırsatı temsil eder. Avantajla attığınızda bir d6 avantaj zarı atar ve sonucunu toplamınıza eklersiniz.
-- **Dezavantaj**, bir eylem yapmaya çalıştığınızda karşılaştığınız ek bir zorluğu, cezayı veya meydan okumayı temsil eder. Dezavantajla attığınızda bir d6 dezavantaj zarı atar ve sonucunu toplamınızdan çıkarırsınız.
+- **Avantaj**, başarı olasılığınızı artırmak için değerlendirdiğiniz bir fırsatı temsil eder. Avantajla zar attığınızda bir d6 avantaj zarı atar ve sonucunu toplamınıza eklersiniz.
+- **Dezavantaj**, bir eylem yapmaya çalıştığınızda karşılaştığınız ek bir zorluğu, cezayı veya meydan okumayı temsil eder. Dezavantajla zar attığınızda bir d6 dezavantaj zarı atar ve sonucunu toplamınızdan çıkarırsınız.
 
-Avantaj veya dezavantaj, mekanik tetikleyicilerle ya da OY'in takdirine göre verilebilir veya dayatılabilir.
+Avantaj veya dezavantaj, mekanik tetikleyicilerle ya da OY'nin takdirine göre verilebilir veya dayatılabilir.
 
-Kaç kaynak avantaj veya dezavantaj sağlarsa sağlasın, bir oyuncu aynı zarda asla birden fazla avantaj veya dezavantaj zarı atmaz.
+Kaç kaynaktan avantaj veya dezavantaj verilirse verilsin, bir oyuncu aynı zarda asla birden fazla avantaj veya dezavantaj zarı atmaz.
 
-Aynı şekilde, avantajlar ve dezavantajlar aynı zara uygulanacakları durumlarda birbirini birer birer iptal eder. Bu nedenle, bir oyuncu asla aynı anda bir avantaj zarı ve bir dezavantaj zarıyla zar atmaz.
+Benzer şekilde, avantajlar ve dezavantajlar aynı zara uygulanmaları gerektiğinde birbirini birer birer iptal eder. Bu nedenle, bir oyuncu asla aynı anda hem avantaj hem dezavantaj zarıyla zar atmaz.
 
-***Örneğin:*** *Bir oyuncu bir eylemde üç farklı kaynaktan avantaj ve bir kaynaktan dezavantaj elde etse bile, yine de zarda yalnızca bir avantaj zarı kazanırdı.*
+***Örneğin:*** *Bir oyuncu bir eylemde üç farklı kaynaktan avantaj ve bir kaynaktan dezavantaj elde etse bile, zarda yine de yalnızca bir avantaj zarı kazanır.*
 
-Bu genel kuralın bir istisnası vardır. Bir oyuncu Bir Müttefike Yardım Et'i kullandığında, kendi avantaj zarını atar ve bunu bir müttefikin eylem zarına uygular. Herhangi bir sayıda oyuncu aynı eylem zarında Bir Müttefike Yardım Et'i kullanabilir. Bir veya daha fazla oyuncu Bir Müttefike Yardım Et'i kullandığı için aynı eylem zarına birden fazla avantaj zarı uygulanırsa, eylem zarını atan oyuncu atılan tüm avantaj zarlarının (kendi zarı dahil) yalnızca en yüksek sonucunu toplamına ekler ve diğerlerini yok sayar.
+Bu genel kuralın bir istisnası vardır. Bir oyuncu Müttefike Yardım Et'i kullandığında, kendi avantaj zarını atar ve bunu bir müttefikin eylem zarına uygular. Herhangi bir sayıda oyuncu aynı eylem zarında Müttefike Yardım Et'i kullanabilir. Bir veya daha fazla oyuncu Müttefike Yardım Et'i kullandığı için aynı eylem zarına birden fazla avantaj zarı uygulanırsa, eylem zarını atan oyuncu atılan tüm avantaj zarlarının (kendisininki dahil) yalnızca en yüksek sonucunu toplamına ekler ve diğerlerini yok sayar.
 
-***Örneğin:*** *Anne avantajla bir Çeviklik zarı atar ve müttefikleri Bo ile Cameron, Bir Müttefike Yardım Et'i kullanmak için her biri 1 Umut harcar. Üç oyuncu da kendi d6 avantaj zarını atar, ancak Anne toplamına yalnızca en yüksek sonucu ekler. Böylece Anne Çeviklik'te +1'e sahipse ve Dualite zarlarında Umut'lu bir 13 atarsa, ayrıca avantaj zarında bir 2 atarsa, ancak Bo ile Cameron avantaj zarlarında bir 3 ve bir 4 attıysa, Anne'in toplam sonucu Umut'lu 18 olurdu (13 + 1 + 4).*
+***Örneğin:*** *Anne avantajla bir Çeviklik zarı atar ve müttefikleri Bo ile Cameron Müttefike Yardım Et'i kullanmak için birer 1 Umut harcar. Üç oyuncu da kendi d6 avantaj zarını atar, ancak Anne toplamına yalnızca en yüksek sonucu ekler. Böylece, Anne Çeviklik'te +1'e sahipse ve İkilik Zarlarında Umut'la 13 ve avantaj zarında 2 atarsa, ama Bo ve Cameron avantaj zarlarında 3 ve 4 attıysa, Anne'in toplam sonucu Umut'la 18 olur (13 + 1 + 4).*
 
 # Umut ve Korku {#esperanza-y-miedo}
 
-**Umut** ve **Korku**, masanızın hikâyesindeki olaylara şekil veren kozmik güçleri temsil eden meta para birimleridir. Umut, OK'lerin yeteneklerini ve özel özelliklerini güçlendirir; Korku ise OY'in ve kontrol ettiği hasımlar ile ortamların yeteneklerini güçlendirir.
+**Umut** ve **Korku**, masanızın hikâyesindeki olaylara biçim veren kozmik güçleri temsil eden meta paralardır. Umut, OK'lerin yeteneklerini ve özelliklerini destekler; Korku ise OY'nin ve onun kontrol ettiği hasımlar ile ortamların yeteneklerini destekler.
 
 ## Umut {#esperanza}
 
@@ -295,7 +295,7 @@ Başarılı olan silahsız saldırılar [Yeterlilik]d4 hasar verir.
 
 ## Kritik hasar {#dano-critico}
 
-Bir saldırı zarında kritik başarı elde ettiğinde (yani Dualite zarlarında aynı değeri attığında), ekstra hasar verirsin. Hasar zarını her zamanki gibi at, ancak hasar zarlarının olası en yüksek sonucunu son toplama ekle. Örneğin, bir saldırı normalde 2d8+1 hasar verecekse, kritik başarı 2d8+1+16 hasar verir.
+Bir saldırı zarında kritik başarı elde ettiğinizde (yani İkilik Zarlarınızda aynı değeri attığınızda), ekstra hasar verirsiniz. Hasar zarını her zamanki gibi atın, ancak hasar zarlarının mümkün olan en yüksek sonucunu nihai toplama ekleyin. Örneğin, bir saldırı normalde 2d8+1 hasar veriyorsa, kritik bir başarı 2d8+1+16 hasar verir.
 
 ## Hasar türleri {#tipos-de-dano}
 
@@ -317,34 +317,34 @@ Bir büyü veya yetenek birden çok hasma nişan almanıza izin veriyorsa, bir s
 
 ## Birden fazla hasar kaynağı {#varias-fuentes-de-dano}
 
-Birden fazla kaynaktan aynı anda gelen hasar, hedefin hasar eşikleriyle karşılaştırılmadan önce her zaman toplanır.
+Aynı anda birden fazla kaynaktan gelen hasar, hedefin hasar eşikleriyle karşılaştırılmadan önce her zaman toplanır.
 
-Örneğin, ork soyundan bir OK yakın dövüş menzilindeki bir hedefe yaptığı saldırıda başarılı olur ve “Dişler” özel özelliğini kullanmak için 1 Umut harcamaya karar verirse (bu özellik bir hasar zarında fazladan 1d6 hasar verir), silahının normal hasarını atar ve sonuca 1d6 ekler; ardından bu toplam hasarı hasıma verir.
+Örneğin, ork kökenli bir OK yakın dövüşteki bir hedefe saldırıda başarılı olur ve hasar zarına 1d6 ekstra hasar ekleyen “Dişler” özelliğini kullanmak için 1 Umut harcamaya karar verirse, silahının normal hasarını atar ve sonuca 1d6 ekler; ardından bu toplam hasarı hasıma verir.
 
 # Haritalar, mesafeler ve hareket {#distancias}
 
 “Zihinde tiyatro” ya da haritalar ve minyatürler kullanarak oynayabilirsiniz. Soyut menzillerin fiziksel ölçülere aşağıdaki dönüşümleri, haritadaki 1 inçin hikâyede yaklaşık 5 fitlik alanı temsil ettiğini varsayar.
 
-Oyun, hikâyedeki konumu hedefleri, hareketi ve diğer oyun mekaniklerini belirlemek için göreli mesafeye çevirmek üzere aşağıdaki **menzilleri** kullanır:
+Oyun, hikâyedeki konumu göreli mesafeye çevirmek ve hedefleri, hareketi ve diğer oyun mekaniklerini belirlemek için aşağıdaki **menzilleri** kullanır:
 
-**Yakın dövüş:** Dokunacak kadar yakın, birkaç fit mesafeye kadar.
+**Yakın dövüş:** Dokunacak kadar yakın, birkaç fitlik mesafeye kadar.
 
-**Çok yakın:** İnce ayrıntıları görecek kadar yakın, yaklaşık 5–10 fit mesafede. Tehlike altındayken bir OK, eyleminin bir parçası olarak çok yakın mesafeden yakın dövüş mesafesine hareket edebilir. *Haritada: bir oyun kartının en kısa kenarı kadar (2-3 inç) içindeki her şey.*
+**Çok yakın:** İnce ayrıntıları görebilecek kadar yakın, yaklaşık 5–10 fit mesafede. Tehlike içindeyken bir OK, eyleminin bir parçası olarak çok yakın mesafeden yakın dövüş mesafesine hareket edebilir. *Haritada: bir oyun kartının en kısa kenarı kadar içindeki her şey (2-3 inç).*
 
-**Yakın:** Net ayrıntıları görecek kadar yakın, yaklaşık 10–30 fit mesafede. Tehlike altındayken bir OK, eyleminin bir parçası olarak yakın mesafeden yakın dövüş mesafesine hareket edebilir. *Haritada: bir kalemin uzunluğu (5-6 inç) içindeki her şey.*
+**Yakın:** Net ayrıntıları görebilecek kadar yakın, yaklaşık 10–30 fit mesafede. Tehlike içindeyken bir OK, eyleminin bir parçası olarak yakın mesafeden yakın dövüş mesafesine hareket edebilir. *Haritada: bir kalemin uzunluğu kadar içindeki her şey (5-6 inç).*
 
-**Uzak:** Çok az ayrıntı görecek kadar yakın, yaklaşık 30–100 fit mesafede. Tehlike altındayken bir OK, uzak mesafeden yakın dövüş mesafesine güvenle hareket etmek için bir Çeviklik zarı atmalıdır. *Haritada: mektup boyutundaki bir kağıt yaprağının uzun kenarı (11–12 inç) içindeki her şey.*
+**Uzak:** Çok az ayrıntı görebilecek kadar yakın, yaklaşık 30–100 fit mesafede. Tehlike içindeyken bir OK, uzak mesafeden yakın dövüş mesafesine güvenle hareket etmek için bir Çeviklik zarı atmalıdır. *Haritada: bir mektup boyu kâğıdın uzun kenarı kadar içindeki her şey (11–12 inç).*
 
-**Çok uzak:** Herhangi bir ayrıntıyı ayırt edemeyecek kadar uzak, yaklaşık 100–300 fit mesafede. Tehlike altındayken bir OK, çok uzak mesafeden yakın dövüş mesafesine güvenle hareket etmek için bir Çeviklik zarı atmalıdır. *Haritada: uzak mesafenin ötesindeki, ancak hâlâ çatışma ya da sahnenin sınırları içindeki her şey.*
+**Çok uzak:** Herhangi bir ayrıntıyı seçemeyecek kadar uzak, yaklaşık 100–300 fit mesafede. Tehlike içindeyken bir OK, çok uzak mesafeden yakın dövüş mesafesine güvenle hareket etmek için bir Çeviklik zarı atmalıdır. *Haritada: uzak mesafenin ötesindeki her şey, ancak yine de çatışma veya sahnenin sınırları içinde.*
 
-**Menzil dışı:** Bir OK'un çok uzak mesafesinin ötesindeki her şey menzil dışındadır ve genellikle hedef alınamaz.
+**Menzil dışı:** Bir OK'un çok uzak mesafesinin ötesindeki her şey menzil dışıdır ve genellikle hedef alınamaz.
 
-Menzil, bir saldırgan ya da büyü yapan gibi bir etkinin kaynağından etkinin hedefine ya da nesnesine kadar ölçülür.
+Menzil, bir etkinin kaynağından, saldırgan veya büyü kullanıcısı gibi, etkinin hedefine veya nesnesine kadar ölçülür.
 
-Bir silahın, büyünün, yeteneğin, nesnenin ya da başka bir etkinin belirtilen menzili azami menzildir; aksi belirtilmedikçe daha kısa mesafelerde kullanılabilir.
+Bir silahın, büyünün, yeteneğin, nesnenin veya başka bir etkinin belirtilen menzili azami menzildir; aksi belirtilmedikçe daha kısa mesafelerde kullanılabilir.
 
 > **Kare cinsinden menziller**
-> Bu masadaki tahta her zaman şöyle ölçülür:
+> Bu masanın tahtası her zaman şu şekilde ölçülür:
 >
 > - **Yakın dövüş:** 1 kare
 > - **Çok yakın:** 3 kare
@@ -426,17 +426,17 @@ Uzun bir dinlenmenin sonunda, dinlenme başına veya uzun dinlenme başına sın
 
 ## Dinlenmenin sonuçları {#consecuencias-del-descanso}
 
-Kısa bir dinlenmede OY 1d4 Korku kazanır. Uzun bir dinlenmede 1d4 + OK sayısı kadar Korku kazanır ve seçtiği bir **uzun vadeli geri sayımı** azaltabilir.
+Bir kısa dinlenmede OY 1d4 Korku kazanır. Bir uzun dinlenmede, 1d4 + OK sayısı kadar Korku kazanır ve seçtiği **uzun vadeli bir geri sayımı** azaltabilir.
 
 # Ölüm {#muerte}
 
 Bir OK son CP'sini işaretlediğinde, aşağıdaki seçeneklerden birini seçerek bir **Ölüm Hamlesi** yapmalıdır:
 
-- **Gloria:** OK'unuz ölümü kucaklar ve bir zafer patlamasıyla gider. Son bir eylem yapın. Bu, otomatik kritik başarıdır (OY'nin onayıyla) ve sonra ölüm perdesini geçersiniz.
-- **Ölümden kaçınma:** OK'unuz ölümden kaçınır ve sonuçlarla yüzleşir. Geçici olarak bilinçsiz kalır ve ardından durumun nasıl kötüleştiğini tarif etmek için OY ile birlikte çalışırsınız. Bilinçsiz olduğu sürece OK'unuz hareket edemez veya eylemde bulunamaz ve bir saldırının hedefi olamaz. Bilincini, bir müttefik OK'unuzun işaretlenmiş CP'lerinden 1 veya daha fazlasını geri kazandığında ya da grup bir uzun dinlenmeyi tamamladığında geri kazanır. OK'unuz bilinçsiz kaldıktan sonra Umut zarınızı atın. Değeri OK'unuzun seviyesine eşit veya daha düşükse bir yara izi kazanır: kalıcı olarak bir Umut kutusunun üstünü çizin ve kalıcı anlatısal etkisini ve mümkünse nasıl geri yüklenebileceğini belirlemek için OY ile birlikte çalışın. Herhangi bir anda son Umut kutunuzun üstünü çizerseniz, OK'unuzun yolculuğu sona erer.
-- **Her şeyi göze alma:** İkilik zarlarınızı atın. Umut zarı daha büyükse OK'unuz ayakta kalır ve Umut zarının değerine eşit miktarda CP veya Stres geri kazanır (Umut zarının değerini istediğiniz gibi CP ve Stres arasında bölebilirsiniz). Korku zarı daha büyükse OK'unuz ölüm perdesini geçer. İkilik zarları aynı sonuçları gösterirse OK'unuz ayakta kalır, tüm CP'lerini geri kazanır ve tüm Stres'ini giderir.
+- **Şan:** OK'unuz ölümü kucaklar ve bir Şan patlamasıyla ayrılır. Son bir eylem yapın. Bu, otomatik bir kritik başarıya sahiptir (OY'un onayıyla) ve ardından ölüm perdesini geçersiniz.
+- **Ölümden Kaçınma:** OK'unuz ölümden kaçınır ve sonuçlarla yüzleşir. Geçici olarak bilincini kaybeder ve ardından durumun nasıl kötüleştiğini tarif etmek için OY ile çalışırsınız. Bilinci kapalıyken OK'unuz hareket edemez veya eylem gerçekleştiremez ve bir saldırının hedefi olamaz. Bir müttefik OK'unuzun işaretlenmiş CP'lerinden 1 veya daha fazlasını geri kazandığında ya da grup bir uzun dinlenmeyi bitirdiğinde bilincini geri kazanır. OK'unuz bilincini kaybettikten sonra Umut zarınızı atın. Değeri OK'unuzun seviyesine eşit veya daha düşükse bir yara izi kazanır: kalıcı olarak bir Umut kutusunun üzerini çizin ve yara izinin kalıcı anlatısal etkisini ve mümkünse nasıl giderilebileceğini belirlemek için OY ile çalışın. Son Umut kutunuzun üzerini bir kez bile çizerseniz OK'unuzun yolculuğu sona erer.
+- **Her Şeyi Riske Atma:** İkilik Zarlarınızı atın. Umut zarı daha büyükse OK'unuz ayakta kalır ve Umut zarının değerine eşit miktarda CP veya Stres geri kazanır (Umut zarının değerini istediğiniz gibi CP ve Stres arasında bölebilirsiniz). Korku zarı daha büyükse OK'unuz ölüm perdesini geçer. İkilik Zarları eşit sonuçlar gösterirse OK'unuz ayakta kalır, tüm CP'lerini geri kazanır ve tüm Stres'ini kaldırır.
 
-OK'unuz ölürse, bir sonraki oturumdan önce grubun geri kalanının mevcut seviyesinde yeni bir OK oluşturmak için OY ile birlikte çalışın.
+OK'unuz ölürse, bir sonraki oturumdan önce grubun geri kalanının mevcut seviyesinde yeni bir OK oluşturmak için OY ile çalışın.
 
 # Diğer kurallar {#otras-reglas}
 
@@ -495,19 +495,19 @@ Size düşen kademe **başarılarını** alın:
 - Seviye 5'te yeni bir +2 Deneyim kazanırsınız, Yeterliliğinizi kalıcı olarak 1 artırırsınız ve işaretli herhangi bir özelliğin işaretini kaldırırsınız.
 - Seviye 8'de yeni bir +2 Deneyim kazanırsınız, Yeterliliğinizi kalıcı olarak 1 artırırsınız ve işaretli herhangi bir özelliğin işaretini kaldırırsınız.
 
-## 2. Gelişmeler {#avances}
+## 2. İlerlemeler {#avances}
 
-Kademenizden veya daha düşük bir kademeden en az bir işaretsiz kutucuğu olan herhangi iki **gelişme** seçin. Birden fazla kutucuğu olan seçenekler birden fazla kez seçilebilir. Bir gelişme seçtiğinizde, kutucuklarından birini işaretleyin.
+Kademenizdeki veya daha düşük bir kademedeki en az bir işaretsiz kutucuğa sahip herhangi iki **ilerleme** seçin. Birden çok kutucuğu olan seçenekler birden fazla kez seçilebilir. Bir ilerleme seçtiğinizde, kutucuklarından birini işaretleyin.
 
-- **İki nitelik artırın:** işaretsiz iki nitelik seçin, her birine kalıcı olarak +1 ekleyin ve onları işaretleyin. Bir kademe başarısı bu işaretleri kaldırana kadar onları yeniden artıramazsınız.
+- **İki niteliği artırın:** işaretsiz iki nitelik seçin, kalıcı olarak +1 ekleyin ve bunları işaretleyin. Bir kademe başarısı bu işaretleri kaldırana kadar bunları yeniden artıramazsınız.
 - **Daha fazla can puanı:** kalıcı olarak 1 CP kutucuğu kazanın.
 - **Daha fazla Stres:** kalıcı olarak 1 Stres kutucuğu kazanın.
-- **İki Deneyim artırın:** iki Deneyim seçin ve her birine kalıcı olarak +1 ekleyin.
-- **Bir alan kartı daha:** sınıfınızın alanlarından, seviyenizde veya daha düşük seviyede bir kart seçin. Çok sınıflıysanız, çok sınıflı alanınızdan, seviyenizin yarısı veya daha düşük seviyede olabilir.
+- **İki Deneyimi artırın:** iki Deneyim seçin ve kalıcı olarak +1 ekleyin.
+- **Bir alan kartı daha:** sınıfınızın alanlarından, seviyenizde veya daha düşük seviyede bir kart seçin. Çoklu sınıfınız varsa, çoklu sınıf alanınızdan, seviyenizin yarısı veya daha düşük seviyede bir kart olabilir.
 - **Kaçınmanızı artırın:** kalıcı olarak +1 Kaçınma kazanın.
-- **Alt sınıfınızı geliştirin:** alt sınıfınızın sıradaki kartını alın: önce Uzmanlaşma, sonra Ustalık. O kademede artık çok sınıflı seçemezsiniz.
-- **Yeterliliğinizi artırın:** +1 Yeterlilik kazanın, yani silahınızla bir hasar zarı daha. İki gelişmenize mal olur.
-- **Çok sınıflı olun:** başka bir sınıf, onun alanlarından biri ve sınıf özelliğini seçin, alt sınıflarından birinin Temel kartını alın. O kademede artık alt sınıfınızı geliştiremezsiniz ve yeniden çok sınıflı seçemezsiniz. İki gelişmenize mal olur. [Çok sınıflı](page:multiclase) sayfasına bakın.
+- **Alt sınıfınızı geliştirin:** alt sınıfınızın sonraki kartını alın: önce Uzmanlaşma, sonra Ustalık. Bu kademede artık çoklu sınıf seçemezsiniz.
+- **Yeterliliğinizi artırın:** +1 Yeterlilik kazanın, yani silahınızla bir hasar zarı daha. İki ilerlemenize mal olur.
+- **Çoklu sınıf alın:** başka bir sınıf, onun alanlarından biri ve sınıf özelliğini seçin, ardından alt sınıflarından birinin Temel kartını alın. Bu kademede artık alt sınıfınızı geliştiremezsiniz ve bir daha çoklu sınıf seçemezsiniz. İki ilerlemenize mal olur. [Çoklu sınıf](page:multiclase) bölümüne bakın.
 
 ## 3. Hasar eşikleri {#umbrales}
 

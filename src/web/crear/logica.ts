@@ -660,7 +660,7 @@ export function textoFormula(formula: string, prof = 1): string {
 
 export function textoArma(weapon: WeaponDef): string {
   const dano = textoFormula(weapon.damage, 1);
-  const tipo = enLista((weapon.types ?? []).map((entry) => NOMBRE_DANO[entry]), IDIOMA) || 'físico';
+  const tipo = enLista((weapon.types ?? []).map((entry) => NOMBRE_DANO[entry]), IDIOMA) || NOMBRE_DANO.physical;
   const manos = weapon.hands === 2 ? 'dos manos' : 'una mano';
   const rasgo = NOMBRE_RASGO[weapon.trait];
   return `Daño ${dano} ${tipo}, ${manos}, ${rasgo}`;

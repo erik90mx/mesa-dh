@@ -534,6 +534,7 @@ export function hitCharacter(
     callId,
   };
   push(g, pending);
+  // idiomas: textos
   const costLabel = (res: 'armor' | 'stress' | 'hope'): string =>
     res === 'armor' ? 'armadura' : res === 'stress' ? 'estrés' : 'Esperanza';
   const optionText = options
