@@ -359,6 +359,7 @@ export class Database {
     const doc = parseJson<Campaign>(row.doc);
     doc.version = Number(row.version) || doc.version || 1;
     doc.updatedAt = row.updated_at || doc.updatedAt;
+    if (!doc.language) doc.language = 'es';
     return doc;
   }
 

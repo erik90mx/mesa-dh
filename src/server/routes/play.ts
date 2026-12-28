@@ -37,6 +37,7 @@ import { touchSession } from '../session.ts';
 import { withUsageScope } from '../usage.ts';
 import { avisarMiembros } from '../avisos.ts';
 import { freeSeat, quietTable } from '../seats.ts';
+import { idiomaDe } from '../../idiomas/servidor.ts';
 
 const BUSY = 'El DJ está narrando; espera un momento.';
 const FINISHED = 'Esta partida ya terminó. La historia queda para leerla.';
@@ -695,13 +696,14 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
   router.post('/characters/suggest', async (c) => {
     const user = c.get('user')!;
     const body = await readJson(c, suggestSchema);
+    const idioma = idiomaDe(c.req.raw);
     try {
       const result = await withUsageScope({ purpose: 'personaje', userId: user.id }, () =>
         suggestCharacter(
           context.llm,
           body.draft,
           body.want,
-          context.content.ix,
+          context.contentFor(idioma).ix,
           [],
           context.config.llmEffort,
           idiomaDe(c.req.raw),

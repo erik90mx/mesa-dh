@@ -1,5 +1,5 @@
 {
-  "notas": "- Address the player as \"vous\"; imperative for instructions (\"Dépensez 2 Espoirs\", \"Marquez 1 Stress\").\n- Dice stay as \"2d8+3\", \"d20\"; numbers in digits stay in digits.\n- Ranges with \"portée\": \"au corps à corps\", \"à portée très proche\", \"à portée proche\", \"à portée lointaine\", \"à portée très lointaine\".\n- French typography: a no-break space before : ; ! ? and inside « ».\n- \"PV\" and \"Stress\" are what gets marked: \"marquez 1 PV\", \"effacez 1 Stress\".",
+  "notas": "- Address the player as \"tu\", as the rest of the app does; imperative for instructions (\"Dépense 2 Espoirs\", \"Marque 1 Stress\").\n- Dice stay as \"2d8+3\", \"d20\"; numbers in digits stay in digits.\n- Ranges with \"portée\": \"au corps à corps\", \"à portée très proche\", \"à portée proche\", \"à portée lointaine\", \"à portée très lointaine\".\n- French typography: a normal space before : ; ! ? and inside « ».\n- \"PV\" and \"Stress\" are what gets marked: \"marque 1 PV\", \"efface 1 Stress\".",
   "terminos": {
     "Hope": "Espoir",
     "Fear": "Peur",

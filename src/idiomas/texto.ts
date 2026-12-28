@@ -1,5 +1,5 @@
 // Una frase en español, en el idioma del catálogo. Puro: lo usan la web, el servidor y las pruebas.
-import type { Idioma } from './idioma.ts';
+import { etiquetaDe, type Idioma } from './idioma.ts';
 
 /** Frase que cambia con un número (ruso): una forma por categoría del valor `{n}`. */
 export type Formas = { n: number } & Partial<Record<Intl.LDMLPluralRule, string>>;
@@ -38,4 +38,13 @@ export function plantilla(clave: string, catalogo: Catalogo, idioma: Idioma, val
       : undefined;
   if (hallada === undefined) return clave;
   return typeof hallada === 'string' ? hallada : (forma(hallada, idioma, valores) ?? clave);
+}
+
+/** «a, b y c» o «a, b o c», como se escribe en cada idioma. */
+export function enLista(valores: readonly string[], idioma: Idioma, tipo: 'y' | 'o' = 'y'): string {
+  if (idioma === 'es') {
+    // Igual que siempre, sin la «e» ni la «u» que pondría Intl.
+    return valores.length < 2 ? (valores[0] ?? '') : `${valores.slice(0, -1).join(', ')} ${tipo} ${valores.at(-1)}`;
+  }
+  return new Intl.ListFormat(etiquetaDe(idioma), { type: tipo === 'y' ? 'conjunction' : 'disjunction' }).format(valores);
 }

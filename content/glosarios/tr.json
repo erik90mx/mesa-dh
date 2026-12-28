@@ -1,5 +1,5 @@
 {
-  "notas": "- Address the player as \"sen\"; imperative for instructions (\"2 Umut harca\", \"1 Stres işaretle\").\n- Dice stay as \"2d8+3\", \"d20\"; numbers in digits stay in digits.\n- Ranges with \"menzil\": \"yakın dövüş menzilinde\", \"çok yakın menzilde\", \"yakın menzilde\", \"uzak menzilde\", \"çok uzak menzilde\".\n- Turkish quotes “…”. Vowel harmony on suffixes after glossary terms (\"Umut'un\", \"Korku'yu\").\n- CP is Hit Points, OY is the GM, OOK is an NPC.",
+  "notas": "- Address the player as \"siz\", as the rest of the app does; polite imperative for instructions (\"2 Umut harcayın\", \"1 Stres işaretleyin\").\n- Dice stay as \"2d8+3\", \"d20\"; numbers in digits stay in digits.\n- Ranges with \"menzil\": \"yakın dövüş menzilinde\", \"çok yakın menzilde\", \"yakın menzilde\", \"uzak menzilde\", \"çok uzak menzilde\".\n- Turkish quotes “…”. Vowel harmony on suffixes after glossary terms (\"Umut'un\", \"Korku'yu\").\n- CP is Hit Points, OY is the GM, OOK is an NPC, OK is a PC.",
   "terminos": {
     "Hope": "Umut",
     "Fear": "Korku",

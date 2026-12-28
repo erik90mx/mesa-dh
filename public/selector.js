@@ -8,14 +8,18 @@
     const raizHtml = doc.documentElement;
     const langAttr =
       raizHtml && typeof raizHtml.getAttribute === "function" ? raizHtml.getAttribute("lang") : null;
-    const idioma = String(langAttr || (raizHtml && raizHtml.lang) || "es").toLowerCase();
-    const espanol = idioma.indexOf("es") === 0;
-    const textos = {
-      etiqueta: espanol ? "Juego" : "Game",
-      pregunta: espanol ? "¿Qué quieren jugar?" : "What do you want to play?",
-      actual: "D&D 5e",
-      otro: "DH",
+    const idioma = String(langAttr || (raizHtml && raizHtml.lang) || "es").toLowerCase().slice(0, 2);
+    const IDIOMAS = {
+      es: ["Juego", "¿Qué quieren jugar?"],
+      en: ["Game", "What do you want to play?"],
+      fr: ["Jeu", "À quoi voulez-vous jouer ?"],
+      de: ["Spiel", "Was wollt ihr spielen?"],
+      zh: ["游戏", "你们想玩什么？"],
+      tr: ["Oyun", "Ne oynamak istiyorsunuz?"],
+      ru: ["Игра", "Во что хотите сыграть?"],
     };
+    const frases = IDIOMAS[idioma] || IDIOMAS.en;
+    const textos = { etiqueta: frases[0], pregunta: frases[1], actual: "D&D 5e", otro: "DH" };
 
     const ID_ESTILO = "dh-juegos-estilo";
     const CSS = `

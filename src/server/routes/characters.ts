@@ -5,7 +5,10 @@ import { moveGear, swapCard, toggle } from '../../engine/actions.ts';
 import { copyCharacter } from '../../engine/copy.ts';
 import { gearChange } from '../../engine/gear.ts';
 import { sheetOf } from '../../engine/sheet.ts';
+import type { ContentIndex } from '../../engine/content.ts';
 import type { Character, CharacterView, LevelRecord } from '../../shared/types.ts';
+import type { Idioma } from '../../idiomas/idioma.ts';
+import { idiomaDe } from '../../idiomas/servidor.ts';
 import {
   characterDraftSchema,
   characterPatchSchema,
@@ -45,12 +48,26 @@ function validatePortrait(
   }
 }
 
-function characterView(context: AppContext, character: Character): CharacterView & { id: string } {
+function characterView(
+  context: AppContext,
+  character: Character,
+  idioma: Idioma,
+): CharacterView & { id: string } {
   const base: CharacterView = {
     character,
-    sheet: sheetOf(character, context.content.ix),
+    sheet: sheetOf(character, context.contentFor(idioma).ix),
   };
   return { ...base, id: character.id };
+}
+
+function idiomaGuardadoDe(
+  context: AppContext,
+  character: Character,
+  idiomaPeticion: Idioma,
+): Idioma {
+  if (!character.campaignId) return idiomaPeticion;
+  const campaign = context.db.getCampaign(character.campaignId);
+  return campaign ? (campaign.language ?? 'es') : idiomaPeticion;
 }
 
 function ownCharacter(context: AppContext, id: string, userId: string): Character {
@@ -65,8 +82,7 @@ function bad(message: string): never {
   throw new HttpError(400, message);
 }
 
-function validatePatch(context: AppContext, character: Character, patch: CharacterPatchInput): void {
-  const ix = context.content.ix;
+function validatePatch(character: Character, patch: CharacterPatchInput, ix: ContentIndex): void {
   let nextCards = character.cards;
   if (patch.cards) {
     const currentIds = new Set(character.cards.map((card) => card.id));
@@ -154,9 +170,10 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
 
   router.get('/characters', (c) => {
     const user = c.get('user')!;
+    const idioma = idiomaDe(c.req.raw);
     const list = context.db
       .listCharactersByUser(user.id)
-      .map((character) => characterView(context, character));
+      .map((character) => characterView(context, character, idioma));
     return c.json(list);
   });
 
@@ -165,6 +182,7 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     const body = await readJson(c, createCharacterSchema);
     validatePortrait(context, user.id, body.portrait);
     const now = context.now();
+    const idioma = idiomaDe(c.req.raw);
     const character = createCharacter(
       body,
       {
@@ -173,21 +191,23 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
         now,
         newId: context.newId,
       },
-      context.content.ix,
+      context.contentFor(idioma).ix,
     );
     context.db.insertCharacter(character);
-    return c.json(characterView(context, character));
+    return c.json(characterView(context, character, idioma));
   });
 
   router.post('/characters/:id/copy', (c) => {
     const user = c.get('user')!;
     const character = ownCharacter(context, c.req.param('id'), user.id);
-    const copy = copyCharacter(character, context.content.ix, {
+    const idiomaPeticion = idiomaDe(c.req.raw);
+    const idiomaGuardado = idiomaGuardadoDe(context, character, idiomaPeticion);
+    const copy = copyCharacter(character, context.contentFor(idiomaGuardado).ix, {
       id: context.newId(),
       now: context.now(),
     });
     context.db.insertCharacter(copy);
-    return c.json(characterView(context, copy));
+    return c.json(characterView(context, copy, idiomaPeticion));
   });
 
   router.patch('/characters/:id', async (c) => {
@@ -195,6 +215,9 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     const character = ownCharacter(context, c.req.param('id'), user.id);
     const patch = await readJson(c, characterPatchSchema);
     validatePortrait(context, user.id, patch.portrait);
+    const idiomaPeticion = idiomaDe(c.req.raw);
+    const idiomaGuardado = idiomaGuardadoDe(context, character, idiomaPeticion);
+    const ixGuardado = context.contentFor(idiomaGuardado).ix;
     const campaign = character.campaignId ? context.db.getCampaign(character.campaignId) : null;
     const playing = campaign?.status === 'playing';
     if (playing && patch.tokens !== undefined) {
@@ -223,7 +246,7 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     }
     if (playing && character.campaignId && (strict || gear !== undefined)) {
       const campaignId = character.campaignId;
-      validatePatch(context, character, patch);
+      validatePatch(character, patch, ixGuardado);
       context.db.tx(() => {
         if (strict) context.table.snapshot(campaignId, 'input');
         context.table.updateTable(campaignId, (g) => {
@@ -282,12 +305,12 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
         });
       });
       const updated = context.db.getCharacter(character.id)!;
-      return c.json(characterView(context, updated));
+      return c.json(characterView(context, updated, idiomaPeticion));
     }
-    validatePatch(context, character, patch);
+    validatePatch(character, patch, ixGuardado);
     applyPatch(character, patch);
     if (gear) {
-      const result = gearChange(character, context.content.ix, gear.key, gear.move, {
+      const result = gearChange(character, ixGuardado, gear.key, gear.move, {
         danger: false,
         freeStress: 0,
       });
@@ -299,7 +322,7 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     character.updatedAt = context.now();
     context.db.saveCharacter(character);
     if (character.campaignId) context.table.publishView(character.campaignId);
-    return c.json(characterView(context, character));
+    return c.json(characterView(context, character, idiomaPeticion));
   });
 
   router.delete('/characters/:id', (c) => {
@@ -322,16 +345,18 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     const user = c.get('user')!;
     const character = ownCharacter(context, c.req.param('id'), user.id);
     const record = await readJson(c, levelRecordSchema);
+    const idiomaPeticion = idiomaDe(c.req.raw);
+    const idiomaGuardado = idiomaGuardadoDe(context, character, idiomaPeticion);
     const updated = applyLevel(
       character,
       record as LevelRecord,
-      context.content.ix,
+      context.contentFor(idiomaGuardado).ix,
       context.newId,
     );
     updated.updatedAt = context.now();
     context.db.saveCharacter(updated);
     if (updated.campaignId) context.table.publishView(updated.campaignId);
-    return c.json(characterView(context, updated));
+    return c.json(characterView(context, updated, idiomaPeticion));
   });
 
   return router;

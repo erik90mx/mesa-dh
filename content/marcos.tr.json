@@ -1,0 +1,26 @@
+{
+  "witherwild": {
+    "name": "Solgun Yaban",
+    "text": "Bir ordu, mevsimlere hükmeden baykuş tanrıçanın bir gözünü söküp aldı. O günden beri bahar hiç bitmiyor ve orman, köyleri yutana dek büyüyor."
+  },
+  "heroica": {
+    "name": "Yollar ve Efsaneler",
+    "text": "Aydınlık fantezi: uzun yollar, tuhaf dertleri olan köyler, hâlâ nefes alan harabeler ve emekle kazanılan dostlar."
+  },
+  "oscura": {
+    "name": "Son Lamba",
+    "text": "Karanlık fantezi: uzun geceler, pahalıya patlayan anlaşmalar ve korunmaya değer küçük bir ışık."
+  },
+  "intriga": {
+    "name": "Maskeler ve Gelgitler",
+    "text": "Kanallar şehrinde entrika: aileler, loncalar ve sırlar. Az dövüşülür, her şey tek bir konuşmada ortaya konur."
+  },
+  "piratas": {
+    "name": "Haritasız Deniz",
+    "text": "Eski bir gemi, ondan beter bir mürettebat ve her dolunayda yer değiştiren bir takımada."
+  },
+  "libre": {
+    "name": "Kendi fikrin",
+    "text": "Ne oynamak istediğinizi anlat, dünyayı oradan kurayım."
+  }
+}
