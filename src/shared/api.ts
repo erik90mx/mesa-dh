@@ -284,6 +284,14 @@ export const characterPatchSchema = z
       .max(120)
       .optional(),
     items: z.array(inventoryItemSchema).max(300).optional(),
+    /** Un movimiento de equipo: `key` de `gearOf`; `pays`, que el jugador ya vio que cuesta Estrés. */
+    gear: z
+      .object({
+        key: z.string().trim().min(1).max(220),
+        move: z.enum(['on', 'off', 'drop']),
+        pays: z.boolean().optional(),
+      })
+      .optional(),
     toggles: z.array(z.string().trim().min(1).max(160)).max(120).optional(),
     tokens: z.record(z.string().trim().min(1).max(160), z.number().int().min(0).max(999)).optional(),
   })

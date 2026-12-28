@@ -283,6 +283,7 @@
 /src/lib/srd/race-id.ts
 /src/lib/srd/travel.ts
 /src/lib/srd/weather.ts
+/src/lib/srd/worn-places.ts
 /src/lib/story-prompt.ts
 /src/lib/story-window.ts
 /src/lib/story/clocks-logic.ts
