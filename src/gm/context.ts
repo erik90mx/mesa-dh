@@ -13,6 +13,8 @@ import { sheetOf, tierOf } from '../engine/sheet.ts';
 import type { ChatMessage } from './llm.ts';
 import { pickNames } from './names.ts';
 import { repeated } from './variety.ts';
+import { bloqueIdioma, idiomaDeCampana, nombresPropios, recordatorioIdioma } from './idioma.ts';
+import type { Idioma } from '../idiomas/idioma.ts';
 
 const promptCache = new Map<string, string>();
 
@@ -63,6 +65,7 @@ export function loadPrompt(name: string): string {
 interface FrameInfo {
   id: string;
   name: string;
+  nameEn?: string;
   guide: string;
 }
 
@@ -73,18 +76,38 @@ function frames(): FrameInfo[] {
   try {
     const raw = JSON.parse(
       readFileSync(new URL('../../content/marcos.json', import.meta.url), 'utf8'),
-    ) as Array<{ id?: string; name?: string; guide?: string; text?: string }>;
+    ) as Array<{ id?: string; name?: string; nameEn?: string; guide?: string; text?: string }>;
     framesCache = raw
       .filter((entry) => typeof entry.id === 'string')
       .map((entry) => ({
         id: entry.id!,
         name: entry.name ?? entry.id!,
+        ...(typeof entry.nameEn === 'string' && entry.nameEn ? { nameEn: entry.nameEn } : {}),
         guide: entry.guide ?? entry.text ?? '',
       }));
   } catch {
     framesCache = [];
   }
   return framesCache;
+}
+
+function localizedFrameNames(idioma: Idioma): Record<string, string> {
+  if (idioma === 'es') return {};
+  try {
+    const raw = JSON.parse(
+      readFileSync(new URL(`../../content/marcos.${idioma}.json`, import.meta.url), 'utf8'),
+    ) as unknown;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out: Record<string, string> = {};
+    for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+      const name = (value as { name?: unknown }).name;
+      if (typeof name === 'string' && name.trim()) out[id] = name;
+    }
+    return out;
+  } catch {
+    return {};
+  }
 }
 
 export function frameDescription(frame: string): string {
@@ -94,10 +117,22 @@ export function frameDescription(frame: string): string {
   return found.guide ? `${found.name}: ${found.guide}` : found.name;
 }
 
-export function frameName(frame: string): string {
+export function frameName(frame: string, idioma: Idioma = 'es'): string {
   if (!frame) return '';
-  const found = frames().find((entry) => entry.id === frame || entry.name === frame);
-  return found?.name ?? '';
+  const all = frames();
+  if (idioma !== 'es') {
+    const localized = localizedFrameNames(idioma);
+    for (const [id, name] of Object.entries(localized)) {
+      if (id === frame || name === frame) return name;
+    }
+  }
+  const found = all.find((entry) => entry.id === frame || entry.name === frame);
+  if (!found) return '';
+  if (idioma !== 'es') {
+    const localized = localizedFrameNames(idioma)[found.id];
+    if (localized) return localized;
+  }
+  return found.name;
 }
 
 interface ArteInfo {
@@ -368,6 +403,9 @@ function choicesBlock(g: Game): string {
 export function systemPrompt(g: Game, notas?: readonly NotaGrupo[]): string {
   const blocks: string[] = [loadPrompt('sistema')];
   const campaign = g.c;
+  const idioma = idiomaDeCampana(campaign);
+  const idiomaBlock = bloqueIdioma(idioma);
+  if (idiomaBlock) blocks.push(idiomaBlock);
   const frame = frameDescription(campaign.frame);
   const campaignLines = ['# Esta campaña', `Título: ${campaign.title || '(sin título)'}`];
   if (frame) campaignLines.push(`Marco: ${frame}`);
@@ -490,6 +528,7 @@ function activeNames(g: Game): string[] {
 
 function sheetNow(g: Game, input: string, recentText: string): string {
   const c = g.c;
+  const idioma = idiomaDeCampana(c);
   const scene = c.scene;
   const lines: string[] = ['[MESA AHORA]'];
   const sceneBits = [
@@ -660,15 +699,20 @@ function sheetNow(g: Game, input: string, recentText: string): string {
     }
   }
 
-  const used = usedNames(g);
-  let free: string[];
-  try {
-    free = pickNames(g.rng, 4, used);
-  } catch {
-    const seed = `${c.id}|${c.chapter.number}|${c.session.number}|${c.journal.length}|${input.length}|${recentText.length}`;
-    free = pickNames(seededRng(seed), 4, used);
+  const propios = nombresPropios(idioma);
+  if (propios) {
+    lines.push(`Nombres libres para PNJ nuevos: ${propios}`);
+  } else {
+    const used = usedNames(g);
+    let free: string[];
+    try {
+      free = pickNames(g.rng, 4, used);
+    } catch {
+      const seed = `${c.id}|${c.chapter.number}|${c.session.number}|${c.journal.length}|${input.length}|${recentText.length}`;
+      free = pickNames(seededRng(seed), 4, used);
+    }
+    lines.push(`Nombres libres para PNJ nuevos: ${free.join(', ')}.`);
   }
-  lines.push(`Nombres libres para PNJ nuevos: ${free.join(', ')}.`);
   return lines.join('\n');
 }
 
@@ -888,10 +932,11 @@ export function turnMessage(
   recentText = '',
   narratives: string[] = [],
 ): ChatMessage {
+  const idioma = idiomaDeCampana(g.c);
   const blocks = [sheetNow(g, input, recentText), notesBlock(g, input, recentText), `[JUGADA]\n${input}`];
   const ignore = usedNames(g);
   const texts = narratives.length > 0 ? narratives : recentText.split('\n').filter((line) => line.trim());
-  const phrases = repeated(texts, ignore);
+  const phrases = idioma === 'es' ? repeated(texts, ignore) : [];
   if (phrases.length > 0) {
     blocks.push(
       `[ESTILO] Ya van varias veces: ${phrases.map((phrase) => `«${phrase}»`).join(', ')}. Esta vez dilo de otra manera.`,
@@ -899,5 +944,7 @@ export function turnMessage(
   }
   const voice = voiceBlock(g);
   if (voice) blocks.push(voice);
+  const reminder = recordatorioIdioma(idioma);
+  if (reminder) blocks.push(reminder);
   return { role: 'user', content: blocks.join('\n\n') };
 }

@@ -4,6 +4,8 @@ import type { LiveEvent, Message } from '../shared/types.ts';
 import type { ChatMessage, ChatOptions, ChatResult, Llm, ToolCall } from './llm.ts';
 import { LlmError, retryEffort } from './llm.ts';
 import { cleanProse, dropEcho, spokenRoll } from './prose.ts';
+import { idiomaDeCampana } from './idioma.ts';
+import type { Idioma } from '../idiomas/idioma.ts';
 import { tutear } from './tuteo.ts';
 import { fit, historyMessages, systemPrompt, turnMessage, type NotaGrupo } from './context.ts';
 import { runTool, toolDefs } from './tools.ts';
@@ -487,6 +489,7 @@ export function createTurns(deps: TurnDeps): Turns {
     options: ChatOptions,
     gen: number,
     streamer: DeltaStreamer,
+    idioma: Idioma,
   ): Promise<ChatResult | null> => {
     const config = deps.config;
     let retries5xx = 0;
@@ -511,7 +514,7 @@ export function createTurns(deps: TurnDeps): Turns {
         onText: (chunk: string) => {
           if (!alive(id, gen) || controller.signal.aborted) return;
           partialRaw += chunk;
-          const clean = cleanProse(partialRaw, { partial: true });
+          const clean = cleanProse(partialRaw, { partial: true, idioma });
           if (clean.startsWith(publishedClean)) {
             const addition = clean.slice(publishedClean.length);
             if (addition) {
@@ -583,6 +586,7 @@ export function createTurns(deps: TurnDeps): Turns {
           return;
         }
         const g = deps.load(id);
+        const idioma = idiomaDeCampana(g.c);
         const history = deps.messages(id).filter((message) => message.seq <= doc.upTo);
         const system = systemPrompt(g, deps.publicNotes?.(id));
         const hist = historyMessages(history, g);
@@ -613,6 +617,7 @@ export function createTurns(deps: TurnDeps): Turns {
             { tools, temperature: 0.85, topP: 0.95, purpose: 'turno' },
             gen,
             streamer,
+            idioma,
           );
         } catch (error) {
           if (!alive(id, gen)) return;
@@ -626,7 +631,11 @@ export function createTurns(deps: TurnDeps): Turns {
         }
         if (!alive(id, gen) || result === null) return;
         streams.delete(id);
-        const spoken = spokenRoll(tutear(cleanProse(result.text ?? '')));
+        const base = cleanProse(result.text ?? '', { idioma });
+        const spoken =
+          idioma === 'es'
+            ? spokenRoll(tutear(base))
+            : { text: base, asked: false, phrases: [] as string[] };
         const clean = dropEcho(spoken.text, doc.input);
         if (clean && !streamer.hasContent()) streamer.push(clean);
         await streamer.finish();

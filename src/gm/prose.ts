@@ -1,3 +1,5 @@
+import type { Idioma } from '../idiomas/idioma.ts';
+
 const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]/gu;
 
 const TOOL_NAMES = [
@@ -76,9 +78,23 @@ function removeBlocks(text: string, open: string, close: string, partial: boolea
   return out;
 }
 
-export function cleanProse(text: string, options: { partial?: boolean } = {}): string {
+function acomodarLinea(line: string, idioma: Idioma): string {
+  let out = line.replace(/[ \t]+/g, ' ');
+  out =
+    idioma === 'fr'
+      ? out.replace(/ +([,.])/g, '$1')
+      : out.replace(/ +([,.;:!?])/g, '$1');
+  return out.trim();
+}
+
+export function cleanProse(
+  text: string,
+  options: { partial?: boolean; idioma?: Idioma } = {},
+): string {
   if (typeof text !== 'string') return '';
   const partial = Boolean(options.partial);
+  const idioma = options.idioma ?? 'es';
+  const es = idioma === 'es';
   let out = text.replace(/\r\n?/g, '\n');
 
   // Bloques de código y etiquetas.
@@ -96,7 +112,7 @@ export function cleanProse(text: string, options: { partial?: boolean } = {}): s
       afterMesa = true;
       continue;
     }
-    if (afterMesa && tableLine.test(line)) continue;
+    if (es && afterMesa && tableLine.test(line)) continue;
     afterMesa = false;
     keptLines.push(line.replace(/\[MESA[^\]]*\]/giu, ' '));
   }
@@ -112,13 +128,19 @@ export function cleanProse(text: string, options: { partial?: boolean } = {}): s
   out = removeBlocks(out, '[', ']', partial);
   out = out.replace(/\{\s*"[^"]+"\s*:[\s\S]*$/gu, ' ');
 
-  // Restos de razonamiento o caracteres asiáticos.
+  // Restos de razonamiento o caracteres asiáticos (salvo cuando la historia va en chino).
   out = out.replace(/\b(?:reasoning|reasoning_content|analysis)\s*:\s*[^\n]*/giu, ' ');
-  out = out.replace(CJK, '');
+  if (idioma !== 'zh') out = out.replace(CJK, '');
 
   out = out
     .split('\n')
-    .map((line) => line.replace(/[ \t]+/g, ' ').replace(/ +([,.;:!?])/g, '$1').trim())
+    .map((rawLine) => {
+      let line = acomodarLinea(rawLine, idioma);
+      if (!es) {
+        line = acomodarLinea(tidyAsterisks(line), idioma);
+      }
+      return line;
+    })
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/[ \t]+\n/g, '\n')
@@ -166,7 +188,9 @@ const CONDITION_BLOCKERS = new Set(['tu', 'su', 'la', 'esa', 'esta', 'aquella', 
 
 function wordsIn(text: string): WordToken[] {
   const out: WordToken[] = [];
-  for (const match of text.matchAll(/[\p{L}\p{N}]+/gu)) {
+  const wordPattern =
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|[\p{L}\p{N}]+/gu;
+  for (const match of text.matchAll(wordPattern)) {
     const raw = match[0];
     out.push({
       raw,

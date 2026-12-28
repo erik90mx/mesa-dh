@@ -12,6 +12,7 @@ import { startRest, chooseRest, finishRest } from '../../engine/rest.ts';
 import { attack, help, resolveRoll, unroll } from '../../engine/roll-flow.ts';
 import { defend } from '../../engine/hits.ts';
 import { suggestCharacter } from '../../gm/helper.ts';
+import { idiomaDe } from '../../idiomas/servidor.ts';
 import { LlmError } from '../../gm/llm.ts';
 import { prepareCampaign } from '../../gm/prepare.ts';
 import type { TurnDoc } from '../../gm/turn.ts';
@@ -703,6 +704,7 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
           context.content.ix,
           [],
           context.config.llmEffort,
+          idiomaDe(c.req.raw),
         ),
       );
       return c.json(result);

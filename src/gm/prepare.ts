@@ -6,6 +6,7 @@ import type { ChatMessage, ChatOptions, ChatResult, Llm, ToolCall, ToolDef } fro
 import { characterBlock, frameDescription, frameName, loadPrompt } from './context.ts';
 import { pickNames } from './names.ts';
 import { cleanProse } from './prose.ts';
+import { bloqueIdioma, idiomaDeCampana, nombresPropios, recordatorioIdioma } from './idioma.ts';
 
 export const INITIAL_PLAY =
   'Empieza la partida. Abre la escena inicial con `escena`, nárrala y detente justo cuando los personajes tengan que decidir: la primera jugada y la primera tirada son de ellos. Anota también la misión que los trae aquí, con sus metas, y los dos o tres lugares de los que vienen o a los que van, con `rumbo` y `distancia`: con ellos abre su mapa.';
@@ -135,6 +136,7 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
       g.c.turn.error = null;
     });
     const g = deps.load(id);
+    const idioma = idiomaDeCampana(g.c);
     const tier = tierOf(Math.max(1, ...[...g.pcs.values()].map((pc) => pc.level || 1)));
     let freeNames: string[];
     try {
@@ -150,7 +152,11 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
       .map((entry) => entry.name);
     const characters = [...g.pcs.values()].map((pc) => characterBlock(pc, g)).join('\n\n');
     const frame = frameDescription(g.c.frame);
-    const user = [
+    const propios = nombresPropios(idioma);
+    const npcNames = propios
+      ? `Nombres para PNJ: ${propios}`
+      : `Nombres para PNJ (elige de esta lista): ${freeNames.join(', ')}`;
+    const baseUser = [
       `Título de la campaña: ${g.c.title || '(sin título)'}`,
       frame ? `Marco: ${frame}` : '',
       `Idea del grupo: ${g.c.premise || '(ninguna)'}`,
@@ -159,7 +165,7 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
       'Personajes completos:',
       characters || '(sin personajes)',
       '',
-      `Nombres para PNJ (elige de esta lista): ${freeNames.join(', ')}`,
+      npcNames,
       `Adversarios de su rango (${tier}): ${adversaries.join('; ') || 'ninguno'}`,
       environments.length > 0 ? `Entornos de su rango: ${environments.join(', ')}` : '',
       '',
@@ -167,8 +173,14 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
     ]
       .filter((line) => line !== '')
       .join('\n');
+    const reminder = recordatorioIdioma(idioma);
+    const user = reminder ? `${baseUser}\n\n${reminder}` : baseUser;
+    const idiomaBlock = bloqueIdioma(idioma);
+    const system = idiomaBlock
+      ? `${loadPrompt('plan')}\n\n${idiomaBlock}`
+      : loadPrompt('plan');
     const messages: ChatMessage[] = [
-      { role: 'system', content: loadPrompt('plan') },
+      { role: 'system', content: system },
       { role: 'user', content: user },
     ];
     const retrying = withRetry(deps.llm, { delays: deps.delays, sleep: deps.sleep });
@@ -193,9 +205,10 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
         });
       } else {
         if (result.text) followup.push({ role: 'assistant', content: result.text });
+        const missingText = `Faltan campos obligatorios del plan: ${missing.join(', ')}. Entrégalo completo con entregar_plan.`;
         followup.push({
           role: 'user',
-          content: `Faltan campos obligatorios del plan: ${missing.join(', ')}. Entrégalo completo con entregar_plan.`,
+          content: reminder ? `${missingText}\n\n${reminder}` : missingText,
         });
       }
       result = await retrying.chat(followup, chatOptions);
@@ -205,7 +218,7 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
     const planText =
       Object.keys(args).length > 0
         ? JSON.stringify(args, null, 2)
-        : cleanProse(result.text ?? '').trim();
+        : cleanProse(result.text ?? '', { idioma }).trim();
     if (!planText) throw new Error('El modelo no devolvió el plan de la campaña.');
     const title =
       typeof args.titulo === 'string' && args.titulo.trim()
@@ -214,8 +227,15 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
     deps.update(id, (fresh) => {
       fresh.c.secret.plan = planText;
       const currentTitle = (fresh.c.title || '').trim();
-      const frameTitle = frameName(fresh.c.frame).trim();
-      if (title && (!currentTitle || (frameTitle && currentTitle === frameTitle))) {
+      const idiomaActual = idiomaDeCampana(fresh.c);
+      const frameTitle = frameName(fresh.c.frame, idiomaActual).trim();
+      const baseFrameTitle = frameName(fresh.c.frame).trim();
+      if (
+        title &&
+        (!currentTitle ||
+          (frameTitle && currentTitle === frameTitle) ||
+          (baseFrameTitle && currentTitle === baseFrameTitle))
+      ) {
         fresh.c.title = title;
       }
       fresh.c.status = 'playing';

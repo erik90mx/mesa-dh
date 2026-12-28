@@ -4,6 +4,8 @@ import { withRetry } from './llm.ts';
 import type { ChatMessage, Llm } from './llm.ts';
 import { cleanProse } from './prose.ts';
 import { estimate, loadPrompt, messageLine } from './context.ts';
+import { bloqueIdioma, idiomaDeCampana, recordatorioIdioma } from './idioma.ts';
+import { NOMBRE_IDIOMA } from '../idiomas/idioma.ts';
 
 export const MEMORY_LIMIT = 24_000;
 export const MEMORY_KEEP = 12_000;
@@ -88,9 +90,16 @@ export async function updateMemory(deps: MemoryDeps, id: string): Promise<boolea
     if (!needsMemory(messages, g)) return false;
     const cut = memoryCut(messages, g);
     if (cut.groups.length === 0) return false;
+    const idioma = idiomaDeCampana(g.c);
     const previous = g.c.secret?.summary ?? '';
     const played = cut.groups.map((group) => group.text).join('\n\n');
-    const system = loadPrompt('resumen');
+    const idiomaBlock = bloqueIdioma(idioma);
+    const system = idiomaBlock ? `${loadPrompt('resumen')}\n\n${idiomaBlock}` : loadPrompt('resumen');
+    const reminder = recordatorioIdioma(idioma);
+    const pedido =
+      idioma === 'es'
+        ? 'Escribe la memoria nueva completa, en español y sin pasar de 900 palabras.'
+        : `Escribe la memoria nueva completa, en ${NOMBRE_IDIOMA[idioma]} y sin pasar de 900 palabras.${reminder ? `\n\n${reminder}` : ''}`;
     const user = [
       'Memoria anterior:',
       previous.trim() || '(vacía)',
@@ -98,7 +107,7 @@ export async function updateMemory(deps: MemoryDeps, id: string): Promise<boolea
       'Lo que se jugó después:',
       played,
       '',
-      'Escribe la memoria nueva completa, en español y sin pasar de 900 palabras.',
+      pedido,
     ].join('\n');
     const chatMessages: ChatMessage[] = [
       { role: 'system', content: system },
@@ -109,7 +118,7 @@ export async function updateMemory(deps: MemoryDeps, id: string): Promise<boolea
       purpose: 'memoria',
       role: 'utility',
     });
-    const summary = cleanProse(result.text ?? '').trim();
+    const summary = cleanProse(result.text ?? '', { idioma }).trim();
     if (!summary) return false;
     deps.update(id, (fresh) => {
       fresh.c.secret.summary = summary;
