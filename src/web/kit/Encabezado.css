@@ -19,11 +19,6 @@
   overflow-wrap: anywhere;
 }
 
-.encabezado__titulo:focus,
-.encabezado__titulo:focus-visible {
-  outline: 0;
-}
-
 .encabezado__volver {
   display: inline-flex;
   align-items: center;

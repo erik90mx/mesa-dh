@@ -150,6 +150,11 @@ input[type='radio']:where(:not(.motor *)) {
   outline-offset: var(--foco-sep);
 }
 
+/* El enrutador pone el foco en el título para que se lea al cambiar de pantalla; no es un control. */
+h1[tabindex='-1']:focus-visible {
+  outline: 0;
+}
+
 :focus:not(:focus-visible) {
   outline: none;
 }
