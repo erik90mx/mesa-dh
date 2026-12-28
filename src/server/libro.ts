@@ -51,6 +51,7 @@ import type {
 import type { LoadedContent } from './content.ts';
 import { etiquetaDe, type Idioma } from '../idiomas/idioma.ts';
 import { traductorDe, type Traductor } from '../idiomas/servidor.ts';
+import { enLista } from '../idiomas/texto.ts';
 
 export interface FuenteLibro {
   pack?: ContentPack;
@@ -290,9 +291,7 @@ function textoFeature(feature: Feature): string {
 }
 
 function nombresDeDano(tipos: readonly string[], t: Traductor): string {
-  return tipos
-    .map((tipo) => t(NOMBRE_DANO[tipo as keyof typeof NOMBRE_DANO]))
-    .join(t(' y '));
+  return enLista(tipos.map((tipo) => t(NOMBRE_DANO[tipo as keyof typeof NOMBRE_DANO])), t.idioma);
 }
 
 function formatoCambio(cambio: EffectChange, t: Traductor): string {
@@ -362,7 +361,7 @@ function mdClase(
   const anclas = creadorAnclas();
   const salida: string[] = [];
   salida.push(clase.text.trim(), '');
-  const dominios = clase.domains.map((dominio) => t(NOMBRE_DOMINIO[dominio])).join(t(' y '));
+  const dominios = enLista(clase.domains.map((dominio) => t(NOMBRE_DOMINIO[dominio])), t.idioma);
   salida.push(t`**Dominios** ${dominios}`);
   salida.push(t`**PV** ${clase.hp}`);
   salida.push(t`**Evasión** ${clase.evasion}`, '');
@@ -385,8 +384,8 @@ function mdClase(
   const choiceA = nombres(clase.choiceA);
   const choiceB = nombres(clase.choiceB);
   if (takes.length > 0) salida.push(`- ${takes.join(', ')}`);
-  if (choiceA.length > 0) salida.push(`- ${t`Uno de: ${choiceA.join(t(' o '))}`}`);
-  if (choiceB.length > 0) salida.push(`- ${t`Uno de: ${choiceB.join(t(' o '))}`}`);
+  if (choiceA.length > 0) salida.push(`- ${t`Uno de: ${enLista(choiceA, t.idioma, 'o')}`}`);
+  if (choiceB.length > 0) salida.push(`- ${t`Uno de: ${enLista(choiceB, t.idioma, 'o')}`}`);
   if (takes.length === 0 && choiceA.length === 0 && choiceB.length === 0) salida.push(`- ${t('Ninguno')}`);
   salida.push('');
 
