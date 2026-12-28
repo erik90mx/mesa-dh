@@ -7,7 +7,7 @@ import { retratoDe } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { copyText } from '@/lib/clipboard';
-import { Boton, Cargando, Encabezado, Retrato, avisar } from '../kit/index.ts';
+import { Boton, Cabecera, Cargando, Encabezado, Retrato, avisar } from '../kit/index.ts';
 import { dejarPartida } from '../store/dejar.ts';
 import { listaNombres } from '../textos.ts';
 import { NOMBRE_JUEGO, RUTA_BASE } from '../../shared/ruta.ts';
@@ -66,7 +66,14 @@ export function Sala() {
     };
   }, [viewId, recargaPersonajes]);
 
-  if (!view) return <Cargando texto="Cargando la sala…" />;
+  if (!view) {
+    return (
+      <>
+        <Cabecera />
+        <Cargando texto="Cargando la sala…" />
+      </>
+    );
+  }
 
   const codigo = view.code;
   const motivo = motivoNoEmpezar(view, isOwner);
@@ -188,8 +195,10 @@ export function Sala() {
   };
 
   return (
-    <div className="sala">
-      <div className="sala__contenido">
+    <>
+      <Cabecera />
+      <div className="sala">
+        <div className="sala__contenido">
         <Encabezado
           titulo={view.title || 'Sala de espera'}
           volver="/"
@@ -445,9 +454,9 @@ export function Sala() {
           </section>
         ) : null}
 
+        </div>
       </div>
-
-    </div>
+    </>
   );
 }
 

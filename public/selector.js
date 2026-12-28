@@ -136,46 +136,10 @@
       }
     };
 
-    const volver = () => {
-      let sesion = null;
-      try {
-        sesion = raiz.sessionStorage || (typeof sessionStorage !== "undefined" ? sessionStorage : null);
-      } catch {
-        sesion = null;
-      }
-      if (!sesion) return;
-      let destino = null;
-      try {
-        destino = typeof sesion.getItem === "function" ? sesion.getItem("dh:volver") : sesion["dh:volver"];
-      } catch {
-        destino = null;
-      }
-      if (typeof destino !== "string" || destino.indexOf("/dh/") !== 0) return;
-      if (!doc.querySelector(".ts-header")) return;
-      try {
-        if (typeof sesion.removeItem === "function") sesion.removeItem("dh:volver");
-        else delete sesion["dh:volver"];
-      } catch {
-        // Sin almacenamiento no se puede borrar la clave; se navega igual.
-      }
-      const viaje = raiz.location || (typeof location !== "undefined" ? location : null);
-      try {
-        if (viaje && typeof viaje.assign === "function") viaje.assign(destino);
-        else if (viaje) viaje.href = destino;
-      } catch {
-        try {
-          if (viaje) viaje.href = destino;
-        } catch {
-          // La navegación tampoco puede tumbar el selector.
-        }
-      }
-    };
-
     const aplicar = () => {
       const first = doc.querySelector(".ts-first");
       const shells = doc.querySelectorAll(".cc-shell");
       if (!first && shells.length === 0) return;
-      volver();
       asegurarEstilo();
       if (first) asegurarInicio(first);
       asegurarDialogo(shells);

@@ -171,6 +171,7 @@
 /src/components/AssistantLink.tsx
 /src/components/BrandMarks.tsx
 /src/components/CampaignCover.tsx
+/src/components/CommunityLinks.tsx
 /src/components/CopyLine.tsx
 /src/components/D20Mark.tsx
 /src/components/DeletionBanner.tsx
@@ -182,6 +183,7 @@
 /src/components/EmptyState.tsx
 /src/components/HelpDialog.tsx
 /src/components/HelpParts.tsx
+/src/components/HowToPlayDialog.tsx
 /src/components/KebabMenu.tsx
 /src/components/LanguageBookDialog.tsx
 /src/components/LanguagePassage.tsx

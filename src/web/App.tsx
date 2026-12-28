@@ -2,10 +2,14 @@ import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { coincideRuta, Enlace, useRoute } from './router.ts';
 import { Avisos } from './kit/Avisos.tsx';
-import { ConfirmHost } from '@/components/ui/ConfirmDialog';
+import { Cabecera } from './kit/Cabecera.tsx';
 import { Cargando } from './kit/Cargando.tsx';
 import { Red } from './kit/Red.tsx';
 import { Vacio } from './kit/Vacio.tsx';
+import Entrar, { CambiarPassword } from './pages/Entrar.tsx';
+import { refrescaMe, useMe, useMeFallo } from './store/me.ts';
+import { ConfirmHost } from '@/components/ui/ConfirmDialog';
+import { MeLoadProblem } from '@/components/MeLoadProblem';
 import './App.css';
 
 const Inicio = lazy(() => import('./pages/Inicio.tsx'));
@@ -44,15 +48,41 @@ function vistaDeRuta(ruta: string): ReactNode {
   );
 }
 
+function sinCabecera(ruta: string): boolean {
+  return ruta === '/reglas' || ruta.startsWith('/reglas/') || coincideRuta('/partida/:id', ruta) !== null;
+}
+
 export function App() {
   const ruta = useRoute();
+  const me = useMe();
+  const fallo = useMeFallo();
+  const conCabecera = !sinCabecera(ruta);
+
+  let contenido: ReactNode;
+  if (fallo) {
+    contenido = (
+      <div className="app__pagina app__problema">
+        <MeLoadProblem error="network" onRetry={() => void refrescaMe()} />
+      </div>
+    );
+  } else if (me === undefined) {
+    contenido = <Cargando />;
+  } else if (me === null) {
+    contenido = <Entrar />;
+  } else if (me.mustChangePassword) {
+    contenido = <CambiarPassword />;
+  } else {
+    contenido = (
+      <Red key={ruta} tipo="pagina" resetKeys={[ruta]}>
+        <Suspense fallback={<Cargando />}>{vistaDeRuta(ruta)}</Suspense>
+      </Red>
+    );
+  }
+
   return (
-    <div className="app">
-      <main className="app__principal">
-        <Red key={ruta} tipo="pagina" resetKeys={[ruta]}>
-          <Suspense fallback={<Cargando />}>{vistaDeRuta(ruta)}</Suspense>
-        </Red>
-      </main>
+    <div className={`app${conCabecera ? ' app--con-cabecera' : ''}`}>
+      {conCabecera ? <Cabecera /> : null}
+      <main className="app__principal">{contenido}</main>
       <Avisos />
       <ConfirmHost />
     </div>

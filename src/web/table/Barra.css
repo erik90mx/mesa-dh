@@ -26,7 +26,7 @@
 
 .barra__titulo {
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: 90px;
   margin: 0;
   overflow: hidden;
   padding-block: 4px;
@@ -45,6 +45,42 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 2px;
+}
+
+.barra__acciones > button[aria-label='Cuenta'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--toque);
+  height: var(--toque);
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0;
+  border-radius: var(--redondo);
+  background: transparent;
+  box-shadow: none;
+}
+
+.barra__acciones > button[aria-label='Cuenta'] > :is(img, span) {
+  width: 36px;
+  height: 36px;
+}
+
+.barra__acciones > button[aria-label='Cuenta'] img {
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--redondo);
+  object-fit: cover;
+}
+
+.barra__acciones > button[aria-label='Cuenta']:hover {
+  box-shadow: none;
+}
+
+.barra__acciones > button[aria-label='Cuenta']:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+  box-shadow: none;
 }
 
 @media (max-width: 899.98px) {
