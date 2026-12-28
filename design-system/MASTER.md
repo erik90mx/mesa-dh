@@ -91,11 +91,15 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - **Resultado de la tirada**: ficha abajo al centro, 420 px como máximo, sobre la caja de texto: los dos dados dibujados a 56 px, el total grande, la frase con su color y el daño. Se va sola o con un toque.
 - **Radios y casillas de marcar**: propias (`appearance: none`), 20 px, borde `--linea-fuerte`, relleno `--esperanza` al elegir; nunca el gris del navegador.
 - **Equipo** (`InfoChipList`, `SheetPaperdoll` y `useDollDrag` del motor): cómo se ve y se acomoda lo que lleva el personaje. Tres partes, de arriba abajo:
-  1. *Lo que lleva*: una ficha de 44 px por cosa, con su dibujo redondo de 32 px, nombre y cantidad. En uso: relleno `--musgo`, borde `--linea-fuerte` y la palabra ("en la mano", "puesta"). Guardado: fondo `--noche`, borde `--linea`. Tocarla abre su texto. El oro va junto al título.
+  1. *Lo que lleva*: un mosaico de fichas iguales, dos por renglón en celular y una en la columna de 300. Cada ficha mide 44 px de alto o más: dibujo redondo de 32 px y, a su lado, el nombre con su cantidad, hasta en tres renglones. En uso: relleno `--musgo`, borde `--linea-fuerte` y, bajo el nombre, "en la mano" (armas) o "en uso" (lo demás, porque concuerda con todo). Guardado: fondo `--noche`, borde `--linea`. Con el dedo, toda la ficha abre su texto y la marca de información va chica en la esquina. Con ratón, esa marca mide 28 px de ancho, la ficha baja a 36 px y la lista ocupa cuando mucho 40 % del alto de la ventana, con su propio desplazamiento, para arrastrar sin perder de vista la figura. El oro va junto al título.
   2. *El cuerpo*: la figura en línea `--linea-fuerte` y un lugar por prenda. Lleno: borde continuo, dibujo de 24 px y nombre. Vacío: borde punteado y qué va ahí. En la figura, punto `--hueso` donde hay algo y contorno donde no. Debajo, "Arma principal", "Arma secundaria" y "Lo demás".
-  3. *El lugar abierto*: sus filas, con dibujo, nombre, datos y un botón secundario con el verbo ("Empuñar", "Guardar", "Ponerte", "Quitarte"). El costo va en el botón ("Empuñar por 1 de Estrés"). Si no se puede, en vez del botón va la razón. "Soltar" es discreto, está aparte y pregunta antes.
+  3. *El lugar abierto*: sus filas, con dibujo, nombre, datos y un botón secundario con el verbo ("Empuñar", "Guardar", "Ponerte", "Quitarte"). El costo va en el botón ("Empuñar por 1 de Estrés"). Si no se puede, en vez del botón va la razón. El botón o la razón van bajo los datos. "Soltar" es discreto, está aparte, en la esquina de la fila, y pregunta antes.
 
-  Dorado solo en lo elegido: el lugar abierto y el que espera lo que se arrastra. Los colores por tipo del motor no se usan, porque el violeta es del Miedo. Con ratón también se arrastra; con el dedo y el teclado, se toca. En personajes ajenos se mira y no hay botones. En la columna de 300 la figura mide 48 px, los lugares de los lados van sin dibujo y los tres de abajo, a todo el ancho.
+  Dorado solo en lo elegido: el lugar abierto y el que espera lo que se arrastra. Los colores por tipo del motor no se usan, porque el violeta es del Miedo. Con ratón también se arrastra; con el dedo y el teclado, se toca. En personajes ajenos se mira y no hay botones. El tamaño depende del ancho de la pieza, no de la pantalla:
+  - menos de 300: figura de 48 px, lugares de los lados sin dibujo y los tres de abajo en una columna;
+  - desde 300: figura de 72 px, "Arma principal" y "Arma secundaria" juntas y "Lo demás" a todo el ancho;
+  - desde 480: figura de 96 px;
+  - desde 720: la lista a la izquierda y el cuerpo, de 416 px, a la derecha.
 - Iconos: `lucide-react`, trazo 1.75, 20 px. Nunca emojis. Botón de solo icono con `aria-label`.
 
 ## Selector de juego
