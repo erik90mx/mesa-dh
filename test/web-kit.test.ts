@@ -18,14 +18,14 @@ afterEach(() => {
 });
 
 describe('router', () => {
-  test('normaliza rutas y arma URLs bajo /dualidad', () => {
+  test('normaliza rutas y arma URLs bajo /dh', () => {
     expect(normalizarRuta('/reglas')).toBe('/reglas');
-    expect(normalizarRuta('/dualidad/reglas/')).toBe('/reglas');
-    expect(normalizarRuta('/dualidad')).toBe('/');
-    expect(normalizarRuta('/dualidad/')).toBe('/');
-    expect(urlDe('/')).toBe('/dualidad/');
-    expect(urlDe('/nueva')).toBe('/dualidad/nueva');
-    expect(urlDe('/dualidad/reglas')).toBe('/dualidad/reglas');
+    expect(normalizarRuta('/dh/reglas/')).toBe('/reglas');
+    expect(normalizarRuta('/dh')).toBe('/');
+    expect(normalizarRuta('/dh/')).toBe('/');
+    expect(urlDe('/')).toBe('/dh/');
+    expect(urlDe('/nueva')).toBe('/dh/nueva');
+    expect(urlDe('/dh/reglas')).toBe('/dh/reglas');
     expect(coincideRuta('/personajes/:id', '/personajes/abc')).toEqual({ id: 'abc' });
     expect(coincideRuta('/personajes/nuevo', '/personajes/nuevo')).toEqual({});
     expect(coincideRuta('/personajes/:id', '/personajes')).toBeNull();
@@ -33,7 +33,7 @@ describe('router', () => {
 
   test('Enlace respeta las rutas con historial y deja pasar modificadores', () => {
     const html = renderToStaticMarkup(createElement(Enlace, { to: '/reglas' }, 'Reglas'));
-    expect(html).toContain('href="/dualidad/reglas"');
+    expect(html).toContain('href="/dh/reglas"');
     expect(html).toContain('>Reglas</a>');
     const externo = renderToStaticMarkup(createElement(Enlace, { to: 'https://ejemplo.mx/x' }, 'Fuera'));
     expect(externo).toContain('href="https://ejemplo.mx/x"');
@@ -44,7 +44,7 @@ describe('router', () => {
     const reemplazadas: string[] = [];
     const desplazamientos: Array<[number, number]> = [];
     const ventanaFalsa = {
-      location: { pathname: '/dualidad/', assign: () => undefined },
+      location: { pathname: '/dh/', assign: () => undefined },
       history: {
         scrollRestoration: 'auto',
         pushState: (_estado: unknown, _titulo: string, url: string) => {
@@ -66,9 +66,9 @@ describe('router', () => {
     (globalThis as { window?: unknown }).window = ventanaFalsa;
 
     go('/reglas');
-    expect(empujadas).toEqual(['/dualidad/reglas']);
+    expect(empujadas).toEqual(['/dh/reglas']);
     go('/reglas', { replace: true });
-    expect(reemplazadas).toEqual(['/dualidad/reglas']);
+    expect(reemplazadas).toEqual(['/dh/reglas']);
     expect(desplazamientos.length).toBeGreaterThan(0);
   });
 });

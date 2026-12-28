@@ -39,7 +39,7 @@ async function upload(
   bytes: Uint8Array<ArrayBuffer>,
   contentType = 'application/octet-stream',
 ): Promise<Response> {
-  return app.request('/dualidad/api/portraits', {
+  return app.request('/dh/api/portraits', {
     method: 'POST',
     headers: authHeaders(token, { 'content-type': contentType }),
     body: bytes,
@@ -67,7 +67,7 @@ async function createWithPortrait(
   name: string,
   portrait: string | null,
 ): Promise<Response> {
-  return app.request('/dualidad/api/characters', {
+  return app.request('/dh/api/characters', {
     method: 'POST',
     headers: jsonHeaders(token),
     body: JSON.stringify(makeDraft(name, { portrait })),
@@ -114,7 +114,7 @@ describe('retratos en el servidor', () => {
         const uploaded = await uploadOk(app, 'tok-ana', entry.bytes, entry.header);
         expect(uploaded.id).toBeTruthy();
         expect(uploaded.at).toBeTruthy();
-        expect(uploaded.url).toBe(`/dualidad/api/portraits/${uploaded.id}`);
+        expect(uploaded.url).toBe(`/dh/api/portraits/${uploaded.id}`);
 
         const downloaded = await app.request(uploaded.url, {
           headers: authHeaders('tok-beto'),
@@ -173,11 +173,11 @@ describe('retratos en el servidor', () => {
         error: 'La imagen pesa demasiado. El máximo es 1 MB.',
       });
 
-      const list = await app.request('/dualidad/api/portraits', {
+      const list = await app.request('/dh/api/portraits', {
         headers: authHeaders('tok-ana'),
       });
       expect(await list.json()).toEqual({ portraits: [] });
-      const missing = await app.request('/dualidad/api/portraits/no-existe', {
+      const missing = await app.request('/dh/api/portraits/no-existe', {
         headers: authHeaders('tok-ana'),
       });
       expect(missing.status).toBe(404);
@@ -193,8 +193,8 @@ describe('retratos en el servidor', () => {
     try {
       const portrait = await uploadOk(app, 'tok-ana', PNG);
       const requests = [
-        app.request('/dualidad/api/portraits'),
-        app.request('/dualidad/api/portraits', {
+        app.request('/dh/api/portraits'),
+        app.request('/dh/api/portraits', {
           method: 'POST',
           headers: { 'content-type': 'image/png' },
           body: PNG,
@@ -217,7 +217,7 @@ describe('retratos en el servidor', () => {
       const second = await uploadOk(app, 'tok-ana', PNG);
       const other = await uploadOk(app, 'tok-beto', WEBP);
 
-      const anaRes = await app.request('/dualidad/api/portraits', {
+      const anaRes = await app.request('/dh/api/portraits', {
         headers: authHeaders('tok-ana'),
       });
       const ana = (await anaRes.json()) as { portraits: PortraitBody[] };
@@ -227,7 +227,7 @@ describe('retratos en el servidor', () => {
       expect(anaRes.headers.get('cache-control')).toBe('no-store');
 
       const beto = (await (
-        await app.request('/dualidad/api/portraits', {
+        await app.request('/dh/api/portraits', {
           headers: authHeaders('tok-beto'),
         })
       ).json()) as { portraits: PortraitBody[] };
@@ -260,11 +260,11 @@ describe('retratos en el servidor', () => {
       expect(other.id).toBeTruthy();
 
       const list = (await (
-        await app.request('/dualidad/api/portraits', {
+        await app.request('/dh/api/portraits', {
           headers: authHeaders('tok-ana'),
         })
       ).json()) as { portraits: PortraitBody[] };
-      const removed = await app.request(`/dualidad/api/portraits/${list.portraits[0]!.id}`, {
+      const removed = await app.request(`/dh/api/portraits/${list.portraits[0]!.id}`, {
         method: 'DELETE',
         headers: authHeaders('tok-ana'),
       });
@@ -288,7 +288,7 @@ describe('retratos en el servidor', () => {
       expect(createdBody.character.portrait).toBe(own.url);
       expect(db.getCharacter(createdBody.character.id)!.portrait).toBe(own.url);
 
-      for (const portrait of [foreign.url, '/dualidad/api/portraits/no-existe']) {
+      for (const portrait of [foreign.url, '/dh/api/portraits/no-existe']) {
         const rejected = await createWithPortrait(app, 'tok-ana', 'Mala', portrait);
         expect(rejected.status).toBe(400);
         expect(await rejected.json()).toEqual({ error: 'Esa imagen no existe.' });
@@ -298,7 +298,7 @@ describe('retratos en el servidor', () => {
       expect(external.status).toBe(200);
 
       const patchForeign = await app.request(
-        `/dualidad/api/characters/${createdBody.character.id}`,
+        `/dh/api/characters/${createdBody.character.id}`,
         {
           method: 'PATCH',
           headers: jsonHeaders('tok-ana'),
@@ -310,17 +310,17 @@ describe('retratos en el servidor', () => {
       expect(db.getCharacter(createdBody.character.id)!.portrait).toBe(own.url);
 
       const patchMissing = await app.request(
-        `/dualidad/api/characters/${createdBody.character.id}`,
+        `/dh/api/characters/${createdBody.character.id}`,
         {
           method: 'PATCH',
           headers: jsonHeaders('tok-ana'),
-          body: JSON.stringify({ portrait: '/dualidad/api/portraits/otro' }),
+          body: JSON.stringify({ portrait: '/dh/api/portraits/otro' }),
         },
       );
       expect(patchMissing.status).toBe(400);
 
       const patchOwn = await app.request(
-        `/dualidad/api/characters/${createdBody.character.id}`,
+        `/dh/api/characters/${createdBody.character.id}`,
         {
           method: 'PATCH',
           headers: jsonHeaders('tok-ana'),
@@ -331,7 +331,7 @@ describe('retratos en el servidor', () => {
       expect(db.getCharacter(createdBody.character.id)!.portrait).toBe(own.url);
 
       const patchOther = await app.request(
-        `/dualidad/api/characters/${createdBody.character.id}`,
+        `/dh/api/characters/${createdBody.character.id}`,
         {
           method: 'PATCH',
           headers: jsonHeaders('tok-ana'),
@@ -357,13 +357,13 @@ describe('retratos en el servidor', () => {
         [campaignA.id, charA.id],
         [campaignB.id, charB.id],
       ] as const) {
-        const set = await app.request(`/dualidad/api/characters/${charId}`, {
+        const set = await app.request(`/dh/api/characters/${charId}`, {
           method: 'PATCH',
           headers: jsonHeaders('tok-ana'),
           body: JSON.stringify({ portrait: portrait.url }),
         });
         expect(set.status).toBe(200);
-        const seat = await app.request(`/dualidad/api/campaigns/${campaignId}/seat`, {
+        const seat = await app.request(`/dh/api/campaigns/${campaignId}/seat`, {
           method: 'POST',
           headers: jsonHeaders('tok-ana'),
           body: JSON.stringify({ characterId: charId }),
@@ -406,7 +406,7 @@ describe('retratos en el servidor', () => {
 
       await waitFor(() => clearedEvent(eventsA, charA.id) && clearedEvent(eventsB, charB.id));
       const viewA = (await (
-        await app.request(`/dualidad/api/campaigns/${campaignA.id}`, {
+        await app.request(`/dh/api/campaigns/${campaignA.id}`, {
           headers: authHeaders('tok-ana'),
         })
       ).json()) as CampaignView;
@@ -430,7 +430,7 @@ describe('retratos en el servidor', () => {
       expect(foreignDelete.status).toBe(404);
       expect(await foreignDelete.json()).toEqual({ error: 'La imagen no existe.' });
 
-      const missing = await app.request('/dualidad/api/portraits/no-existe', {
+      const missing = await app.request('/dh/api/portraits/no-existe', {
         method: 'DELETE',
         headers: authHeaders('tok-ana'),
       });
@@ -451,7 +451,7 @@ describe('retratos en el servidor', () => {
     try {
       const campaign = await createCampaign(app, 'tok-ana', 'Retratos');
       const character = await createCharacter(app, 'tok-ana', 'Kael');
-      const seat = await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+      const seat = await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
         method: 'POST',
         headers: jsonHeaders('tok-ana'),
         body: JSON.stringify({ characterId: character.id }),
@@ -460,7 +460,7 @@ describe('retratos en el servidor', () => {
       table.snapshot(campaign.id, 'input');
 
       const portrait = await uploadOk(app, 'tok-ana', WEBP);
-      const patch = await app.request(`/dualidad/api/characters/${character.id}`, {
+      const patch = await app.request(`/dh/api/characters/${character.id}`, {
         method: 'PATCH',
         headers: jsonHeaders('tok-ana'),
         body: JSON.stringify({ portrait: portrait.url }),
@@ -468,7 +468,7 @@ describe('retratos en el servidor', () => {
       expect(patch.status).toBe(200);
       expect(db.getCharacter(character.id)!.portrait).toBe(portrait.url);
 
-      const undo = await app.request(`/dualidad/api/campaigns/${campaign.id}/undo`, {
+      const undo = await app.request(`/dh/api/campaigns/${campaign.id}/undo`, {
         method: 'POST',
         headers: authHeaders('tok-ana'),
       });

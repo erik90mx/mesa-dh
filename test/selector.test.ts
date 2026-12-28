@@ -181,7 +181,7 @@ test('aplica el cargador y es idempotente', () => {
 
     const textoAncla = readFileSync(join(next, 'static', 'chunks', nuevoAncla), 'utf8');
     expect(textoAncla).toContain('window.__ogmJuegos');
-    expect(textoAncla).toContain('/dualidad/selector.js');
+    expect(textoAncla).toContain('/dh/selector.js');
     expect(textoAncla).toContain('async');
     expect(textoAncla.endsWith(originalAncla)).toBe(true);
 
@@ -240,7 +240,7 @@ test('convive con los trozos -odm y el mapa del parche celular', () => {
     );
 
     const textoAncla = readFileSync(join(next, 'static', 'chunks', nuevoAncla), 'utf8');
-    expect(textoAncla).toContain('/dualidad/selector.js');
+    expect(textoAncla).toContain('/dh/selector.js');
     const textoOtro = readFileSync(join(next, 'static', 'chunks', nuevoOtro), 'utf8');
     expect(textoOtro).toContain(`/${nuevoAncla}`);
     expect(textoOtro).not.toContain('/viejo-odm12345678.js');

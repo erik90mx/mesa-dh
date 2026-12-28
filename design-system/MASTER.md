@@ -1,4 +1,4 @@
-# Sistema de diseño: Mesa de Dualidad
+# Sistema de diseño: Mesa DH
 
 Fuente de verdad de toda la interfaz. Hermana del Open Game Master (noche índigo, dorado, Cinzel) pero reconocible de un vistazo: aquí la noche es verde petróleo, la letra tiene cortes de daga y las esquinas van biseladas.
 
@@ -15,7 +15,7 @@ Reglas de fondo:
 
 ## Nombre
 
-El juego se llama **Mesa de Dualidad**; en espacios cortos, **Dualidad**. «Daggerheart» nunca va en un título, en la pestaña ni en el icono: aparece como dato, en la frase «Compatible con Daggerheart™» (13 px, `--niebla`), pegada al nombre en el inicio y en el selector, y en los créditos de «Cómo se juega».
+El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comunidad. «Daggerheart» nunca va en un título, en la pestaña ni en el icono: aparece como dato, en la frase «Compatible con Daggerheart™» (13 px, `--niebla`), pegada al nombre en el inicio y en el selector, y en los créditos de «Cómo se juega».
 
 ## Color
 
@@ -87,7 +87,7 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 
 ## Selector de juego
 
-Interruptor de dos partes, "D&D 5e" y "Dualidad", en el mismo sitio en los dos juegos: bajo el encabezado del inicio, y como primera pregunta al crear partida. Debajo, "Dualidad: compatible con Daggerheart™". La parte activa va rellena. Un toque cambia de juego. En las páginas de D&D usa las variables de esa app, no estas.
+Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos: bajo el encabezado del inicio, y como primera pregunta al crear partida. Debajo, "DH: compatible con Daggerheart™". La parte activa va rellena. Un toque cambia de juego. En las páginas de D&D usa las variables de esa app, no estas.
 
 ## Pantallas
 

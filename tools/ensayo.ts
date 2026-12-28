@@ -455,7 +455,7 @@ function crearApi(
   ): Promise<T> => {
     const headers: Record<string, string> = { cookie: `odm_session=${token}` };
     if (body !== undefined) headers['content-type'] = 'application/json';
-    const response = await app.request(`/dualidad/api${path}`, {
+    const response = await app.request(`/dh/api${path}`, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),

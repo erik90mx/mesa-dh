@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Parche de arranque para el selector de juego. Corre después del parche
-// celular y convive con él: pone un cargador de /dualidad/selector.js en
+// celular y convive con él: pone un cargador de /dh/selector.js en
 // los trozos estáticos de un Next.js ya compilado. Todo se calcula en memoria
 // y solo se escribe si todas las anclas cuadran. Sin dependencias.
 import fs from "node:fs";
@@ -73,7 +73,7 @@ const nombreJue = (nombre, contenido) => {
 
 // Cargador de una línea: corre una vez por página y nunca lanza.
 const CARGADOR =
-  '(function(){try{if(window.__ogmJuegos)return;window.__ogmJuegos=true;var s=document.createElement("script");s.async=true;s.src="/dualidad/selector.js";(document.head||document.documentElement).appendChild(s)}catch(e){}})();\n';
+  '(function(){try{if(window.__ogmJuegos)return;window.__ogmJuegos=true;var s=document.createElement("script");s.async=true;s.src="/dh/selector.js";(document.head||document.documentElement).appendChild(s)}catch(e){}})();\n';
 
 // Versión del juego que se está parcheando, si se puede leer.
 const versionDelJuego = () => {

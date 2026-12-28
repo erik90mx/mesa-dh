@@ -958,7 +958,7 @@ function aceptado(c: Context, datos: Record<string, unknown> = {}): Response {
 }
 
 function registrarRutasJuego(app: Hono<AppEnv>): void {
-  app.post('/dualidad/api/campaigns/:id/say', async (c) => {
+  app.post('/dh/api/campaigns/:id/say', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -981,7 +981,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c, { message: text });
   });
 
-  app.post('/dualidad/api/campaigns/:id/attack', async (c) => {
+  app.post('/dh/api/campaigns/:id/attack', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1009,7 +1009,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/use', async (c) => {
+  app.post('/dh/api/campaigns/:id/use', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1036,7 +1036,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/roll', async (c) => {
+  app.post('/dh/api/campaigns/:id/roll', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1063,7 +1063,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/help', async (c) => {
+  app.post('/dh/api/campaigns/:id/help', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1087,7 +1087,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/unroll', async (c) => {
+  app.post('/dh/api/campaigns/:id/unroll', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1104,7 +1104,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/defend', async (c) => {
+  app.post('/dh/api/campaigns/:id/defend', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1127,7 +1127,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/rest', async (c) => {
+  app.post('/dh/api/campaigns/:id/rest', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1140,7 +1140,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/rest/moves', async (c) => {
+  app.post('/dh/api/campaigns/:id/rest/moves', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1161,7 +1161,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/rest/finish', async (c) => {
+  app.post('/dh/api/campaigns/:id/rest/finish', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1171,7 +1171,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/death', async (c) => {
+  app.post('/dh/api/campaigns/:id/death', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1192,7 +1192,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/undo', async (c) => {
+  app.post('/dh/api/campaigns/:id/undo', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1207,7 +1207,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     }
   });
 
-  app.post('/dualidad/api/campaigns/:id/retry', async (c) => {
+  app.post('/dh/api/campaigns/:id/retry', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1216,7 +1216,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/continue', async (c) => {
+  app.post('/dh/api/campaigns/:id/continue', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1238,7 +1238,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/level', async (c) => {
+  app.post('/dh/api/campaigns/:id/level', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1246,7 +1246,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/adjust', async (c) => {
+  app.post('/dh/api/campaigns/:id/adjust', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     TABLA.requireMember(id, user.id);
@@ -1262,7 +1262,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c);
   });
 
-  app.post('/dualidad/api/campaigns/:id/start', async (c) => {
+  app.post('/dh/api/campaigns/:id/start', async (c) => {
     const id = c.req.param('id');
     const user = usuarioDe(c);
     const campaign = TABLA.requireOwner(id, user.id);
@@ -1284,7 +1284,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     return aceptado(c, { view: TABLA.view(id) });
   });
 
-  app.post('/dualidad/api/characters/suggest', async (c) => {
+  app.post('/dh/api/characters/suggest', async (c) => {
     usuarioDe(c);
     return aceptado(c, {
       name: 'Kael',
@@ -1295,7 +1295,7 @@ function registrarRutasJuego(app: Hono<AppEnv>): void {
     });
   });
 
-  app.delete('/dualidad/api/characters/:id', (c) => {
+  app.delete('/dh/api/characters/:id', (c) => {
     const user = usuarioDe(c);
     const id = c.req.param('id');
     const personaje = DB.getCharacter(id);
@@ -1402,14 +1402,14 @@ APP.onError((error, c) => {
 
 const servidor = serve({ fetch: APP.fetch, port: PORT, hostname: HOST }, (info) => {
   const base = `http://127.0.0.1:${info.port}`;
-  console.log(`Maqueta en ${base}/dualidad/`);
+  console.log(`Maqueta en ${base}/dh/`);
   console.log('Direcciones:');
   console.log(`  ${base}/  — Inicio de D&D`);
-  console.log(`  ${base}/dualidad/  — Inicio`);
+  console.log(`  ${base}/dh/  — Inicio`);
   for (const id of ['sala', 'historia', 'tirada', 'combate', 'golpe', 'descanso', 'muerte', 'error', 'invitado', 'cuota']) {
-    console.log(`  ${base}/dualidad/partida/${id}  — ${id}`);
+    console.log(`  ${base}/dh/partida/${id}  — ${id}`);
   }
-  console.log(`  ${base}/dualidad/api/campaigns/sala?como=beto  — sesión de Beto con cookie`);
+  console.log(`  ${base}/dh/api/campaigns/sala?como=beto  — sesión de Beto con cookie`);
   console.log(`  ${base}/assets/*  — arte reenviado a ${ASSETS_URL}`);
 });
 

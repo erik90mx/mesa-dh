@@ -647,7 +647,10 @@ export interface AdversaryInstance {
   stress: number;
   stressMax: number;
   difficulty: number;
+  /** Distancia al personaje más cercano. */
   range: Range;
+  /** Con tablero: distancia a cada personaje, por id. La llena `src/engine/board.ts`. */
+  ranges?: Record<string, Range>;
   /** Personajes con quienes está cuerpo a cuerpo. */
   engaged: string[];
   conditions: ActiveCondition[];
@@ -677,6 +680,38 @@ export interface Countdown {
 
 export type SceneKind = 'exploration' | 'social' | 'combat' | 'travel' | 'rest';
 
+export interface Square {
+  x: number;
+  y: number;
+}
+
+export type BoardTheme = 'cave' | 'forest' | 'swamp' | 'riverside' | 'interior' | 'field';
+
+/** Ficha del tablero: su id es el del personaje o el del adversario. */
+export interface BoardToken extends Square {
+  id: string;
+  kind: 'pc' | 'enemy';
+}
+
+/**
+ * Tablero de un combate, hecho con el generador de Open Game Master. Hasta 1 casilla es
+ * cuerpo a cuerpo; hasta 3, muy cerca; hasta 6, cerca; hasta 12, lejos; más, muy lejos.
+ * Las fichas mandan: `src/engine/board.ts` recalcula con ellas `range`, `ranges` y `engaged`.
+ */
+export interface Board {
+  id: string;
+  theme: BoardTheme;
+  ambient: 'bright' | 'dim' | 'dark';
+  width: number;
+  height: number;
+  /** Una letra por casilla, renglón por renglón (motor/src/lib/battlemap/types.ts). */
+  terrain: string;
+  lights: { x: number; y: number; radius: number }[];
+  tokens: BoardToken[];
+  /** Dónde quedó cada personaje tras su última tirada de acción: desde ahí se miden sus 6 casillas. */
+  from: Record<string, Square>;
+}
+
 export interface Scene {
   id: string;
   title: string;
@@ -686,6 +721,8 @@ export interface Scene {
   image: string | null;
   environmentId: string | null;
   adversaries: AdversaryInstance[];
+  /** Solo en combate. Las partidas viejas no lo traen: se juega sin tablero. */
+  board?: Board | null;
   startedAt: string;
 }
 
@@ -804,6 +841,26 @@ export interface TurnState {
 
 export type JournalKind = 'npc' | 'place' | 'quest' | 'fact';
 
+/** Paso de una misión. */
+export interface QuestGoal {
+  id: string;
+  text: string;
+  done: boolean;
+}
+
+/** Cómo trata un PNJ a un personaje, de peor a mejor: los grados del panel de Vínculos de Open Game Master. */
+export const BOND_TIERS = ['hostile', 'disliked', 'wary', 'neutral', 'cordial', 'friendly', 'close', 'devoted'] as const;
+export type BondTier = (typeof BOND_TIERS)[number];
+
+export interface NpcBond {
+  characterId: string;
+  tier: BondTier;
+  /** Por qué lo trata así, en una frase que los jugadores pueden leer. */
+  why: string;
+  /** Cambios anteriores, del más viejo al más nuevo; el último es el actual. */
+  history: { tier: BondTier; why: string; chapter: number; at: string }[];
+}
+
 export interface JournalEntry {
   id: string;
   kind: JournalKind;
@@ -818,7 +875,51 @@ export interface JournalEntry {
   knownBy: string;
   secret: boolean;
   portrait: string | null;
+  /** PNJ: quién es, en pocas palabras («herrera de Hollowmere»). */
+  role?: string;
+  /** PNJ: trato con cada personaje. */
+  bonds?: NpcBond[];
+  /** PNJ: nota del lugar donde se le vio por última vez. */
+  placeId?: string | null;
+  /** Misiones: sus pasos. */
+  goals?: QuestGoal[];
+  /** Capítulos en los que apareció o cambió. */
+  seen?: number[];
+  createdAt?: string;
   updatedAt: string;
+}
+
+/** Un lugar del diario puesto en el mapa de la región. */
+export interface RegionPlace {
+  /** Id de la nota de tipo 'place'. */
+  id: string;
+  /** Casilla del mapa de la región (96 × 72). */
+  at: Square;
+  /** Lugar que lo contiene: una posada dentro de una ciudad no lleva punto propio. */
+  insideOf: string | null;
+  /** Lugares con camino directo. */
+  links: string[];
+  visited: boolean;
+}
+
+/** Mapa de la región. El terreno sale de `seed` y `params` con el motor de Open Game Master; no se guarda. */
+export interface Region {
+  seed: number;
+  /** Cada uno entre 0 y 1. */
+  params: { seaLevel: number; mountains: number; forests: number; aridity: number; coastline: number; cold: number };
+  places: RegionPlace[];
+  /** Dónde está el grupo. */
+  hereId: string | null;
+}
+
+/** Capítulo ya cerrado, contado a los jugadores. */
+export interface ChapterRecord {
+  number: number;
+  title: string;
+  summary: string;
+  /** Lo que se recordará, una frase por momento. */
+  moments: string[];
+  closedAt: string;
 }
 
 export interface Member {
@@ -846,10 +947,14 @@ export interface Campaign {
   fear: number;
   session: { number: number; lastActivityAt: string };
   chapter: { number: number; title: string };
+  /** Capítulos cerrados, en orden. */
+  chapters?: ChapterRecord[];
   scene: Scene;
   turn: TurnState;
   countdowns: Countdown[];
   journal: JournalEntry[];
+  /** Nunca sale en CampaignView: puede traer lugares secretos. La sirve `routes/motor.ts`. */
+  region?: Region | null;
   /** Descansos cortos seguidos desde el último largo (tope 3). */
   shortRests: number;
   /** Solo servidor: nunca sale en CampaignView. */
@@ -869,6 +974,7 @@ export interface AdversaryView {
   text: string;
   health: AdversaryHealth;
   range: Range;
+  ranges?: Record<string, Range>;
   engaged: string[];
   conditions: ActiveCondition[];
   defeated: boolean;
@@ -878,7 +984,7 @@ export interface AdversaryView {
   difficulty: number | null;
 }
 
-export interface CampaignView extends Omit<Campaign, 'secret' | 'scene' | 'journal' | 'countdowns'> {
+export interface CampaignView extends Omit<Campaign, 'secret' | 'scene' | 'journal' | 'countdowns' | 'region'> {
   scene: Omit<Scene, 'adversaries' | 'environmentId'> & { adversaries: AdversaryView[] };
   /** Sin entradas secretas. */
   journal: JournalEntry[];
@@ -1017,4 +1123,6 @@ export type LiveEvent =
   | { type: 'delta'; id: string; text: string; reset?: boolean }
   | { type: 'deltaEnd'; id: string }
   | { type: 'reset'; view: CampaignView; messages: Message[]; hasMore: boolean }
+  /** Algo cambió en las notas o en el chat entre jugadores: vuelve a pedirlo. Nunca lleva contenido. */
+  | { type: 'side' }
   | { type: 'ping' };

@@ -20,7 +20,7 @@ const call = (name: string, args: Record<string, unknown>) => ({
 });
 
 async function post(app: JuegoApp, path: string, token: string, body?: unknown) {
-  return app.app.request(`/dualidad/api${path}`, {
+  return app.app.request(`/dh/api${path}`, {
     method: 'POST',
     headers: body === undefined ? authHeaders(token) : json(token),
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -28,7 +28,7 @@ async function post(app: JuegoApp, path: string, token: string, body?: unknown) 
 }
 
 async function view(app: JuegoApp, id: string): Promise<CampaignView> {
-  const res = await app.app.request(`/dualidad/api/campaigns/${id}`, {
+  const res = await app.app.request(`/dh/api/campaigns/${id}`, {
     headers: authHeaders('tok-ana'),
   });
   expect(res.status).toBe(200);
@@ -131,7 +131,7 @@ describe('secretos en el recorrido de juego', () => {
       doc.scene.adversaries[0]!.hpMax = 987654;
       app.db.saveCampaign(doc);
     });
-    const patchRes = await app.app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+    const patchRes = await app.app.request(`/dh/api/campaigns/${campaign.id}`, {
       method: 'PATCH',
       headers: json('tok-ana'),
       body: JSON.stringify({ title: 'Otro título' }),
@@ -151,13 +151,13 @@ describe('secretos en el recorrido de juego', () => {
       '/campaigns',
       '/characters',
     ]) {
-      const res = await app.app.request(`/dualidad/api${path}`, {
+      const res = await app.app.request(`/dh/api${path}`, {
         headers: authHeaders('tok-ana'),
       });
       expect(res.status).toBe(200);
       responses.push(await res.text());
     }
-    const messages = await app.app.request(`/dualidad/api/campaigns/${campaign.id}/messages`, {
+    const messages = await app.app.request(`/dh/api/campaigns/${campaign.id}/messages`, {
       headers: authHeaders('tok-ana'),
     });
     expect(((await messages.json()) as { messages: Message[] }).messages.length).toBeGreaterThan(0);

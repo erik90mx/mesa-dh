@@ -1,12 +1,12 @@
 {
-  "name": "mesa-dualidad",
+  "name": "mesa-dh",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "description": "Mesa de rol virtual en español con DJ de IA, compatible con Daggerheart™",
   "repository": {
     "type": "git",
-    "url": "https://github.com/erik90mx/mesa-dualidad.git"
+    "url": "https://github.com/erik90mx/mesa-dh.git"
   },
   "type": "module",
   "engines": {

@@ -37,7 +37,7 @@ const plan = () =>
   });
 
 async function post(app: JuegoApp, path: string, token: string, body?: unknown) {
-  return app.app.request(`/dualidad/api${path}`, {
+  return app.app.request(`/dh/api${path}`, {
     method: 'POST',
     headers: body === undefined ? authHeaders(token) : json(token),
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -45,7 +45,7 @@ async function post(app: JuegoApp, path: string, token: string, body?: unknown) 
 }
 
 async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<CampaignView> {
-  const res = await app.app.request(`/dualidad/api/campaigns/${id}`, {
+  const res = await app.app.request(`/dh/api/campaigns/${id}`, {
     headers: authHeaders(token),
   });
   expect(res.status).toBe(200);
@@ -53,7 +53,7 @@ async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<Campa
 }
 
 async function messages(app: JuegoApp, id: string): Promise<Message[]> {
-  const res = await app.app.request(`/dualidad/api/campaigns/${id}/messages`, {
+  const res = await app.app.request(`/dh/api/campaigns/${id}/messages`, {
     headers: authHeaders('tok-ana'),
   });
   expect(res.status).toBe(200);
@@ -70,7 +70,7 @@ async function waitIdle(app: JuegoApp, id: string): Promise<CampaignView> {
 }
 
 async function deleteMember(app: JuegoApp, id: string, userId: string, token: string) {
-  return app.app.request(`/dualidad/api/campaigns/${id}/members/${userId}`, {
+  return app.app.request(`/dh/api/campaigns/${id}/members/${userId}`, {
     method: 'DELETE',
     headers: authHeaders(token),
   });
@@ -365,7 +365,7 @@ describe('mesa de varios', () => {
           avatar: null,
           isAdmin: false,
         });
-        const response = await app.request('/dualidad/api/join', {
+        const response = await app.request('/dh/api/join', {
           method: 'POST',
           headers: json(token),
           body: JSON.stringify({ code: campaign.code }),
@@ -378,7 +378,7 @@ describe('mesa de varios', () => {
         avatar: null,
         isAdmin: false,
       });
-      const full = await app.request('/dualidad/api/join', {
+      const full = await app.request('/dh/api/join', {
         method: 'POST',
         headers: json('tok-u6'),
         body: JSON.stringify({ code: campaign.code }),
@@ -386,19 +386,19 @@ describe('mesa de varios', () => {
       expect(full.status).toBe(409);
       expect(await full.json()).toEqual({ error: 'La mesa está llena (6 personas).' });
 
-      const existing = await app.request('/dualidad/api/join', {
+      const existing = await app.request('/dh/api/join', {
         method: 'POST',
         headers: json('tok-u2'),
         body: JSON.stringify({ code: campaign.code }),
       });
       expect(existing.status).toBe(200);
-      const owner = await app.request('/dualidad/api/join', {
+      const owner = await app.request('/dh/api/join', {
         method: 'POST',
         headers: json('tok-ana'),
         body: JSON.stringify({ code: campaign.code }),
       });
       expect(owner.status).toBe(200);
-      const viewRes = await app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+      const viewRes = await app.request(`/dh/api/campaigns/${campaign.id}`, {
         headers: authHeaders('tok-ana'),
       });
       expect(((await viewRes.json()) as CampaignView).members).toHaveLength(6);
@@ -554,13 +554,13 @@ describe('mesa de varios', () => {
       const origin = await createCampaign(app, 'tok-ana', 'La costa hundida');
       const other = await createCampaign(app, 'tok-ana', 'Otra');
       const kael = await createCharacter(app, 'tok-ana', 'Kael');
-      const seat = await app.request(`/dualidad/api/campaigns/${origin.id}/seat`, {
+      const seat = await app.request(`/dh/api/campaigns/${origin.id}/seat`, {
         method: 'POST',
         headers: json('tok-ana'),
         body: JSON.stringify({ characterId: kael.id }),
       });
       expect(seat.status).toBe(200);
-      const blocked = await app.request(`/dualidad/api/campaigns/${other.id}/seat`, {
+      const blocked = await app.request(`/dh/api/campaigns/${other.id}/seat`, {
         method: 'POST',
         headers: json('tok-ana'),
         body: JSON.stringify({ characterId: kael.id }),
@@ -570,7 +570,7 @@ describe('mesa de varios', () => {
         error: 'Kael está jugando en «La costa hundida».',
       });
       expect(db.getCharacter(kael.id)!.campaignId).toBe(origin.id);
-      const viewRes = await app.request(`/dualidad/api/campaigns/${origin.id}`, {
+      const viewRes = await app.request(`/dh/api/campaigns/${origin.id}`, {
         headers: authHeaders('tok-ana'),
       });
       const originView = (await viewRes.json()) as CampaignView;
@@ -584,7 +584,7 @@ describe('mesa de varios', () => {
     const { app, db, live } = makeTestApp();
     try {
       const campaign = await createCampaign(app, 'tok-ana', 'Borrable');
-      await app.request('/dualidad/api/join', {
+      await app.request('/dh/api/join', {
         method: 'POST',
         headers: json('tok-beto'),
         body: JSON.stringify({ code: campaign.code }),
@@ -595,7 +595,7 @@ describe('mesa de varios', () => {
         ['tok-ana', kael.id],
         ['tok-beto', mira.id],
       ] as const) {
-        const seated = await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+        const seated = await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
           method: 'POST',
           headers: json(token),
           body: JSON.stringify({ characterId }),
@@ -620,7 +620,7 @@ describe('mesa de varios', () => {
       live.subscribe(campaign.id, '7', () => undefined, () => {
         betoClosed = true;
       });
-      const deleted = await app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+      const deleted = await app.request(`/dh/api/campaigns/${campaign.id}`, {
         method: 'DELETE',
         headers: authHeaders('tok-ana'),
       });
@@ -644,7 +644,7 @@ describe('mesa de varios', () => {
         staleKael.campaignId = campaign.id;
         db.saveCharacter(staleKael);
       });
-      const seatDeleted = await app.request(`/dualidad/api/campaigns/${target.id}/seat`, {
+      const seatDeleted = await app.request(`/dh/api/campaigns/${target.id}/seat`, {
         method: 'POST',
         headers: json('tok-ana'),
         body: JSON.stringify({ characterId: kael.id }),
@@ -662,7 +662,7 @@ describe('mesa de varios', () => {
       } finally {
         db.raw.exec('PRAGMA foreign_keys = ON;');
       }
-      const seatMissing = await app.request(`/dualidad/api/campaigns/${targetBeto.id}/seat`, {
+      const seatMissing = await app.request(`/dh/api/campaigns/${targetBeto.id}/seat`, {
         method: 'POST',
         headers: json('tok-beto'),
         body: JSON.stringify({ characterId: mira.id }),
@@ -677,7 +677,7 @@ describe('mesa de varios', () => {
     const { app, db, table, live } = makeTestApp();
     try {
       const campaign = await createCampaign(app, 'tok-ana', 'Deshacer');
-      await app.request('/dualidad/api/join', {
+      await app.request('/dh/api/join', {
         method: 'POST',
         headers: json('tok-beto'),
         body: JSON.stringify({ code: campaign.code }),
@@ -688,7 +688,7 @@ describe('mesa de varios', () => {
         ['tok-ana', kael.id],
         ['tok-beto', mira.id],
       ] as const) {
-        const seated = await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+        const seated = await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
           method: 'POST',
           headers: json(token),
           body: JSON.stringify({ characterId }),
@@ -798,13 +798,13 @@ describe('mesa de varios', () => {
     try {
       const campaign = await createCampaign(app, 'tok-ana', 'La costa hundida');
       const kael = await createCharacter(app, 'tok-ana', 'Kael');
-      const seat = await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+      const seat = await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
         method: 'POST',
         headers: json('tok-ana'),
         body: JSON.stringify({ characterId: kael.id }),
       });
       expect(seat.status).toBe(200);
-      const blocked = await app.request(`/dualidad/api/characters/${kael.id}`, {
+      const blocked = await app.request(`/dh/api/characters/${kael.id}`, {
         method: 'DELETE',
         headers: authHeaders('tok-ana'),
       });
@@ -813,24 +813,24 @@ describe('mesa de varios', () => {
         error: 'Kael está jugando en «La costa hundida». Déjala primero.',
       });
       expect(db.getCharacter(kael.id)).not.toBeNull();
-      const foreign = await app.request(`/dualidad/api/characters/${kael.id}`, {
+      const foreign = await app.request(`/dh/api/characters/${kael.id}`, {
         method: 'DELETE',
         headers: authHeaders('tok-beto'),
       });
       expect(foreign.status).toBe(404);
-      const delCampaign = await app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+      const delCampaign = await app.request(`/dh/api/campaigns/${campaign.id}`, {
         method: 'DELETE',
         headers: authHeaders('tok-ana'),
       });
       expect(delCampaign.status).toBe(200);
-      const deleted = await app.request(`/dualidad/api/characters/${kael.id}`, {
+      const deleted = await app.request(`/dh/api/characters/${kael.id}`, {
         method: 'DELETE',
         headers: authHeaders('tok-ana'),
       });
       expect(deleted.status).toBe(200);
       expect(await deleted.json()).toEqual({ ok: true });
       expect(db.getCharacter(kael.id)).toBeNull();
-      const list = await app.request('/dualidad/api/characters', {
+      const list = await app.request('/dh/api/characters', {
         headers: authHeaders('tok-ana'),
       });
       expect(await list.json()).toEqual([]);

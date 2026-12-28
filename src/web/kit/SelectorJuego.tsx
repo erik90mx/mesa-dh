@@ -3,7 +3,7 @@ import { NOTA_SELECTOR } from '../../shared/ruta.ts';
 import { Enlace } from '../router.ts';
 import './SelectorJuego.css';
 
-export type Juego = 'dnd' | 'dualidad';
+export type Juego = 'dnd' | 'dh';
 
 export interface SelectorJuegoProps {
   actual?: Juego;
@@ -12,7 +12,7 @@ export interface SelectorJuegoProps {
   nota?: boolean;
 }
 
-export function SelectorJuego({ actual = 'dualidad', onElegir, className = '', nota = true }: SelectorJuegoProps) {
+export function SelectorJuego({ actual = 'dh', onElegir, className = '', nota = true }: SelectorJuegoProps) {
   const idCompatible = useId();
   return (
     <nav
@@ -33,14 +33,14 @@ export function SelectorJuego({ actual = 'dualidad', onElegir, className = '', n
       </a>
       <Enlace
         to="/"
-        className={`selector-juego__parte${actual === 'dualidad' ? ' selector-juego__parte--activa' : ''}`}
-        aria-current={actual === 'dualidad' ? 'page' : undefined}
+        className={`selector-juego__parte${actual === 'dh' ? ' selector-juego__parte--activa' : ''}`}
+        aria-current={actual === 'dh' ? 'page' : undefined}
         onClick={(evento) => {
-          if (actual === 'dualidad') evento.preventDefault();
-          onElegir?.('dualidad');
+          if (actual === 'dh') evento.preventDefault();
+          onElegir?.('dh');
         }}
       >
-        Dualidad
+        DH
       </Enlace>
       {nota ? (
         <p id={idCompatible} className="selector-juego__compatible">

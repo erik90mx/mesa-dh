@@ -30,7 +30,7 @@ describe('correcciones del servidor', () => {
         headers: { 'content-type': 'application/json' },
       })) as typeof fetch;
     const { app } = makeTestApp({ game });
-    const first = await app.request('/dualidad/api/me', {
+    const first = await app.request('/dh/api/me', {
       headers: authHeaders('token-zoe'),
     });
     expect(first.status).toBe(200);
@@ -39,7 +39,7 @@ describe('correcciones del servidor', () => {
     expect(body.user.name).toBe('Zoe');
 
     payload = { user: null };
-    const second = await app.request('/dualidad/api/me', {
+    const second = await app.request('/dh/api/me', {
       headers: authHeaders('token-null'),
     });
     expect(second.status).toBe(200);
@@ -50,7 +50,7 @@ describe('correcciones del servidor', () => {
     const { app, live, table } = makeTestApp();
     const campaign = await createCampaign(app, 'tok-ana', 'Dos');
     const ana = await createCharacter(app, 'tok-ana', 'Ana');
-    await app.request('/dualidad/api/join', {
+    await app.request('/dh/api/join', {
       method: 'POST',
       headers: jsonHeaders('tok-beto'),
       body: JSON.stringify({ code: campaign.code }),
@@ -60,7 +60,7 @@ describe('correcciones del servidor', () => {
       ['tok-ana', ana.id],
       ['tok-beto', beto.id],
     ] as const) {
-      const seated = await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+      const seated = await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
         method: 'POST',
         headers: jsonHeaders(token),
         body: JSON.stringify({ characterId }),
@@ -123,7 +123,7 @@ describe('correcciones del servidor', () => {
 
     events.length = 0;
     const third = await createCharacter(app, 'tok-ana', 'Ana 2');
-    const reseat = await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+    const reseat = await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
       method: 'POST',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ characterId: third.id }),
@@ -146,20 +146,20 @@ describe('correcciones del servidor', () => {
     const { app, db, table } = makeTestApp();
     const campaign = await createCampaign(app, 'tok-ana', 'A');
     const anaChar = await createCharacter(app, 'tok-ana', 'Ana');
-    await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+    await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
       method: 'POST',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ characterId: anaChar.id }),
     });
 
     table.snapshot(campaign.id, 'input');
-    await app.request('/dualidad/api/join', {
+    await app.request('/dh/api/join', {
       method: 'POST',
       headers: jsonHeaders('tok-beto'),
       body: JSON.stringify({ code: campaign.code }),
     });
     const betoChar = await createCharacter(app, 'tok-beto', 'Beto');
-    await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+    await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
       method: 'POST',
       headers: jsonHeaders('tok-beto'),
       body: JSON.stringify({ characterId: betoChar.id }),
@@ -169,7 +169,7 @@ describe('correcciones del servidor', () => {
       g.c.fear = 3;
     });
 
-    const undoOne = await app.request(`/dualidad/api/campaigns/${campaign.id}/undo`, {
+    const undoOne = await app.request(`/dh/api/campaigns/${campaign.id}/undo`, {
       method: 'POST',
       headers: authHeaders('tok-ana'),
     });
@@ -185,7 +185,7 @@ describe('correcciones del servidor', () => {
 
     table.snapshot(campaign.id, 'input');
     const campaignB = await createCampaign(app, 'tok-ana', 'B');
-    const blockedMove = await app.request(`/dualidad/api/campaigns/${campaignB.id}/seat`, {
+    const blockedMove = await app.request(`/dh/api/campaigns/${campaignB.id}/seat`, {
       method: 'POST',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ characterId: anaChar.id }),
@@ -205,7 +205,7 @@ describe('correcciones del servidor', () => {
       g.c.fear = 9;
     });
 
-    const undoTwo = await app.request(`/dualidad/api/campaigns/${campaign.id}/undo`, {
+    const undoTwo = await app.request(`/dh/api/campaigns/${campaign.id}/undo`, {
       method: 'POST',
       headers: authHeaders('tok-ana'),
     });
@@ -223,33 +223,33 @@ describe('correcciones del servidor', () => {
     const { app, content: loaded, live } = makeTestApp();
     const campaign = await createCampaign(app);
 
-    const contentRes = await app.request('/dualidad/api/content');
+    const contentRes = await app.request('/dh/api/content');
     expect(contentRes.status).toBe(200);
     expect(contentRes.headers.get('cache-control')).toBe('private, no-cache');
     expect(contentRes.headers.get('etag')).toBe(loaded.etag);
-    const content304 = await app.request('/dualidad/api/content', {
+    const content304 = await app.request('/dh/api/content', {
       headers: { 'if-none-match': loaded.etag },
     });
     expect(content304.status).toBe(304);
 
-    const frames = await app.request('/dualidad/api/frames');
+    const frames = await app.request('/dh/api/frames');
     expect(frames.status).toBe(200);
     expect(frames.headers.get('cache-control')).toBe('private, no-cache');
     const framesEtag = frames.headers.get('etag');
     expect(framesEtag).toBeTruthy();
-    const frames304 = await app.request('/dualidad/api/frames', {
+    const frames304 = await app.request('/dh/api/frames', {
       headers: { 'if-none-match': framesEtag! },
     });
     expect(frames304.status).toBe(304);
 
-    const viewRes = await app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+    const viewRes = await app.request(`/dh/api/campaigns/${campaign.id}`, {
       headers: authHeaders('tok-ana', { 'accept-encoding': 'gzip' }),
     });
     expect(viewRes.status).toBe(200);
     expect(viewRes.headers.get('content-encoding')).toBe('gzip');
     await viewRes.arrayBuffer();
 
-    const sse = await app.request(`/dualidad/api/campaigns/${campaign.id}/events`, {
+    const sse = await app.request(`/dh/api/campaigns/${campaign.id}/events`, {
       headers: authHeaders('tok-ana', { 'accept-encoding': 'gzip' }),
     });
     expect(sse.status).toBe(200);
@@ -266,10 +266,10 @@ describe('correcciones del servidor', () => {
   test('5. sesión obligatoria por defecto salvo health, content, frames y me', async () => {
     const { app, game } = makeTestApp();
     for (const path of [
-      '/dualidad/api/health',
-      '/dualidad/api/content',
-      '/dualidad/api/frames',
-      '/dualidad/api/me',
+      '/dh/api/health',
+      '/dh/api/content',
+      '/dh/api/frames',
+      '/dh/api/me',
     ]) {
       const response = await app.request(path);
       expect(response.status).not.toBe(401);
@@ -277,10 +277,10 @@ describe('correcciones del servidor', () => {
     expect(game.calls).toHaveLength(0);
 
     const protectedPaths = [
-      ['GET', '/dualidad/api/campaigns'],
-      ['GET', '/dualidad/api/characters'],
-      ['POST', '/dualidad/api/characters/suggest'],
-      ['GET', '/dualidad/api/ruta-nueva'],
+      ['GET', '/dh/api/campaigns'],
+      ['GET', '/dh/api/characters'],
+      ['POST', '/dh/api/characters/suggest'],
+      ['GET', '/dh/api/ruta-nueva'],
     ] as const;
     for (const [method, path] of protectedPaths) {
       const response = await app.request(path, { method });
@@ -288,7 +288,7 @@ describe('correcciones del servidor', () => {
     }
     expect(game.calls).toHaveLength(0);
 
-    const withSession = await app.request('/dualidad/api/characters/suggest', {
+    const withSession = await app.request('/dh/api/characters/suggest', {
       headers: authHeaders('tok-ana'),
     });
     expect(withSession.status).not.toBe(401);
@@ -299,7 +299,7 @@ describe('correcciones del servidor', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     try {
       db.close();
-      const response = await app.request('/dualidad/api/campaigns', {
+      const response = await app.request('/dh/api/campaigns', {
         method: 'POST',
         headers: authHeaders('tok-ana', {
           'content-type': 'application/json',
@@ -318,7 +318,7 @@ describe('correcciones del servidor', () => {
         .map((entry) => (entry instanceof Error ? entry.stack ?? entry.message : String(entry)))
         .join('\n');
       expect(logged).toContain('POST');
-      expect(logged).toContain('/dualidad/api/campaigns');
+      expect(logged).toContain('/dh/api/campaigns');
       expect(logged).toMatch(/\n\s+at /);
       expect(logged).not.toContain('CUERPO_SECRETO');
       expect(logged).not.toContain('tok-ana');
@@ -333,14 +333,14 @@ describe('correcciones del servidor', () => {
   test('7. PATCH de personaje valida con el contenido y protege la partida en juego', async () => {
     const { app, db } = makeTestApp();
     const character = await createCharacter(app, 'tok-ana', 'Kael');
-    const listResponse = await app.request('/dualidad/api/characters', {
+    const listResponse = await app.request('/dh/api/characters', {
       headers: authHeaders('tok-ana'),
     });
     const list = (await listResponse.json()) as (CharacterView & { id: string })[];
     const view = list.find((entry) => entry.character.id === character.id)!;
     const current = view.character;
 
-    const unknownWeapon = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const unknownWeapon = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ equip: { primary: 'no-existe' } }),
@@ -348,7 +348,7 @@ describe('correcciones del servidor', () => {
     expect(unknownWeapon.status).toBe(400);
     expect(((await unknownWeapon.json()) as { error: string }).error).toMatch(/arma|existe/i);
 
-    const ownWeapon = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const ownWeapon = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ equip: { primary: current.equip.primary } }),
@@ -356,7 +356,7 @@ describe('correcciones del servidor', () => {
     expect(ownWeapon.status).toBe(200);
 
     const cardId = content.ix.pack.cards.find((card) => !current.cards.some((entry) => entry.id === card.id))!.id;
-    const unknownCard = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const unknownCard = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ cards: [...current.cards, { id: cardId, loadout: false }] }),
@@ -368,13 +368,13 @@ describe('correcciones del servidor', () => {
       .flatMap((feature) => feature.feature.effects)
       .find((effect) => effect.toggle);
     expect(toggleEffect).toBeTruthy();
-    const badToggle = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const badToggle = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ toggles: ['no-existe'] }),
     });
     expect(badToggle.status).toBe(400);
-    const goodToggle = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const goodToggle = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ toggles: [toggleEffect!.id] }),
@@ -383,13 +383,13 @@ describe('correcciones del servidor', () => {
 
     const tokenFeature = view.sheet.features.find((feature) => feature.tokens);
     expect(tokenFeature).toBeTruthy();
-    const badToken = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const badToken = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ tokens: { 'no-existe': 1 } }),
     });
     expect(badToken.status).toBe(400);
-    const goodToken = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const goodToken = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ tokens: { [tokenFeature!.feature.id]: 1 } }),
@@ -400,14 +400,14 @@ describe('correcciones del servidor', () => {
     const wizardDraft = defaultDraft(wizardClass.id, content.ix, (entries) => entries[0]!);
     wizardDraft.name = 'Mago';
     wizardDraft.experiences = ['Sabio', 'Curioso'];
-    const wizardResponse = await app.request('/dualidad/api/characters', {
+    const wizardResponse = await app.request('/dh/api/characters', {
       method: 'POST',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify(wizardDraft),
     });
     const wizardBody = (await wizardResponse.json()) as { character: Character };
     const wizardList = (await (
-      await app.request('/dualidad/api/characters', { headers: authHeaders('tok-ana') })
+      await app.request('/dh/api/characters', { headers: authHeaders('tok-ana') })
     ).json()) as { character: Character; sheet: CharacterView['sheet'] }[];
     const wizardView = wizardList.find(
       (entry) => entry.character.id === wizardBody.character.id,
@@ -416,7 +416,7 @@ describe('correcciones del servidor', () => {
       (feature) => feature.tokens && feature.tokens.max !== null,
     )!;
     expect(capped).toBeTruthy();
-    const overflow = await app.request(`/dualidad/api/characters/${wizardBody.character.id}`, {
+    const overflow = await app.request(`/dh/api/characters/${wizardBody.character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ tokens: { [capped.feature.id]: capped.tokens!.max! + 1 } }),
@@ -425,14 +425,14 @@ describe('correcciones del servidor', () => {
     expect(((await overflow.json()) as { error: string }).error).toMatch(/fichas/i);
 
     const item = { ...current.items[0]! };
-    const tooManyItems = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const tooManyItems = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ items: [{ ...item, qty: 100 }] }),
     });
     expect(tooManyItems.status).toBe(400);
     expect(((await tooManyItems.json()) as { error: string }).error).toMatch(/99|cantidad/i);
-    const itemsOk = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const itemsOk = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ items: [{ ...item, qty: 99 }] }),
@@ -440,7 +440,7 @@ describe('correcciones del servidor', () => {
     expect(itemsOk.status).toBe(200);
 
     const campaign = await createCampaign(app, 'tok-ana', 'En juego');
-    await app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+    await app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
       method: 'POST',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ characterId: character.id }),
@@ -455,21 +455,21 @@ describe('correcciones del servidor', () => {
       { cards: current.cards },
       { toggles: [toggleEffect!.id] },
     ]) {
-      const allowedInPlay = await app.request(`/dualidad/api/characters/${character.id}`, {
+      const allowedInPlay = await app.request(`/dh/api/characters/${character.id}`, {
         method: 'PATCH',
         headers: jsonHeaders('tok-ana'),
         body: JSON.stringify(body),
       });
       expect(allowedInPlay.status).toBe(200);
     }
-    const locked = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const locked = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ tokens: { [tokenFeature!.feature.id]: 1 } }),
     });
     expect(locked.status).toBe(409);
     expect(await locked.json()).toEqual({ error: 'Eso se cambia desde la mesa.' });
-    const rename = await app.request(`/dualidad/api/characters/${character.id}`, {
+    const rename = await app.request(`/dh/api/characters/${character.id}`, {
       method: 'PATCH',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ name: 'Kael en mesa', portrait: null, notes: 'Nueva nota' }),
@@ -503,7 +503,7 @@ describe('correcciones del servidor', () => {
       content,
       session: () => fixed,
     });
-    const me = await app.request('/dualidad/api/me');
+    const me = await app.request('/dh/api/me');
     expect(me.status).toBe(200);
     expect(await me.json()).toEqual({ user: fixed, voice: false });
   });
@@ -564,7 +564,7 @@ describe('correcciones del servidor', () => {
     });
     try {
       const campaign = await createCampaign(app.app, 'tok-ana', 'Doble cobro');
-      const created = await app.app.request('/dualidad/api/characters', {
+      const created = await app.app.request('/dh/api/characters', {
         method: 'POST',
         headers: jsonHeaders('tok-ana'),
         body: JSON.stringify(draft),
@@ -572,12 +572,12 @@ describe('correcciones del servidor', () => {
       expect(created.status).toBe(200);
       const createdBody = (await created.json()) as { character: { id: string } };
       const characterId = createdBody.character.id;
-      await app.app.request(`/dualidad/api/campaigns/${campaign.id}/seat`, {
+      await app.app.request(`/dh/api/campaigns/${campaign.id}/seat`, {
         method: 'POST',
         headers: jsonHeaders('tok-ana'),
         body: JSON.stringify({ characterId }),
       });
-      const started = await app.app.request(`/dualidad/api/campaigns/${campaign.id}/start`, {
+      const started = await app.app.request(`/dh/api/campaigns/${campaign.id}/start`, {
         method: 'POST',
         headers: authHeaders('tok-ana'),
       });
@@ -585,7 +585,7 @@ describe('correcciones del servidor', () => {
       const waitIdle = async () => {
         let current!: CampaignView;
         await waitFor(async () => {
-          const response = await app.app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+          const response = await app.app.request(`/dh/api/campaigns/${campaign.id}`, {
             headers: authHeaders('tok-ana'),
           });
           expect(response.status).toBe(200);
@@ -596,7 +596,7 @@ describe('correcciones del servidor', () => {
       };
       await waitIdle();
       const hopeBefore = app.db.getCharacter(characterId)!.hope;
-      const used = await app.app.request(`/dualidad/api/campaigns/${campaign.id}/use`, {
+      const used = await app.app.request(`/dh/api/campaigns/${campaign.id}/use`, {
         method: 'POST',
         headers: jsonHeaders('tok-ana'),
         body: JSON.stringify({
@@ -625,7 +625,7 @@ describe('correcciones del servidor', () => {
 
   test('9. POST /campaigns sin título guarda title vacío', async () => {
     const { app, db } = makeTestApp();
-    const response = await app.request('/dualidad/api/campaigns', {
+    const response = await app.request('/dh/api/campaigns', {
       method: 'POST',
       headers: jsonHeaders('tok-ana'),
       body: JSON.stringify({ frame: 'witherwild', premise: 'Sin título' }),

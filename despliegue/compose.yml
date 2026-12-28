@@ -1,13 +1,13 @@
-name: mesa-dualidad
+name: mesa-dh
 
 services:
-  mesa-dualidad:
+  mesa-dh:
     build:
       context: ..
       dockerfile: despliegue/Dockerfile
-    image: mesa-dualidad:${VERSION:-local}
+    image: mesa-dh:${VERSION:-local}
     pull_policy: never
-    container_name: mesa-dualidad
+    container_name: mesa-dh
     ports:
       - "127.0.0.1:${MESA_PUERTO:-3006}:3006"
     restart: unless-stopped
@@ -37,8 +37,8 @@ services:
         max-size: 10m
         max-file: "3"
     volumes:
-      - mesa-dualidad-datos:/datos
+      - mesa-dh-datos:/datos
 
 volumes:
-  mesa-dualidad-datos:
-    name: mesa-dualidad-datos
+  mesa-dh-datos:
+    name: mesa-dh-datos

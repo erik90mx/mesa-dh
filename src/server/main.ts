@@ -6,7 +6,7 @@ import { RUTA_BASE } from '../shared/ruta.ts';
 const app = createApp({ config });
 
 const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
-  console.log(`Mesa de Dualidad en http://${config.host}:${info.port}${RUTA_BASE}/`);
+  console.log(`Mesa DH en http://${config.host}:${info.port}${RUTA_BASE}/`);
 });
 
 const shutdown = () => {

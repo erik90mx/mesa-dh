@@ -30,7 +30,7 @@ const call = (name: string, args: Record<string, unknown>, extra: Record<string,
 });
 
 async function post(app: JuegoApp, path: string, token: string, body?: unknown) {
-  return app.app.request(`/dualidad/api${path}`, {
+  return app.app.request(`/dh/api${path}`, {
     method: 'POST',
     headers: body === undefined ? authHeaders(token) : json(token),
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -38,7 +38,7 @@ async function post(app: JuegoApp, path: string, token: string, body?: unknown) 
 }
 
 async function get(app: JuegoApp, path: string, token = 'tok-ana') {
-  return app.app.request(`/dualidad/api${path}`, { headers: authHeaders(token) });
+  return app.app.request(`/dh/api${path}`, { headers: authHeaders(token) });
 }
 
 async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<CampaignView> {
@@ -488,7 +488,7 @@ describe('juego: casos avanzados', () => {
     const beforeStress = own.character.marks.stress;
 
     if (own.character.equip.primary !== altWeapon.id) {
-      const equipRes = await app.app.request(`/dualidad/api/characters/${char.id}`, {
+      const equipRes = await app.app.request(`/dh/api/characters/${char.id}`, {
         method: 'PATCH',
         headers: json('tok-ana'),
         body: JSON.stringify({ equip: { primary: altWeapon.id } }),
@@ -501,7 +501,7 @@ describe('juego: casos avanzados', () => {
     const current = app.db.getCharacter(char.id)!;
     const handCard = current.cards.find((card) => card.loadout)!;
     const vaultCard = current.cards.find((card) => !card.loadout)!;
-    const cardRes = await app.app.request(`/dualidad/api/characters/${char.id}`, {
+    const cardRes = await app.app.request(`/dh/api/characters/${char.id}`, {
       method: 'PATCH',
       headers: json('tok-ana'),
       body: JSON.stringify({
@@ -517,7 +517,7 @@ describe('juego: casos avanzados', () => {
     expect(afterCards.cards.find((card) => card.id === handCard.id)!.loadout).toBe(false);
 
     if (toggleEffect) {
-      const toggleRes = await app.app.request(`/dualidad/api/characters/${char.id}`, {
+      const toggleRes = await app.app.request(`/dh/api/characters/${char.id}`, {
         method: 'PATCH',
         headers: json('tok-ana'),
         body: JSON.stringify({ toggles: [toggleEffect.id] }),

@@ -1,6 +1,6 @@
-# Mesa de Dualidad comparte dominio con Open Game Master; Caddy manda /dualidad* al módulo.
+# Mesa DH comparte dominio con Open Game Master; Caddy manda /dh* al módulo.
 mesa.example.com {
-	handle /dualidad* {
+	handle /dh* {
 		reverse_proxy 127.0.0.1:3006 {
 			flush_interval -1
 		}

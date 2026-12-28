@@ -1,4 +1,4 @@
-# Mesa de Dualidad
+# Mesa DH
 
 Mesa de rol en español con DJ de IA, **compatible con Daggerheart™**. Creas tu personaje, juntas a tu grupo y el DJ narra; las reglas, los dados y el daño los lleva el programa, no el modelo.
 
@@ -26,8 +26,8 @@ Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master
 ## Instalar
 
 ```bash
-git clone https://github.com/erik90mx/mesa-dualidad.git
-cd mesa-dualidad
+git clone https://github.com/erik90mx/mesa-dh.git
+cd mesa-dh
 npm ci
 npm run motor                          # trae la parte de Open Game Master que se reutiliza
 npm run build
@@ -35,7 +35,7 @@ cp despliegue/.env.ejemplo despliegue/.env   # y pon ahí tu modelo y tu clave
 docker compose -f despliegue/compose.yml up -d --build
 ```
 
-Queda en `http://127.0.0.1:3006/dualidad/`. Falta que tu proxy mande `/dualidad*` ahí y lo demás a Open Game Master. El detalle, con el selector del inicio, está en [docs/OPERACION.md](docs/OPERACION.md).
+Queda en `http://127.0.0.1:3006/dh/`. Falta que tu proxy mande `/dh*` ahí y lo demás a Open Game Master. El detalle, con el selector del inicio, está en [docs/OPERACION.md](docs/OPERACION.md).
 
 Para verlo sin cuenta ni modelo, con partidas de muestra: `npm run maqueta`.
 

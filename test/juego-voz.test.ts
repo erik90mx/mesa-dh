@@ -98,7 +98,7 @@ async function montarVoz(app: JuegoApp, texto = largo) {
 }
 
 function pedirVoz(app: JuegoApp, campaignId: string, messageId: string) {
-  return app.app.request(`/dualidad/api/campaigns/${campaignId}/voice/${messageId}`, {
+  return app.app.request(`/dh/api/campaigns/${campaignId}/voice/${messageId}`, {
     headers: authHeaders('tok-ana'),
   });
 }
@@ -141,7 +141,7 @@ describe('voz del servidor', () => {
     expect(readdirSync(vozDir).some((name) => name.endsWith('.mp3'))).toBe(true);
 
     const rango = await app.app.request(
-      `/dualidad/api/campaigns/${campaign.id}/voice/${mensaje.id}`,
+      `/dh/api/campaigns/${campaign.id}/voice/${mensaje.id}`,
       { headers: authHeaders('tok-ana', { range: 'bytes=1-4' }) },
     );
     expect(rango.status).toBe(206);
@@ -150,7 +150,7 @@ describe('voz del servidor', () => {
     expect(Buffer.from(await rango.arrayBuffer()).equals(expected.subarray(1, 5))).toBe(true);
     expect(tts.calls).toHaveLength(requests.length);
 
-    const me = await app.app.request('/dualidad/api/me', { headers: authHeaders('tok-ana') });
+    const me = await app.app.request('/dh/api/me', { headers: authHeaders('tok-ana') });
     expect(await me.json()).toMatchObject({ voice: true });
   });
 
@@ -201,7 +201,7 @@ describe('voz del servidor', () => {
     const respuesta = await pedirVoz(noConfig, sinConfig.campaign.id, sinConfig.mensaje.id);
     expect(respuesta.status).toBe(503);
     expect(await respuesta.json()).toEqual({ error: VOICE_UNAVAILABLE });
-    const meSin = await noConfig.app.request('/dualidad/api/me', {
+    const meSin = await noConfig.app.request('/dh/api/me', {
       headers: authHeaders('tok-ana'),
     });
     expect(await meSin.json()).toMatchObject({ voice: false });
@@ -214,7 +214,7 @@ describe('voz del servidor', () => {
     expect((await pedirVoz(vacio, sinTexto.campaign.id, sinTexto.mensaje.id)).status).toBe(400);
 
     const fuera = await app.app.request(
-      `/dualidad/api/campaigns/${campaign.id}/voice/${mensaje.id}`,
+      `/dh/api/campaigns/${campaign.id}/voice/${mensaje.id}`,
       { headers: authHeaders('tok-beto') },
     );
     expect(fuera.status).toBe(404);

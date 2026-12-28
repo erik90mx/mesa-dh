@@ -182,6 +182,13 @@ export const attackSchema = z.object({
 });
 export type AttackInput = z.infer<typeof attackSchema>;
 
+/** Mover la ficha propia en el tablero del combate. */
+export const walkSchema = z.object({
+  x: z.number().int().min(0).max(63),
+  y: z.number().int().min(0).max(63),
+});
+export type WalkInput = z.infer<typeof walkSchema>;
+
 export const useSchema = z.object({
   sourceId: id,
   actionId: id,

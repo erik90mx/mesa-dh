@@ -54,7 +54,7 @@ describe('cliente HTTP de retratos', () => {
     expect(respuesta).toEqual({ id: 'p1', url: '/portraits/p1.webp', at: '2026-01-01' });
     expect(fetchFalso).toHaveBeenCalledTimes(1);
     const [url, init] = fetchFalso.mock.calls[0]!;
-    expect(url).toBe('/dualidad/api/portraits');
+    expect(url).toBe('/dh/api/portraits');
     expect(init?.method).toBe('POST');
     expect(init?.body).toBe(blob);
     const headers = init?.headers as Headers;
@@ -87,7 +87,7 @@ describe('cliente HTTP de retratos', () => {
         }),
     );
     await expect(getPortraits()).resolves.toEqual({ portraits: [] });
-    expect(fetchFalso.mock.calls[0]?.[0]).toBe('/dualidad/api/portraits');
+    expect(fetchFalso.mock.calls[0]?.[0]).toBe('/dh/api/portraits');
 
     fetchFalso.mockClear();
     fetchFalso.mockImplementation(
@@ -98,7 +98,7 @@ describe('cliente HTTP de retratos', () => {
         }),
     );
     await expect(deletePortrait('p 1')).resolves.toEqual({ ok: true, cleared: true });
-    expect(fetchFalso.mock.calls[0]?.[0]).toBe('/dualidad/api/portraits/p%201');
+    expect(fetchFalso.mock.calls[0]?.[0]).toBe('/dh/api/portraits/p%201');
     expect(fetchFalso.mock.calls[0]?.[1]?.method).toBe('DELETE');
   });
 });

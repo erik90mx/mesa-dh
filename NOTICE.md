@@ -1,6 +1,6 @@
 # Créditos y licencias
 
-**Mesa de Dualidad** es un proyecto de aficionados, gratuito y sin fines de lucro, compatible con Daggerheart™. No es un producto oficial ni lo respaldan Darrington Press o Critical Role. Daggerheart™ y Darrington Press™ son marcas de Critical Role, LLC.
+**Mesa DH** es un proyecto de aficionados, gratuito y sin fines de lucro, compatible con Daggerheart™. No es un producto oficial ni lo respaldan Darrington Press o Critical Role. Daggerheart™ y Darrington Press™ son marcas de Critical Role, LLC.
 
 ## Reglas y textos del juego (`content/`)
 
@@ -20,7 +20,7 @@
 
 ## Programa
 
-- **Mesa de Dualidad:** MIT, ver `LICENSE`.
+- **Mesa DH:** MIT, ver `LICENSE`.
 - **Open Game Master** (`motor/`, submódulo): ventanas, confirmaciones, recorte de retratos, dados 3D, voz y cliente de IA. © sus autores, MIT, ver `motor/LICENSE`. Es la mesa de rol donde se entra con la cuenta; este juego vive a su lado.
 - **Letras** (`public/fonts/`): Grenze y Ysabeau Office, SIL Open Font License 1.1; el texto completo acompaña a cada una.
 - Las demás bibliotecas están en `package.json`, cada una con su licencia.

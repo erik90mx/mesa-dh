@@ -1,6 +1,6 @@
 # Arquitectura
 
-Mesa de Dualidad: partidas compatibles con Daggerheart™, con DJ de IA. Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master), en la misma dirección y bajo `/dualidad/`. De allá usa la sesión, el arte, la voz y los componentes de interfaz. El motor de reglas es propio: el de allá está hecho para D&D 5e.
+Mesa DH: partidas compatibles con Daggerheart™, con DJ de IA. Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master), en la misma dirección y bajo `/dh/`. De allá usa la sesión, el arte, la voz y los componentes de interfaz. El motor de reglas es propio: el de allá está hecho para D&D 5e.
 
 ## Principios
 
@@ -39,7 +39,7 @@ Node 24 ejecuta TypeScript directo (solo sintaxis borrable: sin `enum`, `namespa
 | `src/engine/` | Reglas. Puro. |
 | `src/gm/` | Cliente del modelo, contexto, herramientas del DJ, ciclo del turno, memoria. |
 | `src/server/` | Rutas, sesión, base, avisos en vivo, voz. |
-| `src/web/` | React. Base `/dualidad/`. |
+| `src/web/` | React. Base `/dh/`. |
 | `src/puertos/` | Alias, idioma y reemplazos para los módulos prestados. |
 | `motor/`, `motor.lista` | Open Game Master, solo los archivos que se usan. |
 | `content/` | `base.json` (inglés normalizado), `es.json` (traducción por id) y `arte.json`. |
@@ -90,7 +90,7 @@ Cada operación del motor devuelve además `guide`: el resumen en español que r
 
 ## Servidor
 
-Todo bajo `/dualidad`. La web se sirve compilada; `/dualidad/api/*` es JSON. Error: `{ error: string }` con 400 (petición o regla), 401 (sin sesión), 403, 404, 409 (el DJ está ocupado o no es el momento), 503 (el juego de D&D no contesta y no se puede revisar la sesión).
+Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error: string }` con 400 (petición o regla), 401 (sin sesión), 403, 404, 409 (el DJ está ocupado o no es el momento), 503 (el juego de D&D no contesta y no se puede revisar la sesión).
 
 | Ruta | Cuerpo | Hace |
 |---|---|---|

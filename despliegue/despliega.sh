@@ -6,8 +6,8 @@ cd "$(dirname "$0")/.."
 
 VERSION="$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")"
 export VERSION
-IMAGE="mesa-dualidad:${VERSION}"
-PREVIA="mesa-dualidad:previa"
+IMAGE="mesa-dh:${VERSION}"
+PREVIA="mesa-dh:previa"
 COMPOSE=(docker compose -f despliegue/compose.yml)
 if [ -f despliegue/compose.casa.yml ]; then
   COMPOSE+=(-f despliegue/compose.casa.yml)
@@ -28,7 +28,7 @@ fi
 
 # Aparta la imagen que corre como :previa antes de construir: al reusar la
 # etiqueta, Docker borra la vieja y ya no habría a qué volver.
-ACTUAL="$(docker inspect --format '{{.Config.Image}}' mesa-dualidad 2>/dev/null || true)"
+ACTUAL="$(docker inspect --format '{{.Config.Image}}' mesa-dh 2>/dev/null || true)"
 if [ -n "$ACTUAL" ] && docker image inspect "$ACTUAL" >/dev/null 2>&1; then
   docker tag "$ACTUAL" "$PREVIA"
 fi
@@ -36,8 +36,8 @@ fi
 docker build -f despliegue/Dockerfile -t "$IMAGE" .
 
 # Respaldo en caliente con la API de backup de node:sqlite, antes de cambiar nada.
-if docker inspect mesa-dualidad >/dev/null 2>&1; then
-  docker exec mesa-dualidad node -e '
+if docker inspect mesa-dh >/dev/null 2>&1; then
+  docker exec mesa-dh node -e '
 const fs = require("node:fs");
 const { DatabaseSync, backup } = require("node:sqlite");
 const origen = "/datos/mesa.db";
@@ -51,7 +51,7 @@ fi
 
 "${COMPOSE[@]}" up -d --no-build --pull never
 
-URL="http://$("${COMPOSE[@]}" port mesa-dualidad 3006)/dualidad/api/health"
+URL="http://$("${COMPOSE[@]}" port mesa-dh 3006)/dh/api/health"
 
 saludable() {
   curl -fsS --max-time 3 "$URL" >/dev/null 2>&1
@@ -59,7 +59,7 @@ saludable() {
 
 for _ in $(seq 1 60); do
   if saludable; then
-    echo "Mesa de Dualidad ${VERSION} arriba en ${URL}"
+    echo "Mesa DH ${VERSION} arriba en ${URL}"
     exit 0
   fi
   sleep 1

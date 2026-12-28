@@ -36,7 +36,7 @@ const plan = () =>
   });
 
 async function post(app: JuegoApp, path: string, token: string, body?: unknown) {
-  return app.app.request(`/dualidad/api${path}`, {
+  return app.app.request(`/dh/api${path}`, {
     method: 'POST',
     headers: body === undefined ? authHeaders(token) : json(token),
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -44,7 +44,7 @@ async function post(app: JuegoApp, path: string, token: string, body?: unknown) 
 }
 
 async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<CampaignView> {
-  const res = await app.app.request(`/dualidad/api/campaigns/${id}`, {
+  const res = await app.app.request(`/dh/api/campaigns/${id}`, {
     headers: authHeaders(token),
   });
   expect(res.status).toBe(200);
@@ -52,7 +52,7 @@ async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<Campa
 }
 
 async function messages(app: JuegoApp, id: string, token = 'tok-ana'): Promise<Message[]> {
-  const res = await app.app.request(`/dualidad/api/campaigns/${id}/messages`, {
+  const res = await app.app.request(`/dh/api/campaigns/${id}/messages`, {
     headers: authHeaders(token),
   });
   expect(res.status).toBe(200);
@@ -214,7 +214,7 @@ describe('ajustes de juego del servidor', () => {
     expect(say.status).toBe(202);
     await waitFor(async () => (await view(app, campaign.id)).turn.status === 'thinking');
 
-    const listRes = await app.app.request('/dualidad/api/characters', {
+    const listRes = await app.app.request('/dh/api/characters', {
       headers: authHeaders('tok-ana'),
     });
     const list = (await listRes.json()) as (CharacterView & { id: string })[];
@@ -230,7 +230,7 @@ describe('ajustes de juego del servidor', () => {
       { cards: current.cards },
       { toggles: [toggleEffect.id] },
     ]) {
-      const response = await app.app.request(`/dualidad/api/characters/${kael.id}`, {
+      const response = await app.app.request(`/dh/api/characters/${kael.id}`, {
         method: 'PATCH',
         headers: json('tok-ana'),
         body: JSON.stringify(body),
@@ -245,7 +245,7 @@ describe('ajustes de juego del servidor', () => {
     const items = current.items.map((item, index) =>
       index === 0 ? { ...item, note: 'Nota nueva' } : { ...item },
     );
-    const cosmetic = await app.app.request(`/dualidad/api/characters/${kael.id}`, {
+    const cosmetic = await app.app.request(`/dh/api/characters/${kael.id}`, {
       method: 'PATCH',
       headers: json('tok-ana'),
       body: JSON.stringify({
@@ -383,7 +383,7 @@ describe('ajustes de juego del servidor', () => {
     try {
       const draft = makeDraft('Sin retrato');
       delete (draft as Partial<typeof draft>).portrait;
-      const response = await app.request('/dualidad/api/characters', {
+      const response = await app.request('/dh/api/characters', {
         method: 'POST',
         headers: json('tok-ana'),
         body: JSON.stringify(draft),

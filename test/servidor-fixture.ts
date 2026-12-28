@@ -121,7 +121,7 @@ export async function createCharacter(
   token = 'tok-ana',
   name = 'Kael',
 ): Promise<{ id: string; name: string }> {
-  const response = await app.request('/dualidad/api/characters', {
+  const response = await app.request('/dh/api/characters', {
     method: 'POST',
     headers: authHeaders(token, { 'content-type': 'application/json' }),
     body: JSON.stringify(makeDraft(name)),
@@ -136,7 +136,7 @@ export async function createCampaign(
   token = 'tok-ana',
   title = 'Partida de prueba',
 ): Promise<{ id: string; code: string; title: string }> {
-  const response = await app.request('/dualidad/api/campaigns', {
+  const response = await app.request('/dh/api/campaigns', {
     method: 'POST',
     headers: authHeaders(token, { 'content-type': 'application/json' }),
     body: JSON.stringify({

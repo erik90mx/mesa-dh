@@ -21,7 +21,7 @@ function call(name: string, args: Record<string, unknown>) {
 }
 
 async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<CampaignView> {
-  const response = await app.app.request(`/dualidad/api/campaigns/${id}`, {
+  const response = await app.app.request(`/dh/api/campaigns/${id}`, {
     headers: authHeaders(token),
   });
   expect(response.status).toBe(200);
@@ -29,7 +29,7 @@ async function view(app: JuegoApp, id: string, token = 'tok-ana'): Promise<Campa
 }
 
 async function messages(app: JuegoApp, id: string, token = 'tok-ana'): Promise<Message[]> {
-  const response = await app.app.request(`/dualidad/api/campaigns/${id}/messages`, {
+  const response = await app.app.request(`/dh/api/campaigns/${id}/messages`, {
     headers: authHeaders(token),
   });
   expect(response.status).toBe(200);
@@ -46,7 +46,7 @@ async function waitIdle(app: JuegoApp, id: string): Promise<CampaignView> {
 }
 
 async function post(app: JuegoApp, path: string, token: string, body?: unknown) {
-  return app.app.request(`/dualidad/api${path}`, {
+  return app.app.request(`/dh/api${path}`, {
     method: 'POST',
     headers: body === undefined ? authHeaders(token) : json(token),
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -245,7 +245,7 @@ describe('juego por HTTP', () => {
     expect(undoView.characters.every((entry) => entry.character.levelsPending === 1)).toBe(true);
 
     // El miembro que no pertenece no ve nada.
-    const outsider = await app.app.request(`/dualidad/api/campaigns/${campaign.id}`, {
+    const outsider = await app.app.request(`/dh/api/campaigns/${campaign.id}`, {
       headers: authHeaders('tok-malo'),
     });
     expect(outsider.status).toBe(401);

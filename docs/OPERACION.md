@@ -1,13 +1,13 @@
 # Operación
 
-Mesa de Dualidad corre en su propio contenedor, junto a Open Game Master y en la misma dirección, bajo `/dualidad/`. Si se apaga, el otro juego sigue igual: solo deja de verse el selector.
+Mesa DH corre en su propio contenedor, junto a Open Game Master y en la misma dirección, bajo `/dh/`. Si se apaga, el otro juego sigue igual: solo deja de verse el selector.
 
 ## Piezas
 
 | Qué | Dónde |
 |---|---|
-| Contenedor | `mesa-dualidad`, escucha en `127.0.0.1:3006` |
-| Partidas, personajes y retratos | volumen `mesa-dualidad-datos`, archivo `/datos/mesa.db`; un respaldo diario en `/datos/respaldos` (se guardan 14) |
+| Contenedor | `mesa-dh`, escucha en `127.0.0.1:3006` |
+| Partidas, personajes y retratos | volumen `mesa-dh-datos`, archivo `/datos/mesa.db`; un respaldo diario en `/datos/respaldos` (se guardan 14) |
 | Audio ya leído | `/datos/voz`, hasta 300 MB; se puede borrar sin perder nada |
 | Ajustes | `despliegue/.env` (copia de `despliegue/.env.ejemplo`), fuera de git |
 | Ajustes propios de tu equipo | `despliegue/compose.casa.yml`, opcional y fuera de git: redes, DNS o archivos de clave |
@@ -28,17 +28,17 @@ Mesa de Dualidad corre en su propio contenedor, junto a Open Game Master y en la
 
 ## La misma dirección para los dos
 
-La página usa la sesión, las ilustraciones y los dados del otro juego, así que ambos deben contestar en el mismo nombre. El proxy manda `/dualidad*` a este contenedor y lo demás a Open Game Master, sin retener la respuesta (el DJ escribe en vivo). Ejemplo para Caddy en `despliegue/caddy.caddyfile`.
+La página usa la sesión, las ilustraciones y los dados del otro juego, así que ambos deben contestar en el mismo nombre. El proxy manda `/dh*` a este contenedor y lo demás a Open Game Master, sin retener la respuesta (el DJ escribe en vivo). Ejemplo para Caddy en `despliegue/caddy.caddyfile`.
 
 ## Selector en el inicio de Open Game Master
 
-Aquí el selector ya viene. Para que aparezca también del otro lado, `despliegue/parche-juegos/parche.mjs` agrega `/dualidad/selector.js` a sus páginas al arrancar. Está probado con la imagen 0.50.1; si no reconoce la versión, avisa y deja el juego como estaba. En el `docker-compose.override.yml` de Open Game Master:
+Aquí el selector ya viene. Para que aparezca también del otro lado, `despliegue/parche-juegos/parche.mjs` agrega `/dh/selector.js` a sus páginas al arrancar. Está probado con la imagen 0.50.1; si no reconoce la versión, avisa y deja el juego como estaba. En el `docker-compose.override.yml` de Open Game Master:
 
 ```yaml
 services:
   open-dungeon-master:
     volumes:
-      - /ruta/a/mesa-dualidad/despliegue/parche-juegos:/odm-juegos:ro
+      - /ruta/a/mesa-dh/despliegue/parche-juegos:/odm-juegos:ro
     command: sh -c "node /odm-juegos/parche.mjs; exec node server.js"
 ```
 
@@ -50,22 +50,22 @@ Para quitarlo, borra esas líneas y recrea el contenedor.
 npm run check && npm run lint && npm test      # antes de desplegar
 npm run build                                  # compila la página a dist/
 despliegue/despliega.sh                        # imagen, respaldo, arranque y prueba de salud
-docker logs -f --tail 50 mesa-dualidad
-docker stop mesa-dualidad
+docker logs -f --tail 50 mesa-dh
+docker stop mesa-dh
 ```
 
-`despliega.sh` guarda la imagen anterior como `mesa-dualidad:previa` y vuelve a ella si la nueva no contesta en un minuto.
+`despliega.sh` guarda la imagen anterior como `mesa-dh:previa` y vuelve a ella si la nueva no contesta en un minuto.
 
 ## Restaurar un respaldo
 
 Hay uno diario y uno antes de cada despliegue.
 
 ```bash
-docker stop mesa-dualidad
-docker run --rm -v mesa-dualidad-datos:/datos node:24-slim ls -lt /datos/respaldos
-docker run --rm -u node -v mesa-dualidad-datos:/datos node:24-slim sh -c \
+docker stop mesa-dh
+docker run --rm -v mesa-dh-datos:/datos node:24-slim ls -lt /datos/respaldos
+docker run --rm -u node -v mesa-dh-datos:/datos node:24-slim sh -c \
   'cp /datos/respaldos/mesa-AAAA-MM-DD.db /datos/mesa.db && rm -f /datos/mesa.db-wal /datos/mesa.db-shm'
-docker start mesa-dualidad
+docker start mesa-dh
 ```
 
 ## Actualizar las piezas de Open Game Master

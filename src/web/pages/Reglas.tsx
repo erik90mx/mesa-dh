@@ -634,7 +634,7 @@ export default function Reglas() {
             {AVISO_LICENCIA}
           </p>
           <p className="reglas__licencia-texto">
-            Mesa de Dualidad es un proyecto de aficionados, sin fines de lucro. No es oficial ni lo respaldan Darrington Press o Critical Role.
+            Mesa DH es un proyecto de aficionados, sin fines de lucro. No es oficial ni lo respaldan Darrington Press o Critical Role.
           </p>
           <p className="reglas__licencia-texto">
             <a href="https://darringtonpress.com/license" target="_blank" rel="noreferrer">

@@ -14,10 +14,10 @@
       etiqueta: espanol ? "Juego" : "Game",
       pregunta: espanol ? "¿Qué quieren jugar?" : "What do you want to play?",
       actual: "D&D 5e",
-      otro: "Dualidad",
+      otro: "DH",
       compatible: espanol
-        ? "Dualidad: compatible con Daggerheart™"
-        : "Dualidad: compatible with Daggerheart™",
+        ? "DH: compatible con Daggerheart™"
+        : "DH: compatible with Daggerheart™",
     };
 
     const ID_ESTILO = "dh-juegos-estilo";
@@ -116,10 +116,10 @@
       if (!header) return;
       let nav = first.querySelector('[data-dh-juegos="inicio"]') || hijoPropio(first, "inicio");
       if (!nav) {
-        nav = crearNav("/dualidad/", "inicio");
+        nav = crearNav("/dh/", "inicio");
       } else {
         nav.className = "dh-juegos";
-        llenarNav(nav, "/dualidad/");
+        llenarNav(nav, "/dh/");
       }
       if (header.nextElementSibling !== nav) {
         if (header.parentNode) header.parentNode.insertBefore(nav, header.nextSibling);
@@ -146,10 +146,10 @@
         ponerTexto(pregunta, textos.pregunta);
         let nav = hijoPropio(bloque, "nav-campana");
         if (!nav) {
-          nav = crearNav("/dualidad/nueva", "nav-campana");
+          nav = crearNav("/dh/nueva", "nav-campana");
         } else {
           nav.className = "dh-juegos";
-          llenarNav(nav, "/dualidad/nueva");
+          llenarNav(nav, "/dh/nueva");
         }
         if (pregunta.nextElementSibling !== nav) bloque.insertBefore(nav, pregunta.nextSibling);
         if (shell.firstElementChild !== bloque) shell.insertBefore(bloque, shell.firstChild);
@@ -170,7 +170,7 @@
       } catch {
         destino = null;
       }
-      if (typeof destino !== "string" || destino.indexOf("/dualidad/") !== 0) return;
+      if (typeof destino !== "string" || destino.indexOf("/dh/") !== 0) return;
       if (!doc.querySelector(".ts-header")) return;
       try {
         if (typeof sesion.removeItem === "function") sesion.removeItem("dh:volver");
