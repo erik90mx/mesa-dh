@@ -298,14 +298,16 @@ describe('libro de reglas', () => {
     const cabecera = authHeaders('tok-ana');
     const indice = await app.request('/dh/api/rulebook', { headers: cabecera });
     expect(indice.status).toBe(200);
-    expect(indice.headers.get('Cache-Control')).toBe('private, max-age=300');
+    expect(indice.headers.get('Cache-Control')).toBe('private, no-cache');
+    expect(indice.headers.get('Vary')).toContain('Cookie, X-Odm-Locale, Accept-Language');
     const cuerpoIndice = (await indice.json()) as { pageCount: number; chapters: unknown[] };
     expect(cuerpoIndice.pageCount).toBe(contenido.pageCount);
     expect(cuerpoIndice.chapters.length).toBe(contenido.chapters.length);
 
     const pagina = await app.request('/dh/api/rulebook/pages/clase-bardo', { headers: cabecera });
     expect(pagina.status).toBe(200);
-    expect(pagina.headers.get('Cache-Control')).toBe('private, max-age=300');
+    expect(pagina.headers.get('Cache-Control')).toBe('private, no-cache');
+    expect(pagina.headers.get('Vary')).toContain('Cookie, X-Odm-Locale, Accept-Language');
     const cuerpoPagina = (await pagina.json()) as {
       page: { id: string };
       chapter: { id: string };
