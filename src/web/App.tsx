@@ -61,6 +61,9 @@ function sinCabecera(ruta: string): boolean {
   return ruta === '/reglas' || ruta.startsWith('/reglas/') || coincideRuta('/partida/:id', ruta) !== null;
 }
 
+/** Las páginas del motor traen su propio <main>. */
+const DEL_MOTOR = new Set(['/ajustes', '/panel', '/amigos']);
+
 export function App() {
   const ruta = useRoute();
   const { open } = useThemePanel();
@@ -69,6 +72,7 @@ export function App() {
   const me = useMe();
   const fallo = useMeFallo();
   const conCabecera = !sinCabecera(ruta);
+  const Principal = me && DEL_MOTOR.has(ruta) ? 'div' : 'main';
 
   let contenido: ReactNode;
   if (fallo) {
@@ -94,9 +98,9 @@ export function App() {
   return (
     <div className={`app${conCabecera ? ' app--con-cabecera' : ''}`}>
       {conCabecera ? <Cabecera /> : null}
-      <main className="app__principal">
+      <Principal className="app__principal">
         <Suspense fallback={<Cargando />}>{contenido}</Suspense>
-      </main>
+      </Principal>
       <Avisos />
       <ConfirmHost />
       {aparienciaVista ? (

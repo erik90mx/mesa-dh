@@ -8,6 +8,8 @@ import { descritos, puertos } from "../src/puertos/alias.mjs";
 const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos(), D = descritos();
 const EXT = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
 const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "sheet", "session", "furniture", "menus", "board", "board-parts", "maps", "theme-ornaments", "rulebook", "account", "appearance"].map((h) => `styles/${h}.css`)];
+// Solo los usan Ajustes y Panel: viajan con esas páginas.
+const CSS_CUENTA = ["styles/harness.css", "styles/setup.css"];
 // Arte que piden nuestros estilos: se compila con la web y no depende de que el D&D esté encendido.
 const ARTE = [...["oak-grain-v1", "ivy-oak-frame-v2", "autumn-moonflower-corner-v2", "elderwood-canopy-v1"].map((h) => `themes/woodland/${h}`), "ui/parchment-body"].map((h) => `/public/assets/${h}.webp`);
 // El libro del motor viene en cuero y tinta sangre; aquí se tiñe con las variables del bosque.
@@ -53,7 +55,7 @@ const TINTES = {
     flor: "#e3c15c #fdf4d8 #f4e0a6 #95761f",
   },
 };
-const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/scripts/lib/font-rem.mjs", "/scripts/postcss-font-rem.mjs", "/src/lib/i18n/es.json", ...CSS_MOTOR.map((h) => `/src/app/${h}`), ...ARTE, "/src/types/dice-box-threejs.d.ts"];
+const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/scripts/lib/font-rem.mjs", "/scripts/postcss-font-rem.mjs", "/src/lib/i18n/es.json", ...[...CSS_MOTOR, ...CSS_CUENTA].map((h) => `/src/app/${h}`), ...ARTE, "/src/types/dice-box-threejs.d.ts"];
 const correr = (args, opts = {}) => {
   const r = spawnSync(args[0], args.slice(1), { cwd: R, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
   if (r.status !== 0) throw new Error(`Falló ${args.join(" ")}: ${(r.stderr || r.stdout || "").trim()}`);
@@ -292,9 +294,11 @@ export function genera() {
   // Clases armadas con plantilla (`rb-h${n}`): vale cualquiera que empiece igual.
   const prefijos = [...usadas].map((u) => u.match(/^([\w-]*-[\w-]*)\$\{/)?.[1] ?? "").filter((p) => p.length > 3);
   const usa = (k) => usadas.has(k) || prefijos.some((p) => k.startsWith(p));
-  const css = CSS_MOTOR.map((h) => tenir(recortarCss(leerMotor(`src/app/${h}`) ?? "", usa), TINTES[h])).join("\n");
+  const viste = (hojas) => hojas.map((h) => tenir(recortarCss(leerMotor(`src/app/${h}`) ?? "", usa), TINTES[h])).join("\n");
+  const css = viste(CSS_MOTOR), deCuenta = viste(CSS_CUENTA);
   escribe(path.join(dir, "estilos.gen.css"), `${css}\n`);
-  const sinDefinir = variablesSinDefinir(css, fuente);
+  escribe(path.join(dir, "estilos-cuenta.gen.css"), `${deCuenta}\n`);
+  const sinDefinir = variablesSinDefinir(`${css}\n${deCuenta}`, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);
   return { textos: textos.map(([nombre, parte]) => `${nombre} ${Object.keys(parte.messages).length}`).join(", "), contextos: Object.keys(catalogo.contexts).length, plurales: Object.keys(catalogo.plurals).length, estilos: css.length, sinDefinir };
 }

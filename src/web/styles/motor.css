@@ -170,9 +170,11 @@
 .glyph-field > input { padding-left: 2.6rem; }
 
 .seg-control { border: 1px solid var(--corteza-clara); border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--tablon); box-shadow: none; }
+.seg-control [role='radio'][aria-checked] { min-width: max-content; }
 .seg-control [role='radio'] { min-height: var(--toque); border-radius: var(--bisel-boton); corner-shape: bevel; color: var(--niebla); font-family: var(--font-display); font-size: var(--tam-17); font-weight: 600; letter-spacing: 0; text-transform: none; box-shadow: none; }
 .seg-control [role='radio']:not([aria-checked='true']):hover { background: var(--tablon-vivo); }
 .seg-control [aria-checked='true'] { background: var(--oro); color: var(--tinta); box-shadow: var(--canto-oro); }
+.motion-pill { corner-shape: bevel; }
 .seg-pill { border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--oro); color: var(--tinta); box-shadow: none; }
 
 .reactEasyCrop_Container { background: var(--noche); border-radius: var(--bisel-panel); corner-shape: bevel; }
@@ -255,7 +257,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 /* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):where(:not(.mesa__barra *, .mesa__rail *)) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):where(:not(.mesa__barra *, .mesa__rail *, [aria-checked='true'], [aria-checked='true'] *)) {
   color: var(--hueso) !important;
 }
 

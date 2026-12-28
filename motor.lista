@@ -154,6 +154,7 @@
 /src/app/styles/board-parts.css
 /src/app/styles/board.css
 /src/app/styles/furniture.css
+/src/app/styles/harness.css
 /src/app/styles/kit.css
 /src/app/styles/maps.css
 /src/app/styles/menus.css
@@ -161,6 +162,7 @@
 /src/app/styles/panels.css
 /src/app/styles/rulebook.css
 /src/app/styles/session.css
+/src/app/styles/setup.css
 /src/app/styles/sheet.css
 /src/app/styles/theme-ornaments.css
 /src/app/workshop/EarlierVersions.tsx

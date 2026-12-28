@@ -20,10 +20,11 @@ import { Sheet } from '@/components/ui/Sheet';          // ventana
 import { requestCustomMessage } from '@/lib/model-client';   // modelo
 ```
 
-- **Solo lo que se usa.** `motor.lista` enumera los archivos que alcanzan nuestros imports (unos 315); `npm run motor` baja esos y nada más. Se regenera con `npm run motor:lista` y una prueba avisa si quedó vieja.
+- **Solo lo que se usa.** `motor.lista` enumera los archivos que alcanzan nuestros imports (unos 510); `npm run motor` baja esos y nada más. Se regenera con `npm run motor:lista` y una prueba avisa si quedó vieja.
 - **Un alias, una lista.** Los `paths` de `tsconfig.json` los leen Vite, Vitest y Node (`src/puertos/alias.mjs`; en el servidor, `--import ./src/puertos/registro.mjs`).
 - **Puertos.** Lo que allá depende de su base de datos o de funciones que aquí no existen se cambia por un archivo chico en `src/puertos/`, con la misma firma: ajustes en memoria, idioma español y módulos sin uso. Un puerto es un alias exacto y gana sobre `@/*`.
 - **Su módulo, nuestro abrigo.** `tools/motor.mjs` recorta su CSS a las clases que usan esos módulos (`src/web/motor/`, generado y fuera de git), y `styles/motor.css` cambia su paleta por la nuestra. Las reglas están en `design-system/MASTER.md`.
+- **Cada página trae lo suyo.** Los textos y estilos que solo usan la mesa, o Ajustes y el Panel, viajan con esas páginas (`PARTES` y `CSS_CUENTA` en `tools/motor.mjs`) y no en la primera descarga.
 - **Los paneles creen que hablan con su servidor.** Piden `/api/campaigns/…`; al compilar, `src/puertos/vite-motor.mjs` cambia ese prefijo por `/dh/api/motor/campaigns/…`, donde contestamos con las formas que esperan (tabla de abajo).
 - **Notas y chat son sus rutas tal cual.** `src/server/routes/motor.ts` las importa y les presta lo que piden (sesión, base, avisos) con puertos que leen la petición en curso (`src/puertos/peticion.ts`). Sus reglas de permisos no se repiten aquí.
 - **Tipos sin arrastre.** Un panel puede tocar miles de archivos solo por sus tipos. Si un destino de `paths` termina en `.d.ts`, TypeScript usa ese resumen y Vite, Node y `motor.mjs` cargan la pieza de verdad.

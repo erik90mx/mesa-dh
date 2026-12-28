@@ -118,6 +118,7 @@
 
 .cabecera__cuenta-nombre {
   display: none;
+  margin-left: var(--espacio-2);
   max-width: 160px;
   overflow: hidden;
   color: var(--niebla);

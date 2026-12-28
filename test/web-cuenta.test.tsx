@@ -6,6 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { motorApi } from '../src/puertos/vite-motor.mjs';
 import { aDh } from '../src/puertos/rutas.ts';
 import Link from '../src/puertos/enlace.tsx';
+import { useT, useTp } from '../src/puertos/idioma.ts';
 import { Amigos, Ajustes, Panel } from '../src/web/pages/Cuenta.tsx';
 import SettingsPage from '@/app/settings/page';
 import AdminPage from '@/app/admin/page';
@@ -56,6 +57,11 @@ describe('páginas de Cuenta', () => {
       expect(html).toContain('role="status"');
       expect(html).toContain('Cargando…');
     }
+  });
+
+  test('el traductor es siempre el mismo: uno nuevo en cada pintada pedía los datos sin parar', () => {
+    expect(useT()).toBe(useT());
+    expect(useTp()).toBe(useTp());
   });
 
   test('sin permiso de administrador, el Panel lo dice y ofrece volver', () => {

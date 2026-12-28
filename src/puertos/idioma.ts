@@ -24,12 +24,13 @@ export function agregaTextos(parte: Catalog) {
 }
 agregaTextos(generated as Catalog);
 
+// Siempre las mismas funciones: el motor las pone en las dependencias de sus efectos,
+// y una nueva en cada pintada volvía a pedir los datos sin parar.
+const traduce = Object.assign((clave: string, vars?: Vars) => translate("es", clave, vars), { locale: "es" as const });
+const traducePlural = (uno: string, otro: string, vars: Vars & { count: number }) => translatePlural("es", uno, otro, vars);
+
 export function useT() {
-  installCatalog("es", catalogo);
-  return Object.assign(
-    (clave: string, vars?: Vars) => translate("es", clave, vars),
-    { locale: "es" as const },
-  );
+  return traduce;
 }
 
 export function useLocale() {
@@ -55,7 +56,5 @@ export function odmLocaleHeaders(): Record<string, string> {
 }
 
 export function useTp() {
-  installCatalog("es", catalogo);
-  return (uno: string, otro: string, vars: Vars & { count: number }) =>
-    translatePlural("es", uno, otro, vars);
+  return traducePlural;
 }
