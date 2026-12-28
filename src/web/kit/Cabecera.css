@@ -21,6 +21,7 @@
 .cabecera__marca {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: var(--toque);
   color: var(--flor);
   text-decoration: none;
 }
@@ -76,7 +77,9 @@
   color: var(--hueso);
 }
 
-.cabecera__jugar {
+/* La campana y «Cómo jugar»: dos fichas de tablón iguales. */
+.cabecera__jugar,
+.cabecera__campana button[aria-expanded] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -99,12 +102,17 @@
   cursor: pointer;
 }
 
-.cabecera__jugar:is(:hover, :active) {
+:is(.cabecera__jugar, .cabecera__campana button[aria-expanded]):is(:hover, :active) {
   background: var(--tablon-vivo);
+  color: var(--flor);
+}
+
+.cabecera__campana button[aria-expanded] {
+  position: relative;
+  padding: 0;
 }
 
 .cabecera__jugar-texto {
-  display: inline;
   white-space: nowrap;
 }
 
@@ -145,13 +153,13 @@
   object-fit: cover;
 }
 
-.cabecera button[aria-expanded] > svg {
+.cabecera__campana button[aria-expanded] > svg {
   width: 20px;
   height: 20px;
 }
 
 /* El número sin leer: ficha hueso con tinta noche. */
-.cabecera button[aria-expanded] > span {
+.cabecera__campana button[aria-expanded] > span {
   position: absolute;
   top: -2px;
   right: -2px;
@@ -182,16 +190,6 @@
   padding: 0 var(--orilla) var(--espacio-2);
   border-bottom: 1px solid var(--linea);
   background: var(--noche);
-}
-
-@media (min-width: 640px) {
-  .cabecera__jugar {
-    padding: 0 var(--espacio-3);
-  }
-
-  .cabecera__jugar-texto {
-    display: inline;
-  }
 }
 
 @media (max-width: 639.98px) {

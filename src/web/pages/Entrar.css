@@ -62,10 +62,6 @@
   color: var(--niebla);
 }
 
-.entrar__panel .glyph-field > input {
-  padding-left: 2.6rem;
-}
-
 @media (max-width: 420px) {
   .entrar__panel {
     padding: var(--espacio-4);

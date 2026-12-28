@@ -6,6 +6,7 @@
 @source "../../../motor/src/app";
 @source "../../../motor/src/lib/ui.tsx";
 @source "../../../motor/src/lib";
+@source "../../puertos/*.{ts,tsx}";
 
 @theme {
   --color-stone-950: #0c1718;
@@ -165,6 +166,8 @@
 .kit-slider input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: var(--bisel-ficha); corner-shape: bevel; background: var(--hueso); box-shadow: none; }
 .kit-slider input[type='range']:active::-webkit-slider-thumb, .kit-slider input[type='range']:active::-moz-range-thumb { background: var(--niebla); }
 .kit-slider-bubble { background: var(--musgo); border-color: var(--linea-fuerte); color: var(--hueso); font-size: var(--tam-13); }
+
+.glyph-field > input { padding-left: 2.6rem; }
 
 .seg-control { border: 1px solid var(--corteza-clara); border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--tablon); box-shadow: none; }
 .seg-control [role='radio'] { min-height: var(--toque); border-radius: var(--bisel-boton); corner-shape: bevel; color: var(--niebla); font-family: var(--font-display); font-size: var(--tam-17); font-weight: 600; letter-spacing: 0; text-transform: none; box-shadow: none; }

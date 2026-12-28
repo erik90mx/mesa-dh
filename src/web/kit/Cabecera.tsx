@@ -50,7 +50,9 @@ export function Cabecera() {
                   <CommunityIcons />
                 </div>
                 <AppHomeButton />
-                <NotificationBell />
+                <div className="cabecera__campana">
+                  <NotificationBell />
+                </div>
               </>
             ) : null}
             <Tooltip content="Qué es esta aplicación y cómo funciona una mesa" side="bottom">
