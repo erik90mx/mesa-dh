@@ -23,7 +23,8 @@
     "test": "vitest run",
     "validar": "node --import ./src/puertos/registro.mjs tools/validar.ts",
     "motor": "node tools/motor.mjs trae",
-    "motor:lista": "node tools/motor.mjs lista"
+    "motor:lista": "node tools/motor.mjs lista",
+    "idiomas": "node --import ./src/puertos/registro.mjs tools/idiomas/frases.ts"
   },
   "dependencies": {
     "@hono/node-server": "2.2.0",

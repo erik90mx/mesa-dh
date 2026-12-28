@@ -13,6 +13,7 @@ import * as sideMembersRoute from '@/app/api/campaigns/[campaignId]/side-chat/[t
 import * as sideMessagesRoute from '@/app/api/campaigns/[campaignId]/side-chat/[threadId]/messages/route';
 import * as sideReadRoute from '@/app/api/campaigns/[campaignId]/side-chat/[threadId]/read/route';
 import * as historia from '../historia.ts';
+import { idiomaDe, traductorDe } from '../../idiomas/servidor.ts';
 
 export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
   const router = new Hono<AppEnv>();
@@ -76,7 +77,8 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
   router.get('/campaigns/:campaignId/chapters', async (c) => {
     const result = await campaignOf(c);
     if ('failure' in result) return result.failure;
-    return c.json(historia.chapters(result.member.campaign));
+    const t = traductorDe(idiomaDe(c.req.raw));
+    return c.json(historia.chapters(result.member.campaign, t));
   });
 
   router.get('/campaigns/:campaignId/codex', async (c) => {
@@ -122,8 +124,9 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     const result = await campaignOf(c);
     if ('failure' in result) return result.failure;
     const campaign = result.member.campaign;
+    const t = traductorDe(idiomaDe(c.req.raw));
     return c.json(
-      historia.timeline(campaign, context.db.listAllMessages(campaign.id)),
+      historia.timeline(campaign, context.db.listAllMessages(campaign.id), t),
     );
   });
 
@@ -131,8 +134,9 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     const result = await campaignOf(c);
     if ('failure' in result) return result.failure;
     const campaign = result.member.campaign;
+    const t = traductorDe(idiomaDe(c.req.raw));
     return c.json({
-      facts: historia.facts(campaign),
+      facts: historia.facts(campaign, t),
       lead: result.member.user.id === campaign.ownerId,
     });
   });
@@ -141,7 +145,8 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     const result = await campaignOf(c);
     if ('failure' in result) return result.failure;
     const campaign = result.member.campaign;
-    return c.json(historia.relationships(campaign, characterNames(campaign)));
+    const t = traductorDe(idiomaDe(c.req.raw));
+    return c.json(historia.relationships(campaign, characterNames(campaign), t));
   });
 
   router.get('/campaigns/:campaignId/pact', async (c) => {

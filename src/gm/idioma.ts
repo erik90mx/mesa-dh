@@ -93,6 +93,16 @@ function palabrasDe(idioma: Idioma): string[] {
   return lines;
 }
 
+/** Cómo se escribe un diálogo en cada idioma: sin esto el DJ copia la raya española. */
+const DIALOGO: Record<Exclude<Idioma, 'es'>, string> = {
+  en: '"Run!" Kael shouts. "They\'re coming."',
+  fr: '— Cours ! crie Kael. Ils arrivent.',
+  de: '„Lauf!“, ruft Kael. „Sie kommen.“',
+  zh: '“快跑！”凯尔喊道，“他们来了。”',
+  tr: '“Koş!” diye bağırır Kael. “Geliyorlar.”',
+  ru: '— Беги! — кричит Каэль. — Они идут.',
+};
+
 const bloques = new Map<Idioma, string>();
 const recordatorios = new Map<Idioma, string>();
 
@@ -124,6 +134,7 @@ export function bloqueIdioma(idioma: Idioma): string {
     `Estas instrucciones están en español, pero la historia va en ${nombre}. Todo lo que llega a los jugadores (narración, diálogos, preguntas, títulos, lugares, PNJ, misiones, notas, cuentas atrás, textos de las herramientas y sugerencias) se escribe en ${nombre} y solo en ese idioma, de forma natural y sin calcar el español.`,
     `Al jugador se le habla como dicen las notas del glosario de ${nombre}:`,
     notas,
+    `Los diálogos llevan siempre la puntuación del ${nombre}, no la raya con verbo pegado del español. Así: ${DIALOGO[idioma]}`,
     `Las claves, ids y valores fijos de las herramientas no se traducen.`,
     `Las líneas [Mesa], [Tirada] y [Escena] llegan en español porque son del programa: se entienden y no se copian.`,
     `Lo que estas instrucciones digan del español (tuteo, regionalismos, muletillas, ejemplos) vale como intención, no como texto.`,
