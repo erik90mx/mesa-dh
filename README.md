@@ -2,7 +2,7 @@
 
 Mesa de rol en español con DJ de IA, **compatible con Daggerheart™**. Creas tu personaje, juntas a tu grupo y el DJ narra; las reglas, los dados y el daño los lleva el programa, no el modelo.
 
-Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master): misma dirección, misma cuenta, y en el inicio eliges qué jugar.
+Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master): misma dirección, misma cuenta, mismos ajustes, y en el inicio eliges qué jugar.
 
 > *English:* a Spanish-language virtual table with an AI game master, compatible with Daggerheart™. It runs next to an Open Game Master server, shares its accounts and reuses its parts as a git submodule. Unofficial fan project; see [NOTICE.md](NOTICE.md).
 
@@ -17,7 +17,8 @@ Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master
 - Libro de reglas que se abre y se hojea: 636 páginas en español con índice, buscador y separadores, desde el inicio o a media partida.
 - Descansos, cuentas regresivas, movimientos de muerte y subida de nivel, resueltos por un motor de reglas con pruebas.
 - DJ que pide tiradas, mueve adversarios, lleva notas y recuerda la partida.
-- Voz del DJ, retratos propios y varias personas en la misma mesa.
+- Voz del DJ, dictado, retratos propios y varias personas en la misma mesa.
+- La misma cabecera que Open Game Master: cuenta, novedades, ayuda, ajustes, panel y amigos. El modelo de IA, la voz y los permisos se cambian desde cualquiera de los dos juegos y valen para ambos; cada uno conserva su tema.
 - Pensado para el teléfono; también en computadora.
 
 ## Qué necesitas
@@ -27,6 +28,7 @@ Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master
 - Un modelo con API compatible con OpenAI que sepa usar herramientas. Probado con DeepSeek V4.1 Flash en Ollama Cloud.
 - Un proxy que ponga ambos en la misma dirección. Hay un ejemplo para Caddy en `despliegue/caddy.caddyfile`.
 - Opcional: un servidor de voz compatible con Kokoro.
+- Opcional: compartir los ajustes de IA y voz entre los dos juegos, con el puente de `despliegue/puente`. Sin él, DH usa los suyos.
 
 ## Instalar
 
