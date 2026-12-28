@@ -4,9 +4,9 @@ import { useAction } from '../../engine/actions.ts';
 import { gap, walkable } from '../../engine/board.ts';
 import { refreshBoard, rivalBlockers } from '../../engine/table-board.ts';
 import { resolveDeath } from '../../engine/death.ts';
-import { event, removePending } from '../../engine/game.ts';
+import { anyStanding, event, removePending } from '../../engine/game.ts';
 import type { Game } from '../../engine/game.ts';
-import { adjust } from '../../engine/gm-moves.ts';
+import { adjust, endCombat } from '../../engine/gm-moves.ts';
 import { grantLevel } from '../../engine/levels.ts';
 import { startRest, chooseRest, finishRest } from '../../engine/rest.ts';
 import { attack, help, resolveRoll, unroll } from '../../engine/roll-flow.ts';
@@ -122,7 +122,7 @@ function requireActor(
   campaignId: string,
   userId: string,
   bodyCharacterId: string | undefined,
-  options: { allowDead?: boolean; allowAnyOwner?: boolean } = {},
+  options: { allowDead?: boolean; allowDown?: boolean; allowAnyOwner?: boolean } = {},
 ): CampaignState & { character: Character } {
   const state = campaignState(context, campaignId, userId);
   const { campaign, g } = state;
@@ -139,7 +139,11 @@ function requireActor(
     character = own;
   }
   if (!character) throw new HttpError(404, 'Ese personaje no está en la partida.');
-  if (!options.allowDead && character.status !== 'alive') {
+  const mayAct =
+    character.status === 'alive' ||
+    Boolean(options.allowDead) ||
+    (Boolean(options.allowDown) && character.status === 'down');
+  if (!mayAct) {
     throw new HttpError(400, `${character.name} no puede actuar ahora mismo.`);
   }
   return { ...state, character };
@@ -485,9 +489,16 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
     const body = await readJson(c, restSchema);
     const state = campaignState(context, id, user.id);
     assertFree(context, id, state.g);
-    const actor = requireActor(context, id, user.id, undefined);
+    const own = ownMemberCharacter(state.g, state.campaign, user.id);
+    const allowDown = body.rest === 'long' && own?.status === 'down' && !anyStanding(state.g);
+    const actor = requireActor(context, id, user.id, undefined, { allowDown });
     assertNoPending(state.g);
-    const { upTo, result } = applyInput(context, id, (gg) => startRest(gg, body.rest));
+    const { upTo, result } = applyInput(context, id, (gg) => {
+      if (!anyStanding(gg) && gg.c.scene.kind === 'combat') {
+        endCombat(gg, 'se_van');
+      }
+      return startRest(gg, body.rest);
+    });
     runAnswer(context, id, namedGuide(actor.character, result.guide), upTo);
     return c.json({ ok: true }, 202);
   });
@@ -498,7 +509,12 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
     const body = await readJson(c, restMovesSchema);
     const state = campaignState(context, id, user.id);
     assertFree(context, id, state.g);
-    const actor = requireActor(context, id, user.id, body.characterId);
+    const pendingRest = state.g.c.turn.pending?.type === 'rest' ? state.g.c.turn.pending : null;
+    const target = body.characterId
+      ? state.g.pcs.get(body.characterId)
+      : ownMemberCharacter(state.g, state.campaign, user.id);
+    const allowDown = pendingRest?.rest === 'long' && target?.status === 'down';
+    const actor = requireActor(context, id, user.id, body.characterId, { allowDown });
     assertResponsePending(actor.g, actor.character.id, 'rest');
     const { upTo, result } = applyInput(context, id, (gg) =>
       chooseRest(gg, actor.character.id, body.moves as RestMove[]),

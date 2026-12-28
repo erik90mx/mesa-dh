@@ -1,6 +1,7 @@
 import type { Character, DeathMove, PendingDeath } from '../shared/types.ts';
 import { RuleError } from './error.ts';
 import {
+  anyStanding,
   event,
   isCharacter,
   joinSentences,
@@ -196,5 +197,16 @@ export function resolveDeath(
 
   if (pending) removePending(g, pending);
   event(g, 'death', lines);
-  return opResult(lines, blazeGuide ? `${joinSentences(lines)}\n${blazeGuide}` : joinSentences(lines));
+  let guide = blazeGuide ? `${joinSentences(lines)}\n${blazeGuide}` : joinSentences(lines);
+  const otroMovimiento = [g.c.turn.pending, ...g.c.turn.queue].some(
+    (entry) => entry?.type === 'death',
+  );
+  if (!anyStanding(g) && !otroMovimiento) {
+    const hayDown = [...g.pcs.values()].some((entry) => entry.status === 'down');
+    const aviso = hayDown
+      ? 'No queda nadie en pie. No pidas jugadas: si el combate sigue abierto, ciérralo con `terminar_combate`; cuenta qué pasa mientras están inconscientes y en qué situación, peor que antes, van a despertar. La mesa les ofrece el descanso largo con el que despiertan.'
+      : 'No queda nadie del grupo. Cierra la escena sin pedir jugadas: quien jugaba traerá a otro personaje y lo sumarás a la historia.';
+    guide = `${guide}\n${aviso}`;
+  }
+  return opResult(lines, guide);
 }

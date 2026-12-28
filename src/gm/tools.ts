@@ -200,6 +200,10 @@ const FATE_ALIASES: Record<string, string> = {
   huyo: 'huyen',
   huyeron: 'huyen',
   fled: 'huyen',
+  se_van: 'se_van',
+  'se van': 'se_van',
+  sevan: 'se_van',
+  left: 'se_van',
   se_rinden: 'se_rinden',
   'se rinden': 'se_rinden',
   rinden: 'se_rinden',
@@ -1020,8 +1024,9 @@ export function toolDefs(g: Game): ToolDef[] {
         {
           como: {
             type: 'string',
-            enum: ['derrotados', 'huyen', 'se_rinden', 'tregua'],
-            description: 'derrotados, huyen, se_rinden o tregua.',
+            enum: ['derrotados', 'huyen', 'se_van', 'se_rinden', 'tregua'],
+            description:
+              'derrotados, huyen, se_van (los adversarios se retiran: ganaron o ya tienen lo que querían), se_rinden o tregua.',
           },
         },
         ['como'],
@@ -1445,7 +1450,7 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
       case 'terminar_combate': {
         const schema = z.object({
           como: enumOf(
-            ['derrotados', 'huyen', 'se_rinden', 'tregua'] as const,
+            ['derrotados', 'huyen', 'se_van', 'se_rinden', 'tregua'] as const,
             (value) => FATE_ALIASES[normalize(value).replace(/\s+/g, '_')] ?? FATE_ALIASES[normalize(value)] ?? '',
           ),
         });

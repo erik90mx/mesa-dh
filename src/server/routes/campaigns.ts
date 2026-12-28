@@ -185,6 +185,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     await context.turns.cancel(id);
     const now = context.now();
     const characters = context.db.listCharactersByCampaign(id);
+    const purgeBefore = new Date(Date.parse(now) - 30 * 24 * 60 * 60 * 1000).toISOString();
     context.db.tx(() => {
       for (const character of characters) {
         character.campaignId = null;
@@ -192,8 +193,12 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
         context.db.saveCharacter(character);
       }
       context.db.hideCampaign(id, now);
+      context.db.purgeCampaigns(purgeBefore);
     });
     const users = new Set(campaign.members.map((member) => member.userId));
+    for (const member of campaign.members) {
+      marcarVistos(context.puente, member.userId, id);
+    }
     for (const character of characters) users.add(character.userId);
     for (const userId of users) context.live.disconnect(id, userId);
     return c.json({ ok: true });

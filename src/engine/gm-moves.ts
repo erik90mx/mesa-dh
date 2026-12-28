@@ -206,7 +206,7 @@ function adversaryVars(g: Game, adv: AdversaryInstance, def: AdversaryDef, extra
 function parseFate(value: string): 'dead' | 'fled' | 'yielded' {
   const key = norm(value);
   if (['dead', 'derrotados', 'derrotado', 'muertos', 'muerto', 'killed'].includes(key)) return 'dead';
-  if (['fled', 'huyen', 'huyo', 'huyeron', 'flee'].includes(key)) return 'fled';
+  if (['fled', 'huyen', 'huyo', 'huyeron', 'flee', 'se_van', 'se van', 'sevan', 'left'].includes(key)) return 'fled';
   if (['yielded', 'se rinden', 'se_rinden', 'rinden', 'rendido'].includes(key)) return 'yielded';
   if (['tregua', 'truce'].includes(key)) return 'yielded';
   throw new RuleError(`Resultado de combate desconocido: ${value}.`);
@@ -1602,7 +1602,9 @@ function clearSceneToggles(g: Game): void {
 }
 
 export function endCombat(g: Game, fateValue: string): OpResult {
-  const truce = ['tregua', 'truce'].includes(norm(fateValue));
+  const key = norm(fateValue);
+  const truce = ['tregua', 'truce'].includes(key);
+  const leave = ['se_van', 'se van', 'sevan', 'left'].includes(key);
   const fate = parseFate(fateValue);
   const remaining = g.c.scene.adversaries.filter((adversary) => !adversary.defeated);
   const lines: string[] = [];
@@ -1612,7 +1614,7 @@ export function endCombat(g: Game, fateValue: string): OpResult {
     if (fate === 'dead') adversary.hp = 0;
   }
   if (remaining.length > 0) {
-    if (fate === 'fled') lines.push('Los que quedaban huyen');
+    if (fate === 'fled') lines.push(leave ? 'Los que quedaban se van' : 'Los que quedaban huyen');
     else if (fate === 'yielded') lines.push(truce ? 'Hay tregua' : 'Los que quedaban se rinden');
   }
   lines.push('Fin del combate');

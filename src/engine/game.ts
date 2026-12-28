@@ -38,6 +38,13 @@ export interface OpResult {
 
 export type LinesResult = string[] & { guide: string; lines: string[] };
 
+export function anyStanding(g: Game): boolean {
+  for (const pc of g.pcs.values()) {
+    if (pc.status === 'alive') return true;
+  }
+  return false;
+}
+
 export function cleanSentence(text: string): string {
   const trimmed = text.trim().replace(/[.\s]+$/, '');
   return trimmed;

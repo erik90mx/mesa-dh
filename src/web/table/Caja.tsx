@@ -128,9 +128,12 @@ export function Caja() {
   const envioPendienteRef = useRef<EnvioPendienteCaja | null>(null);
   const textoRef = useRef(texto);
   const mensajes = useSlice(store, (estado) => estado.messages);
-  const sugerencias = (view?.turn.suggestions ?? []).filter((s) => s.trim()).slice(0, 3);
+  const down = mine?.character.status === 'down';
+  const sugerencias = down
+    ? []
+    : (view?.turn.suggestions ?? []).filter((s) => s.trim()).slice(0, 3);
   const mostrarEntre = (view?.members.length ?? 0) >= 2;
-  const esAside = aside && mostrarEntre;
+  const esAside = down || (aside && mostrarEntre);
   const indicacion = esAside
     ? 'Solo lo leen los jugadores'
     : `¿Qué hace ${mine?.character.name.trim() || 'tu personaje'}?`;
@@ -296,7 +299,7 @@ export function Caja() {
           ))}
         </div>
       ) : null}
-      {intencion ? (
+      {intencion && !down ? (
         <div className="caja__casilla">
           <span className="caja__casilla-texto">A la casilla marcada</span>
           <button
@@ -320,6 +323,7 @@ export function Caja() {
             className={`caja__aside${esAside ? ' caja__aside--activo' : ''}`}
             aria-label="Entre jugadores"
             aria-pressed={esAside}
+            disabled={down}
             title="Lo que escribas solo lo verán los jugadores; el DJ no contesta."
             onClick={() => setAside((valor) => !valor)}
           >
