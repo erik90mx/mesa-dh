@@ -2448,7 +2448,6 @@ export function closeChapter(g: Game, input: CloseChapterInput): OpResult {
   const number = current.number + 1;
   g.c.chapter = { number, title: input.nextTitle };
   const line = `Comienza el capítulo ${number}: ${input.nextTitle}`;
-  event(g, 'journal', [line]);
   emit(g, {
     kind: 'chapter',
     userId: null,
