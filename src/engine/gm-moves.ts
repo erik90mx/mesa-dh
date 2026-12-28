@@ -4,6 +4,8 @@ import type {
   ActiveEffect,
   AdversaryDef,
   AdversaryInstance,
+  Board,
+  BoardTheme,
   BondTier,
   ChapterRecord,
   Character,
@@ -21,6 +23,7 @@ import type {
   Range,
   Scene,
   SceneKind,
+  Square,
   Threat,
 } from '../shared/types.ts';
 import { RANGES } from '../shared/types.ts';
@@ -72,6 +75,8 @@ import {
   tokenNameOf,
 } from './resources.ts';
 import { rollGm } from './rolls.ts';
+import { covered, freeSquare, gap, rangeOfGap, spotInBand, spotToHit, stepTowards } from './board.ts';
+import { openBoard, refreshBoard, reinforceBoard, rivalBlockers } from './table-board.ts';
 import {
   emptySheetVars,
   sheetOf,
@@ -304,6 +309,55 @@ function targetHasCondition(who: Character | AdversaryInstance, id: string): boo
   return who.conditions.some((condition) => condition.id === id);
 }
 
+function moveTokenTo(board: Board, id: string, spot: Square): void {
+  const token = board.tokens.find((entry) => entry.id === id);
+  if (!token) return;
+  token.x = spot.x;
+  token.y = spot.y;
+}
+
+function finishActivateBoard(g: Game, board: Board | null, id: string): void {
+  if (!board) return;
+  const token = board.tokens.find((entry) => entry.id === id);
+  if (token) board.from[id] = { x: token.x, y: token.y };
+  refreshBoard(g);
+}
+
+function adversaryReachError(
+  g: Game,
+  adversary: AdversaryInstance,
+  targets: Character[],
+  range: Range,
+  still: boolean,
+): RuleError {
+  const board = g.c.scene.board!;
+  const blockers = rivalBlockers(g, adversary);
+  const alivePcs = [...g.pcs.values()].filter((pc) => pc.status === 'alive');
+  const before = board.tokens.find((token) => token.id === adversary.id) ?? { x: 0, y: 0 };
+  const unreachable = targets.filter(
+    (target) => target && !spotToHit(board, adversary.id, [target.id], range, { still, blockers }),
+  );
+  const target = [...(unreachable.length > 0 ? unreachable : targets)].sort((a, b) => {
+    const tokenA = board.tokens.find((entry) => entry.id === a.id);
+    const tokenB = board.tokens.find((entry) => entry.id === b.id);
+    const da = tokenA ? gap(before, tokenA) : 0;
+    const db = tokenB ? gap(before, tokenB) : 0;
+    return db - da;
+  })[0];
+  const targetToken = target ? board.tokens.find((entry) => entry.id === target.id) : undefined;
+  const distance = targetToken ? gap(before, targetToken) : 0;
+  const reachable = alivePcs.filter((pc) =>
+    spotToHit(board, adversary.id, [pc.id], range, { still, blockers }),
+  );
+  const reachText =
+    reachable.length > 0
+      ? `Con su avance sí alcanza a ${joinNames(reachable.map((pc) => pc.name))}.`
+      : 'No alcanza a ningún personaje. Acércalo con mover: gasta su foco.';
+  return new RuleError(
+    `${adversary.name} no alcanza a ${target?.name ?? 'su objetivo'}: está a ${distance} casilla${distance === 1 ? '' : 's'}. ${reachText}`,
+  );
+}
+
 function conditionAppliesForAdversaryBonus(
   conditions: readonly import('../shared/types.ts').EffectWhen[],
   key: string,
@@ -447,6 +501,7 @@ export function startCombat(
   g: Game,
   list: CombatantSpec[],
   environment?: string | null,
+  theme?: BoardTheme | string | null,
 ): CombatStartResult {
   if (!list || list.length === 0) throw new RuleError('Indica los adversarios del combate.');
   let env: EnvironmentDef | undefined;
@@ -521,6 +576,16 @@ export function startCombat(
     : inCombat
       ? g.c.scene.environmentId
       : null;
+  if (!inCombat) {
+    openBoard(g, theme);
+  } else if (g.c.scene.board) {
+    reinforceBoard(
+      g,
+      created.map((adversary) => ({ id: adversary.id, range: adversary.range })),
+    );
+  } else {
+    openBoard(g, theme);
+  }
   const budget = 3 * g.pcs.size + 2;
   let maxLevel = 1;
   for (const pc of g.pcs.values()) maxLevel = Math.max(maxLevel, pc.level);
@@ -624,6 +689,19 @@ export function activate(
       throw new RuleError(`${adversary.name} ya no puede recibir el foco otra vez este turno.`);
     }
     const focus = checkFocus(g, experienceFear);
+    const board = g.c.scene.board ?? null;
+    const still = targetHasCondition(adversary, 'restrained');
+    if (board) {
+      const blockers = rivalBlockers(g, adversary);
+      const targetIds = (targets as Character[]).map((target) => target.id);
+      const spot = spotToHit(board, adversary.id, targetIds, def.attack.range, { still, blockers });
+      if (!spot) {
+        throw adversaryReachError(g, adversary, targets as Character[], def.attack.range, still);
+      }
+      moveTokenTo(board, adversary.id, spot);
+      board.from[adversary.id] = { x: spot.x, y: spot.y };
+      refreshBoard(g);
+    }
     const lines: string[] = [`${adversary.name} usa ${def.attack.name}`];
     const focusNote = payFocus(g, focus, lines);
     if (experienceName) lines.push(`${adversary.name} usa su Experiencia ${experienceName}`);
@@ -635,12 +713,23 @@ export function activate(
       adversaryEffectBonus(g, adversary, def, 'roll.bonus', attackTypes);
     const guideParts: string[] = [];
     const beforeLoop = lines.slice(1);
+    const coverTargets = board
+      ? (targets as Character[]).filter((target) => covered(board, adversary.id, target.id))
+      : [];
+    const coverNote =
+      coverTargets.length > 0
+        ? `Cobertura: ${joinNames(coverTargets.map((target) => target.name))} ${coverTargets.length === 1 ? 'está' : 'están'} a cubierto (desventaja).`
+        : '';
     let firstTarget = true;
     for (const target of targets as Character[]) {
       const targetStart = lines.length;
       const sheet = sheetOf(target, g.ix);
       const adv = parseAdvantage(options.adv) + (targetHasCondition(target, 'vulnerable') ? 1 : 0);
-      const dis = parseAdvantage(options.dis) + (targetHasCondition(target, 'hidden') ? 1 : 0);
+      const cover = board && covered(board, adversary.id, target.id) ? 1 : 0;
+      const dis =
+        parseAdvantage(options.dis) +
+        (targetHasCondition(target, 'hidden') ? 1 : 0) +
+        cover;
       const gm = rollGm({ bonus, adv: rollBonus(adv, dis), evasion: sheet.evasion }, g.rng);
       const hit = gm.crit || gm.total >= sheet.evasion;
       const halfMarked = adversary.hpMax - adversary.hp >= Math.ceil(adversary.hpMax / 2);
@@ -689,11 +778,12 @@ export function activate(
       );
       firstTarget = false;
     }
-    if (def.attack.range === 'melee') {
+    if (!board && def.attack.range === 'melee') {
       adversary.range = 'melee';
       adversary.engaged = [...new Set((targets as Character[]).map((target) => target.id))];
     }
-    const guide = joinSentences([focusNote, ...guideParts, ...lines]);
+    if (board) finishActivateBoard(g, board, adversary.id);
+    const guide = joinSentences([focusNote, coverNote, ...guideParts, ...lines]);
     return opResult(lines, guide);
   }
 
@@ -743,6 +833,37 @@ export function activate(
     focus = checkFocus(g, experienceFear + actionFear);
   }
   if (action?.save && targets.length === 0) throw new RuleError('Elige objetivos para la salvación.');
+  const board = g.c.scene.board ?? null;
+  const featureRange =
+    action?.range !== undefined && action.range !== 'self'
+      ? action.range
+      : action && (action.roll || action.kind === 'attack') && action.target !== 'self'
+        ? def.attack.range
+        : undefined;
+  if (board && action && featureRange && action.target !== 'self') {
+    const boardTargets = targets.filter(isCharacter).map((target) => target.id);
+    if (boardTargets.length > 0) {
+      const blockers = rivalBlockers(g, adversary);
+      const still = targetHasCondition(adversary, 'restrained');
+      let spot = spotToHit(board, adversary.id, boardTargets, featureRange, {
+        still,
+        blockers,
+      });
+      if (!spot && !still) {
+        const goals: Square[] = [];
+        for (const id of boardTargets) {
+          const targetToken = board.tokens.find((entry) => entry.id === id);
+          if (targetToken) goals.push({ x: targetToken.x, y: targetToken.y });
+        }
+        spot = stepTowards(board, adversary.id, goals, blockers);
+      }
+      if (spot) {
+        moveTokenTo(board, adversary.id, spot);
+        board.from[adversary.id] = { x: spot.x, y: spot.y };
+        refreshBoard(g);
+      }
+    }
+  }
   const lines: string[] = [`${adversary.name} usa ${useName}`];
   const focusNote = payFocus(g, focus, lines);
   if (experienceName) lines.push(`${adversary.name} usa su Experiencia ${experienceName}`);
@@ -764,6 +885,7 @@ export function activate(
 
   if (!action) {
     applyAdversaryEffects(g, adversary, def, feature, feature.effects ?? [], targets, lines);
+    finishActivateBoard(g, board, adversary.id);
     event(g, 'effect', lines);
     return opResult(
       lines,
@@ -863,6 +985,7 @@ export function activate(
     if (reacting.length > 0) {
       lines.push(`${joinNames(reacting)} ${reacting.length === 1 ? 'debe' : 'deben'} reaccionar`);
     }
+    finishActivateBoard(g, board, adversary.id);
     event(g, 'effect', lines);
     return opResult(
       lines,
@@ -879,14 +1002,24 @@ export function activate(
       adversaryEffectBonus(g, adversary, def, 'roll.bonus', actionTypes);
     const guideParts: string[] = [];
     const beforeLoop = lines.slice(1);
+    const coverTargets = board
+      ? targets.filter(
+          (target) => isCharacter(target) && covered(board, adversary.id, target.id),
+        )
+      : [];
+    const coverNote =
+      coverTargets.length > 0
+        ? `Cobertura: ${joinNames(coverTargets.map((target) => target.name))} ${coverTargets.length === 1 ? 'está' : 'están'} a cubierto (desventaja).`
+        : '';
     let firstTarget = true;
     for (const target of targets) {
       const targetStart = lines.length;
       const targetEvasion = isCharacter(target) ? sheetOf(target, g.ix).evasion : 0;
       const adv =
         parseAdvantage(options.adv) + (targetHasCondition(target, 'vulnerable') ? 1 : 0);
+      const cover = board && isCharacter(target) && covered(board, adversary.id, target.id) ? 1 : 0;
       const dis =
-        parseAdvantage(options.dis) + (targetHasCondition(target, 'hidden') ? 1 : 0);
+        parseAdvantage(options.dis) + (targetHasCondition(target, 'hidden') ? 1 : 0) + cover;
       const gm = rollGm({ bonus, adv: rollBonus(adv, dis), evasion: targetEvasion }, g.rng);
       const hit = gm.crit || gm.total >= targetEvasion;
       let damage: DamageRoll | null = null;
@@ -944,13 +1077,14 @@ export function activate(
       );
       firstTarget = false;
     }
-    if (action.range === 'melee' || (!action.range && def.attack.range === 'melee')) {
+    if (!board && (action.range === 'melee' || (!action.range && def.attack.range === 'melee'))) {
       adversary.range = 'melee';
       adversary.engaged = [...new Set(targets.filter(isCharacter).map((target) => target.id))];
     }
+    finishActivateBoard(g, board, adversary.id);
     return opResult(
       lines,
-      `${joinSentences([focusNote, ...guideParts, ...lines])}${feature.text ? `\n${sentence(feature.text)}` : ''}${action.text ? `\n${sentence(action.text)}` : ''}`,
+      `${joinSentences([focusNote, coverNote, ...guideParts, ...lines])}${feature.text ? `\n${sentence(feature.text)}` : ''}${action.text ? `\n${sentence(action.text)}` : ''}`,
     );
   }
 
@@ -984,6 +1118,7 @@ export function activate(
   }
   applyAdversaryResources(g, adversary, feature, action, actionVars, targets, lines);
   applyAdversaryEffects(g, adversary, def, feature, effects, targets, lines);
+  finishActivateBoard(g, board, adversary.id);
   event(g, 'effect', lines);
   return opResult(
     lines,
@@ -1101,17 +1236,98 @@ export function groupAttack(
   ) {
     throw new RuleError('El ataque en grupo solo vale para esbirros del mismo tipo.');
   }
-  const first = attackers[0]!;
-  const focus = checkFocus(g, 0);
+  const board = g.c.scene.board ?? null;
+  let active = attackers;
+  const excluded: AdversaryInstance[] = [];
+  let focus: { usedFree: boolean; fear: number } | null = null;
+  if (board) {
+    const original = attackers.map((attacker) => {
+      const token = board.tokens.find((entry) => entry.id === attacker.id);
+      return token
+        ? {
+            id: attacker.id,
+            x: token.x,
+            y: token.y,
+            from: board.from[attacker.id] ? { ...board.from[attacker.id]! } : null,
+          }
+        : null;
+    });
+    try {
+      const placements: Array<{ attacker: AdversaryInstance; spot: Square }> = [];
+      for (const attacker of attackers) {
+        const still = targetHasCondition(attacker, 'restrained');
+        const spot = spotToHit(board, attacker.id, [target.id], firstDef.attack.range, {
+          still,
+          blockers: rivalBlockers(g, attacker),
+        });
+        if (!spot) {
+          excluded.push(attacker);
+          continue;
+        }
+        moveTokenTo(board, attacker.id, spot);
+        placements.push({ attacker, spot });
+      }
+      if (placements.length === 0) {
+        const first = attackers[0]!;
+        throw adversaryReachError(
+          g,
+          first,
+          [target],
+          firstDef.attack.range,
+          targetHasCondition(first, 'restrained'),
+        );
+      }
+      focus = checkFocus(g, 0);
+      active = placements.map((placement) => placement.attacker);
+      for (const placement of placements) {
+        board.from[placement.attacker.id] = {
+          x: placement.spot.x,
+          y: placement.spot.y,
+        };
+      }
+      refreshBoard(g);
+    } catch (error) {
+      for (const entry of original) {
+        if (!entry) continue;
+        const token = board.tokens.find((item) => item.id === entry.id);
+        if (token) {
+          token.x = entry.x;
+          token.y = entry.y;
+        }
+        if (entry.from) board.from[entry.id] = entry.from;
+        else delete board.from[entry.id];
+      }
+      throw error;
+    }
+  } else {
+    focus = checkFocus(g, 0);
+  }
+  const first = active[0]!;
+  const cover =
+    board && active.length > 0
+      ? active.every((attacker) => covered(board, attacker.id, target.id))
+      : false;
+  const coverNote = cover
+    ? `Cobertura: ${target.name} está a cubierto (desventaja).`
+    : '';
+  const excludedNote =
+    excluded.length > 0
+      ? `${joinNames(excluded.map((attacker) => attacker.name))} ${excluded.length === 1 ? 'se queda fuera' : 'se quedan fuera'}: no ${excluded.length === 1 ? 'llega' : 'llegan'} a ${target.name}.`
+      : '';
   const targetSheet = sheetOf(target, g.ix);
-  const gm = rollGm({ bonus: firstDef.attack.bonus, adv: 0, evasion: targetSheet.evasion }, g.rng);
+  const gm = rollGm(
+    { bonus: firstDef.attack.bonus, adv: cover ? -1 : 0, evasion: targetSheet.evasion },
+    g.rng,
+  );
   const hit = gm.crit || gm.total >= targetSheet.evasion;
   const lines: string[] = [];
-  const focusNote = payFocus(g, focus, lines);
-  for (const attacker of attackers) {
+  const focusNote = payFocus(g, focus!, lines);
+  for (const attacker of active) {
     if (!g.c.turn.activated.includes(attacker.id)) g.c.turn.activated.push(attacker.id);
-    attacker.range = 'melee';
-    attacker.engaged = [target.id];
+    if (!board) {
+      attacker.range = 'melee';
+      attacker.engaged = [target.id];
+    }
   }
   let combined: DamageRoll | null = null;
   if (hit) {
@@ -1121,7 +1337,7 @@ export function groupAttack(
     let total = 0;
     const types = new Set<DamageType>();
     const texts: string[] = [];
-    for (const attacker of attackers) {
+    for (const attacker of active) {
       const def = g.ix.adversary(attacker.defId);
       if (!def) continue;
       const vars = adversaryVars(g, attacker, def);
@@ -1153,7 +1369,7 @@ export function groupAttack(
   const data: GmRollData = {
     type: 'gm',
     attackerId: first.id,
-    attacker: joinNames(attackers.map((entry) => entry.name)),
+    attacker: joinNames(active.map((entry) => entry.name)),
     action: 'Ataque en grupo',
     dice: gm.dice,
     d20: gm.d20,
@@ -1171,42 +1387,199 @@ export function groupAttack(
     text: `Ataque en grupo contra ${target.name} (${gm.total})`,
     data,
   });
+  if (board) {
+    for (const attacker of active) finishActivateBoard(g, board, attacker.id);
+  }
   return opResult(
     lines,
     joinSentences([
       focusNote,
-      `Ataque en grupo de ${joinNames(attackers.map((entry) => entry.name))} contra ${target.name}: ${gm.total}${gm.crit ? ' (crítico)' : ''}`,
+      excludedNote,
+      coverNote,
+      `Ataque en grupo de ${joinNames(active.map((entry) => entry.name))} contra ${target.name}: ${gm.total}${gm.crit ? ' (crítico)' : ''}`,
       ...lines,
     ]),
+  );
+}
+
+function nearestRivalId(
+  g: Game,
+  board: Board,
+  who: Character | AdversaryInstance,
+  from: Square,
+): string | undefined {
+  const rivalIds = isCharacter(who)
+    ? g.c.scene.adversaries
+        .filter((adversary) => !adversary.defeated && adversary.hp > 0)
+        .map((adversary) => adversary.id)
+    : [...g.pcs.values()].filter((pc) => pc.status === 'alive').map((pc) => pc.id);
+  let best: { id: string; distance: number } | null = null;
+  for (const rivalId of rivalIds) {
+    const rival = board.tokens.find((entry) => entry.id === rivalId);
+    if (!rival) continue;
+    const distance = gap(from, rival);
+    if (!best || distance < best.distance) best = { id: rivalId, distance };
+  }
+  return best?.id;
+}
+
+function rivalName(g: Game, id: string): string {
+  return (
+    g.pcs.get(id)?.name ??
+    g.c.scene.adversaries.find((adversary) => adversary.id === id)?.name ??
+    id
   );
 }
 
 export function move(
   g: Game,
   idRef: string,
-  rangeValue: string,
+  rangeValue: string | null | undefined,
   engaged?: string[] | string,
+  square?: Square | null,
 ): OpResult {
   const who = resolveWho(g, idRef);
-  const range = parseRange(rangeValue);
-  const lines = [`${who.name} ahora está ${rangeName(range)}`];
-  if (isCharacter(who)) return opResult(lines, joinSentences(lines));
-  who.range = range;
-  if (engaged !== undefined) {
-    const list = Array.isArray(engaged) ? engaged : [engaged];
-    who.engaged = list.map((entry) => {
-      try {
-        return resolveWho(g, entry).id;
-      } catch {
-        return entry;
+  const board = g.c.scene.board ?? null;
+  if (!board) {
+    if (rangeValue === null || rangeValue === undefined) {
+      throw new RuleError('Indica la distancia o la casilla.');
+    }
+    const range = parseRange(rangeValue);
+    const lines = [`${who.name} ahora está ${rangeName(range)}`];
+    if (isCharacter(who)) return opResult(lines, joinSentences(lines));
+    who.range = range;
+    if (engaged !== undefined) {
+      const list = Array.isArray(engaged) ? engaged : [engaged];
+      who.engaged = list.map((entry) => {
+        try {
+          return resolveWho(g, entry).id;
+        } catch {
+          return entry;
+        }
+      });
+      if (who.engaged.length > 0) {
+        lines.push(`Se enfrenta a ${who.engaged.map((id) => g.pcs.get(id)?.name ?? id).join(', ')}`);
       }
-    });
-    if (who.engaged.length > 0) {
-      lines.push(`Se enfrenta a ${who.engaged.map((id) => g.pcs.get(id)?.name ?? id).join(', ')}`);
+    }
+    event(g, 'combat', lines);
+    return opResult(lines, joinSentences(lines));
+  }
+
+  const requestedRange =
+    rangeValue === null || rangeValue === undefined ? null : parseRange(rangeValue);
+  refreshBoard(g);
+  const token = board.tokens.find((entry) => entry.id === who.id);
+  if (!token) throw new RuleError(`${who.name} no está en el tablero.`);
+  const engagedIds =
+    engaged !== undefined
+      ? (Array.isArray(engaged) ? engaged : [engaged]).map((entry) => {
+          try {
+            return resolveWho(g, entry).id;
+          } catch {
+            return entry;
+          }
+        })
+      : undefined;
+  const blockers = rivalBlockers(g, who);
+  let destination: Square;
+  let referenceId: string | undefined;
+  if (square) {
+    const candidate = { x: Math.trunc(square.x), y: Math.trunc(square.y) };
+    if (!freeSquare(board, candidate, who.id)) {
+      throw new RuleError(`La casilla ${square.x},${square.y} no está libre o no se puede pisar.`);
+    }
+    destination = candidate;
+  } else {
+    if (!requestedRange) throw new RuleError('Indica la distancia o la casilla.');
+    let targetId: string | undefined;
+    if (engagedIds && engagedIds.length > 0) {
+      targetId = engagedIds[0];
+    } else {
+      targetId = nearestRivalId(g, board, who, { x: token.x, y: token.y });
+    }
+    if (!targetId) {
+      throw new RuleError(`No hay un rival en pie para medir la distancia de ${who.name}.`);
+    }
+    const spot = spotInBand(board, who.id, [targetId], requestedRange, blockers);
+    if (!spot) {
+      throw new RuleError(`No hay casilla libre ${rangeName(requestedRange)} para ${who.name}.`);
+    }
+    destination = spot;
+    referenceId = targetId;
+  }
+
+  const oldFrom = board.from[who.id] ?? { x: token.x, y: token.y };
+  const jumped = gap(oldFrom, destination) > 6;
+  const lines: string[] = [];
+  let focusNote = '';
+  let reasonNote = '';
+  let finalSquare: Square = destination;
+
+  if (isCharacter(who)) {
+    token.x = destination.x;
+    token.y = destination.y;
+    board.from[who.id] = { x: destination.x, y: destination.y };
+  } else if (jumped) {
+    const already = g.c.turn.activated.includes(who.id);
+    let plan: { usedFree: boolean; fear: number } | null = null;
+    if (!already) {
+      try {
+        plan = checkFocus(g, 0);
+      } catch {
+        plan = null;
+      }
+    }
+    if (!already && plan) {
+      token.x = destination.x;
+      token.y = destination.y;
+      board.from[who.id] = { x: destination.x, y: destination.y };
+      focusNote = payFocus(g, plan, lines);
+      if (!g.c.turn.activated.includes(who.id)) g.c.turn.activated.push(who.id);
+    } else {
+      const partial = stepTowards(board, who.id, [destination], blockers);
+      if (partial) {
+        token.x = partial.x;
+        token.y = partial.y;
+        finalSquare = partial;
+      } else {
+        finalSquare = { x: token.x, y: token.y };
+      }
+      if (gap(oldFrom, finalSquare) > 6) {
+        board.from[who.id] = { x: finalSquare.x, y: finalSquare.y };
+      }
+      reasonNote = already
+        ? 'Ya se activó este turno: avanza sin gastar foco.'
+        : 'No hay foco para activarlo: avanza sin gastar foco.';
+    }
+  } else {
+    token.x = destination.x;
+    token.y = destination.y;
+  }
+  refreshBoard(g);
+
+  let refId = referenceId;
+  let refToken = refId ? board.tokens.find((entry) => entry.id === refId) : undefined;
+  if (!refToken) {
+    if (square && engagedIds && engagedIds.length > 0) {
+      refId = engagedIds[0];
+      refToken = refId ? board.tokens.find((entry) => entry.id === refId) : undefined;
+    }
+    if (!refToken) {
+      refId = nearestRivalId(g, board, who, finalSquare);
+      refToken = refId ? board.tokens.find((entry) => entry.id === refId) : undefined;
     }
   }
+  let locationLine: string;
+  if (refToken && refId) {
+    const distance = gap(finalSquare, refToken);
+    const range = rangeOfGap(distance);
+    locationLine = `${who.name} queda ${rangeName(range)} ${range === 'melee' ? 'con' : 'de'} ${rivalName(g, refId)} (a ${distance} casilla${distance === 1 ? '' : 's'}).`;
+  } else {
+    locationLine = `${who.name} queda en la casilla ${finalSquare.x},${finalSquare.y}.`;
+  }
+  lines.push(locationLine);
   event(g, 'combat', lines);
-  return opResult(lines, joinSentences(lines));
+  return opResult(lines, joinSentences([focusNote, ...lines, reasonNote]));
 }
 
 function clearSceneToggles(g: Game): void {
@@ -1239,6 +1612,7 @@ export function endCombat(g: Game, fateValue: string): OpResult {
   }
   lines.push('Fin del combate');
   if (g.c.scene.kind === 'combat') g.c.scene.kind = 'exploration';
+  g.c.scene.board = null;
   clearSceneToggles(g);
   g.c.turn.spotlight = 'players';
   g.c.turn.freeMoves = 0;
@@ -1351,6 +1725,7 @@ export function newScene(g: Game, scene: NewSceneInput): OpResult {
     image,
     environmentId: env?.id ?? null,
     adversaries: scene.adversaries ?? scene.adversarios ?? [],
+    board: null,
     startedAt: g.now,
   };
 

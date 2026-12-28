@@ -31,6 +31,14 @@
 /src/lib/audio-prefs.ts
 /src/lib/backend-fetch.ts
 /src/lib/backend-host.ts
+/src/lib/battlemap/footprint.ts
+/src/lib/battlemap/generate.ts
+/src/lib/battlemap/los.ts
+/src/lib/battlemap/movement.ts
+/src/lib/battlemap/paint.ts
+/src/lib/battlemap/scene.ts
+/src/lib/battlemap/sight-lines.ts
+/src/lib/battlemap/types.ts
 /src/lib/bestiary/creature-type.ts
 /src/lib/chat-roles-logic.ts
 /src/lib/clipboard.ts

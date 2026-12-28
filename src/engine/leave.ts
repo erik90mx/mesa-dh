@@ -75,6 +75,22 @@ export function leave(g: Game, characterId: string): OpResult | null {
     changed = true;
   }
 
+  for (const adversary of g.c.scene.adversaries) {
+    if (adversary.ranges && characterId in adversary.ranges) {
+      delete adversary.ranges[characterId];
+      changed = true;
+    }
+  }
+
+  const board = g.c.scene.board;
+  if (board?.tokens.some((token) => token.id === characterId)) {
+    board.tokens = board.tokens.filter((token) => token.id !== characterId);
+    delete board.from[characterId];
+    changed = true;
+  } else if (board) {
+    delete board.from[characterId];
+  }
+
   if (restResult) return restResult;
   if (!changed) return null;
   if (removedOwnWait && g.c.turn.pending === null && g.c.turn.queue.length === 0) {

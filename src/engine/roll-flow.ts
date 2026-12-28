@@ -16,6 +16,7 @@ import type {
 } from '../shared/types.ts';
 import { TRAITS } from '../shared/types.ts';
 import { applyActionSuccess, approachOnMeleeRoll } from './actions.ts';
+import { covered } from './board.ts';
 import { advance, tickFor } from './countdown.ts';
 import { rollDamage } from './damage.ts';
 import { RuleError } from './error.ts';
@@ -39,6 +40,7 @@ import type { Game, OpResult } from './game.ts';
 import { hitAdversary, hitCharacter } from './hits.ts';
 import { dentroDeAlcance, distanceTo, reachOf } from './reach.ts';
 import { clear, gainFear, gainHope, mark, spendHope } from './resources.ts';
+import { placeToHit } from './table-board.ts';
 import {
   bonusesFor,
   sheetOf,
@@ -470,8 +472,14 @@ export function attack(
   if (activeTargets.length === 0 && downTargets.length > 0) {
     throw new RuleError(`${downTargets[0]!.name} está caído; elige otro objetivo.`);
   }
-  if (extra.validateReach) {
-    const restrained = pc.conditions.some((condition) => condition.id === 'restrained');
+  const board = g.c.scene.board ?? null;
+  const restrained = pc.conditions.some((condition) => condition.id === 'restrained');
+  if (board) {
+    placeToHit(g, pc, activeTargets.map((target) => target.id), option.range, {
+      still: restrained,
+      label: option.name,
+    });
+  } else if (extra.validateReach) {
     const reach = reachOf(option.range, { rolls: true, restrained });
     for (const target of activeTargets) {
       const adversary = g.c.scene.adversaries.find((entry) => entry.id === target.id);
@@ -484,6 +492,9 @@ export function attack(
       }
     }
   }
+  const cover = Boolean(
+    board && activeTargets.some((target) => covered(board, pc.id, target.id)),
+  );
   const resolvedTargets = activeTargets.map((target) => target.id);
   const pending: PendingRoll = {
     type: 'roll',
@@ -494,7 +505,7 @@ export function attack(
     difficulty: null,
     why: extra.why ?? `Ataque con ${option.name}`,
     adv: sources(extra.adv),
-    dis: sources(extra.dis),
+    dis: [...sources(extra.dis), ...(cover ? ['Cobertura'] : [])],
     mods: (extra.mods ?? []).map((part) => ({ ...part })),
     weaponId: option.id,
     action: extra.action ?? null,
@@ -1086,6 +1097,11 @@ export function resolveRoll(
 
   if (pending.threat) {
     applyThreat(g, pc, pending, pending.threat, lines, outcome);
+  }
+
+  if (g.c.scene.board && pending.kind !== 'reaction') {
+    const token = g.c.scene.board.tokens.find((entry) => entry.id === pc.id);
+    if (token) g.c.scene.board.from[pc.id] = { x: token.x, y: token.y };
   }
 
   const featureText = actionResult?.feature?.text ?? actionResult?.action.text ?? '';

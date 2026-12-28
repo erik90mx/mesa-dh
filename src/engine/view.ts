@@ -46,6 +46,7 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
       text: def?.text ?? '',
       health: adversaryHealth(adversary),
       range: adversary.range,
+      ...(adversary.ranges ? { ranges: { ...adversary.ranges } } : {}),
       engaged: [...adversary.engaged],
       conditions: cloneValue(adversary.conditions),
       defeated: adversary.defeated,

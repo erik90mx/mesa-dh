@@ -173,6 +173,12 @@ export type SeatInput = z.infer<typeof seatSchema>;
 export const saySchema = z.object({
   text: texto(4000, 1),
   aside: z.boolean().default(false),
+  square: z
+    .object({
+      x: z.number().int().min(0).max(63),
+      y: z.number().int().min(0).max(63),
+    })
+    .optional(),
 });
 export type SayInput = z.infer<typeof saySchema>;
 

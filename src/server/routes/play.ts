@@ -1,6 +1,8 @@
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
 import { useAction } from '../../engine/actions.ts';
+import { gap, walkable } from '../../engine/board.ts';
+import { refreshBoard, rivalBlockers } from '../../engine/table-board.ts';
 import { resolveDeath } from '../../engine/death.ts';
 import { event, removePending } from '../../engine/game.ts';
 import { leave } from '../../engine/leave.ts';
@@ -26,6 +28,7 @@ import {
   saySchema,
   suggestSchema,
   useSchema,
+  walkSchema,
 } from '../../shared/api.ts';
 import type { AppEnv } from '../auth.ts';
 import type { AppContext } from '../context.ts';
@@ -279,7 +282,7 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
         throw new HttpError(409, pendingMessage(g));
       }
     }
-    const beginInput = `${character.name}: ${body.text}`;
+    let beginInput = `${character.name}: ${body.text}`;
     const cancelGuide = `${character.name}, en vez de tirar: ${body.text}`;
     const { upTo } = applyInput(context, id, (gg) => {
       const pc = gg.pcs.get(character.id);
@@ -288,6 +291,14 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
         if (current && current.type === 'roll' && current.characterId === pc?.id) {
           removePending(gg, current);
         }
+      }
+      if (body.square) {
+        const board = gg.c.scene.board;
+        const token = board?.tokens.find((entry) => entry.id === character.id);
+        const distance = token ? gap(token, body.square) : null;
+        const ago =
+          distance === null ? '' : `, a ${distance} casilla${distance === 1 ? '' : 's'}`;
+        beginInput = `${character.name}: ${body.text} [quiere llegar a la casilla ${body.square.x},${body.square.y}${ago}]`;
       }
       gg.out.push({
         kind: 'player',
@@ -300,6 +311,51 @@ export function createPlayRoutes(context: AppContext): Hono<AppEnv> {
     if (cancelRoll) runAnswer(context, id, cancelGuide, upTo);
     else runBegin(context, id, beginInput, upTo);
     return c.json({ ok: true }, 202);
+  });
+
+  router.post('/campaigns/:id/walk', async (c) => {
+    const user = c.get('user')!;
+    const id = c.req.param('id');
+    const body = await readJson(c, walkSchema);
+    const state = campaignState(context, id, user.id);
+    assertFree(context, id, state.g);
+    assertNoPending(state.g);
+    if ((state.g.c.turn.queue?.length ?? 0) > 0) {
+      throw new HttpError(409, 'Hay una espera pendiente.');
+    }
+    const actor = requireActor(context, id, user.id, undefined);
+    if (actor.g.c.scene.kind !== 'combat' || !actor.g.c.scene.board) {
+      throw new HttpError(400, 'No hay un tablero de combate abierto.');
+    }
+    if (actor.character.conditions.some((condition) => condition.id === 'restrained')) {
+      throw new HttpError(400, `${actor.character.name} está Apresado y no puede moverse.`);
+    }
+    context.table.updateTable(id, (gg) => {
+      touchSession(gg);
+      refreshBoard(gg);
+      const board = gg.c.scene.board;
+      if (!board) throw new HttpError(400, 'No hay un tablero de combate abierto.');
+      const pc = gg.pcs.get(actor.character.id);
+      if (!pc || pc.status !== 'alive') {
+        throw new HttpError(400, 'Ese personaje no puede moverse ahora mismo.');
+      }
+      if (pc.conditions.some((condition) => condition.id === 'restrained')) {
+        throw new HttpError(400, `${pc.name} está Apresado y no puede moverse.`);
+      }
+      const blockers = rivalBlockers(gg, pc);
+      const reachable = walkable(board, pc.id, blockers);
+      const index = body.y * board.width + body.x;
+      if (!reachable.has(index)) {
+        throw new HttpError(400, 'Esa casilla no está al alcance.');
+      }
+      const token = board.tokens.find((entry) => entry.id === pc.id);
+      if (!token) throw new HttpError(400, `${pc.name} no está en el tablero.`);
+      token.x = body.x;
+      token.y = body.y;
+      refreshBoard(gg);
+    });
+    context.table.publishView(id);
+    return c.json({ ok: true });
   });
 
   router.post('/campaigns/:id/attack', async (c) => {

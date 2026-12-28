@@ -14,6 +14,7 @@ import type {
 } from '../shared/types.ts';
 import { TRAITS } from '../shared/types.ts';
 import type { ContentIndex } from './content.ts';
+import { covered } from './board.ts';
 import { rollDamage } from './damage.ts';
 import { conditionLabel } from './conditions.ts';
 import { RuleError } from './error.ts';
@@ -47,6 +48,7 @@ import {
   tokensOf,
 } from './resources.ts';
 import { sheetOf, varsOf } from './sheet.ts';
+import { placeToHit } from './table-board.ts';
 
 interface ActionInfo {
   sourceId: string;
@@ -449,6 +451,7 @@ export function approachOnMeleeRoll(
   targetIds: string[],
   lines: string[],
 ): void {
+  if (g.c.scene.board) return;
   if (pc.conditions.some((condition) => condition.id === 'restrained')) return;
   const targets = g.c.scene.adversaries.filter((adversary) =>
     targetIds.includes(adversary.id),
@@ -562,6 +565,20 @@ export function useAction(
   if (rawTargets.length > 0 && targets.length === 0 && downTargets.length > 0) {
     throw new RuleError(`${downTargets[0]!.name} está caído; elige otro objetivo.`);
   }
+  const board = g.c.scene.board ?? null;
+  const actionRange =
+    action.range !== undefined && action.range !== 'self' ? action.range : undefined;
+  let actionCover = false;
+  if (board && actionRange) {
+    const boardTargets = targets.filter((target) => !isCharacter(target));
+    if (boardTargets.length > 0) {
+      placeToHit(g, pc, boardTargets.map((target) => target.id), actionRange, {
+        still: pc.conditions.some((condition) => condition.id === 'restrained'),
+        label: displayName,
+      });
+      actionCover = boardTargets.some((target) => covered(board, pc.id, target.id));
+    }
+  }
   const lines: string[] = [];
   if (!isBeastformExit) payCosts(g, pc, info, costValues, lines);
   const useLine = actionUseLine(pc.name, displayName);
@@ -608,7 +625,10 @@ export function useAction(
       difficulty: action.roll.difficulty ?? null,
       why: displayName,
       adv: action.roll.adv === 'advantage' ? [displayName] : [],
-      dis: action.roll.adv === 'disadvantage' ? [displayName] : [],
+      dis: [
+        ...(action.roll.adv === 'disadvantage' ? [displayName] : []),
+        ...(actionCover ? ['Cobertura'] : []),
+      ],
       mods: action.roll.bonus ? [{ label: displayName, value: action.roll.bonus }] : [],
       weaponId: null,
       action: { sourceId: info.sourceId, actionId: action.id },
@@ -646,6 +666,10 @@ export function useAction(
   applyActionDamage(g, pc, action, scale, targets, lines);
   applyActionResources(g, pc, action, info, scale, targets, lines);
   applyEffectsToTargets(g, pc, action, info, scale, targets, lines);
+  if (board && actionRange) {
+    const token = board.tokens.find((entry) => entry.id === pc.id);
+    if (token) board.from[pc.id] = { x: token.x, y: token.y };
+  }
   if (info.inventoryItem && info.inventoryItem.qty <= 0) {
     pc.items = pc.items.filter((item) => item !== info.inventoryItem);
   }

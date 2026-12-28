@@ -808,6 +808,8 @@ describe('movimientos del DJ, descansos y muerte', () => {
     const adv = findAdversary(g, 'Bandido');
     move(g, adv.id, 'close', ['Kael']);
     expect(adv.range).toBe('close');
+    expect(adv.engaged).toEqual([]);
+    move(g, adv.id, 'melee', ['Kael']);
     expect(adv.engaged).toEqual([kael.id]);
 
     setCondition(g, kael.id, 'vulnerable', true, '1 escena');
@@ -925,6 +927,7 @@ describe('movimientos del DJ, descansos y muerte', () => {
     const kael = makePc('p1', 'Kael');
     const g = makePartidaGame([kael]);
     startCombat(g, [{ name: 'Bandido' }]);
+    g.c.scene.board = null;
     const adv = findAdversary(g, 'Bandido');
     const advMove = move(g, adv.id, 'far');
     expect(advMove.lines).toEqual(['Bandido ahora está lejos']);

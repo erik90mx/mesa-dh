@@ -14,10 +14,10 @@ export interface ReachOptions {
 }
 
 export function distanceTo(
-  adv: { range: Range; engaged: readonly string[] },
+  adv: { range: Range; engaged: readonly string[]; ranges?: Record<string, Range> },
   pcId: string,
 ): Range {
-  return adv.engaged.includes(pcId) ? 'melee' : adv.range;
+  return adv.engaged.includes(pcId) ? 'melee' : (adv.ranges?.[pcId] ?? adv.range);
 }
 
 export function dentroDeAlcance(

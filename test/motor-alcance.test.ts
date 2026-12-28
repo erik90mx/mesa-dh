@@ -29,6 +29,7 @@ describe('alcance y movimiento', () => {
     const kael = makePc('p1', 'Kael');
     const g = makePartidaGame([kael], [1, 2, 1, 2, 1, 2]);
     startCombat(g, [{ name: 'Bandido', count: 2 }]);
+    g.c.scene.board = null;
     const bandido = findAdversary(g, 'Bandido 1');
     const otro = findAdversary(g, 'Bandido 2');
     otro.engaged = [kael.id];
@@ -62,6 +63,7 @@ describe('alcance y movimiento', () => {
     const kael2 = makePc('p2', 'Lyra');
     const g2 = makePartidaGame([kael2], [1, 2]);
     startCombat(g2, [{ name: 'Bandido' }]);
+    g2.c.scene.board = null;
     const lejano = findAdversary(g2, 'Bandido');
     g2.ix.card('slash')!.feature.actions[0]!.range = 'far';
     lejano.engaged = [kael2.id];
@@ -75,7 +77,9 @@ describe('alcance y movimiento', () => {
     const kael = makePc('p1', 'Kael');
     const g = makePartidaGame([kael]);
     startCombat(g, [{ name: 'Bandido', count: 2 }]);
+    g.c.scene.board = null;
     const bandido = findAdversary(g, 'Bandido 1');
+    delete bandido.ranges;
     bandido.range = 'far';
     bandido.engaged = [];
 
@@ -97,6 +101,7 @@ describe('alcance y movimiento', () => {
     });
     const g = makePartidaGame([kael], [1, 2]);
     startCombat(g, [{ name: 'Bandido' }]);
+    g.c.scene.board = null;
     const bandido = findAdversary(g, 'Bandido');
     bandido.range = 'close';
     bandido.engaged = [];

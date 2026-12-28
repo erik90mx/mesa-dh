@@ -101,6 +101,7 @@ describe('roll-flow y guía', () => {
     const kael = makePc('p1', 'Kael');
     const g = makePartidaGame([kael], [10, 2, 4]);
     startCombat(g, [{ name: 'Rata gigante', count: 3 }]);
+    g.c.scene.board = null;
     const rats = g.c.scene.adversaries;
     attack(g, kael.id, 'sword', [rats[0]!.id, rats[1]!.id]);
     expect(() => resolveRoll(g, kael.id, {})).not.toThrow();
@@ -109,6 +110,7 @@ describe('roll-flow y guía', () => {
     const kael2 = makePc('p2', 'Lyra', { cards: [{ id: 'slash', loadout: true }] });
     const g2 = makePartidaGame([kael2], [10, 2, 4]);
     startCombat(g2, [{ name: 'Rata gigante', count: 3 }]);
+    g2.c.scene.board = null;
     const rats2 = g2.c.scene.adversaries;
     useAction(g2, kael2.id, { sourceId: 'slash', actionId: 'slash-act' }, { targets: [rats2[0]!.id, rats2[1]!.id], scale: 1 });
     expect(() => resolveRoll(g2, kael2.id, {})).not.toThrow();

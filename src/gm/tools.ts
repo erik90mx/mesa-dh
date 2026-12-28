@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { ActionRef } from '../shared/types.ts';
+import type { ActionRef, Square } from '../shared/types.ts';
 import { BOND_TIERS } from '../shared/types.ts';
 import { tratoDe } from '../shared/trato.ts';
 import { askRoll, attack } from '../engine/roll-flow.ts';
@@ -102,6 +102,12 @@ const RANGE_ALIASES: Record<string, string> = {
 function normalizeRange(value: unknown): string {
   const key = normalize(value).replace(/\s+/g, ' ');
   return RANGE_ALIASES[key] ?? RANGE_ALIASES[key.replace(/\s+/g, '')] ?? key;
+}
+
+function parseSquare(value: string): Square {
+  const match = /^\s*\(?\s*(-?\d+)\s*(?:,|;|\s)\s*(-?\d+)\s*\)?\s*$/.exec(value);
+  if (!match) throw new RuleError(`Casilla inválida: "${value}". Usa "x,y".`);
+  return { x: Number(match[1]), y: Number(match[2]) };
 }
 
 const DAMAGE_ALIASES: Record<string, string> = {
@@ -657,6 +663,10 @@ export function toolDefs(g: Game): ToolDef[] {
             },
           },
           entorno: { type: 'string', description: 'Nombre del entorno.' },
+          terreno: {
+            type: 'string',
+            description: 'Terreno del tablero: bosque, cueva, pantano, ribera, interior o campo (acepta sinónimos).',
+          },
         },
         ['adversarios'],
       ),
@@ -899,14 +909,18 @@ export function toolDefs(g: Game): ToolDef[] {
     {
       name: 'mover',
       description:
-        'Mueve a alguien de distancia o cambia con quién pelea; no la uses para ataques.',
+        'Mueve a alguien de distancia o a una casilla del tablero, o cambia con quién pelea; no la uses para ataques.',
       parameters: schemaProps(
         {
           quien: who,
           distancia: {
             type: 'string',
             enum: ['cuerpo a cuerpo', 'muy cerca', 'cerca', 'lejos', 'muy lejos'],
-            description: 'cuerpo a cuerpo, muy cerca, cerca, lejos o muy lejos.',
+            description: 'cuerpo a cuerpo, muy cerca, cerca, lejos o muy lejos; opcional si llega casilla.',
+          },
+          casilla: {
+            type: 'string',
+            description: 'Casilla del tablero como "12,4"; si llega, manda sobre distancia.',
           },
           con: {
             type: 'array',
@@ -914,7 +928,7 @@ export function toolDefs(g: Game): ToolDef[] {
             description: 'Nombres o ids con quienes queda cuerpo a cuerpo.',
           },
         },
-        ['quien', 'distancia'],
+        ['quien'],
       ),
     },
     {
@@ -1212,6 +1226,7 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
         const schema = z.object({
           adversarios: adversaryList,
           entorno: optStr,
+          terreno: optStr,
         });
         const args = parseTool(schema, input, name);
         const list: CombatantSpec[] = args.adversarios.map((entry) => ({
@@ -1220,7 +1235,7 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           alias: entry.apodo,
           range: entry.distancia ? normalizeRange(entry.distancia) : undefined,
         }));
-        const result = startCombat(g, list, args.entorno ?? null);
+        const result = startCombat(g, list, args.entorno ?? null, args.terreno);
         outcome = { result: result.guide };
         break;
       }
@@ -1261,11 +1276,22 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
       case 'mover': {
         const schema = z.object({
           quien: reqStr,
-          distancia: rangeSchema,
+          distancia: rangeSchema.optional(),
+          casilla: optStr,
           con: optList(reqStr),
         });
         const args = parseTool(schema, input, name);
-        const result = move(g, args.quien, args.distancia, args.con ?? undefined);
+        if (!args.distancia && !args.casilla) {
+          throw new RuleError('Indica la distancia o la casilla.');
+        }
+        const square = args.casilla ? parseSquare(args.casilla) : undefined;
+        const result = move(
+          g,
+          args.quien,
+          args.distancia ?? null,
+          args.con ?? undefined,
+          square,
+        );
         outcome = { result: result.guide };
         break;
       }

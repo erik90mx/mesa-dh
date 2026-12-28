@@ -3,6 +3,7 @@ import type { ChapterRecord, Character, JournalEntry, Message } from '../shared/
 import { TRAITS } from '../shared/types.ts';
 import { NOMBRE_TRATO } from '../shared/trato.ts';
 import type { Game } from '../engine/game.ts';
+import { covered, gap, inSight, rangeOfGap } from '../engine/board.ts';
 import { adversaryDifficulty, damageTypeNames, joinNames, joinSentences, rangeName, traitName } from '../engine/game.ts';
 import { outcomeName } from '../engine/rolls.ts';
 import { ensureRegion } from '../engine/region.ts';
@@ -222,6 +223,18 @@ function statusName(status: string): string {
     retired: 'retirado',
   };
   return names[status] ?? 'en pie';
+}
+
+function boardThemeName(theme: string): string {
+  const names: Record<string, string> = {
+    cave: 'cueva',
+    forest: 'bosque',
+    swamp: 'pantano',
+    riverside: 'ribera',
+    interior: 'interior',
+    field: 'campo',
+  };
+  return names[theme] ?? theme;
 }
 
 function clipText(text: string, max = 240): string {
@@ -494,6 +507,10 @@ function sheetNow(g: Game, input: string, recentText: string): string {
       .filter(Boolean);
     if (known.length > 0) lines.push(`Lugares conocidos: ${known.join(', ')}.`);
   }
+  const board = scene.board ?? null;
+  if (board) {
+    lines.push(`Tablero: ${board.width}×${board.height} casillas, ${boardThemeName(board.theme)}.`);
+  }
   const active = activeNames(g);
   lines.push(
     `Capítulo ${c.chapter.number}: ${c.chapter.title || '—'} · Sesión ${c.session.number} · Miedo ${c.fear} · Foco ${c.turn.spotlight === 'gm' ? 'DJ' : 'jugadores'} · Activaciones gratis ${c.turn.freeMoves}${active.length > 0 ? ` · Ya activados: ${active.join(', ')}` : ''}`,
@@ -505,8 +522,10 @@ function sheetNow(g: Game, input: string, recentText: string): string {
     const effects = pc.effects
       .map((effect) => `${effect.name} (${durationName(effect.duration)})`)
       .join(', ');
+    const pcToken = board?.tokens.find((token) => token.id === pc.id);
+    const squareNote = pcToken ? ` Está en la casilla (${pcToken.x},${pcToken.y}).` : '';
     lines.push(
-      `${pc.name}: le quedan ${Math.max(0, sheet.hpMax - pc.marks.hp)} de ${sheet.hpMax} PV y ${Math.max(0, sheet.stressMax - pc.marks.stress)} de ${sheet.stressMax} de Estrés, ${Math.max(0, sheet.armorMax - pc.marks.armor)} de ${sheet.armorMax} de armadura; tiene ${pc.hope} de ${sheet.hopeMax} de Esperanza. Evasión ${sheet.evasion}, umbrales ${sheet.major}/${sheet.severe}, estado ${statusName(pc.status)}, condiciones: ${conditions || 'ninguna'}, efectos: ${effects || 'ninguno'}.`,
+      `${pc.name}: le quedan ${Math.max(0, sheet.hpMax - pc.marks.hp)} de ${sheet.hpMax} PV y ${Math.max(0, sheet.stressMax - pc.marks.stress)} de ${sheet.stressMax} de Estrés, ${Math.max(0, sheet.armorMax - pc.marks.armor)} de ${sheet.armorMax} de armadura; tiene ${pc.hope} de ${sheet.hopeMax} de Esperanza. Evasión ${sheet.evasion}, umbrales ${sheet.major}/${sheet.severe}, estado ${statusName(pc.status)}, condiciones: ${conditions || 'ninguna'}, efectos: ${effects || 'ninguno'}.${squareNote}`,
     );
   }
 
@@ -520,8 +539,29 @@ function sheetNow(g: Game, input: string, recentText: string): string {
     const conditions = adversary.conditions.map((condition) => condition.name).join(', ');
     const difficulty = adversaryDifficulty(g, adversary);
     const thresholds = def ? `${def.major ?? '—'}/${def.severe ?? '—'}` : '—/—';
+    let distanceText = `distancia ${rangeName(adversary.range)}`;
+    if (board) {
+      const advToken = board.tokens.find((token) => token.id === adversary.id);
+      const parts: string[] = [];
+      for (const pc of g.pcs.values()) {
+        const pcToken = board.tokens.find((token) => token.id === pc.id);
+        if (!pcToken) continue;
+        if (!advToken || !inSight(board, adversary.id, pc.id)) {
+          parts.push(`${pc.name} sin línea de visión`);
+          continue;
+        }
+        const distance = gap(advToken, pcToken);
+        const range = rangeName(rangeOfGap(distance));
+        if (covered(board, adversary.id, pc.id)) {
+          parts.push(`${pc.name} ${range} (${distance}, con cobertura)`);
+        } else {
+          parts.push(`${pc.name} ${range} (${distance} casilla${distance === 1 ? '' : 's'})`);
+        }
+      }
+      distanceText = `distancias: ${parts.length > 0 ? parts.join(', ') : 'sin personajes'}`;
+    }
     lines.push(
-      `Adversario ${adversary.id} — ${adversary.name}: le quedan ${adversary.hp} de ${adversary.hpMax} PV y ${adversary.stress} de ${adversary.stressMax} de Estrés. Dificultad ${difficulty}, umbrales ${thresholds}, distancia ${rangeName(adversary.range)}, pelea con ${engaged || 'nadie'}, condiciones: ${conditions || 'ninguna'}.`,
+      `Adversario ${adversary.id} — ${adversary.name}: le quedan ${adversary.hp} de ${adversary.hpMax} PV y ${adversary.stress} de ${adversary.stressMax} de Estrés. Dificultad ${difficulty}, umbrales ${thresholds}, ${distanceText}, pelea con ${engaged || 'nadie'}, condiciones: ${conditions || 'ninguna'}.`,
     );
     if (def && !detailByType.has(adversary.defId)) {
       detailByType.add(adversary.defId);
