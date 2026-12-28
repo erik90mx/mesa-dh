@@ -223,7 +223,8 @@ function literales(codigo, archivo) {
   recorrer(programa);
   return salida;
 }
-const conDJ = (texto) => texto.replace(/\bGame Master\b/gi, "DJ").replace(/\bGM\b/g, "DJ");
+// En DH la campaña es partida y el Director de juego, DJ. «Open Game Master» es el nombre del proyecto.
+const conDJ = (texto) => texto.replace(/(?<!\bOpen )\bGame Master\b|\bGM\b|\bDirector de juego\b/gi, "DJ").replace(/\b([Cc])ampaña/g, (_, c) => (c === "C" ? "Partida" : "partida"));
 function catalogoTraducido(es, codigoPorArchivo) {
   const claves = new Set();
   for (const [archivo, codigo] of codigoPorArchivo) for (const clave of literales(codigo, archivo)) claves.add(clave);

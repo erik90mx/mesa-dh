@@ -98,7 +98,22 @@
     "What the GM and the system wrote. What players wrote stays as they wrote it.": "Lo que escribieron el DJ y el sistema. Lo que escribieron los jugadores se queda tal cual.",
     "What the world's own pages say: articles, hidden truths and notes, secrets, dated events, stubs and the names on the atlas.": "Lo que dicen las páginas del propio mundo: artículos, verdades ocultas y notas, secretos, sucesos fechados, esbozos y los nombres del atlas.",
     "Zoom": "Acercar",
-    "{miles} miles": "{miles} millas"
+    "{miles} miles": "{miles} millas",
+    "All campaigns": "Mis partidas",
+    "Back to campaigns": "Volver a mis partidas",
+    "Existing campaigns keep their storyteller; switch one in its Settings tab, under Story AI.": "Las partidas de D&D que ya existen conservan su narrador; cámbialo en su pestaña Ajustes, en IA de la historia. Las de DH usan el nuevo desde el siguiente turno.",
+    "The backend every player's campaign runs on. A campaign can still pick its model, but only an admin's own campaigns can point at another address or key.": "El servicio con el que narran todas las partidas, de D&D y de DH. Una partida de D&D todavía puede elegir otro modelo, pero solo las de un administrador pueden usar otra dirección o clave.",
+    "Reads each of the storyteller's passages aloud in campaigns that switch Narration on. Campaigns only choose a voice; where the text is sent is decided here, for all of them.": "Lee en voz alta lo que narra el DJ: en D&D, en las partidas con la narración activada; en DH, con el botón de escuchar. Aquí se decide a dónde se manda el texto, para todas.",
+    "Used for the test. Blank = af_heart. Campaigns pick their own from the server's list, or type one.": "Se usa para la prueba y para escuchar al DJ en DH. En blanco = af_heart. Las partidas de D&D eligen la suya de la lista del servidor, o escriben una.",
+    "Used for the test, and whenever a campaign asks for a voice this server does not have. Blank = {blank}.": "Se usa para la prueba, para escuchar al DJ en DH y cuando una partida de D&D pide una voz que este servidor no tiene. En blanco = {blank}.",
+    "Your account, the campaigns you created, your characters and your pictures are erased immediately.": "Tu cuenta, las partidas de D&D que creaste, tus personajes y tus imágenes se borran de inmediato. Tus partidas de DH no se borran solas.",
+    "Their account, campaigns they own, characters, pictures and private chats are erased right now, with no grace period. Messages they wrote in other people's campaigns stay in those transcripts without their name.": "Su cuenta, sus partidas de D&D, sus personajes, imágenes y chats privados se borran ahora mismo, sin plazo de gracia. Lo que escribió en partidas de otras personas se queda ahí, sin su nombre. Sus partidas de DH no se borran solas.",
+    "Campaigns: owned / led / joined. What a campaign spends is counted for its party lead, as the paid AI setting decides by the lead; storage is the account's own characters plus the campaigns it owns.": "Partidas de D&D: propias / dirigidas / en las que participa. El gasto cuenta también lo de DH, a nombre de quien creó la partida. El almacenamiento es solo de D&D.",
+    "Invite to campaign...": "Invitar a una partida de DH…",
+    "Invite {name} to a campaign": "Invitar a {name} a una partida de DH",
+    "Campaign plugins": "Plugins (solo D&D)",
+    "Addons": "Complementos (solo D&D)",
+    "Kept on this device: the theme, text size, motion and reading font.": "Se guarda en este aparato y vale para los dos juegos: tamaño de letra, movimiento y letra de lectura."
   },
   "contexts": {
     "New": {
@@ -113,6 +128,10 @@
     "{n} passage found\u0000{n} passages found": [
       "{n} resultado encontrado",
       "{n} resultados encontrados"
+    ],
+    "Your account is signed out everywhere and erased after {count} day, together with the campaigns you created, your characters and your pictures. Signing in before then lets you keep it.\u0000Your account is signed out everywhere and erased after {count} days, together with the campaigns you created, your characters and your pictures. Signing in before then lets you keep it.": [
+      "Tu cuenta se cierra en todas partes y se borra al cabo de {count} día, junto con las partidas de D&D que creaste, tus personajes y tus imágenes. Si inicias sesión antes, podrás conservarla. Tus partidas de DH no se borran solas.",
+      "Tu cuenta se cierra en todas partes y se borra al cabo de {count} días, junto con las partidas de D&D que creaste, tus personajes y tus imágenes. Si inicias sesión antes, podrás conservarla. Tus partidas de DH no se borran solas."
     ]
   }
 }

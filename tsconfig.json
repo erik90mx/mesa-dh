@@ -39,6 +39,8 @@
       "@/lib/help/item-sheet": ["./src/puertos/ayuda.ts"],
       "@/lib/use-capabilities": ["./src/puertos/capacidades.ts"],
       "@/lib/theme-mode": ["./src/puertos/tema.ts"],
+      "@/components/AppHeader": ["./src/puertos/vacios.ts"],
+      "@/components/PageShell": ["./src/puertos/PageShell.tsx"],
       "@/lib/srd/feat-effects": ["./src/puertos/olvida.ts"],
       "@/components/AppearancePicker": ["./src/puertos/apariencia.tsx"],
       "next/link": ["./src/puertos/enlace.tsx"],

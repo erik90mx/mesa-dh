@@ -26,7 +26,23 @@ const LEGAL_NUEVO = `              <p className="rb-legal">
 
 // Cada retoque declara cuántas veces debe aparecer su texto en el archivo del motor:
 // si el motor cambia, la construcción falla en vez de quedarse en silencio.
+// La clave es el nombre del archivo o, si se repite, el final de su ruta.
+const seccion = (id) => ['<PageSection\n', `<PageSection\n      id="${id}"\n`, 1];
 export const RETOQUES = {
+  'friends/page.tsx': [
+    ['fetch("/api/campaigns")', 'fetch("/dh/api/amigos/partidas")', 1],
+    ['"/api/friends/invite"', '"/dh/api/amigos/invita"', 1],
+    ['payload.error ?? "Something went wrong."', 'payload.error ?? t("Something went wrong.", { context: "friends.error.generic" })', 1],
+  ],
+  // El asistente es una página de D&D: hace las mismas preguntas que estas pestañas.
+  'admin/page.tsx': [['{deviceWorld ? null : (', '', 1, '<ScrollStrip className="-mx-1 px-1 pb-1">']],
+  'settings/page.tsx': [
+    ['<Link href="/reference" className={ui.btnSmall}>\n            {t("Rules reference")}\n          </Link>', '', 1],
+  ],
+  'LanguageSection.tsx': [seccion('ajustes-idioma')],
+  'DictationShortcutSection.tsx': [seccion('ajustes-dictado')],
+  'BlockedPlayersSection.tsx': [seccion('ajustes-bloqueados')],
+  'ConnectedAgentsSection.tsx': [seccion('ajustes-agentes')],
   'MessageItem.tsx': [
     ['level="h4"', 'level="h2"', 1], // La partida tiene un h1 y sus escenas son h2.
     // La misma fila durante el dictado y al quedar guardada. DH ya tiene
@@ -139,9 +155,10 @@ export const RETOQUES = {
 };
 
 // En los reemplazos, «/dh/» es la carpeta del sitio.
-function aplicarRetoques(codigo, archivo, base) {
+function aplicarRetoques(codigo, ruta, base) {
+  const archivo = Object.keys(RETOQUES).find((clave) => ruta.endsWith(`/${clave}`));
+  if (!archivo) return codigo;
   const retoques = RETOQUES[archivo];
-  if (!retoques) return codigo;
   let salida = codigo;
   for (const [de, a, veces, hasta] of retoques) {
     const partes = salida.split(de);
@@ -174,7 +191,7 @@ export function motorApi(rutaMotor = '/dh/api/motor') {
       if (!/(^|\/)motor\/src\//.test(archivo)) return null;
       let salida = code.replace(ESTILO_CRUDO, '');
       if (salida.includes(PREFIJO)) salida = salida.split(PREFIJO).join(destino);
-      salida = aplicarRetoques(salida, archivo.split('/').pop() ?? '', base);
+      salida = aplicarRetoques(salida, archivo, base);
       if (salida === code) return null;
       return { code: salida, map: null };
     },

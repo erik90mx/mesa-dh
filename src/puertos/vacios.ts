@@ -37,3 +37,6 @@ export const RitualOutcomeCard = () => null;
 export const HaltedTurnBanner = () => null;
 export const CardReturnedNote = () => null;
 export const InlineMessageEditor = () => null;
+
+// La cabecera la pinta App una sola vez: dentro de las páginas del motor no hay otra.
+export const AppHeader = (_props: Props) => null;

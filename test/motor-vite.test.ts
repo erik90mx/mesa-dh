@@ -27,15 +27,15 @@ function contar(texto: string, buscado: string): number {
   }
 }
 
-const porNombre = new Map(
-  archivos(path.join(RAIZ, 'motor', 'src')).map((ruta) => [path.basename(ruta), ruta]),
-);
+const DEL_MOTOR = archivos(path.join(RAIZ, 'motor', 'src'));
+const porNombre = { get: (final: string) => DEL_MOTOR.find((ruta) => ruta.endsWith(`/${final}`)) };
 
 describe('retoques de vite-motor', () => {
   test('la tabla no repite textos dentro de un archivo y cada uno aparece las veces dichas', () => {
     for (const [archivo, cambios] of Object.entries(RETOQUES)) {
       const ruta = porNombre.get(archivo);
       expect(ruta, `No existe motor/src/**/${archivo}`).toBeTruthy();
+      expect(DEL_MOTOR.filter((otra) => otra.endsWith(`/${archivo}`)), `${archivo} se repite`).toHaveLength(1);
       const codigo = fs.readFileSync(ruta!, 'utf8');
       const vistos = new Set<string>();
       for (const [de, a, veces] of cambios) {

@@ -23,6 +23,8 @@ import {
 } from '../src/puertos/capacidades.ts';
 import { aplicaTema, setThemePanelOpen, useThemePanel, useThemePrefs, writeLettering, writeUiScale } from '../src/puertos/tema.ts';
 import { AppearancePicker } from '../src/puertos/apariencia.tsx';
+import { alcance, PageSection } from '../src/puertos/PageShell.tsx';
+import { motorApi } from '../src/puertos/vite-motor.mjs';
 import { forgetBrowserTableFeats } from '../src/puertos/olvida.ts';
 import { Cabecera } from '../src/web/kit/Cabecera.tsx';
 import AuthForm from '@/app/AuthForm';
@@ -333,6 +335,30 @@ describe('resolver del motor', () => {
   });
 });
 
+describe('alcance de cada ajuste', () => {
+  test('la cinta dice si vale para los dos juegos, sin pisar la que ya traiga la sección', () => {
+    const pinta = (id: string | undefined, ribbon?: string) =>
+      renderToStaticMarkup(<PageSection id={id} ribbon={ribbon} heading="Título">x</PageSection>).replaceAll('&amp;', '&');
+    expect(pinta('admin-text')).toContain('>D&D y DH<');
+    expect(pinta('admin-images')).toContain('>Solo D&D<');
+    expect(pinta('admin-text', 'Pendiente')).not.toContain('D&D y DH');
+    expect(pinta(undefined)).not.toContain('D&D');
+  });
+
+  // Si el motor agrega una sección, alguien tiene que decidir a quién le sirve.
+  test('ninguna sección del panel ni de los ajustes queda sin alcance', () => {
+    const fuentes = ['app/admin', 'app/settings'].flatMap((dir) =>
+      fs.readdirSync(path.join(RAIZ, 'motor/src', dir)).map((nombre) => path.join(RAIZ, 'motor/src', dir, nombre)),
+    );
+    const ids = fuentes.flatMap((ruta) => {
+      const salida = motorApi().transform(fs.readFileSync(ruta, 'utf8'), ruta)?.code ?? fs.readFileSync(ruta, 'utf8');
+      return [...salida.matchAll(/<PageSection\s+id="([^"]+)"/g)].map((m) => m[1]!);
+    });
+    expect(ids.length).toBeGreaterThan(18);
+    expect(ids.filter((id) => !alcance(id))).toEqual([]);
+  });
+});
+
 describe('piezas listas', () => {
   test('las cuatro páginas del motor se importan como componentes', () => {
     expect([AuthForm, SettingsPage, AdminPage, FriendsPage].every((pagina) => typeof pagina === 'function')).toBe(true);
@@ -346,7 +372,7 @@ describe('piezas listas', () => {
   });
 
   test('la cabecera del motor recibe a la persona de DH', () => {
-    const pinta = () => renderToStaticMarkup(createElement(Cabecera, {}));
+    const pinta = () => renderToStaticMarkup(createElement(Cabecera));
     cuenta.valor = { id: 'u1', name: 'Ana', avatar: '/ana.png', isAdmin: true, deletionDueAt: '2026-12-31T00:00:00.000Z' };
     const html = pinta();
     expect(html).toContain('Open Game Master');
