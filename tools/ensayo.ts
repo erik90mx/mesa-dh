@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { defaultDraft } from '../src/engine/build.ts';
 import type { Rng } from '../src/engine/formula.ts';
 import { LlmError, compatLlm, scriptedLlm } from '../src/gm/llm.ts';
-import { IDIOMAS, type Idioma } from '../src/idiomas/idioma.ts';
+import { IDIOMAS, NOMBRE_IDIOMA, type Idioma } from '../src/idiomas/idioma.ts';
 import { destino } from '../src/gm/destino.ts';
 import type {
   ChatMessage,
@@ -1508,7 +1508,7 @@ async function principal(): Promise<void> {
     clave && clave.length > 0 ? texto.split(clave).join('[clave]') : texto;
   const ahora = Date.now();
   const limite = ahora + Math.max(1000, options.minutos * 60_000 - 2500);
-  const content = loadContent();
+  const content = loadContent({ idioma: options.idioma });
   if (!content.frames.some((frame) => frame.id === options.marco)) {
     throw new Error(
       `Marco desconocido: ${options.marco}. Válidos: ${content.frames.map((frame) => frame.id).join(', ')}.`,
@@ -1761,7 +1761,7 @@ async function principal(): Promise<void> {
       'Decide la siguiente jugada de tu personaje y responde SOLO con un objeto JSON válido, sin texto alrededor ni bloques de código.',
       'Formato: {"hacer":"decir"|"atacar"|"usar","texto"?:string,"arma"?:string,"objetivo"?:string,"carta"?:string}.',
       'Usa decir para hablar o actuar narrativamente; atacar para un ataque con arma (indica arma y objetivo visible); usar para una carta o acción de tu hoja (indica carta y, si hace falta, objetivo).',
-      'Escribe en español neutro de Latinoamérica, en primera persona y sin mencionar reglas ni números. No inventes nombres: usa los ids o nombres que aparecen en la vista.',
+      `Escribe en ${options.idioma === 'es' ? 'español neutro de Latinoamérica' : NOMBRE_IDIOMA[options.idioma]}, en primera persona y sin mencionar reglas ni números. No inventes nombres: usa los ids o nombres que aparecen en la vista.`,
     ].join('\n');
     const user = [
       `Turno ${turno} de ${total}. Tu personaje es ${jugador.characterName}.`,
