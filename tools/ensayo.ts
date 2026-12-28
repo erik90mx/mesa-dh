@@ -99,6 +99,8 @@ interface TurnStat {
   combatSeen: boolean;
   closed: boolean;
   suggestionsOk: boolean | null;
+  /** Cómo quedó el tablero al terminar el turno; vacío fuera de combate. */
+  tablero?: string[];
 }
 
 interface ToolCallInfo {
@@ -1319,6 +1321,31 @@ function erroresDeHerramienta(
 }
 
 export /** Lo que alimenta el mapa, las misiones y los vínculos, en un renglón. */
+/** El plano la primera vez que se ve un tablero y, después, solo dónde está cada quien. */
+function retrataTablero(view: CampaignView, vistos: Set<string>): string[] | undefined {
+  const board = view.scene.board;
+  if (!board) return undefined;
+  const nombre = (id: string): string =>
+    view.characters.find((entry) => entry.character.id === id)?.character.name ??
+    view.scene.adversaries.find((entry) => entry.id === id)?.name ??
+    id;
+  const lineas = [`${board.theme}, ${board.width} × ${board.height}, luz ${board.ambient}`];
+  if (!vistos.has(board.id)) {
+    vistos.add(board.id);
+    lineas.push('```');
+    for (let y = 0; y < board.height; y += 1) {
+      const fila = [...board.terrain.slice(y * board.width, (y + 1) * board.width)];
+      for (const token of board.tokens) {
+        if (token.y === y) fila[token.x] = token.kind === 'pc' ? '@' : 'E';
+      }
+      lineas.push(fila.join(''));
+    }
+    lineas.push('```');
+  }
+  lineas.push(board.tokens.map((token) => `${nombre(token.id)} (${token.x},${token.y})`).join(', '));
+  return lineas;
+}
+
 function detalleDeNota(entry: JournalEntry, input: { campaign: Campaign | null; personajes: Character[] }): string {
   if (entry.kind === 'place') {
     const region = input.campaign?.region;
@@ -1417,6 +1444,12 @@ function construirInforme(input: {
       lines.push(`- [${warning.turn}] ${warning.kind}: ${warning.detail}`);
     }
   }
+  lines.push('');
+  lines.push('## Tablero');
+  lines.push('');
+  const conTablero = turns.filter((turn) => turn.tablero);
+  if (conTablero.length === 0) lines.push('Sin combate en tablero al cerrar un turno.');
+  for (const turn of conTablero) lines.push(`- ${turn.label}: ${turn.tablero![0]}`, ...turn.tablero!.slice(1));
   lines.push('');
   lines.push('## Notas');
   lines.push('');
@@ -1969,6 +2002,7 @@ async function principal(): Promise<void> {
       activeTurn = null;
     }
 
+    const tablerosVistos = new Set<string>();
     for (let turno = 1; turno <= options.jugadas; turno += 1) {
       if (Date.now() >= limite) throw new EnsayoTimeout();
       const viewPrevia = await obtenerVista(USUARIOS[0]!.token);
@@ -2018,6 +2052,7 @@ async function principal(): Promise<void> {
         await ejecutarDecision(jugador.token, jugador, decision, viewActual);
         const viewFinal = await esperarTurno(jugador.token, turn);
         if (viewFinal.scene.kind === 'combat') turn.combatSeen = true;
+        turn.tablero = retrataTablero(viewFinal, tablerosVistos);
         finalizarTurno(turn, true);
         turn.suggestionsOk = await esperarSugerencias(jugador.token, 60_000);
         activeTurn = null;
