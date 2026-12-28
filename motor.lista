@@ -93,6 +93,9 @@
 /src/components/LanguagePassage.tsx
 /src/components/ParticleCanvas.tsx
 /src/components/language-books.tsx
+/src/components/sheet/SheetDollDrag.tsx
+/src/components/sheet/SheetPaperdoll.tsx
+/src/components/sheet/paperdoll-logic.ts
 /src/components/ui/Book.tsx
 /src/components/ui/ConfirmDialog.tsx
 /src/components/ui/ContextMenu.tsx

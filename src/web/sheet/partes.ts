@@ -88,29 +88,6 @@ export function textoAtaqueRasgo(attack: { trait: keyof typeof NOMBRE_RASGO; bon
   return `${NOMBRE_RASGO[attack.trait]} ${firmar(attack.bonus)}`;
 }
 
-export function armasPoseidas(ch: Character, ix: ContentIndex): string[] {
-  const ids = new Set<string>();
-  const add = (id: string | null | undefined): void => {
-    if (id && ix.weapon(id)) ids.add(id);
-  };
-  add(ch.equip.primary);
-  add(ch.equip.secondary);
-  for (const id of ch.equip.stowed) add(id);
-  for (const item of ch.items) if (item.defId) add(item.defId);
-  return [...ids];
-}
-
-export function armadurasPoseidas(ch: Character, ix: ContentIndex): string[] {
-  const ids = new Set<string>();
-  const add = (id: string | null | undefined): void => {
-    if (id && ix.armor(id)) ids.add(id);
-  };
-  add(ch.equip.armor);
-  for (const id of ch.equip.stowed) add(id);
-  for (const item of ch.items) if (item.defId) add(item.defId);
-  return [...ids];
-}
-
 export function galeriaDeRetratos(ch: Character): string[] {
   const lista = [
     ...retratosDe(ch.classId),
@@ -122,7 +99,13 @@ export function galeriaDeRetratos(ch: Character): string[] {
 
 export function textoOro(ch: Character): string {
   const { handfuls, bags, chests } = ch.gold;
-  return `${handfuls} ${handfuls === 1 ? 'puñado' : 'puñados'}, ${bags} ${bags === 1 ? 'bolsa' : 'bolsas'}, ${chests} ${chests === 1 ? 'cofre' : 'cofres'}`;
+  const piezas: string[] = [];
+  if (handfuls > 0) piezas.push(`${handfuls} ${handfuls === 1 ? 'puñado' : 'puñados'}`);
+  if (bags > 0) piezas.push(`${bags} ${bags === 1 ? 'bolsa' : 'bolsas'}`);
+  if (chests > 0) piezas.push(`${chests} ${chests === 1 ? 'cofre' : 'cofres'}`);
+  if (piezas.length === 0) return 'Sin oro';
+  const lista = piezas.length === 1 ? piezas[0]! : `${piezas.slice(0, -1).join(', ')} y ${piezas.at(-1)}`;
+  return `${lista} de oro`;
 }
 
 export function etiquetaTipoRasgo(form: SheetFeature['feature']['form']): string {

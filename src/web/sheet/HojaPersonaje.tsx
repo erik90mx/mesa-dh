@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Character, CharacterView } from '../../shared/types.ts';
 import type { CharacterPatchInput } from '../../shared/api.ts';
 import type { ContentIndex } from '../../engine/content.ts';
+import { gearChange } from '../../engine/gear.ts';
 import { sheetOf } from '../../engine/sheet.ts';
 import {
   Boton,
@@ -20,12 +21,10 @@ import { editCharacter as apiEditar } from '../api.ts';
 import { useContent } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { NOMBRE_DISTANCIA, NOMBRE_RASGO } from '../labels.ts';
-import { textoArma, textoArmadura } from '../crear/logica.ts';
 import { RetratoEditable } from './EditorRetrato.tsx';
+import { Equipo } from './Equipo.tsx';
 import {
   agruparRasgos,
-  armadurasPoseidas,
-  armasPoseidas,
   etiquetaTipoRasgo,
   firmar,
   galeriaDeRetratos,
@@ -33,7 +32,6 @@ import {
   retratoDePersonaje,
   textoAtaqueRasgo,
   textoDesglose,
-  textoOro,
 } from './partes.ts';
 import './HojaPersonaje.css';
 
@@ -44,7 +42,13 @@ export interface HojaPersonajeProps {
 
 type EditarHoja = (patch: CharacterPatchInput, silencioso?: boolean) => Promise<boolean>;
 
-function aplicarPatchLocal(character: Character, patch: CharacterPatchInput, ix: ContentIndex, view: CharacterView): CharacterView {
+function aplicarPatchLocal(
+  character: Character,
+  patch: CharacterPatchInput,
+  ix: ContentIndex,
+  view: CharacterView,
+  peligro = false,
+): CharacterView {
   const next: Character = {
     ...character,
     equip: { ...character.equip, stowed: [...character.equip.stowed] },
@@ -60,11 +64,21 @@ function aplicarPatchLocal(character: Character, patch: CharacterPatchInput, ix:
   if (patch.look !== undefined) next.look = patch.look;
   if (patch.portrait !== undefined) next.portrait = patch.portrait;
   if (patch.notes !== undefined) next.story.notes = patch.notes;
-  if (patch.equip) {
-    if (patch.equip.primary !== undefined) next.equip.primary = patch.equip.primary;
-    if (patch.equip.secondary !== undefined) next.equip.secondary = patch.equip.secondary;
-    if (patch.equip.armor !== undefined) next.equip.armor = patch.equip.armor;
-    if (patch.equip.stowed !== undefined) next.equip.stowed = [...patch.equip.stowed];
+  if (patch.gear) {
+    const cambio = gearChange(next, ix, patch.gear.key, patch.gear.move, {
+      danger: peligro,
+      freeStress: Math.max(0, view.sheet.stressMax - next.marks.stress),
+    });
+    if (cambio.ok) {
+      next.equip = cambio.equip;
+      next.items = cambio.items;
+      if (cambio.stress > 0) {
+        next.marks = {
+          ...next.marks,
+          stress: Math.min(view.sheet.stressMax, next.marks.stress + cambio.stress),
+        };
+      }
+    }
   }
   if (patch.cards) {
     const mapa = new Map(patch.cards.map((card) => [card.id, card.loadout]));
@@ -96,6 +110,7 @@ function HojaSuelta({ view }: { view: CharacterView }) {
       if (!silencioso) avisar('Hoja guardada.', { tono: 'exito' });
       return true;
     } catch (error) {
+      setVista(view);
       const mensaje = error instanceof Error && error.message ? error.message : 'No se pudo guardar la hoja.';
       avisar(mensaje, { tono: 'error' });
       return false;
@@ -109,6 +124,8 @@ function HojaSuelta({ view }: { view: CharacterView }) {
       ix={ix}
       mesa={false}
       propio
+      peligro={false}
+      pausa={null}
       editar={editar}
       actualizarVistaLocal={(patch) => setVista((actual) => aplicarPatchLocal(actual.character, patch, ix, actual))}
     />
@@ -116,8 +133,10 @@ function HojaSuelta({ view }: { view: CharacterView }) {
 }
 
 function HojaEnMesa({ view }: { view: CharacterView }) {
-  const { ix, act, me } = useMesa();
+  const { ix, act, me, view: vistaMesa, narrating } = useMesa();
   const [vista, setVista] = useState(view);
+  const peligro = vistaMesa?.scene.kind === 'combat';
+  const pausa = narrating ? 'El DJ está narrando.' : null;
   if (vista !== view && vista.character.updatedAt !== view.character.updatedAt) {
     setVista(view);
   }
@@ -125,10 +144,14 @@ function HojaEnMesa({ view }: { view: CharacterView }) {
   if (!ix) return <Cargando texto="Cargando la hoja…" />;
 
   const editar: EditarHoja = async (patch, silencioso = false) => {
-    setVista((actual) => aplicarPatchLocal(actual.character, patch, ix, actual));
+    setVista((actual) => aplicarPatchLocal(actual.character, patch, ix, actual, peligro));
     const ok = await act.editCharacter(vista.character.id, patch);
-    if (ok && !silencioso) avisar('Hoja actualizada.', { tono: 'exito' });
-    return ok;
+    if (!ok) {
+      setVista(view);
+      return false;
+    }
+    if (!silencioso) avisar('Hoja actualizada.', { tono: 'exito' });
+    return true;
   };
 
   return (
@@ -138,8 +161,10 @@ function HojaEnMesa({ view }: { view: CharacterView }) {
       ix={ix}
       mesa
       propio={vista.character.userId === me?.id}
+      peligro={peligro}
+      pausa={pausa}
       editar={editar}
-      actualizarVistaLocal={(patch) => setVista((actual) => aplicarPatchLocal(actual.character, patch, ix, actual))}
+      actualizarVistaLocal={(patch) => setVista((actual) => aplicarPatchLocal(actual.character, patch, ix, actual, peligro))}
     />
   );
 }
@@ -149,11 +174,13 @@ interface VistaHojaProps {
   ix: ContentIndex;
   mesa: boolean;
   propio: boolean;
+  peligro: boolean;
+  pausa: string | null;
   editar: EditarHoja;
   actualizarVistaLocal: (patch: CharacterPatchInput) => void;
 }
 
-function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
+function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHojaProps) {
   const ch = view.character;
   const sheet = view.sheet;
   const [desglose, setDesglose] = useState<'evasion' | 'armadura' | 'umbrales' | null>(null);
@@ -192,17 +219,11 @@ function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
 
   const grupos = useMemo(() => agruparRasgos(sheet.features), [sheet.features]);
   const retratos = galeriaDeRetratos(ch);
-  const armas = armasPoseidas(ch, ix);
-  const armaduras = armadurasPoseidas(ch, ix);
   const cartasMano = ch.cards.filter((card) => card.loadout);
   const cartasBoveda = ch.cards.filter((card) => !card.loadout);
   const topeMano = Math.min(5, sheet.loadoutMax);
   const detalleCarta = cartaAbierta ? ix.card(cartaAbierta) : undefined;
   const entradaCarta = cartaAbierta ? ch.cards.find((card) => card.id === cartaAbierta) : undefined;
-
-  const cambiarEquipo = (patch: CharacterPatchInput): void => {
-    void editar(patch);
-  };
 
   const cambiarCarta = (id: string, loadout: boolean): void => {
     const nuevas = ch.cards.map((card) => (card.id === id ? { ...card, loadout } : { ...card }));
@@ -423,6 +444,18 @@ function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
         )}
       </section>
 
+      <Equipo
+        ch={ch}
+        sheet={sheet}
+        ix={ix}
+        propio={propio}
+        peligro={peligro}
+        pausa={pausa}
+        onGear={(gear) => {
+          void editar({ gear });
+        }}
+      />
+
       <section className="hoja__bloque" aria-labelledby="hoja-experiencias-titulo">
         <h3 id="hoja-experiencias-titulo">Experiencias</h3>
         {ch.experiences.length === 0 ? (
@@ -525,118 +558,6 @@ function VistaHoja({ view, ix, mesa, propio, editar }: VistaHojaProps) {
             )}
           </div>
         </div>
-      </section>
-
-      <section className="hoja__bloque" aria-labelledby="hoja-equipo-titulo">
-        <h3 id="hoja-equipo-titulo">Equipo</h3>
-        <div className="hoja__equipo">
-          <label className="hoja__campo">
-            <span>Arma principal</span>
-            <select
-              className="hoja__select"
-              value={ch.equip.primary ?? ''}
-              onChange={(evento) => {
-                const valor = evento.target.value || null;
-                const def = valor ? ix.weapon(valor) : undefined;
-                cambiarEquipo({
-                  equip: {
-                    primary: valor,
-                    ...(def && def.hands === 2 ? { secondary: null } : {}),
-                  },
-                });
-              }}
-            >
-              <option value="">Sin arma</option>
-              {armas.map((id) => (
-                <option key={id} value={id}>
-                  {ix.weapon(id)?.name ?? id}
-                </option>
-              ))}
-            </select>
-          </label>
-          {mesa ? <p className="hoja__nota">Cambiar de arma en peligro cuesta 1 de Estrés.</p> : null}
-          {ch.equip.primary && ix.weapon(ch.equip.primary) ? (
-            <p className="hoja__nota">{textoArma(ix.weapon(ch.equip.primary)!)}</p>
-          ) : null}
-
-          <label className="hoja__campo">
-            <span>Arma secundaria</span>
-            <select
-              className="hoja__select"
-              value={ch.equip.secondary ?? ''}
-              disabled={mesa && Boolean(ch.equip.secondary && ix.weapon(ch.equip.secondary)?.hands === 2)}
-              onChange={(evento) => cambiarEquipo({ equip: { secondary: evento.target.value || null } })}
-            >
-              <option value="">Sin arma secundaria</option>
-              {armas.map((id) => (
-                <option key={id} value={id}>
-                  {ix.weapon(id)?.name ?? id}
-                </option>
-              ))}
-            </select>
-          </label>
-          {ch.equip.secondary && ix.weapon(ch.equip.secondary) ? (
-            <p className="hoja__nota">{textoArma(ix.weapon(ch.equip.secondary)!)}</p>
-          ) : null}
-
-          <label className="hoja__campo">
-            <span>Armadura</span>
-            <select
-              className="hoja__select"
-              value={ch.equip.armor ?? ''}
-              disabled={mesa}
-              onChange={(evento) => cambiarEquipo({ equip: { armor: evento.target.value || null } })}
-            >
-              <option value="">Sin armadura</option>
-              {armaduras.map((id) => (
-                <option key={id} value={id}>
-                  {ix.armor(id)?.name ?? id}
-                </option>
-              ))}
-            </select>
-          </label>
-          {mesa ? <p className="hoja__nota">La armadura no se cambia en peligro.</p> : null}
-          {ch.equip.armor && ix.armor(ch.equip.armor) ? (
-            <p className="hoja__nota">{textoArmadura(ix.armor(ch.equip.armor)!, ch.level)}</p>
-          ) : null}
-
-          {ch.equip.stowed.length > 0 ? (
-            <div>
-              <h4>Guardadas</h4>
-              <ul className="hoja__lista">
-                {ch.equip.stowed.map((id) => (
-                  <li key={id}>
-                    {ix.weapon(id)?.name ?? ix.armor(id)?.name ?? id}
-                    {ix.weapon(id) ? `: ${textoArma(ix.weapon(id)!)}` : ''}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      <section className="hoja__bloque" aria-labelledby="hoja-objetos-titulo">
-        <h3 id="hoja-objetos-titulo">Objetos y oro</h3>
-        <p className="hoja__oro">Oro: {textoOro(ch)}</p>
-        {ch.items.length === 0 ? (
-          <p className="hoja__nota">Sin objetos.</p>
-        ) : (
-          <ul className="hoja__lista">
-            {ch.items.map((item) => (
-              <li key={item.id}>
-                <strong>
-                  {item.name}
-                  {item.qty !== 1 ? ` ×${item.qty}` : ''}
-                </strong>
-                {item.note ? `: ${item.note}` : ''}
-                {item.defId && ix.item(item.defId)?.text ? (
-                  <span className="hoja__item-texto"> {ix.item(item.defId)!.text}</span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
 
       <section className="hoja__bloque" aria-labelledby="hoja-historia-titulo">
