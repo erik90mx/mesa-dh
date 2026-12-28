@@ -112,7 +112,11 @@
 }
 
 .crear__paso h2 {
-  font-size: var(--tam-26);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 2.125rem;
+  font-weight: 600;
+  line-height: 0.95;
 }
 
 .crear__paso-cabecera {
@@ -245,7 +249,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-clase--activa {
+.crear-clase--activa,
+.crear-clase--activa:hover,
+.crear-clase--activa:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -430,7 +437,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-herencia--activa {
+.crear-herencia--activa,
+.crear-herencia--activa:hover,
+.crear-herencia--activa:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -505,7 +515,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-comunidad--activa {
+.crear-comunidad--activa,
+.crear-comunidad--activa:hover,
+.crear-comunidad--activa:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -544,7 +557,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-rasgos__valor--activo {
+.crear-rasgos__valor--activo,
+.crear-rasgos__valor--activo:hover,
+.crear-rasgos__valor--activo:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -578,7 +594,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-rasgo--activo {
+.crear-rasgo--activo,
+.crear-rasgo--activo:hover,
+.crear-rasgo--activo:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -639,7 +658,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-equipo__opcion--activa {
+.crear-equipo__opcion--activa,
+.crear-equipo__opcion--activa:hover,
+.crear-equipo__opcion--activa:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -696,17 +718,26 @@
   align-items: stretch;
   gap: var(--espacio-2);
   min-width: 0;
-  border: 1px solid var(--linea);
+  border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-panel);
   corner-shape: bevel;
-  background: var(--bosque);
+  background: var(--tablon);
+  box-shadow: var(--canto);
   overflow: hidden;
 }
 
-.crear-carta--activa {
+.crear-carta--activa,
+.crear-carta--activa:hover {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
+}
+
+.crear-carta--activa .crear-carta__ver,
+.crear-carta--activa .crear-carta__ver:hover,
+.crear-carta--activa .crear-carta__ver:active {
+  background: var(--transparente);
 }
 
 .crear-carta__ver {
@@ -791,8 +822,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear-carta__elegir--activa {
-  border-color: #ffe3a1;
+.crear-carta__elegir--activa,
+.crear-carta__elegir--activa:hover,
+.crear-carta__elegir--activa:active {
+  border-color: var(--dado-esperanza-1);
   background: var(--oro);
   box-shadow: var(--canto-oro);
   color: var(--tinta);
@@ -832,7 +865,10 @@
   background: var(--tablon-vivo);
 }
 
-.crear__chip--activo {
+.crear__chip--activo,
+.crear__chip--activo:hover,
+.crear__chip--activo:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);
@@ -871,7 +907,11 @@
 }
 
 .crear-resumen h2 {
-  font-size: var(--tam-26);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 2.125rem;
+  font-weight: 600;
+  line-height: 0.95;
 }
 
 .crear-resumen__cabecera {
@@ -1086,7 +1126,11 @@
 
 .nivel__bloque h2 {
   margin: 0;
-  font-size: var(--tam-26);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 2.125rem;
+  font-weight: 600;
+  line-height: 0.95;
 }
 
 .nivel__bloque h3 {
@@ -1293,7 +1337,10 @@
   background: var(--tablon-vivo);
 }
 
-.nivel__opcion--activa {
+.nivel__opcion--activa,
+.nivel__opcion--activa:hover,
+.nivel__opcion--activa:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);

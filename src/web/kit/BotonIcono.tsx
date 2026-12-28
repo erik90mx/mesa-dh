@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import type { VarianteBoton } from './Boton.tsx';
-import './BotonIcono.css';
+import './Boton.css';
 
 export interface BotonIconoProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> {
   label: string;

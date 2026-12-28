@@ -52,7 +52,7 @@ export function Carta({
 
   return (
     <article
-      className={`carta${className ? ` ${className}` : ''}`}
+      className={`carta papel${className ? ` ${className}` : ''}`}
       style={{ '--dominio-color': info.color } as CSSProperties}
     >
       <div className="carta__banda">
@@ -65,6 +65,7 @@ export function Carta({
         </span>
       </div>
       <div className="carta__cuerpo">
+        <Icono className="carta__marca" size={128} strokeWidth={1.75} aria-hidden="true" />
         <h3 className="carta__nombre">
           {nombreFinal}
           {nombreEnFinal && nombreEnFinal !== nombreFinal ? (

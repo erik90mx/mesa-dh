@@ -1,20 +1,19 @@
-.boton {
+/* Botones con texto y de solo icono: mismo material y mismos estados. */
+.boton,
+.boton-icono {
+  --fondo-vivo: var(--tablon-vivo);
+  --letra-viva: var(--marfil);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--espacio-2);
   min-height: var(--toque);
-  padding: var(--espacio-2) var(--espacio-4);
   border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-boton);
   corner-shape: bevel;
   background: var(--tablon);
   box-shadow: var(--canto);
-  color: var(--hueso);
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-17);
-  font-weight: 600;
-  line-height: 1.15;
+  color: var(--marfil);
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--tiempo-toque) ease,
@@ -22,67 +21,89 @@
     opacity var(--tiempo-toque) ease;
 }
 
-.boton svg {
+.boton {
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-4);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.boton-icono {
+  min-width: var(--toque);
+  padding: var(--espacio-2);
+}
+
+:is(.boton, .boton-icono) svg {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
 }
 
-.boton:hover:not(:disabled) {
-  background: var(--tablon-vivo);
-}
-
-.boton:active:not(:disabled) {
-  background: var(--tablon-vivo);
-  transform: scale(0.98);
-}
-
-.boton:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.boton--principal {
-  border-color: #ffe3a1;
+:is(.boton--principal, .boton-icono--principal) {
+  --fondo-vivo: var(--dado-esperanza-1);
+  --letra-viva: var(--tinta);
+  border-color: var(--dado-esperanza-1);
   background: var(--oro);
   box-shadow: var(--canto-oro);
   color: var(--tinta);
 }
 
-.boton--principal:hover:not(:disabled),
-.boton--principal:active:not(:disabled) {
-  background: var(--dado-esperanza-1);
-}
-
-.boton--secundario {
-  border-color: var(--corteza-clara);
-  background: var(--tablon);
-  box-shadow: var(--canto);
-  color: var(--hueso);
-}
-
-.boton--discreto {
+:is(.boton--discreto, .boton-icono--discreto) {
   border-color: var(--transparente);
   background: var(--transparente);
+  box-shadow: none;
   color: var(--niebla);
 }
 
-.boton--discreto:hover:not(:disabled),
-.boton--discreto:active:not(:disabled) {
-  background: var(--tablon-vivo);
-  color: var(--hueso);
-}
-
-.boton--peligro {
+:is(.boton--peligro, .boton-icono--peligro) {
+  --fondo-vivo: var(--sangre);
+  --letra-viva: var(--tinta);
   border-color: var(--sangre);
   background: var(--sangre-hondo);
-  color: var(--hueso);
 }
 
-.boton--peligro:hover:not(:disabled),
-.boton--peligro:active:not(:disabled) {
-  background: var(--sangre);
-  color: var(--tinta);
+.papel :is(.boton--peligro, .boton-icono--peligro) {
+  --letra-viva: var(--marfil);
+}
+
+/* Señalar, solo donde hay ratón: en táctil se quedaría pegado después de tocar. */
+@media (hover: hover) {
+  :is(.boton, .boton-icono):hover:not(:disabled) {
+    background: var(--fondo-vivo);
+    color: var(--letra-viva);
+  }
+}
+
+:is(.boton, .boton-icono):active:not(:disabled) {
+  background: var(--fondo-vivo);
+  box-shadow: var(--canto-hundido);
+  color: var(--letra-viva);
+  transform: scale(0.98);
+}
+
+/* Apagado: la madera o el oro se hunden y pierden la luz. Trabajando conserva su material. */
+:is(.boton, .boton-icono):disabled {
+  cursor: not-allowed;
+}
+
+:is(.boton, .boton-icono)[aria-busy='true'] {
+  cursor: progress;
+}
+
+:is(.boton, .boton-icono):disabled:not([aria-busy='true']) {
+  border-color: var(--linea);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--niebla);
+}
+
+:is(.boton--discreto, .boton-icono--discreto):disabled:not([aria-busy='true']) {
+  border-color: var(--transparente);
+  background: var(--transparente);
+  box-shadow: none;
+  opacity: 0.6;
 }
 
 .boton__texto {
