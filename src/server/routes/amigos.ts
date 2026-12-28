@@ -6,6 +6,7 @@ import type { AppEnv } from '../auth.ts';
 import { enviarAvisos } from '../avisos.ts';
 import type { AppContext } from '../context.ts';
 import { HttpError, readJson } from '../http.ts';
+import { traductorDe } from '../../idiomas/servidor.ts';
 
 const invitaSchema = z.object({
   friendUserId: z.string().trim().min(1).max(120),
@@ -54,7 +55,9 @@ export function createAmigosRoutes(context: AppContext): Hono<AppEnv> {
       {
         userId: friendUserId,
         kind: 'friend_invite',
-        body: `${user.name} te invita a la partida «${campaign.title}».`,
+        body: traductorDe(campaign.language ?? 'es').linea(
+          `${user.name} te invita a la partida «${campaign.title}».`,
+        ),
         href: `/dh/unirme/${campaign.code}`,
         campaignId: campaign.id,
       },

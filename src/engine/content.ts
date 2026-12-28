@@ -292,11 +292,14 @@ function applyTranslations(value: unknown, es: Record<string, Record<string, unk
   for (const entry of Object.values(object)) applyTranslations(entry, es);
 }
 
-export function mergeSpanish(
+export function mergeTexts(
   base: ContentPack,
-  es: Record<string, { name?: string; text?: string; [campo: string]: unknown }>,
+  texts: Record<string, { name?: string; text?: string; [campo: string]: unknown }>,
 ): ContentPack {
   const copy = cloneValue(base);
-  applyTranslations(copy, es as Record<string, Record<string, unknown>>);
+  applyTranslations(copy, texts as Record<string, Record<string, unknown>>);
   return copy;
 }
+
+/** Nombre anterior; se conserva para no romper a quienes ya lo importan. */
+export const mergeSpanish = mergeTexts;

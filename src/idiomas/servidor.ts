@@ -1,5 +1,6 @@
 // El servidor en el idioma de quien pregunta, o en el de una mesa.
 import { existsSync, readFileSync } from 'node:fs';
+import { getGlobalConfig } from '@/lib/db/app-settings';
 import { localeOfServerLanguage, resolveRequestLocale } from '@/lib/i18n/locale';
 import { esIdioma, type Idioma } from './idioma.ts';
 import { creaLector } from './lineas.ts';
@@ -31,7 +32,14 @@ export function traductorDe(idioma: Idioma): Traductor {
   let hecho = traductores.get(idioma);
   if (!hecho) {
     const ruta = new URL(`../../content/idiomas/${idioma}.json`, import.meta.url);
-    const catalogo = idioma !== 'es' && existsSync(ruta) ? (JSON.parse(readFileSync(ruta, 'utf8')) as Catalogo) : SIN_CATALOGO;
+    let catalogo: Catalogo = SIN_CATALOGO;
+    if (idioma !== 'es') {
+      try {
+        if (existsSync(ruta)) catalogo = JSON.parse(readFileSync(ruta, 'utf8')) as Catalogo;
+      } catch {
+        catalogo = SIN_CATALOGO;
+      }
+    }
     traductores.set(idioma, (hecho = creaTraductor(idioma, catalogo)));
   }
   return hecho;
@@ -41,9 +49,10 @@ export function traductorDe(idioma: Idioma): Traductor {
  * El idioma de una petición, con el mismo orden que Open Game Master: lo elegido (cabecera o
  * cookie), el del servidor (`serverLanguage`, que llega por el puente) y el del navegador.
  */
-export function idiomaDe(request: Request, serverLanguage?: unknown): Idioma {
+export function idiomaDe(request: Request, serverLanguage: string = getGlobalConfig().serverLanguage): Idioma {
   const elegido = request.headers.get('x-odm-locale');
   if (esIdioma(elegido)) return elegido;
-  if (!request.headers.has('accept-language') && !request.headers.has('cookie') && !serverLanguage) return 'es';
-  return resolveRequestLocale(request, null, localeOfServerLanguage(typeof serverLanguage === 'string' ? serverLanguage : null));
+  // Sin nada que lo diga (una herramienta, una prueba), el de siempre.
+  if (!request.headers.has('accept-language')) return resolveRequestLocale(request, null, localeOfServerLanguage(serverLanguage) ?? 'es');
+  return resolveRequestLocale(request, null, localeOfServerLanguage(serverLanguage));
 }

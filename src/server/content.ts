@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { isWornPlace, type WornPlace } from '@/lib/srd/worn-places';
-import { indexContent, mergeSpanish } from '../engine/content.ts';
+import { indexContent, mergeTexts } from '../engine/content.ts';
+import type { Idioma } from '../idiomas/idioma.ts';
 import type { ContentIndex } from '../engine/content.ts';
 import type { ContentPack, EnvironmentDef, AdversaryDef } from '../shared/types.ts';
 
@@ -32,6 +33,7 @@ export interface PlayerContent extends Omit<ContentPack, 'adversaries' | 'enviro
 }
 
 export interface LoadedContent {
+  idioma: Idioma;
   pack: ContentPack;
   ix: ContentIndex;
   frames: Frame[];
@@ -49,9 +51,11 @@ export interface LoadedContent {
 export interface ContentOptions {
   dir?: string;
   base?: ContentPack;
+  /** Traducción explícita; si falta se busca la del idioma. */
   es?: Record<string, { name?: string; text?: string; [campo: string]: unknown }> | null;
   frames?: Frame[] | null;
   art?: Partial<ArtTable> | null;
+  idioma?: Idioma;
 }
 
 const defaultDir = fileURLToPath(new URL('../../content/', import.meta.url));
@@ -171,9 +175,26 @@ function buildPlayer(pack: ContentPack, retratos: Record<string, string[]>): Pla
   };
 }
 
+function translateFrames(frames: Frame[], translations: unknown): Frame[] {
+  if (!translations || typeof translations !== 'object' || Array.isArray(translations)) return frames;
+  const byId = translations as Record<string, unknown>;
+  return frames.map((frame) => {
+    if (!Object.hasOwn(byId, frame.id)) return frame;
+    const raw = byId[frame.id];
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return frame;
+    const entry = raw as Record<string, unknown>;
+    return {
+      ...frame,
+      ...(typeof entry.name === 'string' ? { name: entry.name } : {}),
+      ...(typeof entry.text === 'string' ? { text: entry.text } : {}),
+    };
+  });
+}
+
 export function makeContent(packInput: ContentPack, options: ContentOptions = {}): LoadedContent {
-  const es = options.es === undefined ? null : options.es;
-  const baseCopy = mergeSpanish(packInput, es ?? {});
+  const idioma = options.idioma ?? 'es';
+  const texts = options.es === undefined ? null : options.es;
+  const baseCopy = mergeTexts(packInput, texts ?? {});
   const art = normalizeArt(options.art);
   const pack = applyArt(baseCopy, art);
   for (const adversary of pack.adversaries as AdversaryDef[]) {
@@ -190,6 +211,7 @@ export function makeContent(packInput: ContentPack, options: ContentOptions = {}
   const etag = `"${createHash('sha256').update(playerJson).digest('hex')}"`;
   const framesEtag = `"${createHash('sha256').update(JSON.stringify(frames)).digest('hex')}"`;
   return {
+    idioma,
     pack,
     ix,
     frames,
@@ -207,23 +229,34 @@ export function makeContent(packInput: ContentPack, options: ContentOptions = {}
 
 export function loadContent(options: ContentOptions = {}): LoadedContent {
   const dir = (options.dir ?? defaultDir).replace(/\/?$/, '/');
+  const idioma = options.idioma ?? 'es';
   const base =
     options.base ??
     optionalJson<ContentPack>(`${dir}base.json`);
   if (!base) throw new Error(`No se pudo leer ${dir}base.json`);
-  const es =
+  const texts =
     options.es !== undefined
       ? options.es
-      : optionalJson<Record<string, { name?: string; text?: string; [campo: string]: unknown }>>(
-          `${dir}es.json`,
-        );
-  const frames =
+      : idioma === 'en'
+        ? null
+        : optionalJson<Record<string, { name?: string; text?: string; [campo: string]: unknown }>>(
+            `${dir}${idioma}.json`,
+          );
+  const rawFrames =
     options.frames !== undefined
       ? options.frames
       : optionalJson<Frame[]>(`${dir}marcos.json`);
+  const frameTranslations =
+    idioma === 'es'
+      ? optionalJson<unknown>(`${dir}marcos.es.json`)
+      : optionalJson<unknown>(`${dir}marcos.${idioma}.json`);
+  const frames =
+    rawFrames === null || rawFrames === undefined
+      ? rawFrames
+      : translateFrames(normalizeFrames(rawFrames), frameTranslations);
   const rawArt =
     options.art !== undefined
       ? options.art
       : optionalJson<Partial<ArtTable>>(`${dir}arte.json`);
-  return makeContent(base, { es, frames, art: rawArt });
+  return makeContent(base, { es: texts, frames, art: rawArt, idioma });
 }

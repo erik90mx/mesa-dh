@@ -2,6 +2,7 @@
 // Cambiarlo obliga a revisar docs/ARQUITECTURA.md.
 
 import type { WornPlace } from '@/lib/srd/worn-places';
+import type { Idioma } from '../idiomas/idioma.ts';
 
 export const TRAITS = ['agility', 'strength', 'finesse', 'instinct', 'presence', 'knowledge'] as const;
 export type Trait = (typeof TRAITS)[number];
@@ -955,6 +956,8 @@ export interface Campaign {
   frame: string;
   premise: string;
   avoid: string;
+  /** Idioma de la historia: en el que narra el DJ y con el que se guardan los nombres. Falta en las de antes: español. */
+  language?: Idioma;
   cover: string;
   status: CampaignStatus;
   members: Member[];

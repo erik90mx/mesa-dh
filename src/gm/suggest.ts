@@ -2,6 +2,7 @@ import type { Game } from '../engine/game.ts';
 import type { Message } from '../shared/types.ts';
 import type { ChatMessage, ChatResult, Llm, ToolDef } from './llm.ts';
 import { loadPrompt } from './context.ts';
+import { bloqueIdioma, idiomaDeCampana, recordatorioIdioma } from './idioma.ts';
 
 const MAX_SUGGESTIONS = 3;
 const MAX_LENGTH = 90;
@@ -137,8 +138,9 @@ export async function updateSuggestions(
     if (signal?.aborted) return false;
     const start = deps.load(id);
     if (start.c.turn.status !== 'idle' || start.c.turn.suggestions.length > 0) return false;
+    const idioma = idiomaDeCampana(start.c);
     const startStamp = messageStamp(deps.messages(id));
-    const user = [
+    const baseUser = [
       sceneInfo(start),
       '',
       'Lo último que pasó:',
@@ -146,8 +148,16 @@ export async function updateSuggestions(
       '',
       'Propón hasta tres sugerencias con la herramienta sugerir.',
     ].join('\n');
+    const reminder = recordatorioIdioma(idioma);
+    const user = reminder ? `${baseUser}\n\n${reminder}` : baseUser;
+    const idiomaBlock = bloqueIdioma(idioma);
     const messages: ChatMessage[] = [
-      { role: 'system', content: loadPrompt('sugerencias') },
+      {
+        role: 'system',
+        content: idiomaBlock
+          ? `${loadPrompt('sugerencias')}\n\n${idiomaBlock}`
+          : loadPrompt('sugerencias'),
+      },
       { role: 'user', content: user },
     ];
     const result = await deps.llm.chat(messages, {
