@@ -168,6 +168,7 @@ interface Collected {
   beastformActive: boolean;
   beastformAttack: EffectAttack | undefined;
   unavailableSpells: string[];
+  relicWarning: boolean;
 }
 
 function hasLightInDark(ch: Character): boolean {
@@ -321,6 +322,29 @@ function collectCharacter(ch: Character, ix: ContentIndex): Collected {
     }
   }
 
+  // Objetos llevados: sus efectos siempre activos cuentan una vez por definición.
+  const seenItems = new Set<string>();
+  let hasRelic = false;
+  let relicWarning = false;
+  for (const item of ch.items ?? []) {
+    if (!item.defId || (item.qty ?? 0) <= 0) continue;
+    const def = ix.item(item.defId);
+    if (!def || def.kind === 'consumable') continue;
+    if (seenItems.has(def.id)) continue;
+    const isRelic = def.nameEn.endsWith('Relic');
+    if (isRelic) {
+      if (hasRelic) {
+        relicWarning = true;
+        continue;
+      }
+      hasRelic = true;
+    }
+    seenItems.add(def.id);
+    for (const effect of def.effects ?? []) {
+      if (effect.always === true) addEffect(effect, def.id, def.name, null, null);
+    }
+  }
+
   // Efectos activos guardados en el personaje.
   for (const active of ch.effects ?? []) {
     effects.push({
@@ -363,6 +387,7 @@ function collectCharacter(ch: Character, ix: ContentIndex): Collected {
     beastformActive,
     beastformAttack,
     unavailableSpells,
+    relicWarning,
   };
 }
 
@@ -1124,6 +1149,7 @@ export function sheetOf(ch: Character, ix: ContentIndex, hit?: { types: readonly
   for (const name of collected.unavailableSpells) {
     warnings.push(`${name} no está disponible en forma bestial`);
   }
+  if (collected.relicWarning) warnings.push('Solo puedes llevar una reliquia');
   sheet.warnings = warnings;
 
   return sheet;

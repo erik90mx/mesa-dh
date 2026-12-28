@@ -1,6 +1,8 @@
 // Contrato común de motor, servidor, DJ y web. Solo tipos y constantes: nada de lógica.
 // Cambiarlo obliga a revisar docs/ARQUITECTURA.md.
 
+import type { WornPlace } from '@/lib/srd/worn-places';
+
 export const TRAITS = ['agility', 'strength', 'finesse', 'instinct', 'presence', 'knowledge'] as const;
 export type Trait = (typeof TRAITS)[number];
 
@@ -270,6 +272,8 @@ export interface WeaponDef extends Named {
   damage: Formula;
   types: DamageType[];
   features: Feature[];
+  /** Dibujo familia/clave de Open Game Master; lo pone el servidor desde content/arte.json. */
+  art?: string | null;
 }
 
 export interface ArmorDef extends Named {
@@ -278,12 +282,18 @@ export interface ArmorDef extends Named {
   major: number;
   severe: number;
   features: Feature[];
+  /** Dibujo familia/clave de Open Game Master; lo pone el servidor desde content/arte.json. */
+  art?: string | null;
 }
 
 export interface ItemDef extends Named {
   kind: 'loot' | 'consumable' | 'gear';
   actions: ActionDef[];
   effects: EffectDef[];
+  /** Dibujo familia/clave de Open Game Master; lo pone el servidor desde content/arte.json. */
+  art?: string | null;
+  /** Lugar del cuerpo donde se lleva; lo pone el servidor desde content/arte.json. */
+  place?: WornPlace | null;
 }
 
 export interface BeastformDef extends Named {
@@ -397,6 +407,8 @@ export interface InventoryItem {
   name: string;
   qty: number;
   note: string;
+  /** Puesto en su lugar del cuerpo; sin el campo, en la mochila. */
+  worn?: boolean;
 }
 
 export interface Companion {

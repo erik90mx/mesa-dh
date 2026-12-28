@@ -83,6 +83,7 @@ const inventoryItemSchema = z.object({
     .min(0, 'La cantidad válida va de 0 a 99 unidades.')
     .max(99, 'La cantidad válida va de 0 a 99 unidades.'),
   note: texto(500),
+  worn: z.boolean().optional(),
 });
 
 const advanceSchema = z.object({
