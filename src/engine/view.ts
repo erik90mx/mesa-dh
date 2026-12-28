@@ -51,7 +51,7 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
       conditions: cloneValue(adversary.conditions),
       defeated: adversary.defeated,
       fate: adversary.fate,
-      portrait: adversary.portrait,
+      portrait: adversary.portrait ?? def?.art ?? null,
       difficulty: adversary.known ? adversaryDifficulty({ c, pcs, ix }, adversary) : null,
     };
   });

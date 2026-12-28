@@ -6,6 +6,17 @@ import { startCombat } from '../src/engine/gm-moves.ts';
 import { makePartidaGame, makePc } from './motor-partida-fixture.ts';
 
 describe('vista sin secretos', () => {
+  test('un adversario sin retrato propio enseña el dibujo de su ficha', () => {
+    const g = makePartidaGame([makePc('p1', 'Kael')]);
+    startCombat(g, [{ name: 'Bandido' }]);
+    const adversario = g.c.scene.adversaries[0]!;
+    const retrato = () => viewOf(g.c, g.pcs, g.ix).scene.adversaries[0]!.portrait;
+    g.ix.adversary(adversario.defId)!.art = '/assets/bandido.webp';
+    expect(retrato()).toBe('/assets/bandido.webp');
+    adversario.portrait = '/assets/capitana.webp';
+    expect(retrato()).toBe('/assets/capitana.webp');
+  });
+
   test('viewOf y cardOf ocultan plan, notas secretas, cuentas secretas, PV y Dificultad desconocida', () => {
     const kael = makePc('p1', 'Kael');
     const g = makePartidaGame([kael]);
