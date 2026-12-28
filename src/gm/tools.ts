@@ -850,7 +850,7 @@ export function toolDefs(g: Game): ToolDef[] {
       parameters: schemaProps(
         {
           titulo_nuevo: { type: 'string', description: 'Título del capítulo siguiente.' },
-          resumen: { type: 'string', description: 'Resumen del capítulo que cierra, de 2 a 4 frases.' },
+          resumen: { type: 'string', description: 'Resumen del capítulo que cierra, de 2 a 4 frases en presente, para que los jugadores lo lean al volver: qué lograron, qué cambió y qué los espera. Solo lo que ellos saben.' },
           momentos: {
             type: 'array',
             items: { type: 'string' },

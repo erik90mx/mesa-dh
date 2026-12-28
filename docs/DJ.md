@@ -7,8 +7,8 @@ Los textos de `src/gm/prompts/*.md` se leen tal cual al arrancar. Aquí va lo qu
 1. **`system`**, casi fijo (para que el proveedor lo reutilice): `sistema.md`; luego `# Esta campaña`: título, guía del marco, idea del grupo, temas a evitar, plan secreto; `# Los personajes`: por cada uno, nombre, pronombres, clase, subclase, ascendencia, comunidad, aspecto, Experiencias, historia, vínculos y, en una línea cada uno, sus rasgos y cartas en mano; `# Para elegir`: adversarios y entornos del rango del grupo (solo nombre y tipo) e imágenes de escena; `# Lo que ha pasado`: la memoria (`secret.summary`).
 2. **Historia** desde `secret.summaryUpTo`: lo del DJ es `assistant`; lo demás, `user`, unido si va seguido. Formato: `Kael: texto`; tiradas y sucesos, `[Tirada] Kael, Agilidad: 17 contra 14, éxito con Esperanza.` y `[Mesa] Kael marca 2 PV.`; entre jugadores, `[Entre jugadores] Kael: …`; escena nueva, `[Escena] El faro hundido`.
 3. **Mensajes del turno** (`turns.doc.messages`). El primero es `user` con tres bloques y se queda igual durante todo el turno:
-   - `[MESA AHORA]`: escena, capítulo, sesión, Miedo, foco y activaciones gratis; cada personaje con PV, Estrés, Esperanza, armadura, Evasión, umbrales, condiciones y efectos; cada adversario vivo con id, lo que le queda ("le quedan 6 de 7 PV y 0 de 3 de Estrés", para que no se lea al revés), Dificultad, umbrales, distancia, con quién pelea, condiciones, y la ficha completa (ataque, Experiencias, motivos, texto de sus rasgos) una sola vez por tipo; entorno con sus rasgos; cuentas regresivas con su efecto; cuatro nombres libres para PNJ nuevos.
-   - `[NOTAS]`: misiones abiertas, PNJ, lugares y hechos, con quién lo sabe y si es secreto. Hasta unos 2500 tokens: primero lo nombrado en los últimos mensajes, luego lo más reciente.
+   - `[MESA AHORA]`: escena, capítulo, sesión, Miedo, foco y activaciones gratis; cada personaje con PV, Estrés, Esperanza, armadura, Evasión, umbrales, condiciones y efectos; dónde están, los lugares que ya conocen y, en combate, el tablero con la casilla de cada personaje; cada adversario vivo con id, lo que le queda ("le quedan 6 de 7 PV y 0 de 3 de Estrés", para que no se lea al revés), Dificultad, umbrales, a cuántas casillas tiene a cada personaje y si está a cubierto o sin línea de visión, con quién pelea, condiciones, y la ficha completa (ataque, Experiencias, motivos, texto de sus rasgos) una sola vez por tipo; entorno con sus rasgos; cuentas regresivas con su efecto; cuatro nombres libres para PNJ nuevos.
+   - `[NOTAS]`: misiones abiertas con sus metas, PNJ con su papel y su trato con cada personaje, lugares, hechos y capítulos cerrados, con quién lo sabe y si es secreto. Hasta unos 2500 tokens: primero lo nombrado en los últimos mensajes, luego lo más reciente.
    - `[JUGADA]`: lo que dijo el jugador, o la `guide` del motor.
    - `[ESTILO]`, solo si hace falta: frases que el DJ viene repitiendo (`variety.ts`). Temporal, nunca se guarda.
 
@@ -23,22 +23,22 @@ Nombres y parámetros en español. Los nombres de personas aceptan id o nombre. 
 | `pedir_tirada` | `personajes[]`, `rasgo` (agilidad, fuerza, destreza, instinto, presencia, conocimiento), `dificultad` 5–30, `motivo`, `tipo` accion/reaccion, `ventaja?`, `desventaja?` (texto: por qué), `experiencias?[]`, `si_logra?`, `si_falla?`, `dano?` {formula, tipo, directo}, `condicion?` (lo que sufre quien falla una reacción), `mitad_si_logra?` | `askRoll`; espera |
 | `atacar` | `personaje`, `arma?`, `objetivos[]`, `ventaja?`, `desventaja?` | `attack`; espera |
 | `usar_rasgo` | `personaje`, `rasgo` (nombre de carta, rasgo u objeto), `accion?`, `objetivos?[]`, `cantidad?` | `useAction`; puede esperar |
-| `iniciar_combate` | `adversarios[]` {`nombre`, `cantidad`, `apodo?`, `distancia?`}, `entorno?` | `startCombat` |
+| `iniciar_combate` | `adversarios[]` {`nombre`, `cantidad`, `apodo?`, `distancia?`}, `entorno?`, `terreno?` (bosque, cueva, pantano, ribera, interior, campo) | `startCombat`; abre el tablero |
 | `activar_adversario` | `adversario`, `accion` ataque/rasgo, `rasgo?`, `objetivos[]`, `ventaja?`, `desventaja?`, `experiencia?` | `activate`; puede esperar |
 | `ataque_en_grupo` | `adversarios[]`, `objetivo` | `groupAttack`; puede esperar |
-| `mover` | `quien`, `distancia` (cuerpo a cuerpo, muy cerca, cerca, lejos, muy lejos), `con?[]` | `move` |
+| `mover` | `quien`, `distancia?` (cuerpo a cuerpo, muy cerca, cerca, lejos, muy lejos), `casilla?` ("12,4"; manda sobre `distancia`), `con?[]` | `move`; un adversario que pasa de 6 casillas gasta foco |
 | `terminar_combate` | `como` (derrotados, huyen, se_rinden, tregua) | `endCombat` |
 | `danar` | `objetivo`, `formula`, `tipo` fisico/magico/ambos, `directo?`, `causa` | `harm`; puede esperar |
 | `ajustar` | `objetivo`, `recurso` pv/estres/armadura/esperanza, `cantidad` (positivo recupera, negativo gasta o marca), `causa` | `adjust` |
 | `condicion` | `objetivo`, `condicion`, `poner`, `hasta?` | `setCondition` |
 | `gastar_miedo` | `cantidad`, `para` | `spendFear`; suma ese número de `freeMoves` si es para actuar en combate |
 | `cuenta_regresiva` | `hacer` crear/avanzar/quitar, `nombre`, `pasos?`, `tipo?` cada_tirada/progreso/consecuencia/manual/descanso, `al_llegar?`, `secreta?`, `repite?` | `countdown` |
-| `escena` | `titulo`, `lugar`, `descripcion`, `tipo`, `imagen?`, `entorno?` | `newScene` |
+| `escena` | `titulo`, `lugar`, `descripcion`, `tipo`, `imagen?`, `entorno?`, `dentro_de?`, `rumbo?`, `distancia?` | `newScene`; pone el lugar en la región |
 | `dar` | `personaje`, `objeto?`, `cantidad?`, `oro?` (puñados; negativo quita) | `give` |
-| `anotar` | `tipo` pnj/lugar/mision/hecho, `titulo`, `texto`, `estado?`, `saben?`, `secreto?`, `retrato?` | `note` |
+| `anotar` | `tipo` pnj/lugar/mision/hecho, `titulo`, `texto`, `oculto?`, `estado?`, `saben?`, `secreto?`, `retrato?`; misión: `metas?[]`, `metas_cumplidas?[]`; PNJ: `papel?`, `trato?` (hostil, antipatia, recelo, neutral, cordial, amistad, confianza, devocion), `trato_con?[]`, `trato_motivo?`; lugar: `dentro_de?`, `rumbo?`, `distancia?` | `note` |
 | `ofrecer_descanso` | `tipo` corto/largo | `startRest`; espera |
 | `subir_nivel` | `motivo` | `grantLevel` |
-| `cerrar_capitulo` | `titulo_nuevo` | cierra y pide el resumen a `capitulo.md` |
+| `cerrar_capitulo` | `titulo_nuevo`, `resumen`, `momentos[]`, `titulo?` (si no tenía) | `closeChapter` |
 | `buscar_adversarios` | `texto?`, `rango?`, `tipo?` | hasta 8 con una línea cada uno |
 | `sugerir` | `opciones[3]` | `turn.suggestions`; termina el turno |
 
