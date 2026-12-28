@@ -6,7 +6,7 @@ import { Abriendo, PanelMarco } from './Datos.tsx';
 import { Conexiones } from './Conexiones.tsx';
 import { Grupo } from './Grupo.tsx';
 
-const PanelVinculos = lazy(() => import('./PanelVinculos.tsx'));
+const PanelVinculos = lazy(() => import('./PanelVinculos.tsx').then((modulo) => ({ default: modulo.PanelVinculos })));
 
 type SeccionGrupo = 'party' | 'bonds';
 
@@ -18,8 +18,10 @@ const TABS: SubTabDef<SeccionGrupo>[] = [
 export function PanelGrupo() {
   const [seccion, setSeccion] = useState<SeccionGrupo>('party');
   return (
-    <PanelMarco>
-      <SubTabs tabs={TABS} value={seccion} onChange={setSeccion} />
+    <div className="table-panel table-panel--grupo">
+      <div className="motor">
+        <SubTabs tabs={TABS} value={seccion} onChange={setSeccion} />
+      </div>
       {seccion === 'party' ? (
         <div className="mesa__grupo">
           <Grupo />
@@ -28,12 +30,12 @@ export function PanelGrupo() {
       ) : (
         <Red tipo="zona" resetKeys={[seccion]}>
           <Suspense fallback={<Abriendo />}>
-            <PanelVinculos />
+            <PanelMarco className="table-panel--vinculos" titulo="Vínculos">
+              <PanelVinculos />
+            </PanelMarco>
           </Suspense>
         </Red>
       )}
-    </PanelMarco>
+    </div>
   );
 }
-
-export default PanelGrupo;

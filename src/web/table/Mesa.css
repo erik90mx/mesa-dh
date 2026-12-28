@@ -103,7 +103,7 @@
 .mesa__inferior {
   flex: 0 0 auto;
   min-width: 0;
-  background: var(--bosque);
+  background: var(--noche);
 }
 
 .mesa__pendiente {
@@ -137,16 +137,6 @@
 .mesa__barra {
   display: block;
   min-width: 0;
-}
-
-.mesa__barra nav {
-  display: flex;
-  align-items: stretch;
-  gap: var(--espacio-1);
-  min-height: var(--mesa-barra);
-  padding: var(--espacio-1) var(--espacio-1) max(var(--espacio-1), env(safe-area-inset-bottom));
-  border-top: 1px solid var(--linea);
-  background: var(--bosque);
 }
 
 .mesa__rail {

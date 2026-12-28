@@ -13,7 +13,7 @@ import {
 import { ShareCampaignProvider, useShareCampaign } from '../src/puertos/compartir-contexto.ts';
 import { textoDeCompartir, useShare } from '../src/puertos/compartir.ts';
 import { chapterCard, mapCard, passageCard } from '../src/puertos/compartir-specs.ts';
-import { useT } from '../src/puertos/idioma.ts';
+import { useT, useTp } from '../src/puertos/idioma.ts';
 import { OfferCopies } from '../src/puertos/make-it-yours.ts';
 import { useParams, usePathname, useRouter, useSearchParams } from '../src/puertos/next-navigation.ts';
 import { useSharedRecord } from '../src/puertos/shared-record.ts';
@@ -29,6 +29,7 @@ import {
   hashDePestana,
   navegarHash,
   pestanaDeHash,
+  pestanaVisible,
 } from '../src/web/table/pestanas.ts';
 import type { CampaignView } from '../src/shared/types.ts';
 
@@ -37,18 +38,18 @@ const t = (clave: string) => clave;
 describe('pestañas de la mesa', () => {
   test('ids visibles del motor: sin DM, lead, mundo, contexto ni ajustes', () => {
     expect(PESTANAS_MOTOR).toEqual(['party', 'battle', 'map', 'story', 'notes', 'chat']);
-    const base = buildPanelTabs(t, { hasBattleMap: false, members: 2 }).map(([id]) => id);
+    const base = buildPanelTabs(t, { enCombate: false, miembros: 2 }).map(([id]) => id);
     expect(base).toEqual(['party', 'map', 'story', 'notes', 'chat']);
-    const combate = buildPanelTabs(t, { hasBattleMap: true, members: 2 }).map(([id]) => id);
+    const combate = buildPanelTabs(t, { enCombate: true, miembros: 2 }).map(([id]) => id);
     expect(combate).toEqual(['party', 'battle', 'map', 'story', 'notes', 'chat']);
     expect(combate).not.toContain('dm');
     expect(combate).not.toContain('lead');
     expect(combate).not.toContain('world');
     expect(combate).not.toContain('context');
     expect(combate).not.toContain('settings');
-    expect(buildPanelTabs(t, { hasBattleMap: false, members: 1 }).map(([id]) => id)).not.toContain('chat');
-    expect(buildPanelTabs(t, { hasBattleMap: false, miembros: ['a'] }).map(([id]) => id)).not.toContain('chat');
-    expect(buildPanelTabs(t, { hasBattleMap: false, miembros: ['a', 'b'] }).map(([id]) => id)).toContain('chat');
+    expect(buildPanelTabs(t, { enCombate: false, miembros: 1 }).map(([id]) => id)).not.toContain('chat');
+    expect(buildPanelTabs(t, { enCombate: false, miembros: 0 }).map(([id]) => id)).not.toContain('chat');
+    expect(buildPanelTabs(t, { enCombate: false, miembros: 2 }).map(([id]) => id)).toContain('chat');
     expect(esPestana('story')).toBe(true);
     expect(esPestana('dm')).toBe(false);
   });
@@ -82,6 +83,30 @@ describe('pestañas de la mesa', () => {
     ]);
   });
 
+  test('pestanaVisible elige según ancho, pelea y disponibles', () => {
+    const todos = ['party', 'battle', 'map', 'story', 'notes', 'chat'] as const;
+    expect(pestanaVisible({ elegida: 'story', ancha: true, enCombate: true, disponibles: todos })).toBe('battle');
+    expect(
+      pestanaVisible({ elegida: 'story', ancha: true, enCombate: true, enPelea: 'map', disponibles: todos }),
+    ).toBe('map');
+    expect(
+      pestanaVisible({ elegida: 'story', ancha: true, enCombate: true, enPelea: 'battle', disponibles: todos }),
+    ).toBe('battle');
+    expect(pestanaVisible({ elegida: 'story', ancha: true, enCombate: false, disponibles: todos })).toBe('story');
+    expect(pestanaVisible({ elegida: 'battle', ancha: true, enCombate: false, disponibles: todos })).toBe('party');
+    expect(
+      pestanaVisible({ elegida: 'chat', ancha: true, enCombate: false, disponibles: ['party', 'map'] }),
+    ).toBe('party');
+    expect(pestanaVisible({ elegida: null, ancha: true, enCombate: false, disponibles: todos })).toBe('party');
+    expect(pestanaVisible({ elegida: 'notes', ancha: false, enCombate: true, disponibles: todos })).toBe('notes');
+    expect(pestanaVisible({ elegida: 'battle', ancha: false, enCombate: true, disponibles: todos })).toBe('battle');
+    expect(pestanaVisible({ elegida: 'chat', ancha: false, enCombate: false, disponibles: ['party'] })).toBeNull();
+    expect(pestanaVisible({ elegida: null, ancha: false, enCombate: false, disponibles: todos })).toBeNull();
+    expect(
+      pestanaVisible({ elegida: 'map', ancha: false, enCombate: false, disponibles: new Set(['map']) }),
+    ).toBe('map');
+  });
+
   test('clave de refresco: solo diario, capítulos, cuentas o lugar de la vista', () => {
     const vista = {
       id: 'mesa',
@@ -104,6 +129,11 @@ describe('pestañas de la mesa', () => {
     expect(claveRefresco({ ...vista, chapter: { number: 2, title: 'Después' } })).not.toBe(base);
     expect(claveRefresco({ ...vista, countdowns: [{ id: 'c1', name: 'Marea', now: 2, start: 4 }] })).not.toBe(base);
     expect(claveRefresco(null)).toBe('');
+    const viva = { ...vista };
+    const primera = claveRefresco(viva);
+    viva.journal = [{ id: 'j3', title: 'Cambio' }];
+    expect(claveRefresco(viva)).toBe(primera);
+    expect(claveRefresco({ ...viva })).not.toBe(primera);
   });
 
   test('prefijo de campañas reescrito solo bajo motor/src', () => {
@@ -200,6 +230,11 @@ describe('pestañas de la mesa', () => {
 
     expect(useT()('The GM')).toBe('El DJ');
     expect(useT()('GM secret')).not.toMatch(/\bGM\b/);
+    expect(useT()('Codex')).toBe('Códice');
+    expect(useT()('Done')).toBe('Completada');
+    expect(useT()('Close')).toBe('Cerrar');
+    expect(useT()('Close', { context: 'table.bonds.tier.close' })).toBe('Cercano');
+    expect(useTp()('{n} tile', '{n} tiles', { count: 2, n: 2 })).toBe('2 losetas');
   });
 
   test('SubTabs del motor pinta las pestañas y marca la activa', () => {
@@ -207,7 +242,7 @@ describe('pestañas de la mesa', () => {
       createElement(SubTabs<'story' | 'codex' | 'quests'>, {
         tabs: [
           ['story', 'Capítulos', BookOpen],
-          ['codex', 'Codex', Clock],
+          ['codex', 'Códice', Clock],
           ['quests', 'Misiones', ListChecks],
         ],
         value: 'story',
@@ -215,7 +250,7 @@ describe('pestañas de la mesa', () => {
       }),
     );
     expect(html).toContain('Capítulos');
-    expect(html).toContain('Codex');
+    expect(html).toContain('Códice');
     expect(html).toContain('Misiones');
     expect(html).toContain('data-on=""');
   });

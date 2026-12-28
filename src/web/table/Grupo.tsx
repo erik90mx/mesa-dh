@@ -25,12 +25,15 @@ export function Grupo() {
     : null;
 
   if (personajes.length === 0) {
-    return <p className="grupo__vacio">Todavía no hay personajes en la mesa.</p>;
+    return (
+      <section className="grupo" aria-label="Grupo">
+          <p className="grupo__vacio">Todavía no hay personajes en la mesa.</p>
+      </section>
+    );
   }
 
   return (
     <section className="grupo" aria-label="Grupo">
-      <h2 className="grupo__titulo">Grupo</h2>
       <div className="grupo__lista">
         {personajes.map((entrada) => {
           const { character, sheet } = entrada;
@@ -97,4 +100,3 @@ export function Grupo() {
   );
 }
 
-export default Grupo;

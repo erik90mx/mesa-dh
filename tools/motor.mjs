@@ -148,22 +148,61 @@ function variablesSinDefinir(css, fuente) {
   recoger(path.join(R, "src"));
   return [...usadas].filter((v) => !definidas.has(v)).sort();
 }
+function literales(codigo, archivo) {
+  const salida = new Set();
+  const programa = parseSync(archivo, codigo).program;
+  const recorrer = (nodo) => {
+    if (!nodo || typeof nodo !== "object") return;
+    if (nodo.type === "Literal" && typeof nodo.value === "string") salida.add(nodo.value);
+    else if (nodo.type === "StringLiteral" && typeof nodo.value === "string") salida.add(nodo.value);
+    else if (nodo.type === "TemplateLiteral" && Array.isArray(nodo.expressions) && nodo.expressions.length === 0) {
+      for (const parte of nodo.quasis ?? []) if (typeof parte?.value?.cooked === "string") salida.add(parte.value.cooked);
+    }
+    for (const [clave, valor] of Object.entries(nodo)) {
+      if (clave === "loc" || clave === "start" || clave === "end" || clave === "extra") continue;
+      if (Array.isArray(valor)) for (const hijo of valor) recorrer(hijo);
+      else if (valor && typeof valor === "object") recorrer(valor);
+    }
+  };
+  recorrer(programa);
+  return salida;
+}
+const conDJ = (texto) => texto.replace(/\bGame Master\b/gi, "DJ").replace(/\bGM\b/g, "DJ");
+function catalogoTraducido(es, codigoPorArchivo) {
+  const claves = new Set();
+  for (const [archivo, codigo] of codigoPorArchivo) for (const clave of literales(codigo, archivo)) claves.add(clave);
+  const messages = {}, contexts = {}, plurals = {};
+  for (const clave of [...claves].sort()) {
+    if (Object.hasOwn(es.messages ?? {}, clave)) messages[clave] = conDJ(es.messages[clave]);
+    if (Object.hasOwn(es.contexts ?? {}, clave)) {
+      contexts[clave] = Object.fromEntries(Object.entries(es.contexts[clave]).map(([contexto, texto]) => [contexto, conDJ(texto)]));
+    }
+  }
+  for (const [par, formas] of Object.entries(es.plurals ?? {})) {
+    const [uno, otro] = par.split("\0");
+    if (!claves.has(uno) && !claves.has(otro)) continue;
+    plurals[par] = Array.isArray(formas) ? formas.map(conDJ) : Object.fromEntries(Object.entries(formas).map(([clave, texto]) => [clave, conDJ(texto)]));
+  }
+  const orden = (obj) => Object.fromEntries(Object.keys(obj).sort().map((k) => [k, obj[k]]));
+  return { messages: orden(messages), contexts: orden(contexts), plurals: orden(plurals) };
+}
 export function genera() {
   if (!fs.existsSync(path.join(M, "src"))) throw new Error("Falta el motor: npm run motor");
   const dir = path.join(R, "src/web/motor");
   fs.mkdirSync(dir, { recursive: true });
   const raices = listar(path.join(R, "src/web")).filter((r) => !r.startsWith("src/web/motor/"));
-  const fuente = [...recorrer(raices, false)].map((r) => leerMotor(r) ?? "").join("\n");
-  const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}"), dic = {};
-  for (const m of fuente.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)+)"/g)) { const k = JSON.parse(`"${m[1]}"`); if (es.messages?.[k]) dic[k] = es.messages[k]; }
-  const orden = Object.fromEntries(Object.keys(dic).sort().map((k) => [k, dic[k]]));
-  fs.writeFileSync(path.join(dir, "textos.gen.json"), `${JSON.stringify(orden, null, 2)}\n`);
+  const alcanzados = [...recorrer(raices, false)];
+  const codigoPorArchivo = alcanzados.map((r) => [r, leerMotor(r) ?? ""]).filter(([, codigo]) => codigo.length > 0);
+  const fuente = codigoPorArchivo.map(([, codigo]) => codigo).join("\n");
+  const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}");
+  const catalogo = catalogoTraducido(es, codigoPorArchivo);
+  fs.writeFileSync(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
   const usadas = new Set([...fuente.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
   const css = CSS_MOTOR.map((h) => recortarCss(leerMotor(`src/app/${h}`) ?? "", usadas)).join("\n");
   fs.writeFileSync(path.join(dir, "estilos.gen.css"), `${css}\n`);
   const sinDefinir = variablesSinDefinir(css, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);
-  return { textos: Object.keys(orden).length, estilos: css.length, sinDefinir };
+  return { textos: Object.keys(catalogo.messages).length, contextos: Object.keys(catalogo.contexts).length, plurales: Object.keys(catalogo.plurals).length, estilos: css.length, sinDefinir };
 }
 const principal = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (principal) {

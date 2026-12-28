@@ -5,7 +5,6 @@ import { visiblePanelTabs } from '@/lib/dm/table-tabs';
 
 /** Las seis pestañas que la mesa toma del juego hermano, en su orden. */
 export const PESTANAS_MOTOR = ['party', 'battle', 'map', 'story', 'notes', 'chat'] as const;
-export const PESTANAS_MESA = PESTANAS_MOTOR;
 export type PestanaMesa = (typeof PESTANAS_MOTOR)[number];
 
 export type PestanaDef = [PestanaMesa, string, LucideIcon, string];
@@ -18,28 +17,19 @@ export function esPestana(valor: unknown): valor is PestanaMesa {
 
 export interface EntradaPestanas {
   /** Combate con adversarios en la vista. */
-  hasBattleMap?: boolean;
   enCombate?: boolean;
-  /** Número de miembros de la partida, o la lista misma. */
-  miembros?: number | readonly unknown[];
-  members?: number | readonly unknown[];
+  /** Número de miembros de la partida. */
+  miembros?: number;
 }
 
 const PRESENTACION: Record<PestanaMesa, [string, LucideIcon, string]> = {
   party: ['Grupo', Users, 'Personajes, salud y vínculos del grupo.'],
   battle: ['Combate', Swords, 'Los adversarios del combate en curso.'],
   map: ['Mapa', MapIcon, 'El mapa de la región y los lugares que el grupo conoce.'],
-  story: ['Historia', BookOpen, 'Capítulos, codex, misiones, cronología, hechos y cuentas.'],
+  story: ['Historia', BookOpen, 'Capítulos, códice, misiones, cronología, hechos y cuentas.'],
   notes: ['Notas', StickyNote, 'Notas de la partida; quien creó la partida aprueba sugerencias.'],
   chat: ['Chat', MessageSquare, 'Chat privado entre jugadores. El DJ no lo ve.'],
 };
-
-function contarMiembros(entrada: EntradaPestanas): number {
-  const valor = entrada.miembros ?? entrada.members;
-  if (typeof valor === 'number') return valor;
-  if (Array.isArray(valor)) return valor.length;
-  return 2;
-}
 
 /**
  * Arma las pestañas visibles con las piezas del motor: nunca DM, lead, mundo,
@@ -49,10 +39,10 @@ export function buildPanelTabs(
   _t: (clave: string, vars?: Record<string, string | number>) => string,
   entrada: EntradaPestanas = {},
 ): PestanaDef[] {
-  const hasBattleMap = Boolean(entrada.hasBattleMap ?? entrada.enCombate ?? false);
-  const miembros = contarMiembros(entrada);
+  const enCombate = Boolean(entrada.enCombate);
+  const miembros = entrada.miembros ?? 2;
   const ids = visiblePanelTabs({
-    hasBattleMap,
+    hasBattleMap: enCombate,
     mapsEnabled: true,
     hasSettings: false,
     secretStory: false,
@@ -62,7 +52,7 @@ export function buildPanelTabs(
   return ids.flatMap((id) => {
     if (!esPestana(id)) return [];
     if (id === 'chat' && miembros < 2) return [];
-    if (id === 'battle' && !hasBattleMap) return [];
+    if (id === 'battle' && !enCombate) return [];
     const [etiqueta, Icono, pista] = PRESENTACION[id];
     return [[id, etiqueta, Icono, pista] as PestanaDef];
   });
@@ -75,15 +65,8 @@ export function pestanaDeHash(hash: string | null | undefined): PestanaMesa | nu
   return esPestana(limpio) ? limpio : null;
 }
 
-export const leerPestana = pestanaDeHash;
-export const pestanaEnHash = pestanaDeHash;
-
 export function hashDePestana(pestana: PestanaMesa | null | undefined): string {
   return pestana ? `#${pestana}` : '';
-}
-
-export function esPestanaValida(id: unknown): id is PestanaMesa {
-  return esPestana(id);
 }
 
 export type AccionHistorial = 'empujar' | 'reemplazar' | 'nada';
@@ -100,8 +83,6 @@ export function accionHistorial(
   if (desde === null) return 'empujar';
   return 'reemplazar';
 }
-
-export const accionNavegacion = accionHistorial;
 
 export interface HistorialMinimo {
   pushState(datos: unknown, titulo: string, url?: string | null): void;
@@ -123,6 +104,34 @@ export function navegarHash(
   return accion;
 }
 
+export interface EntradaPestanaVisible {
+  elegida: PestanaMesa | null;
+  ancha: boolean;
+  enCombate: boolean;
+  enPelea?: PestanaMesa | null;
+  disponibles: readonly PestanaMesa[] | ReadonlySet<PestanaMesa>;
+}
+
+/** La pestaña que se ve según el ancho, la pelea y la elegida. */
+export function pestanaVisible({
+  elegida,
+  ancha,
+  enCombate,
+  enPelea = null,
+  disponibles,
+}: EntradaPestanaVisible): PestanaMesa | null {
+  const hay = (id: PestanaMesa | null): id is PestanaMesa => {
+    if (!id) return false;
+    return Array.isArray(disponibles) ? disponibles.includes(id) : (disponibles as ReadonlySet<PestanaMesa>).has(id);
+  };
+  if (ancha && enCombate) return enPelea ?? 'battle';
+  if (ancha) {
+    if (elegida && elegida !== 'battle' && hay(elegida)) return elegida;
+    return 'party';
+  }
+  return hay(elegida) ? elegida : null;
+}
+
 interface VistaRefresco {
   journal?: unknown;
   chapters?: unknown;
@@ -134,6 +143,8 @@ interface VistaRefresco {
   members?: unknown;
   turn?: unknown;
 }
+
+const cacheRefresco = new WeakMap<object, string>();
 
 function estable(valor: unknown): unknown {
   if (Array.isArray(valor)) return valor.map(estable);
@@ -149,11 +160,13 @@ function estable(valor: unknown): unknown {
 
 /**
  * Cambia solo si cambian diario, capítulos, cuentas o el lugar de la vista.
- * El resto de la vista (mensajes, versión, turno…) no mueve la clave.
+ * Se calcula una vez por objeto de vista.
  */
 export function claveRefresco(vista: VistaRefresco | null | undefined): string {
   if (!vista) return '';
-  return JSON.stringify(
+  const guardada = cacheRefresco.get(vista);
+  if (guardada !== undefined) return guardada;
+  const clave = JSON.stringify(
     estable([
       vista.journal ?? [],
       vista.chapters ?? [],
@@ -162,6 +175,6 @@ export function claveRefresco(vista: VistaRefresco | null | undefined): string {
       vista.scene?.place ?? '',
     ]),
   );
+  cacheRefresco.set(vista, clave);
+  return clave;
 }
-
-export const claveDeRefresco = claveRefresco;

@@ -23,32 +23,22 @@ export function PanelNotas({
   error,
   recargar,
 }: PropsPanelNotas) {
-  if (error) {
-    return (
-      <PanelMarco>
-        <ErrorPanel mensaje={error} onReintentar={() => void recargar()} />
-      </PanelMarco>
-    );
-  }
-  if (cargando && notas.length === 0) {
-    return (
-      <PanelMarco>
-        <CargandoPanel texto="Cargando notas…" />
-      </PanelMarco>
-    );
-  }
   return (
-    <PanelMarco>
-      <NotesPanel
-        campaignId={campaignId}
-        notes={notas}
-        members={miembros}
-        meUserId={meUserId}
-        steersStory={steersStory}
-        refreshNotes={recargar}
-      />
+    <PanelMarco className="table-panel--notas" titulo="Notas">
+      {error ? (
+        <ErrorPanel mensaje={error} onReintentar={() => void recargar()} />
+      ) : cargando && notas.length === 0 ? (
+        <CargandoPanel texto="Cargando notas…" />
+      ) : (
+        <NotesPanel
+          campaignId={campaignId}
+          notes={notas}
+          members={miembros}
+          meUserId={meUserId}
+          steersStory={steersStory}
+          refreshNotes={recargar}
+        />
+      )}
     </PanelMarco>
   );
 }
-
-export default PanelNotas;

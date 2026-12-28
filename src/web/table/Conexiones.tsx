@@ -32,7 +32,7 @@ export function Conexiones() {
 
   return (
     <section className="conexiones" aria-label="Conexiones">
-      <h3 className="conexiones__titulo">Conexiones</h3>
+      <h2 className="conexiones__titulo">Conexiones</h2>
       {filas.length === 0 ? (
         <p className="grupo__vacio">Todavía no hay conexiones.</p>
       ) : (
@@ -42,7 +42,7 @@ export function Conexiones() {
               <p className="conexiones__pregunta">{fila.pregunta}</p>
               <p className="conexiones__respuesta">{fila.respuesta}</p>
               <p className="conexiones__con">
-                {fila.otra ? `Con ${fila.otra}` : fila.de}
+                {fila.otra ? `${fila.de}, sobre ${fila.otra}` : fila.de}
               </p>
             </li>
           ))}
@@ -51,5 +51,3 @@ export function Conexiones() {
     </section>
   );
 }
-
-export default Conexiones;

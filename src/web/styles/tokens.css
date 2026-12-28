@@ -82,6 +82,7 @@
   --fuente-texto: 'Ysabeau Office', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --tam-13: 0.8125rem;
   --tam-15: 0.9375rem;
+  --tam-16: 1rem;
   --tam-17: 1.0625rem;
   --tam-20: 1.25rem;
   --tam-26: 1.625rem;
@@ -158,4 +159,8 @@
   --cuenta-paso-alto: 8px;
   --cuenta-paso-radio: 2px;
   --mesa-respuesta: 44px;
+  --mesa-barra-inferior: 56px;
+  --mapa-alto-min: 320px;
+  --mapa-alto-vh: 52dvh;
+  --mapa-alto-max: 640px;
 }

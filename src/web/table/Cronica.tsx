@@ -273,13 +273,18 @@ export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire }: 
   );
 }
 
-export function Cronica() {
+export interface CronicaProps {
+  visible?: boolean;
+}
+
+export function Cronica({ visible = true }: CronicaProps = {}) {
   const { id, store, view, narrating, sending, act, voz } = useMesa();
   const hayVoz = useVoice();
   const messages = useSlice(store, (estado) => estado.messages);
   const hasMore = useSlice(store, (estado) => estado.hasMore);
   const live = useSlice(store, (estado) => estado.live);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const posicionRef = useRef(0);
   const enAire = useEnElAire();
   const tramos = useMemo(() => tramosHilo(messages, enAire), [messages, enAire]);
   const ultimoTramo: TramoHilo = tramos.length > 0 ? tramos[tramos.length - 1]! : 'neutro';
@@ -297,6 +302,15 @@ export function Cronica() {
   const prevRef = useRef({ inicial: false, ultimo: 0, total: 0, liveLargo: 0 });
   const lineaVozRef = useRef({ inicial: false, ultimo: 0 });
   const nuevo = !pegado && (ultimoSeq > visto.seq || liveTexto.length > visto.live);
+
+  useLayoutEffect(() => {
+    if (!visible) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const guardado = posicionRef.current;
+    if (guardado <= 0) return;
+    el.scrollTop = Math.min(guardado, Math.max(0, el.scrollHeight - el.clientHeight));
+  }, [visible]);
 
   const cargarAnteriores = useCallback(async () => {
     if (cargandoRef.current || !store.get().hasMore) return;
@@ -406,6 +420,7 @@ export function Cronica() {
   const alDesplazar = (): void => {
     const el = scrollerRef.current;
     if (!el) return;
+    if (visible) posicionRef.current = el.scrollTop;
     const distancia = el.scrollHeight - el.scrollTop - el.clientHeight;
     const estaPegado = distancia <= 48;
     if (estaPegado !== pegadoRef.current) {

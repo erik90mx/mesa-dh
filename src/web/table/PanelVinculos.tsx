@@ -24,5 +24,3 @@ export function PanelVinculos() {
     />
   );
 }
-
-export default PanelVinculos;

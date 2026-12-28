@@ -24,33 +24,23 @@ export function PanelChat({
   error,
   recargar,
 }: PropsPanelChat) {
-  if (error) {
-    return (
-      <PanelMarco>
-        <ErrorPanel mensaje={error} onReintentar={() => void recargar()} />
-      </PanelMarco>
-    );
-  }
-  if (cargando && hilos.length === 0) {
-    return (
-      <PanelMarco>
-        <CargandoPanel texto="Cargando chat…" />
-      </PanelMarco>
-    );
-  }
   return (
-    <PanelMarco>
-      <SideChatPanel
-        campaignId={campaignId}
-        members={miembros}
-        meUserId={meUserId}
-        threads={hilos}
-        refreshSideChat={recargar}
-        openThreadRequest={SIN_PETICION}
-        onOpenHandled={NADA}
-      />
+    <PanelMarco className="table-panel--chat" titulo="Chat">
+      {error ? (
+        <ErrorPanel mensaje={error} onReintentar={() => void recargar()} />
+      ) : cargando && hilos.length === 0 ? (
+        <CargandoPanel texto="Cargando chat…" />
+      ) : (
+        <SideChatPanel
+          campaignId={campaignId}
+          members={miembros}
+          meUserId={meUserId}
+          threads={hilos}
+          refreshSideChat={recargar}
+          openThreadRequest={SIN_PETICION}
+          onOpenHandled={NADA}
+        />
+      )}
     </PanelMarco>
   );
 }
-
-export default PanelChat;

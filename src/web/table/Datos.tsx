@@ -37,6 +37,19 @@ export function Abriendo() {
   );
 }
 
-export function PanelMarco({ children }: { children: ReactNode }) {
-  return <div className="motor table-panel">{children}</div>;
+export function PanelMarco({
+  children,
+  className,
+  titulo,
+}: {
+  children: ReactNode;
+  className?: string;
+  titulo?: string;
+}) {
+  return (
+    <div className={`motor table-panel${className ? ` ${className}` : ''}`}>
+      {titulo ? <h2 className="sr-only">{titulo}</h2> : null}
+      {children}
+    </div>
+  );
 }

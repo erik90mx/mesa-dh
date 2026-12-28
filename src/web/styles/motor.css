@@ -167,3 +167,534 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 @media (prefers-reduced-motion: reduce) {
   .dialog-overlay, .theme-key, .bg-red-950\/50, [role='dialog'], [role='dialog'] *, .kit-slider, .kit-slider *, .kit-slider input[type='range']::-webkit-slider-thumb, .kit-slider input[type='range']::-moz-range-thumb, .seg-control, .seg-control *, .reactEasyCrop_Container, .reactEasyCrop_CropArea { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Los paneles del motor vestidos con el sistema de diseño de la mesa.
+   Todo queda bajo .motor para no tocar nuestros componentes.
+   -------------------------------------------------------------------------- */
+
+.motor {
+  --text-caps: var(--tam-13);
+  --text-mark: var(--tam-13);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+}
+
+.motor *,
+.motor *::before,
+.motor *::after {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.motor :is(
+  [class*='text-[10px]'],
+  [class*='text-[11px]'],
+  [class*='text-[12px]'],
+  [class*='text-[0.5rem]'],
+  [class*='text-[0.6rem]'],
+  [class*='text-[0.7rem]']
+) {
+  font-size: var(--tam-13) !important;
+}
+
+.motor .eyebrow {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.motor .section-head-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--hueso);
+  white-space: normal;
+}
+
+.motor .section-head-rule,
+.motor .section-head::before,
+.motor .section-head::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+.motor .section-head-aside {
+  font-size: var(--tam-13);
+  color: var(--niebla);
+}
+
+.motor .gold-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  color: var(--hueso);
+  background: none;
+  background-image: none;
+}
+
+.motor .panel,
+.motor [class*='border-stone-800'][class*='bg-stone-950/40'],
+.motor .border-dashed.border-stone-800 {
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-ficha) !important;
+  corner-shape: bevel;
+  background: var(--bosque) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.motor .panel::before,
+.motor .panel::after {
+  display: none !important;
+  content: none !important;
+}
+
+.motor .session-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: var(--toque);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--redondo);
+  background: var(--noche);
+  color: var(--niebla);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-15);
+  line-height: 1.2;
+}
+
+.motor .session-subtab:hover {
+  border-color: var(--linea-fuerte);
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.motor .session-subtab[data-on] {
+  border-color: var(--linea-fuerte) !important;
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.motor .session-subtab > svg,
+.motor .session-subtab .rail-glyph {
+  width: 16px;
+  height: 16px;
+  margin-left: 0;
+  filter: none;
+  opacity: 1;
+  scale: 1;
+  box-shadow: none;
+}
+
+.motor .pk-tap,
+.motor label.pk-tap,
+.motor .pk-pill,
+.motor .pk-link,
+.motor .pk-chip,
+.motor .pk-rowlabel,
+.motor .pk-setting {
+  font-size: var(--tam-13);
+  line-height: 1.25;
+}
+
+.motor .pk-tap {
+  min-height: var(--toque);
+  min-width: var(--toque);
+}
+
+.motor .pk-pill {
+  min-height: var(--toque);
+  padding: 0 var(--espacio-3);
+  border-color: var(--linea);
+  background: var(--noche);
+  color: var(--niebla);
+}
+
+.motor .pk-pill:hover {
+  border-color: var(--linea-fuerte);
+  color: var(--hueso);
+}
+
+.motor .pk-pill[data-on] {
+  border-color: var(--linea-fuerte);
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.motor :is(input, textarea, select) {
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche);
+  color: var(--hueso);
+}
+
+.motor button:focus-visible,
+.motor :is(input, textarea, select):focus-visible,
+.motor a:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+/* Barra inferior y riel de la mesa. */
+.mesa__barra nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: var(--mesa-barra-inferior);
+  padding: 0 var(--espacio-1) env(safe-area-inset-bottom);
+  border-top: 1px solid var(--linea);
+  background: var(--noche);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.mesa__barra nav > button,
+.mesa__rail nav > button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-1);
+  min-height: var(--mesa-barra-inferior);
+  min-width: 0;
+  padding: var(--espacio-1) 1px;
+  border: 0;
+  border-radius: var(--bisel-ficha);
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  color: var(--niebla);
+  font-family: var(--fuente-texto);
+  filter: none;
+  opacity: 1;
+}
+
+.mesa__barra nav > button {
+  flex: 1 1 0;
+}
+
+.mesa__rail nav > button {
+  width: 100%;
+}
+
+.mesa__barra nav > button:hover,
+.mesa__rail nav > button:hover {
+  background: var(--musgo);
+  color: var(--hueso);
+}
+
+.mesa__barra nav > button[aria-current='page'],
+.mesa__rail nav > button[aria-current='page'] {
+  background: var(--musgo);
+  background-image: none;
+  box-shadow: none;
+  color: var(--hueso);
+  filter: none;
+}
+
+.mesa__barra nav > button > span.absolute:not(.rounded-full),
+.mesa__rail .rail-mark {
+  display: none !important;
+}
+
+.mesa__barra nav > button > svg,
+.mesa__rail nav > button > svg,
+.mesa__barra .rail-glyph,
+.mesa__rail .rail-glyph {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  flex: 0 0 20px;
+  filter: none;
+  opacity: 1;
+  scale: 1;
+  box-shadow: none;
+}
+
+.mesa__barra .rail-glyph,
+.mesa__rail .rail-glyph {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.mesa__barra .rail-glyph > img,
+.mesa__rail .rail-glyph > img {
+  width: 100%;
+  height: 100%;
+}
+
+.mesa__barra .eyebrow,
+.mesa__rail .eyebrow {
+  width: 100%;
+  overflow: visible;
+  color: inherit;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.mesa__barra .count-pop,
+.mesa__barra nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']),
+.mesa__rail .count-pop {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 1;
+  min-width: 16px;
+  padding: 1px var(--espacio-1);
+  border-radius: var(--redondo);
+  background: var(--hueso) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--noche) !important;
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-13);
+  font-weight: 700;
+  line-height: 1;
+  animation: none !important;
+}
+
+.mesa__barra nav button > .bg-red-500,
+.mesa__barra .dot-wiggle,
+.mesa__rail .dot-wiggle,
+.mesa__barra .animate-wiggle {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Blancos de 44 px en los paneles que se consultan. */
+.table-panel--notas button,
+.table-panel--chat button,
+.table-panel--codex button,
+.table-panel--capitulos button,
+.table-panel--hechos button,
+.table-panel--misiones button,
+.table-panel--vinculos button,
+.table-panel--mapa button {
+  min-height: var(--toque);
+  min-width: var(--toque);
+}
+
+.motor.table-panel--notas :is(input, textarea),
+.motor.table-panel--chat :is(input, textarea) {
+  min-height: var(--toque);
+  border: 1px solid var(--linea-fuerte) !important;
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--noche) !important;
+  color: var(--hueso);
+}
+
+@media (max-width: 1099px) {
+  .motor.table-panel--notas :is(input, textarea),
+  .motor.table-panel--chat :is(input, textarea) {
+    font-size: var(--tam-16) !important;
+  }
+}
+
+/* Mapa: alto estable, nombres legibles y leyenda de lo que hay. */
+.table-panel--mapa [data-tour='region-canvas'] {
+  background: var(--bosque);
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-ficha) !important;
+  box-shadow: none !important;
+}
+
+.table-panel--mapa canvas {
+  height: clamp(var(--mapa-alto-min), var(--mapa-alto-vh), var(--mapa-alto-max)) !important;
+}
+
+.table-panel--mapa [data-testid='region-caption'],
+.table-panel--mapa .text-\[11px\],
+.table-panel--mapa .stagger-pop span {
+  font-family: var(--fuente-texto);
+}
+
+/* Diálogos del motor (Códice, hojas de notas, etc.): mismos blancos. */
+[role='dialog'] :is(button, .pk-pill, .pk-tap) {
+  min-height: var(--toque);
+}
+
+[role='dialog'] .panel,
+[role='dialog'] .rounded-lg.border {
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-ficha) !important;
+  background: var(--bosque) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+
+/* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
+.motor :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  color: var(--hueso) !important;
+}
+
+.motor :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  border-color: var(--linea) !important;
+}
+
+.motor :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  background-color: var(--musgo) !important;
+  background-image: none !important;
+}
+
+.motor :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.motor :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--hueso) !important;
+}
+
+.motor :is(button, .pk-tap, .pk-pill) {
+  box-shadow: none !important;
+}
+
+.motor .text-\[10px\], .motor .text-\[11px\], .motor .text-\[12px\] {
+  font-size: var(--tam-13) !important;
+}
+
+/* Blancos táctiles mínimos en todos los paneles y diálogos del motor. */
+.motor :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+[role='dialog'] :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  min-height: var(--toque);
+}
+
+.motor button,
+[role='dialog'] button {
+  min-height: var(--toque);
+}
+
+.motor button:is([aria-label], :has(> svg:only-child)),
+[role='dialog'] button:is([aria-label], :has(> svg:only-child)) {
+  min-width: var(--toque);
+}
+
+
+.mesa__barra nav > button > span[class*='top-1'][class*='rounded-full']:not([class*='size-1.5']),
+.mesa__rail .count-pop {
+  color: var(--noche) !important;
+  background: var(--hueso) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Las hojas y diálogos del motor (Códice, avisos) llevan la misma ropa. */
+[role='dialog'],
+[role='alertdialog'] {
+  font-family: var(--fuente-texto);
+  color: var(--hueso);
+}
+
+[role='dialog'] *,
+[role='dialog'] *::before,
+[role='dialog'] *::after,
+[role='alertdialog'] *,
+[role='alertdialog'] *::before,
+[role='alertdialog'] *::after {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+[role='dialog'] :is(
+  [class*='text-[10px]'],
+  [class*='text-[11px]'],
+  [class*='text-[12px]'],
+  [class*='text-[0.5rem]'],
+  [class*='text-[0.6rem]'],
+  [class*='text-[0.7rem]']
+),
+[role='alertdialog'] :is(
+  [class*='text-[10px]'],
+  [class*='text-[11px]'],
+  [class*='text-[12px]']
+) {
+  font-size: var(--tam-13) !important;
+}
+
+[role='dialog'] .eyebrow,
+[role='alertdialog'] .eyebrow {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  font-weight: 600;
+}
+
+[role='dialog'] .section-head-title,
+[role='alertdialog'] .section-head-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--hueso);
+}
+
+[role='dialog'] .section-head-rule,
+[role='dialog'] .section-head::before,
+[role='dialog'] .section-head::after,
+[role='alertdialog'] .section-head-rule {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+[role='dialog'] .panel,
+[role='dialog'] [class*='border-stone-800'][class*='bg-stone-950/40'],
+[role='alertdialog'] .panel {
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-ficha) !important;
+  corner-shape: bevel;
+  background: var(--bosque) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+[role='dialog'] :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *),
+[role='alertdialog'] :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  color: var(--hueso) !important;
+}
+
+[role='dialog'] :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *),
+[role='alertdialog'] :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  border-color: var(--linea) !important;
+}
+
+[role='dialog'] :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *),
+[role='alertdialog'] :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+  background-color: var(--musgo) !important;
+  background-image: none !important;
+}
+
+[role='dialog'] :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *),
+[role='alertdialog'] :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+[role='dialog'] :is(h1, h2, h3, h4, h5, h6),
+[role='alertdialog'] :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--hueso) !important;
+}
+
+.mesa__rail.motor .count-pop,
+.mesa__barra.motor .count-pop {
+  color: var(--noche) !important;
+  background: var(--hueso) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}

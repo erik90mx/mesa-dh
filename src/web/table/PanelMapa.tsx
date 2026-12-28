@@ -7,7 +7,7 @@ export function PanelMapa() {
   const { id, view } = useMesa();
   const clave = claveRefresco(view ?? null);
   return (
-    <PanelMarco>
+    <PanelMarco className="table-panel--mapa" titulo="Mapa">
       <OverworldPanel
         campaignId={id}
         genre={view?.frame || 'libre'}
@@ -19,5 +19,3 @@ export function PanelMapa() {
     </PanelMarco>
   );
 }
-
-export default PanelMapa;

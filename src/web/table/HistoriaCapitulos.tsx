@@ -1,39 +1,31 @@
 import { StoryPanel } from '@/app/campaigns/[campaignId]/StoryPanel';
 import { useMesa } from '../store/mesa.tsx';
-
-function capitulosDeMotor(view: ReturnType<typeof useMesa>['view'], campaignId: string): Record<string, unknown>[] {
-  const lista = (view?.chapters ?? []) as unknown as Record<string, unknown>[];
-  return lista.map((capitulo, indice) => {
-    if (typeof capitulo.index === 'number' && typeof capitulo.status === 'string') {
-      return capitulo;
-    }
-    const numero = typeof capitulo.number === 'number' ? capitulo.number : indice + 1;
-    const cerrado = typeof capitulo.closedAt === 'string' ? capitulo.closedAt : '';
-    return {
-      id: `chapter-${numero}`,
-      campaignId,
-      index: numero,
-      title: typeof capitulo.title === 'string' ? capitulo.title : '',
-      summary: typeof capitulo.summary === 'string' ? capitulo.summary : '',
-      highlights: Array.isArray(capitulo.moments)
-        ? capitulo.moments.filter((momento): momento is string => typeof momento === 'string')
-        : [],
-      seqStart: 0,
-      seqEnd: null,
-      status: 'closed',
-      clockLabel: '',
-      act: null,
-      saga: null,
-      createdAt: cerrado,
-      updatedAt: cerrado,
-    };
-  });
-}
+import { useSlice } from '../store/table.ts';
+import { useCapitulos } from './datos.ts';
+import { claveRefresco } from './pestanas.ts';
+import { CargandoPanel, ErrorPanel, PanelMarco } from './Datos.tsx';
 
 export function HistoriaCapitulos() {
-  const { id, view } = useMesa();
-  const chapters = capitulosDeMotor(view, id);
-  return <StoryPanel campaignId={id} chapters={chapters} steersStory={false} />;
+  const { id, store, view } = useMesa();
+  const side = useSlice(store, (estado) => estado.side);
+  const { datos, cargando, error, recargar } = useCapitulos(id, side, claveRefresco(view ?? null));
+  if (error) {
+    return (
+      <PanelMarco className="table-panel--capitulos" titulo="Capítulos">
+        <ErrorPanel mensaje={error} onReintentar={() => void recargar()} />
+      </PanelMarco>
+    );
+  }
+  if (cargando && datos.length === 0) {
+    return (
+      <PanelMarco className="table-panel--capitulos" titulo="Capítulos">
+        <CargandoPanel texto="Cargando capítulos…" />
+      </PanelMarco>
+    );
+  }
+  return (
+    <PanelMarco className="table-panel--capitulos" titulo="Capítulos">
+      <StoryPanel campaignId={id} chapters={datos} steersStory={false} />
+    </PanelMarco>
+  );
 }
-
-export default HistoriaCapitulos;

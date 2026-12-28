@@ -11,4 +11,3 @@ export function RailMesa({ items, value, onChange }: RailMesaProps) {
   return <IconRail items={items} value={value} onChange={onChange} tipSide="left" />;
 }
 
-export default RailMesa;

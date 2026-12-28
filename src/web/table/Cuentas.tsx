@@ -27,14 +27,12 @@ export function Cuentas({ cuentas: dadas }: CuentasProps = {}) {
   if (cuentas.length === 0) {
     return (
       <section className="cuentas" aria-label="Cuentas">
-        <h3 className="cuentas__titulo">Cuentas</h3>
         <p className="cuentas__vacio">Todavía no hay cuentas.</p>
       </section>
     );
   }
   return (
     <section className="cuentas" aria-label="Cuentas">
-      <h3 className="cuentas__titulo">Cuentas</h3>
       <div className="cuentas__lista">
         {cuentas.map((cuenta) => {
           const pasos = Math.max(0, Math.trunc(cuenta.start));
@@ -42,7 +40,7 @@ export function Cuentas({ cuentas: dadas }: CuentasProps = {}) {
           return (
             <article key={cuenta.id} className="cuentas__cuenta">
               <div className="cuentas__cabeza">
-                <h4 className="cuentas__nombre">{cuenta.name}</h4>
+                <h2 className="cuentas__nombre">{cuenta.name}</h2>
                 <span className="cuentas__numero">
                   {llenos} de {pasos}
                 </span>
@@ -69,4 +67,3 @@ export function Cuentas({ cuentas: dadas }: CuentasProps = {}) {
   );
 }
 
-export default Cuentas;

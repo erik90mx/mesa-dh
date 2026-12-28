@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { HojaPersonaje } from '../sheet/HojaPersonaje.tsx';
 import { useMesa } from '../store/mesa.tsx';
@@ -20,22 +20,20 @@ import {
   buildPanelTabs,
   claveRefresco,
   esPestana,
-  navegarHash,
-  pestanaDeHash,
   type PestanaDef,
-  type PestanaMesa,
 } from './pestanas.ts';
+import { useMemoriaPanel, usePestanas } from './usePestanas.ts';
 import './Mesa.css';
 import './Datos.css';
 
-const PanelGrupo = lazy(() => import('./PanelGrupo.tsx'));
-const PanelMapa = lazy(() => import('./PanelMapa.tsx'));
-const PanelHistoria = lazy(() => import('./PanelHistoria.tsx'));
-const PanelNotas = lazy(() => import('./PanelNotas.tsx'));
-const PanelChat = lazy(() => import('./PanelChat.tsx'));
-const PanelCombate = lazy(() => import('./PanelCombate.tsx'));
-const RailMesa = lazy(() => import('./RailMesa.tsx'));
-const BarraTabBar = lazy(() => import('./BarraTabBar.tsx'));
+const PanelGrupo = lazy(() => import('./PanelGrupo.tsx').then((modulo) => ({ default: modulo.PanelGrupo })));
+const PanelMapa = lazy(() => import('./PanelMapa.tsx').then((modulo) => ({ default: modulo.PanelMapa })));
+const PanelHistoria = lazy(() => import('./PanelHistoria.tsx').then((modulo) => ({ default: modulo.PanelHistoria })));
+const PanelNotas = lazy(() => import('./PanelNotas.tsx').then((modulo) => ({ default: modulo.PanelNotas })));
+const PanelChat = lazy(() => import('./PanelChat.tsx').then((modulo) => ({ default: modulo.PanelChat })));
+const PanelCombate = lazy(() => import('./PanelCombate.tsx').then((modulo) => ({ default: modulo.PanelCombate })));
+const RailMesa = lazy(() => import('./RailMesa.tsx').then((modulo) => ({ default: modulo.RailMesa })));
+const BarraTabBar = lazy(() => import('./BarraTabBar.tsx').then((modulo) => ({ default: modulo.BarraTabBar })));
 
 interface MedidasVista {
   alto: number;
@@ -91,29 +89,6 @@ function useMedidasVista(): MedidasVista | null {
   return medidas;
 }
 
-function leerHashActual(): PestanaMesa | null {
-  if (typeof window === 'undefined') return null;
-  return pestanaDeHash(window.location.hash);
-}
-
-function usePestanaHash(): [PestanaMesa | null, (pestana: PestanaMesa | null) => void] {
-  const [pestana, setPestana] = useState<PestanaMesa | null>(() => leerHashActual());
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const actualizar = (): void => setPestana(leerHashActual());
-    window.addEventListener('popstate', actualizar);
-    window.addEventListener('hashchange', actualizar);
-    actualizar();
-    return () => {
-      window.removeEventListener('popstate', actualizar);
-      window.removeEventListener('hashchange', actualizar);
-    };
-  }, []);
-
-  return [pestana, setPestana];
-}
-
 function abriendo() {
   return (
     <p className="datos-estado" role="status">
@@ -130,7 +105,6 @@ export function Mesa() {
   const t = useT();
   const jugando = view?.status === 'playing';
   const ancha = medidas?.ancha ?? false;
-  const [hashTab, setHashTab] = usePestanaHash();
   const clave = claveRefresco(view ?? null);
   const notas = useNotas(id, side, clave);
   const chat = useSideChat(id, side, clave);
@@ -194,72 +168,17 @@ export function Mesa() {
   const enCombate = Boolean(
     view && view.scene.kind === 'combat' && view.scene.adversaries.length > 0,
   );
-  const hayChat = (view?.members.length ?? 0) >= 2;
   const tabs: PestanaDef[] = buildPanelTabs(t, {
-    hasBattleMap: enCombate,
-    members: view?.members.length ?? 0,
+    enCombate,
+    miembros: view?.members.length ?? 0,
   });
   const idsDisponibles = tabs.flatMap(([tab]) => (esPestana(tab) ? [tab] : []));
-  const pestanaBase: PestanaMesa =
-    hashTab && idsDisponibles.includes(hashTab) ? hashTab : 'party';
-
-  const [pestanaEscritorio, setPestanaEscritorio] = useState<PestanaMesa>(pestanaBase);
-  const previaBatalla = useRef<PestanaMesa | null>(null);
-  const eraCombate = useRef(enCombate);
-
-  useEffect(() => {
-    if (!ancha) return;
-    // El cambio de pestaña viene del hash o de un combate que empieza o termina.
-    // oxlint-disable-next-line react/set-state-in-effect
-    setPestanaEscritorio((actual) => (actual === pestanaBase ? actual : pestanaBase));
-    if (!enCombate) {
-      previaBatalla.current = null;
-    } else if (pestanaBase !== 'battle') {
-      previaBatalla.current = pestanaBase;
-    }
-  }, [pestanaBase, ancha, enCombate]);
-
-  useEffect(() => {
-    if (ancha) {
-      if (enCombate && !eraCombate.current) {
-        setPestanaEscritorio((actual) => {
-          if (actual === 'battle') return actual;
-          previaBatalla.current = actual;
-          return 'battle';
-        });
-      } else if (!enCombate && eraCombate.current) {
-        setPestanaEscritorio((actual) => {
-          if (actual !== 'battle') return actual;
-          const vuelta = previaBatalla.current;
-          previaBatalla.current = null;
-          if (vuelta === 'chat' && !hayChat) return 'party';
-          return vuelta && vuelta !== 'battle' ? vuelta : 'party';
-        });
-      }
-    }
-    eraCombate.current = enCombate;
-  }, [enCombate, ancha, hayChat]);
-
-  const irAPestana = useCallback(
-    (siguiente: PestanaMesa | null) => {
-      if (typeof window === 'undefined') return;
-      const url = `${window.location.pathname}${window.location.search}`;
-      const accion = navegarHash(window.history, hashTab, siguiente, url);
-      if (accion !== 'nada') setHashTab(siguiente);
-      if (ancha && enCombate && siguiente && siguiente !== 'battle') {
-        previaBatalla.current = siguiente;
-        setPestanaEscritorio(siguiente);
-      }
-    },
-    [ancha, enCombate, hashTab, setHashTab],
-  );
-
-  const pestanaMovil = hashTab && idsDisponibles.includes(hashTab) ? hashTab : null;
-  let pestanaActiva: PestanaMesa | null = ancha ? pestanaEscritorio : pestanaMovil;
-  if (ancha) {
-    if (pestanaActiva === 'battle' && !enCombate) pestanaActiva = 'party';
-    if (pestanaActiva === 'chat' && !hayChat) pestanaActiva = 'party';
-  }
+  const { pestana: pestanaActiva, irAPestana } = usePestanas({
+    ancha,
+    enCombate,
+    disponibles: idsDisponibles,
+  });
+  const { panelRef, alDesplazarPanel } = useMemoriaPanel(pestanaActiva);
 
   const miembros = useMemo(
     () => miembrosMotor(view?.members ?? [], view?.ownerId ?? ''),
@@ -373,7 +292,7 @@ export function Mesa() {
               </div>
             ) : null}
             <div className="mesa__cronica">
-              <Cronica />
+              <Cronica visible={ancha || pestanaActiva === null} />
             </div>
             {mine ? (
               <div className="mesa__franja">
@@ -410,7 +329,12 @@ export function Mesa() {
             ) : null}
           </div>
           {mostrarPanel ? (
-            <aside className="mesa__panel" aria-label="Panel de la partida">
+            <aside
+              ref={panelRef}
+              className="mesa__panel"
+              aria-label="Panel de la partida"
+              onScroll={alDesplazarPanel}
+            >
               <Red tipo="zona" resetKeys={[pestanaActiva, id]}>
                 <Suspense fallback={abriendo()}>{contenidoPanel}</Suspense>
               </Red>

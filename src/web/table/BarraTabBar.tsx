@@ -37,4 +37,3 @@ export function BarraTabBar({
   );
 }
 
-export default BarraTabBar;
