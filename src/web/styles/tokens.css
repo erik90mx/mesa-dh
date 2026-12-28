@@ -64,7 +64,8 @@
   --corteza: #4b3220;
   --corteza-clara: #9a6d42;
   --hiedra: #8fa653;
-  --flor: #f3ecd8;
+  --marfil: #f3ecd8;
+  --flor: var(--marfil);
   --papel: #e6e8d3;
   --papel-hondo: #d3d8bb;
   --tinta-papel: #22301f;

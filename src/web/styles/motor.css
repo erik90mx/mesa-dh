@@ -88,8 +88,7 @@
 [role='dialog'] { background: var(--bosque); background-image: none; border: 1px solid var(--linea); border-radius: var(--bisel-panel); corner-shape: bevel; box-shadow: none; color: var(--hueso); }
 [role='dialog']::before, [role='dialog']::after { content: none; display: none; background: none; }
 [role='dialog'] :is(button, input, select, textarea), [role='dialog'] input[type='radio'] { corner-shape: bevel; }
-[role='dialog'] .sticky { background: var(--tablon); }
-box-shadow: var(--canto);
+[role='dialog'] .sticky { background: var(--tablon); box-shadow: var(--canto); }
 
 [role='dialog'] h2, .gold-title {
   font-family: var(--font-display);
@@ -120,8 +119,7 @@ box-shadow: var(--canto);
   box-shadow: none;
 }
 .theme-key:hover, .theme-key:active { background: var(--tablon-vivo); }
-.theme-key-primary { border-color: #ffe3a1; background: var(--oro); color: var(--tinta); }
-box-shadow: var(--canto-oro);
+.theme-key-primary { border-color: #ffe3a1; background: var(--oro); color: var(--tinta); box-shadow: var(--canto-oro); }
 .theme-key-primary:hover, .theme-key-primary:active { background: var(--dado-esperanza-1); }
 
 .bg-red-950\/50 {
@@ -157,8 +155,7 @@ box-shadow: var(--canto-oro);
 .seg-control { border: 1px solid var(--corteza-clara); border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--tablon); box-shadow: none; }
 .seg-control [role='radio'] { min-height: var(--toque); border-radius: var(--bisel-boton); corner-shape: bevel; color: var(--niebla); font-family: var(--font-display); font-size: var(--tam-17); font-weight: 600; letter-spacing: 0; text-transform: none; box-shadow: none; }
 .seg-control [role='radio']:not([aria-checked='true']):hover { background: var(--tablon-vivo); }
-.seg-control [aria-checked='true'] { background: var(--oro); color: var(--tinta); }
-box-shadow: var(--canto-oro);
+.seg-control [aria-checked='true'] { background: var(--oro); color: var(--tinta); box-shadow: var(--canto-oro); }
 .seg-pill { border-radius: var(--bisel-boton); corner-shape: bevel; background: var(--oro); color: var(--tinta); box-shadow: none; }
 
 .reactEasyCrop_Container { background: var(--noche); border-radius: var(--bisel-panel); corner-shape: bevel; }

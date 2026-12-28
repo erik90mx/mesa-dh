@@ -71,7 +71,8 @@ Madera, hiedra y papel, solo para adorno, relieve y lectura impresa:
 | `--corteza` | `#4b3220` | Madera, canto |
 | `--corteza-clara` | `#9a6d42` | Borde de lo que es tablón (3.6:1) |
 | `--hiedra` | `#8fa653` | Hojas, resaltador del libro |
-| `--flor` | `#f3ecd8` | Marfil: títulos góticos y texto sobre tablón |
+| `--marfil` | `#f3ecd8` | Texto sobre tablón y sobre la banda de dominio; no cambia dentro del papel |
+| `--flor` | `--marfil` | Títulos góticos; dentro de `.papel` pasa a `--pino` |
 | `--papel`, `--papel-hondo` | `#e6e8d3`, `#d3d8bb` | Papel y su sombra |
 | `--tinta-papel` | `#22301f` | Texto sobre papel (11:1) |
 | `--tinta-suave` | `#4a5842` | Texto secundario sobre papel (6:1) |
@@ -114,13 +115,13 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 
 - **Dado** (`Dado`): SVG de dodecaedro visto de frente. Contorno: decágono **regular** de radio R, vértices a −90° + 36°·k. Cara central: pentágono de radio 0.618·R con vértices a −90° + 72°·k (alineados con los pares del contorno), donde va el número. Cinco caras alrededor: central k, contorno 2k, 2k+1, 2k+2, central k+1. Luz desde arriba: las dos caras altas en el tono claro, la central en el medio, las laterales en el hondo y la de abajo en el más hondo; aristas de 1.5 px en el tono hondo. Número en Grenze 700, 0.42 del tamaño. Dorado o violeta.
 - **Casillas** (`Casillas`): vida, rectángulos `--sangre`; Estrés, triángulos hacia arriba `--estres`; Esperanza, rombos `--esperanza`; armadura, escudos `--acero`. Marcado = lleno (vida y Estrés: lleno es lo gastado); vacío = contorno. Son esmalte engastado: brillo arriba, sombra abajo; las vacías, un hueco. Siempre con texto accesible ("3 de 6 puntos de vida marcados"). Con más de 8 en la franja, una sola figura llena y el número ("▮ 5/12"). Ninguna figura se repite entre recursos: se distinguen sin color.
-- **Carta** (`Carta`): de papel (`.papel`), con la banda del dominio arriba: icono, nivel y costo de recuperar en `--flor`; nombre en Grenze 20; tipo; texto; acciones abajo. En la mano es una ficha de tablón de 44 px, teñida con el color del dominio desde el canto izquierdo.
-- **Botones**: principal, `--oro`; secundario, `--tablon` con borde `--corteza-clara` y texto `--flor`; discreto, sin fondo ni borde; de peligro, `--sangre-hondo` con borde `--sangre`. Presionado: `--tablon-vivo` y el relieve se hunde, o 92 % de escala en la ficha.
+- **Carta** (`Carta`): de papel (`.papel`), con la banda del dominio arriba: icono, nivel y costo de recuperar en `--marfil`; nombre en Grenze 20; tipo; texto; acciones abajo. En la mano es una ficha de tablón de 44 px, teñida con el color del dominio desde el canto izquierdo.
+- **Botones**: principal, `--oro`; secundario, `--tablon` con borde `--corteza-clara` y texto `--marfil`; discreto, sin fondo ni borde; de peligro, `--sangre-hondo` con borde `--sangre`. Presionado: `--tablon-vivo` y el relieve se hunde, o 92 % de escala en la ficha.
 - **Icono pintado** (`paintedRailIcon` del motor): en pestañas, riel y acciones del inicio. Medallón redondo de 34 px (28 en la barra inferior), borde `--corteza-clara`, fondo de musgo. En las acciones del inicio va suelto, de 38 px. Ocupado: texto que dice qué pasa ("Tirando…").
 - **Hoja que sube** (`Hoja`, sobre `Sheet` del motor): en celular desde abajo, hasta 88 % del alto, con botón Cerrar de 44 px y sin asa, porque no se arrastra; desde 1024 px, diálogo centrado. Musgo tallado con cabecera de tablón: título en Gotisch 26 y botón Cerrar. Las acciones van en un pie fijo. Encierra el foco, cierra con Escape o tocando fuera y devuelve el foco.
 - **Confirmar** (`appConfirm` del motor): solo para lo que no se deshace o afecta a otros. Diálogo centrado con la pregunta como título, una frase con la consecuencia y dos botones: "Cancelar" y el verbo exacto ("Borrar", "Dejar la partida") en `--sangre`.
 - **Pestañas** (`SegmentedControl` del motor): fila de opciones de 44 px; la activa, de `--oro` con texto `--tinta`; las demás, tablón. Grenze 17, minúscula normal.
-- **Barra de pestañas** (`BottomTabBar` del motor), solo en celular: 56 px más la zona segura, fondo de tablón, con la rama arriba. Cada celda, icono pintado de 28 px y nombre de 13 px en Grenze 600, `--niebla`. La activa sube: `--tablon-vivo`, nombre en `--flor`. No es dorada: aquí no se apuesta nada. El número de pendientes, en ficha `--hueso` con texto `--noche`.
+- **Barra de pestañas** (`BottomTabBar` del motor), solo en celular: 56 px más la zona segura, fondo de tablón, con la rama arriba. Cada celda, icono pintado de 28 px y nombre de 13 px en Grenze 600, `--niebla`. La activa se enciende: `--tablon-vivo`, nombre en `--flor`. No es dorada: aquí no se apuesta nada. El número de pendientes, en ficha `--hueso` con texto `--noche`.
 - **Riel** (`IconRail` del motor), desde 1100 px: las mismas celdas en vertical, columna de tablón de 92 px a la derecha, con globo de ayuda hacia la izquierda.
 - **Secciones** (`SubTabs` del motor): pastillas de 44 px que bajan de renglón; tablón con borde `--corteza-clara` y texto `--niebla`; la activa, `--tablon-vivo` con texto `--flor`. Nunca una fila que se desliza y esconde opciones.
 - **Panel del motor** (`.motor`): sus ventanas traen nuestra ropa: fichas de musgo tallado con bisel de ficha, controles de tablón, títulos Grenze sin mayúsculas ni espaciado, lectura Ysabeau Office, 13 px como mínimo, blancos de 44 px. Sin vidrio. Sus dorados de adorno pasan a `--hueso` o `--niebla`; solo quedan dorados el botón principal y lo elegido.
@@ -162,7 +163,7 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 
 **Sala.** Mientras se junta el grupo: código para invitar con botón Copiar, quién está, qué personaje trae, y "Empezar" para quien creó la partida.
 
-**Encabezado de las demás pantallas** (`Encabezado`): franja del bosque pintado a todo el ancho, velada hacia la izquierda y hacia abajo; botón volver de tablón; nombre en Gotisch 46 (34 en celular si no cabe en dos renglones); rama debajo.
+**Encabezado de las demás pantallas** (`Encabezado`): franja del bosque pintado a todo el ancho, velada hacia la izquierda y hacia abajo; botón volver de tablón; nombre en Gotisch 46 (de 34 en adelante en celular). Sin rama: la niebla ya separa.
 
 **Mesa, celular (427 × 860):**
 ```
