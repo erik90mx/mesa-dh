@@ -1,16 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import {
-  BookOpen,
-  ChevronRight,
-  EyeOff,
-  KeyRound,
-  MoreVertical,
-  Pencil,
-  Play,
-  Plus,
-  Users,
-} from 'lucide-react';
+import { ChevronRight, EyeOff, MoreVertical, Pencil, Play } from 'lucide-react';
 import type { CampaignCard, CampaignView, Character } from '../../shared/types.ts';
 import {
   ApiError,
@@ -22,14 +12,16 @@ import {
 } from '../api.ts';
 import { Enlace, go } from '../router.ts';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
+import { GameIcon } from '@/components/ui/GameIcon';
+import { ThemeOrnaments } from '@/components/ThemeOrnaments';
 import { retratoDe } from '../store/content.ts';
 import { useMe } from '../store/me.ts';
 import {
   Boton,
   Campo,
+  BosquePintado,
   Cargando,
   Dado,
-  Encabezado,
   Hoja,
   Retrato,
   SelectorJuego,
@@ -63,6 +55,57 @@ interface MiembroDestacado {
   avatar: string | null;
   personaje: Character | null;
   nombrePersonaje: string | null;
+}
+
+type GlifoInicio = 'ui-new' | 'ui-key' | 'tab-party' | 'tab-reference';
+
+interface TablonAccionProps {
+  glifo: GlifoInicio;
+  children: string;
+  principal?: boolean;
+  to?: string;
+  onClick?: () => void;
+}
+
+function TablonAccion({ glifo, children, principal = false, to, onClick }: TablonAccionProps) {
+  const icono = <GameIcon icon={{ kind: 'glyph', key: glifo }} size="" className="inicio__glifo" />;
+  if (to) {
+    return (
+      <Enlace to={to} className={`boton ${principal ? 'boton--principal' : 'boton--secundario'} inicio__accion`}>
+        {icono}
+        <span>{children}</span>
+      </Enlace>
+    );
+  }
+  return (
+    <Boton
+      variante={principal ? 'principal' : 'secundario'}
+      icono={icono}
+      className="inicio__accion"
+      onClick={onClick}
+    >
+      {children}
+    </Boton>
+  );
+}
+
+function TablonesInicio({ vacio = false, onUnirme }: { vacio?: boolean; onUnirme: () => void }) {
+  return (
+    <section className="inicio__acciones" aria-label="Acciones">
+      <TablonAccion to="/nueva" glifo="ui-new" principal={vacio}>
+        {vacio ? 'Crear mi primera partida' : 'Nueva partida'}
+      </TablonAccion>
+      <TablonAccion glifo="ui-key" onClick={onUnirme}>
+        Unirme con un código
+      </TablonAccion>
+      <TablonAccion to="/personajes" glifo="tab-party">
+        Mis personajes
+      </TablonAccion>
+      <TablonAccion to="/reglas" glifo="tab-reference">
+        Libro de reglas
+      </TablonAccion>
+    </section>
+  );
 }
 
 export default function Inicio() {
@@ -119,8 +162,8 @@ export default function Inicio() {
 
   const cuenta = me ? (
     <span className="inicio__cuenta">
-      <Retrato src={me.avatar} nombre={me.name} tam={36} alt={`Cuenta de ${me.name}`} />
-      <span className="inicio__cuenta-nombre">{me.name}</span>
+      <Retrato src={me.avatar} nombre={me.name} tam={44} alt="" />
+      <span className="inicio__cuenta-nombre sr-only">{me.name}</span>
     </span>
   ) : me === null ? (
     <Boton variante="discreto" onClick={goLogin}>
@@ -225,8 +268,15 @@ export default function Inicio() {
         }));
   return (
     <div className="inicio">
-      <Encabezado titulo={NOMBRE_JUEGO} subtitulo={COMPATIBLE} cuenta={cuenta} />
-      <SelectorJuego nota={false} />
+      <BosquePintado variante="alto" />
+      <div className="inicio__arriba">
+        <SelectorJuego nota={false} className="inicio__selector" />
+        {cuenta}
+      </div>
+      <header className="inicio__nombre">
+        <h1 tabIndex={-1}>{NOMBRE_JUEGO}</h1>
+        <p className="inicio__compatible">{COMPATIBLE}</p>
+      </header>
 
       {errorCarga && campaigns === null ? (
         <section className="inicio__estado" role="alert">
@@ -256,29 +306,8 @@ export default function Inicio() {
             <p className="inicio__vacio-texto">
               Dos dados deciden todo: uno de Esperanza y uno de Miedo. Tú cuentas qué haces; el DJ responde.
             </p>
-            <Enlace to="/nueva" className="boton boton--principal inicio__vacio-accion">
-              <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Crear mi primera partida</span>
-            </Enlace>
           </section>
-          <section className="inicio__acciones inicio__acciones--vacio" aria-label="Acciones">
-            <Boton
-              variante="secundario"
-              icono={<KeyRound size={20} strokeWidth={1.75} />}
-              className="inicio__accion"
-              onClick={abrirUnirme}
-            >
-              Unirme con un código
-            </Boton>
-            <Enlace to="/personajes" className="boton boton--secundario inicio__accion">
-              <Users size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Mis personajes</span>
-            </Enlace>
-            <Enlace to="/reglas" className="boton boton--secundario inicio__accion">
-              <BookOpen size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Cómo se juega</span>
-            </Enlace>
-          </section>
+          <TablonesInicio vacio onUnirme={abrirUnirme} />
         </>
       ) : (
         <>
@@ -339,26 +368,11 @@ export default function Inicio() {
                   </Enlace>
                 </div>
               </div>
+              <ThemeOrnaments surface="lobby" />
             </section>
           ) : null}
 
-          <section className="inicio__acciones" aria-label="Acciones">
-            <Enlace to="/nueva" className="boton boton--secundario inicio__accion">
-              <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Nueva partida</span>
-            </Enlace>
-            <Boton variante="secundario" icono={<KeyRound size={20} strokeWidth={1.75} />} className="inicio__accion" onClick={abrirUnirme}>
-              Unirme con un código
-            </Boton>
-            <Enlace to="/personajes" className="boton boton--secundario inicio__accion">
-              <Users size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Mis personajes</span>
-            </Enlace>
-            <Enlace to="/reglas" className="boton boton--secundario inicio__accion">
-              <BookOpen size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Cómo se juega</span>
-            </Enlace>
-          </section>
+          <TablonesInicio onUnirme={abrirUnirme} />
 
           {restantes.length > 0 ? (
             <section className="inicio__lista" aria-labelledby="inicio-otras">

@@ -1,5 +1,7 @@
 export { Avisos, avisar, quitarAviso } from './Avisos.tsx';
 export type { AccionAviso, OpcionesAviso, TonoAviso } from './Avisos.tsx';
+export { BosquePintado } from './BosquePintado.tsx';
+export type { BosquePintadoProps } from './BosquePintado.tsx';
 export { Boton } from './Boton.tsx';
 export type { BotonProps, VarianteBoton } from './Boton.tsx';
 export { BotonIcono } from './BotonIcono.tsx';
