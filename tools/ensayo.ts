@@ -34,6 +34,7 @@ import type {
   CharacterView,
   EventData,
   GmRollData,
+  JournalEntry,
   Message,
   Pending,
   PendingDamage,
@@ -1317,7 +1318,26 @@ function erroresDeHerramienta(
   return out;
 }
 
-export function construirInforme(input: {
+export /** Lo que alimenta el mapa, las misiones y los vínculos, en un renglón. */
+function detalleDeNota(entry: JournalEntry, input: { campaign: Campaign | null; personajes: Character[] }): string {
+  if (entry.kind === 'place') {
+    const region = input.campaign?.region;
+    const place = region?.places.find((item) => item.id === entry.id);
+    if (!place) return 'Mapa: sin punto';
+    const titulo = (id: string): string => input.campaign?.journal.find((item) => item.id === id)?.title ?? id;
+    return `Mapa: (${place.at.x},${place.at.y}), ${place.visited ? 'visitado' : 'sin visitar'}${place.insideOf ? `, dentro de ${titulo(place.insideOf)}` : ''}${place.links.length > 0 ? `, camino a ${place.links.map(titulo).join(', ')}` : ''}${region?.hereId === entry.id ? ', aquí están' : ''}`;
+  }
+  if (entry.kind === 'quest') {
+    return `Misión ${entry.state || 'sin estado'}: ${(entry.goals ?? []).map((goal) => `[${goal.done ? 'x' : ' '}] ${goal.text}`).join('; ') || 'sin metas'}`;
+  }
+  if (entry.kind === 'npc') {
+    const nombre = (id: string): string => input.personajes.find((item) => item.id === id)?.name ?? id;
+    return `Papel: ${entry.role || '—'}. Trato: ${(entry.bonds ?? []).map((bond) => `${nombre(bond.characterId)} ${bond.tier} (${bond.why || 'sin motivo'}; ${bond.history.length} cambios)`).join('; ') || '—'}`;
+  }
+  return '';
+}
+
+function construirInforme(input: {
   options: Options;
   fecha: string;
   turns: TurnStat[];
@@ -1411,8 +1431,17 @@ export function construirInforme(input: {
       lines.push('');
       lines.push(`- Público: ${entry.text.trim() || '—'}`);
       lines.push(`- Oculto: ${(entry.hidden ?? '').trim() || '—'}`);
+      const detalle = detalleDeNota(entry, input);
+      if (detalle) lines.push(`- ${detalle}`);
     }
   }
+  lines.push('');
+  lines.push('## Capítulos');
+  lines.push('');
+  for (const capitulo of input.campaign?.chapters ?? []) {
+    lines.push(`- ${capitulo.number}. ${capitulo.title || '—'}: ${capitulo.summary || '—'} [${capitulo.moments.join(' | ')}]`);
+  }
+  lines.push(`- En curso: ${input.campaign?.chapter.number ?? '—'}. ${input.campaign?.chapter.title || '—'}`);
   lines.push('');
   lines.push('## Plan secreto');
   lines.push('');
