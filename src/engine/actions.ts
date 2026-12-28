@@ -32,6 +32,8 @@ import {
   traitName,
 } from './game.ts';
 import type { Game, OpResult } from './game.ts';
+import { gearChange } from './gear.ts';
+import type { GearMove } from './gear.ts';
 import { hitAdversary, hitCharacter } from './hits.ts';
 import {
   addCondition,
@@ -800,101 +802,30 @@ export function swapCard(
   return opResult(lines, joinSentences(lines));
 }
 
-export function equip(
+export function moveGear(
   g: Game,
   characterId: string,
-  options: { primary?: string | null; secondary?: string | null; armor?: string | null },
+  key: string,
+  move: GearMove,
 ): OpResult {
   const pc = resolveWho(g, characterId);
   if (!isCharacter(pc)) throw new RuleError('Solo los personajes cambian equipo.');
   const sheet = sheetOf(pc, g.ix);
-  const current = pc.equip;
-  const nextPrimary = 'primary' in options ? (options.primary ?? null) : current.primary;
-  const nextSecondary = 'secondary' in options ? (options.secondary ?? null) : current.secondary;
-  const nextArmor = 'armor' in options ? (options.armor ?? null) : current.armor;
-  const finalIds = new Set([nextPrimary, nextSecondary, nextArmor].filter((id): id is string => Boolean(id)));
-  const carried = new Set(
-    [current.primary, current.secondary, current.armor, ...current.stowed].filter(
-      (id): id is string => Boolean(id),
-    ),
-  );
-
-  if (nextArmor !== current.armor && g.c.scene.kind === 'combat') {
-    throw new RuleError('No puedes cambiar la armadura en pleno combate.');
-  }
-  if (nextPrimary) {
-    if (!g.ix.weapon(nextPrimary)) throw new RuleError('El arma principal no existe.');
-    if (!carried.has(nextPrimary)) throw new RuleError('Solo puedes equipar lo que llevas encima o guardado.');
-  }
-  if (nextSecondary) {
-    if (!g.ix.weapon(nextSecondary)) throw new RuleError('El arma secundaria no existe.');
-    if (!carried.has(nextSecondary)) throw new RuleError('Solo puedes equipar lo que llevas encima o guardado.');
-  }
-  if (nextArmor) {
-    if (!g.ix.armor(nextArmor)) throw new RuleError('La armadura no existe.');
-    if (!carried.has(nextArmor)) throw new RuleError('Solo puedes equipar lo que llevas encima o guardado.');
-  }
-  if (nextPrimary && nextSecondary && nextPrimary === nextSecondary) {
-    throw new RuleError('No puedes empuñar el mismo objeto en las dos manos.');
-  }
-
-  const finalStowed: string[] = [];
-  for (const id of current.stowed) {
-    if (finalIds.has(id)) continue;
-    if (!finalStowed.includes(id)) finalStowed.push(id);
-  }
-  for (const old of [current.primary, current.secondary, current.armor]) {
-    if (!old || finalIds.has(old)) continue;
-    if (!finalStowed.includes(old)) finalStowed.push(old);
-  }
-  const stowedWeapons = finalStowed.filter((id) => g.ix.weapon(id) !== undefined).length;
-  if (stowedWeapons > 2) throw new RuleError('Solo puedes guardar dos armas.');
-
-  const weaponChanged = nextPrimary !== current.primary || nextSecondary !== current.secondary;
-  if (weaponChanged && g.c.scene.kind === 'combat') {
-    if (sheet.stressMax - pc.marks.stress < 1) {
-      throw new RuleError(`${pc.name} no tiene Estrés libre para cambiar de arma.`);
-    }
-  }
-
-  const oldNames: string[] = [];
-  for (const old of [current.primary, current.secondary, current.armor]) {
-    if (old && !finalIds.has(old)) {
-      const name = g.ix.weapon(old)?.name ?? g.ix.armor(old)?.name ?? old;
-      if (!oldNames.includes(name)) oldNames.push(name);
-    }
-  }
-  pc.equip = {
-    ...current,
-    primary: nextPrimary,
-    secondary: nextSecondary,
-    armor: nextArmor,
-    stowed: finalStowed,
-  };
-
-  const clauses: string[] = [];
-  if ('primary' in options && nextPrimary !== current.primary && nextPrimary) {
-    clauses.push(`empuña ${g.ix.weapon(nextPrimary)!.name}`);
-  }
-  if ('secondary' in options && nextSecondary !== current.secondary && nextSecondary) {
-    clauses.push(`empuña ${g.ix.weapon(nextSecondary)!.name} como secundaria`);
-  }
-  if ('armor' in options && nextArmor !== current.armor && nextArmor) {
-    clauses.push(`se equipa ${g.ix.armor(nextArmor)!.name}`);
-  }
-  if (oldNames.length > 0) clauses.push(`guarda ${oldNames.join(' y ')}`);
+  const result = gearChange(pc, g.ix, key, move, {
+    danger: g.c.scene.kind === 'combat',
+    freeStress: sheet.stressMax - pc.marks.stress,
+  });
+  if (!result.ok) throw new RuleError(result.reason);
+  pc.equip = result.equip;
+  pc.items = result.items;
   const lines: string[] = [];
-  if (clauses.length > 0) {
-    const base = `${pc.name} ${clauses.join(' y ')}`;
-    if (weaponChanged && g.c.scene.kind === 'combat') {
-      const stressLine = mark(g, pc, 'stress', 1, 'equipar').join(' ');
-      lines.push(joinSentences([base, stressLine]).replace(/\.$/, ''));
-    } else {
-      lines.push(base);
-    }
-  } else if (weaponChanged && g.c.scene.kind === 'combat') {
-    lines.push(...mark(g, pc, 'stress', 1, 'equipar'));
+  if (result.stress > 0) {
+    const stressLine = mark(g, pc, 'stress', 1, 'equipar').join(' ');
+    lines.push(joinSentences([result.line, stressLine]).replace(/\.$/, ''));
+  } else {
+    lines.push(result.line);
   }
-  if (lines.length > 0) event(g, 'item', lines);
+  const quiet = key.startsWith('item:') && (move === 'on' || move === 'off');
+  if (!quiet) event(g, 'item', lines);
   return opResult(lines, joinSentences(lines));
 }

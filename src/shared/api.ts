@@ -271,14 +271,6 @@ export const characterPatchSchema = z
     look: texto(2000).optional(),
     portrait: z.string().trim().max(500).nullable().optional(),
     notes: texto(4000).optional(),
-    equip: z
-      .object({
-        primary: nullableId.optional(),
-        secondary: nullableId.optional(),
-        armor: nullableId.optional(),
-        stowed: z.array(id).max(30).optional(),
-      })
-      .optional(),
     cards: z
       .array(z.object({ id, loadout: z.boolean() }))
       .max(120)

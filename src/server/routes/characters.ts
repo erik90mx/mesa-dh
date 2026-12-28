@@ -1,8 +1,9 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { applyLevel, createCharacter } from '../../engine/build.ts';
-import { equip, swapCard, toggle } from '../../engine/actions.ts';
-import { sheetOf, tierOf } from '../../engine/sheet.ts';
+import { moveGear, swapCard, toggle } from '../../engine/actions.ts';
+import { gearChange } from '../../engine/gear.ts';
+import { sheetOf } from '../../engine/sheet.ts';
 import type { Character, CharacterView, LevelRecord } from '../../shared/types.ts';
 import {
   characterDraftSchema,
@@ -65,84 +66,6 @@ function bad(message: string): never {
 
 function validatePatch(context: AppContext, character: Character, patch: CharacterPatchInput): void {
   const ix = context.content.ix;
-  const tier = tierOf(character.level);
-
-  const nextEquip = {
-    primary: patch.equip?.primary !== undefined ? patch.equip.primary : character.equip.primary,
-    secondary:
-      patch.equip?.secondary !== undefined ? patch.equip.secondary : character.equip.secondary,
-    armor: patch.equip?.armor !== undefined ? patch.equip.armor : character.equip.armor,
-    stowed:
-      patch.equip?.stowed !== undefined ? [...patch.equip.stowed] : [...character.equip.stowed],
-  };
-
-  if (patch.equip) {
-    const ownedWeapons = new Set<string>();
-    const ownedArmors = new Set<string>();
-    const own = (value: string | null | undefined): void => {
-      if (!value) return;
-      if (ix.weapon(value)) ownedWeapons.add(value);
-      if (ix.armor(value)) ownedArmors.add(value);
-    };
-    own(character.equip.primary);
-    own(character.equip.secondary);
-    own(character.equip.armor);
-    for (const value of character.equip.stowed) own(value);
-    for (const item of character.items) own(item.defId);
-
-    const primaryDef = nextEquip.primary ? ix.weapon(nextEquip.primary) : undefined;
-    if (nextEquip.primary) {
-      if (!primaryDef) bad('El arma principal no existe en el contenido.');
-      if (!ownedWeapons.has(nextEquip.primary)) bad('No tienes esa arma para equiparla.');
-      if (primaryDef.secondary) bad('El arma principal no puede ser un arma secundaria.');
-      if (primaryDef.tier > tier) bad(`${primaryDef.name} es de un rango mayor al tuyo.`);
-    }
-
-    const secondaryDef = nextEquip.secondary ? ix.weapon(nextEquip.secondary) : undefined;
-    if (nextEquip.secondary) {
-      if (!secondaryDef) bad('El arma secundaria no existe en el contenido.');
-      if (!ownedWeapons.has(nextEquip.secondary)) bad('No tienes esa arma para equiparla.');
-      if (secondaryDef.tier > tier) bad(`${secondaryDef.name} es de un rango mayor al tuyo.`);
-    }
-
-    if (
-      nextEquip.primary &&
-      nextEquip.secondary &&
-      nextEquip.primary === nextEquip.secondary
-    ) {
-      bad('No puedes empuñar la misma arma en las dos manos.');
-    }
-    if ((primaryDef?.hands ?? 0) + (secondaryDef?.hands ?? 0) > 2) {
-      bad('Entre las dos armas no puedes llevar más de dos manos.');
-    }
-
-    const armorDef = nextEquip.armor ? ix.armor(nextEquip.armor) : undefined;
-    if (nextEquip.armor) {
-      if (!armorDef) bad('La armadura no existe en el contenido.');
-      if (!ownedArmors.has(nextEquip.armor)) bad('No tienes esa armadura para equiparla.');
-      if (armorDef.tier > tier) bad(`${armorDef.name} es de un rango mayor al tuyo.`);
-    }
-
-    const seen = new Set<string>();
-    let stowedWeapons = 0;
-    for (const value of nextEquip.stowed) {
-      if (seen.has(value)) bad('No puedes guardar dos veces el mismo objeto.');
-      seen.add(value);
-      const weapon = ix.weapon(value);
-      const armor = ix.armor(value);
-      if (!weapon && !armor) bad('Ese objeto no existe en el contenido.');
-      if (weapon) {
-        if (!ownedWeapons.has(value)) bad('No tienes ese arma.');
-        if (weapon.tier > tier) bad(`${weapon.name} es de un rango mayor al tuyo.`);
-        stowedWeapons += 1;
-      } else if (armor) {
-        if (!ownedArmors.has(value)) bad('No tienes esa armadura.');
-        if (armor.tier > tier) bad(`${armor.name} es de un rango mayor al tuyo.`);
-      }
-    }
-    if (stowedWeapons > 2) bad('Solo puedes guardar dos armas.');
-  }
-
   let nextCards = character.cards;
   if (patch.cards) {
     const currentIds = new Set(character.cards.map((card) => card.id));
@@ -171,7 +94,6 @@ function validatePatch(context: AppContext, character: Character, patch: Charact
   const nextItems = patch.items ? patch.items.map((item) => ({ ...item })) : character.items;
   const candidate: Character = {
     ...character,
-    equip: nextEquip,
     cards: nextCards,
     items: nextItems,
   };
@@ -212,12 +134,6 @@ function applyPatch(character: Character, patch: CharacterPatchInput): void {
   if (patch.look !== undefined) character.look = patch.look;
   if (patch.portrait !== undefined) character.portrait = patch.portrait;
   if (patch.notes !== undefined) character.story.notes = patch.notes;
-  if (patch.equip) {
-    if (patch.equip.primary !== undefined) character.equip.primary = patch.equip.primary;
-    if (patch.equip.secondary !== undefined) character.equip.secondary = patch.equip.secondary;
-    if (patch.equip.armor !== undefined) character.equip.armor = patch.equip.armor;
-    if (patch.equip.stowed !== undefined) character.equip.stowed = [...patch.equip.stowed];
-  }
   if (patch.cards !== undefined) {
     const loadouts = new Map(patch.cards.map((card) => [card.id, card.loadout]));
     character.cards = character.cards.map((card) => ({
@@ -272,10 +188,16 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     if (playing && patch.tokens !== undefined) {
       throw new HttpError(409, 'Eso se cambia desde la mesa.');
     }
-    if (
-      character.campaignId &&
-      (patch.equip !== undefined || patch.cards !== undefined || patch.toggles !== undefined)
-    ) {
+    const gear = patch.gear;
+    const quietGear =
+      gear !== undefined &&
+      gear.key.startsWith('item:') &&
+      (gear.move === 'on' || gear.move === 'off');
+    const strict =
+      patch.cards !== undefined ||
+      patch.toggles !== undefined ||
+      (gear !== undefined && !quietGear);
+    if (character.campaignId && strict) {
       const campaignId = character.campaignId;
       const g = context.table.loadTable(campaignId);
       if (
@@ -287,36 +209,35 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
         throw new HttpError(409, 'El DJ está narrando; espera un momento.');
       }
     }
-    if (
-      playing &&
-      character.campaignId &&
-      (patch.equip !== undefined || patch.cards !== undefined || patch.toggles !== undefined)
-    ) {
+    if (playing && character.campaignId && (strict || gear !== undefined)) {
       const campaignId = character.campaignId;
       validatePatch(context, character, patch);
       context.db.tx(() => {
-        context.table.snapshot(campaignId, 'input');
+        if (strict) context.table.snapshot(campaignId, 'input');
         context.table.updateTable(campaignId, (g) => {
           touchSession(g);
           const pc = g.pcs.get(character.id);
           if (!pc) throw new HttpError(404, 'El personaje no existe.');
+          if (gear) {
+            const sheet = sheetOf(pc, g.ix);
+            const preview = gearChange(pc, g.ix, gear.key, gear.move, {
+              danger: g.c.scene.kind === 'combat',
+              freeStress: sheet.stressMax - pc.marks.stress,
+            });
+            if (preview.ok && preview.stress > 0 && gear.pays !== true) {
+              throw new HttpError(
+                409,
+                'Están en peligro: empuñar otra arma cuesta 1 de Estrés. Hazlo desde la mesa.',
+              );
+            }
+          }
           if (patch.name !== undefined) pc.name = patch.name;
           if (patch.pronouns !== undefined) pc.pronouns = patch.pronouns;
           if (patch.look !== undefined) pc.look = patch.look;
           if (patch.portrait !== undefined) pc.portrait = patch.portrait;
           if (patch.notes !== undefined) pc.story.notes = patch.notes;
           if (patch.items !== undefined) pc.items = patch.items.map((item) => ({ ...item }));
-          if (patch.equip) {
-            const options: {
-              primary?: string | null;
-              secondary?: string | null;
-              armor?: string | null;
-            } = {};
-            if (patch.equip.primary !== undefined) options.primary = patch.equip.primary;
-            if (patch.equip.secondary !== undefined) options.secondary = patch.equip.secondary;
-            if (patch.equip.armor !== undefined) options.armor = patch.equip.armor;
-            if (Object.keys(options).length > 0) equip(g, pc.id, options);
-          }
+          if (gear) moveGear(g, pc.id, gear.key, gear.move);
           if (patch.cards) {
             const desired = new Map(patch.cards.map((card) => [card.id, card.loadout]));
             const toIn = pc.cards
@@ -353,6 +274,15 @@ export function createCharacterRoutes(context: AppContext): Hono<AppEnv> {
     }
     validatePatch(context, character, patch);
     applyPatch(character, patch);
+    if (gear) {
+      const result = gearChange(character, context.content.ix, gear.key, gear.move, {
+        danger: false,
+        freeStress: 0,
+      });
+      if (!result.ok) bad(result.reason);
+      character.equip = result.equip;
+      character.items = result.items;
+    }
 
     character.updatedAt = context.now();
     context.db.saveCharacter(character);

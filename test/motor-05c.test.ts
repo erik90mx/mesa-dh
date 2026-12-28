@@ -14,7 +14,7 @@ import {
 } from '../src/engine/resources.ts';
 import { findAdversary, push } from '../src/engine/game.ts';
 import { sheetOf } from '../src/engine/sheet.ts';
-import { useAction, toggle, swapCard, equip } from '../src/engine/actions.ts';
+import { useAction, toggle, swapCard, moveGear } from '../src/engine/actions.ts';
 import { defend, hitAdversary, hitCharacter } from '../src/engine/hits.ts';
 import { activate, endCombat, groupAttack, harm, startCombat } from '../src/engine/gm-moves.ts';
 import { askRoll, attack, resolveRoll } from '../src/engine/roll-flow.ts';
@@ -177,7 +177,7 @@ describe('05c textos de mesa', () => {
     const swap = swapCard(g, kael.id, 'fire', 'heal');
     expect(swap.lines).toEqual(['Kael pone Bola de fuego en la mano y guarda Curar en la bóveda']);
     giveAndEquip(g, kael.id);
-    const equipRes = equip(g, kael.id, { primary: 'club' });
+    const equipRes = moveGear(g, kael.id, 'weapon:club', 'on');
     expect(equipRes.lines).toEqual(['Kael empuña Garrote y guarda Espada']);
 
     const restG = makePartidaGame([kael, mira], [2, 2], 1);

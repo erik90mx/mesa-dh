@@ -491,7 +491,9 @@ describe('juego: casos avanzados', () => {
       const equipRes = await app.app.request(`/dh/api/characters/${char.id}`, {
         method: 'PATCH',
         headers: json('tok-ana'),
-        body: JSON.stringify({ equip: { primary: altWeapon.id } }),
+        body: JSON.stringify({
+          gear: { key: `weapon:${altWeapon.id}`, move: 'on', pays: true },
+        }),
       });
       expect(equipRes.status).toBe(200);
       expect(app.db.getCharacter(char.id)!.equip.primary).toBe(altWeapon.id);

@@ -19,7 +19,7 @@ import {
   startCombat,
 } from '../src/engine/gm-moves.ts';
 import { askRoll, attack, resolveRoll } from '../src/engine/roll-flow.ts';
-import { toggle, equip, useAction } from '../src/engine/actions.ts';
+import { toggle, moveGear, useAction } from '../src/engine/actions.ts';
 import { clear, mark } from '../src/engine/resources.ts';
 import { defend, hitAdversary, hitCharacter } from '../src/engine/hits.ts';
 import { chooseRest, finishRest, startRest, startSession } from '../src/engine/rest.ts';
@@ -467,9 +467,11 @@ describe('movimientos del DJ y acciones', () => {
     const g = makePartidaGame([kael], [5], 3);
     give(g, kael.id, 'pocion');
     expect(kael.items.find((item) => item.defId === 'potion')?.qty).toBe(1);
-    give(g, kael.id, 'espada');
-    give(g, kael.id, 'cuero');
-    expect(kael.equip.stowed).toEqual(expect.arrayContaining(['sword', 'leather']));
+    expect(give(g, kael.id, 'espada').lines).toEqual(['Kael ya lleva Espada']);
+    expect(give(g, kael.id, 'cuero').lines).toEqual(['Kael ya lleva Cuero']);
+    expect(kael.equip.stowed).toEqual([]);
+    expect(give(g, kael.id, 'garrote').lines).toEqual(['Kael guarda Garrote']);
+    expect(kael.equip.stowed).toContain('club');
     const reliquia = give(g, kael.id, 'Reliquia rara');
     expect(reliquia.lines).toEqual(['Kael recibe Reliquia rara']);
     expect(kael.items.find((item) => item.name === 'Reliquia rara')?.defId).toBeNull();
@@ -521,40 +523,41 @@ describe('movimientos del DJ y acciones', () => {
     expect(kael.levelsPending).toBe(0);
   });
 
-  test('14. equip solo lo llevado, stowed con tope, armadura y coste en combate', () => {
+  test('14. moveGear solo lo llevado, stowed con tope, armadura y coste en combate', () => {
     const kael = makePc('p1', 'Kael', {
       equip: { primary: 'sword', secondary: null, armor: 'leather', stowed: [] },
     });
     const g = makePartidaGame([kael]);
-    equip(g, kael.id, { primary: null });
+    moveGear(g, kael.id, 'weapon:sword', 'off');
     expect(kael.equip.primary).toBeNull();
     expect(kael.equip.stowed).toContain('sword');
     expect(kael.marks.stress).toBe(0);
-    equip(g, kael.id, { primary: 'sword' });
+    moveGear(g, kael.id, 'weapon:sword', 'on');
     expect(kael.equip.primary).toBe('sword');
     expect(kael.equip.stowed).not.toContain('sword');
 
-    equip(g, kael.id, { armor: null });
+    moveGear(g, kael.id, 'armor:leather', 'off');
     expect(kael.equip.armor).toBeNull();
     expect(kael.equip.stowed).toContain('leather');
-    equip(g, kael.id, { armor: 'leather' });
+    moveGear(g, kael.id, 'armor:leather', 'on');
     expect(kael.equip.armor).toBe('leather');
     expect(kael.equip.stowed).not.toContain('leather');
 
-    expect(() => equip(g, kael.id, { primary: 'club' })).toThrow(RuleError);
+    expect(() => moveGear(g, kael.id, 'weapon:club', 'on')).toThrow(RuleError);
     give(g, kael.id, 'garrote');
-    equip(g, kael.id, { primary: 'club' });
+    moveGear(g, kael.id, 'weapon:club', 'on');
     expect(kael.equip.primary).toBe('club');
     expect(kael.equip.stowed).toContain('sword');
 
     give(g, kael.id, 'daga');
     g.c.scene.kind = 'combat';
     const stressBefore = kael.marks.stress;
-    equip(g, kael.id, { primary: 'dagger' });
+    expect(() => moveGear(g, kael.id, 'weapon:club', 'off')).toThrow(RuleError);
+    moveGear(g, kael.id, 'weapon:dagger', 'on');
     expect(kael.marks.stress).toBe(stressBefore + 1);
-    expect(kael.equip.stowed.filter((id) => g.ix.weapon(id))).toHaveLength(2);
-    expect(() => equip(g, kael.id, { primary: null })).toThrow(RuleError);
-    expect(() => equip(g, kael.id, { armor: null })).toThrow(RuleError);
+    expect(kael.equip.secondary).toBe('dagger');
+    expect(kael.equip.stowed).toEqual(['sword']);
+    expect(() => moveGear(g, kael.id, 'armor:leather', 'off')).toThrow(RuleError);
   });
 });
 
