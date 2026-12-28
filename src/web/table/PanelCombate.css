@@ -212,3 +212,14 @@
     white-space: normal;
   }
 }
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .combate__ultimo-texto {
+    display: block;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

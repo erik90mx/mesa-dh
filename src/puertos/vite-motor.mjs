@@ -28,7 +28,8 @@ export const RETOQUES = {
   'OverworldPanel.tsx': [
     [
       'const height = Math.max(320, Math.round(width * 0.72));',
-      'const height = Math.min(640, Math.max(320, Math.round((window.visualViewport?.height ?? window.innerHeight) * 0.52)));',
+      // El alto lo deciden los estilos; con otro número las letras salen estiradas.
+      'const height = canvas.clientHeight;',
       1,
     ],
     ['<TileLegend skin={skin} />', '<TileLegend skin={skin} terrain={data?.map.terrain ?? ""} />', 1],

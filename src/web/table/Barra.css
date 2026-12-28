@@ -156,3 +156,9 @@
   }
 }
 
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .barra {
+    padding-left: var(--espacio-2);
+    padding-right: var(--espacio-2);
+  }
+}

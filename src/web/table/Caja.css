@@ -220,3 +220,10 @@
     animation: none;
   }
 }
+
+/* Acostado, la caja mide media pantalla: el botón se queda con su icono y el renglón gana el espacio. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .caja__aside-texto {
+    display: none;
+  }
+}

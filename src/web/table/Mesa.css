@@ -286,3 +286,82 @@
     display: none;
   }
 }
+
+/* Celular acostado: dos columnas a todo el ancho. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .mesa {
+    --mesa-barra-inferior: var(--toque);
+  }
+
+  .mesa__centro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 38vw, 380px);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .mesa__centro > .mesa__cronica {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-height: 0;
+    min-width: 0;
+    border-right: 1px solid var(--linea);
+  }
+
+  .mesa__centro > :not(.mesa__cronica) {
+    grid-column: 2;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .mesa__adversarios-movil {
+    grid-row: 1;
+  }
+
+  .mesa__franja {
+    grid-row: 2;
+  }
+
+  .mesa__mano {
+    grid-row: 3;
+  }
+
+  .mesa__caja {
+    grid-row: 5;
+    align-self: end;
+  }
+
+  .mesa__panel-espera {
+    display: block;
+    grid-row: 3 / -1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__panel-espera .espera {
+    min-height: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mesa__elegir {
+    grid-row: 2 / -1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__elegir .elegir {
+    min-height: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mesa--teclado .mesa__adversarios-movil {
+    display: none;
+  }
+}

@@ -19,6 +19,7 @@
   overflow-y: hidden;
   scrollbar-width: thin;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--orilla);
 }
 
 .mano__vacio {
