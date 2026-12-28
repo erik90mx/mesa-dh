@@ -6,9 +6,11 @@ import './styles/base.css';
 import './styles/materiales.css';
 import { App } from './App.tsx';
 import { vigilarImagenes } from './imagenes.ts';
+import { vigilarVersion } from './recarga.ts';
 import { Red } from './kit/Red.tsx';
 
 vigilarImagenes();
+vigilarVersion();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Falta el contenedor root');

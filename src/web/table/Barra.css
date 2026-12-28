@@ -24,41 +24,6 @@
   pointer-events: none;
 }
 
-.barra__volver,
-.barra__icono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: var(--toque);
-  min-width: var(--toque);
-  height: var(--toque);
-  min-height: var(--toque);
-  padding: 0;
-  border: 1px solid var(--linea-fuerte);
-  border-radius: var(--bisel-boton);
-  corner-shape: bevel;
-  background: var(--hueco);
-  box-shadow: var(--canto-hondo);
-  color: var(--hueso);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.barra__icono {
-  border-color: transparent;
-  background: transparent;
-  color: var(--niebla);
-}
-
-.barra__volver:hover,
-.barra__volver:active,
-.barra__icono:hover,
-.barra__icono:active {
-  background: var(--tablon-vivo);
-  color: var(--hueso);
-}
-
 .barra__titulo {
   flex: 1 1 auto;
   min-width: 0;
@@ -80,6 +45,12 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 2px;
+}
+
+@media (max-width: 899.98px) {
+  .barra__libro {
+    display: none;
+  }
 }
 
 .barra__miedo {
