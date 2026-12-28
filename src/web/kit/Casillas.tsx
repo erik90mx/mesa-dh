@@ -17,47 +17,63 @@ const ETIQUETA: Record<TipoCasillas, string> = {
   armadura: 'casillas de armadura',
 };
 
-function FiguraCasilla({ tipo, llena }: { tipo: TipoCasillas; llena: boolean }) {
+const ORIGEN_BRILLO: Record<TipoCasillas, number> = {
+  pv: 3,
+  estres: 2,
+  esperanza: 2,
+  armadura: 1,
+};
+
+function FormaCasilla({
+  tipo,
+  clase,
+  transform,
+}: {
+  tipo: TipoCasillas;
+  clase?: string;
+  transform?: string;
+}) {
   if (tipo === 'pv') {
     return (
-      <svg viewBox="0 0 16 20" aria-hidden="true" focusable="false">
-        <rect
-          className={`casillas__figura${llena ? ' casillas__figura--llena' : ''}`}
-          x="2"
-          y="3"
-          width="12"
-          height="14"
-          rx="2"
-        />
-      </svg>
+      <rect
+        className={clase}
+        x="2"
+        y="3"
+        width="12"
+        height="14"
+        rx="2"
+        transform={transform}
+      />
     );
   }
   if (tipo === 'estres') {
-    return (
-      <svg viewBox="0 0 16 20" aria-hidden="true" focusable="false">
-        <path
-          className={`casillas__figura${llena ? ' casillas__figura--llena' : ''}`}
-          d="M8 2 L15 18 L1 18 Z"
-        />
-      </svg>
-    );
+    return <path className={clase} d="M8 2 L15 18 L1 18 Z" transform={transform} />;
   }
   if (tipo === 'esperanza') {
-    return (
-      <svg viewBox="0 0 16 20" aria-hidden="true" focusable="false">
-        <path
-          className={`casillas__figura${llena ? ' casillas__figura--llena' : ''}`}
-          d="M8 2 L14 10 L8 18 L2 10 Z"
-        />
-      </svg>
-    );
+    return <path className={clase} d="M8 2 L14 10 L8 18 L2 10 Z" transform={transform} />;
   }
   return (
+    <path
+      className={clase}
+      d="M8 1 L14 3 V9 C14 13 11 16 8 18 C5 16 2 13 2 9 V3 Z"
+      transform={transform}
+    />
+  );
+}
+
+function FiguraCasilla({ tipo, llena }: { tipo: TipoCasillas; llena: boolean }) {
+  const origen = ORIGEN_BRILLO[tipo];
+  const transformBrillo = `translate(8 ${origen}) scale(0.72 0.45) translate(-8 -${origen})`;
+  return (
     <svg viewBox="0 0 16 20" aria-hidden="true" focusable="false">
-      <path
-        className={`casillas__figura${llena ? ' casillas__figura--llena' : ''}`}
-        d="M8 1 L14 3 V9 C14 13 11 16 8 18 C5 16 2 13 2 9 V3 Z"
+      {llena ? <FormaCasilla tipo={tipo} clase="casillas__canto" transform="translate(0 1)" /> : null}
+      <FormaCasilla
+        tipo={tipo}
+        clase={`casillas__figura${llena ? ' casillas__figura--llena' : ''}`}
       />
+      {llena ? (
+        <FormaCasilla tipo={tipo} clase="casillas__brillo" transform={transformBrillo} />
+      ) : null}
     </svg>
   );
 }

@@ -51,6 +51,7 @@
       "@/app/campaigns/[campaignId]/ExportMenu": ["./src/puertos/vacios.ts"],
       "@/app/campaigns/[campaignId]/NpcReviewPanel": ["./src/puertos/vacios.ts"],
       "@/app/campaigns/[campaignId]/SessionTabs": ["./src/puertos/tipos/SessionTabs.d.ts"],
+      "@/app/campaigns/[campaignId]/sessionGlyphs": ["./src/puertos/tipos/sessionGlyphs.d.ts"],
       "@/app/campaigns/[campaignId]/OverworldPanel": ["./src/puertos/tipos/OverworldPanel.d.ts"],
       "@/app/campaigns/[campaignId]/StoryPanel": ["./src/puertos/tipos/StoryPanel.d.ts"],
       "@/app/campaigns/[campaignId]/CodexEntrySheet": ["./src/puertos/tipos/CodexEntrySheet.d.ts"],

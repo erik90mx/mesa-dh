@@ -14,6 +14,7 @@
 - `tools/convertir.ts` pasa las fichas a `content/base.json`: mismos textos en inglés, ordenados por campos y con los efectos escritos como datos para el motor de reglas.
 - `tools/traducir.ts` y correcciones a mano llenan `content/es.json`. Parte viene de la traducción de erizocosmico.
 - `content/marcos.json` resume en español los marcos de campaña que trae el SRD.
+- `content/libro/` trae las páginas de explicación del libro de reglas, redactadas en español a partir del SRD 2.0: un archivo por capítulo e `indice.json` con el orden.
 - `content/arte.json` solo guarda direcciones de las ilustraciones que ya sirve Open Game Master; aquí no hay imágenes.
 - Ocho armas salen del SRD 1.0; lo demás, del 2.0.
 
@@ -23,6 +24,6 @@ Texto, mapas, arte o logotipos de los libros de venta, ni nada que no esté en e
 
 ## Licencia
 
-El contenido queda bajo la [DPCGL](https://darringtonpress.com/license), no bajo MIT. Pide dar crédito, enlazar el material y la licencia, y decir si hubo cambios: todo eso está en `NOTICE.md` y en la página «Cómo se juega». El nombre del juego no lleva la marca: «Daggerheart» solo aparece en frases como «compatible con Daggerheart™» y en los créditos.
+El contenido queda bajo la [DPCGL](https://darringtonpress.com/license), no bajo MIT. Pide dar crédito, enlazar el material y la licencia, y decir si hubo cambios: todo eso está en `NOTICE.md` y en la última página del libro de reglas. El nombre del juego no lleva la marca: «Daggerheart» solo aparece en frases como «compatible con Daggerheart™» y en los créditos.
 
 Esa licencia nombra los formatos en que se puede compartir contenido adaptado, y un juego web no figura entre ellos. Quien quiera publicar el suyo debe leerla y decidir; si los dueños del juego piden retirar este contenido, se retira.

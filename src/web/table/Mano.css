@@ -41,7 +41,9 @@
   border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);
   corner-shape: bevel;
-  background: var(--tablon);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--dominio-color, var(--linea-fuerte)) 40%, transparent), transparent 46%),
+    var(--tablon);
   box-shadow: var(--canto);
   color: var(--hueso);
   text-align: left;
@@ -56,7 +58,9 @@
 
 .mano__ficha:hover,
 .mano__ficha:active {
-  background: var(--tablon-vivo);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--dominio-color, var(--linea-fuerte)) 40%, transparent), transparent 46%),
+    var(--tablon-vivo);
 }
 
 .mano__ficha:active {

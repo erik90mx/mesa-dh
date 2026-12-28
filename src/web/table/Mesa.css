@@ -1,5 +1,6 @@
 .mesa {
   position: fixed;
+  isolation: isolate;
   top: var(--mesa-top, 0px);
   right: 0;
   left: 0;
@@ -11,6 +12,39 @@
   background: var(--suelo);
   color: var(--hueso);
   overflow: hidden;
+}
+
+.mesa__luz {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.mesa__luz::before,
+.mesa__luz::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+}
+
+.mesa__luz::before {
+  background: radial-gradient(ellipse 60% 46% at 50% 0%, color-mix(in srgb, var(--esperanza) 20%, transparent), transparent 70%);
+}
+
+.mesa__luz::after {
+  background: radial-gradient(ellipse 60% 46% at 50% 0%, color-mix(in srgb, var(--miedo) 20%, transparent), transparent 70%);
+}
+
+.mesa__luz[data-tramo='esperanza']::before {
+  opacity: 1;
+}
+
+.mesa__luz[data-tramo='miedo']::after {
+  opacity: 1;
 }
 
 .mesa__reconectando {
@@ -80,6 +114,10 @@
   display: none;
 }
 
+.mesa--teclado .mesa__inferior::before {
+  display: none;
+}
+
 .mesa__panel {
   display: flex;
   flex: 1 1 auto;
@@ -101,9 +139,21 @@
 }
 
 .mesa__inferior {
+  position: relative;
   flex: 0 0 auto;
   min-width: 0;
   background: transparent;
+}
+
+.mesa__inferior::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -7px 0 auto;
+  height: 0;
+  border-top: 11px solid transparent;
+  border-image: var(--arte-marco) var(--marco-corte) 0 0 0 / 11px 0 0 0 round;
+  pointer-events: none;
 }
 
 .mesa__pendiente {
@@ -146,6 +196,7 @@
   min-width: 0;
   padding-top: var(--espacio-2);
   border-left: 1px solid var(--linea);
+  background: var(--tablon);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -169,6 +220,10 @@
 }
 
 @media (min-width: 1100px) {
+  .mesa {
+    padding: 20px;
+  }
+
   .mesa__cuerpo {
     display: grid;
     grid-template-columns:
@@ -183,6 +238,7 @@
 
   .mesa__hoja {
     display: none;
+    padding-bottom: 60px;
   }
 
   .mesa__franja {
@@ -200,7 +256,7 @@
   }
 
   .mesa__panel {
-    padding: var(--espacio-4);
+    padding: var(--espacio-4) var(--espacio-4) 60px;
     border-left: 1px solid var(--linea);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -224,7 +280,7 @@
     display: block;
     min-height: 0;
     min-width: 0;
-    padding: var(--espacio-4);
+    padding: var(--espacio-4) var(--espacio-4) 60px;
     border-right: 1px solid var(--linea);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -256,7 +312,7 @@
   }
 
   .mesa--combate .mesa__panel {
-    padding: var(--espacio-4);
+    padding: var(--espacio-4) var(--espacio-4) 60px;
     overflow-y: auto;
   }
 }
@@ -287,8 +343,21 @@
   }
 }
 
+@media (max-width: 1099.98px) {
+  .mesa__adversarios-movil {
+    padding-top: 14px;
+  }
+}
+
 /* Celular acostado: dos columnas a todo el ancho. */
 @media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .mesa__adversarios-movil {
+    padding-top: 0;
+  }
+
+  .mesa__inferior::before {
+    display: none;
+  }
   .mesa {
     --orilla: var(--espacio-4);
     --mesa-barra-inferior: var(--toque);

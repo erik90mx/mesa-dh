@@ -13,8 +13,12 @@
 }
 
 .equipo__cabecera h3 {
+  --hueso: var(--flor);
   margin: 0;
+  color: var(--flor);
+  font-family: var(--fuente-titulo);
   font-size: var(--tam-20);
+  font-weight: 600;
 }
 
 .equipo__oro {

@@ -11,7 +11,7 @@
   corner-shape: bevel;
   background: var(--tablon);
   box-shadow: var(--canto);
-  color: var(--hueso);
+  color: var(--marfil);
   font-family: var(--fuente-titulo);
   font-size: var(--tam-15);
   font-weight: 600;
@@ -62,6 +62,9 @@
 }
 
 .ficha-carta:disabled {
-  opacity: 0.5;
+  border-color: var(--linea);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--niebla);
   cursor: not-allowed;
 }

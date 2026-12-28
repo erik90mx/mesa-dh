@@ -212,14 +212,13 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     }
   });
 
-  app.use(
-    `${RUTA_BASE}/api/*`,
-    compress({
-      contentTypeFilter: (type) =>
-        !type.toLowerCase().includes('text/event-stream') &&
-        COMPRESSIBLE_CONTENT_TYPE_REGEX.test(type),
-    }),
-  );
+  const comprimir = compress({
+    contentTypeFilter: (type) =>
+      !type.toLowerCase().includes('text/event-stream') &&
+      COMPRESSIBLE_CONTENT_TYPE_REGEX.test(type),
+  });
+  app.use(`${RUTA_BASE}/api/*`, comprimir);
+  app.use(`${RUTA_BASE}/assets/*`, comprimir);
 
   app.use(`${RUTA_BASE}/api/*`, async (c, next) => {
     const method = c.req.method.toUpperCase();

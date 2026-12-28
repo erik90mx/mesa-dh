@@ -9,6 +9,7 @@ import type {
   RulebookKind,
   RulebookPart,
   RulebookSource,
+  SearchHit,
   SearchResponse,
 } from '@/lib/rulebook/types';
 import type {
@@ -133,6 +134,16 @@ const clampId = (base: string, max = 96): string => {
   if (base.length <= max) return base;
   return base.slice(0, max).replace(/-+$/g, '') || 'seccion';
 };
+
+function ordenarPorRangoYNombre<T extends { name: string; tier?: number }>(
+  lista: readonly T[],
+): T[] {
+  return [...lista].sort((a, b) => {
+    const rangoA = typeof a.tier === 'number' ? a.tier : 0;
+    const rangoB = typeof b.tier === 'number' ? b.tier : 0;
+    return rangoA - rangoB || a.name.localeCompare(b.name, 'es');
+  });
+}
 
 function slug(texto: string): string {
   const base = texto
@@ -406,41 +417,50 @@ function mdCarta(carta: CardDef): string {
 }
 
 function mdArmas(armas: WeaponDef[]): string {
-  const filas = [...armas]
-    .sort((a, b) => a.name.localeCompare(b.name, 'es'))
-    .map((arma) => {
-      const rasgoAlcance = `${NOMBRE_RASGO[arma.trait]}, ${NOMBRE_DISTANCIA[arma.range]}`;
-      const dano = `${limpiarFormula(arma.damage)} ${arma.types.map((tipo) => NOMBRE_DANO[tipo]).join(' y ')}`.trim();
-      const especial = arma.features
-        .map((rasgo) => `${rasgo.name}: ${rasgo.text}`)
-        .join('; ');
-      return `| ${celda(arma.name)} | ${celda(rasgoAlcance)} | ${celda(dano)} | ${arma.hands} | ${celda(especial)} |`;
-    });
-  return [
-    '| Arma | Rasgo y alcance | Daño | Manos | Rasgo especial |',
-    '| --- | --- | --- | --- | --- |',
-    ...filas,
-  ]
-    .join('\n')
-    .concat('\n');
+  const ordenadas = [...armas].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const conEspecial = ordenadas.some((arma) => arma.features.length > 0);
+  const filas = ordenadas.map((arma) => {
+    const rasgoAlcance = `${NOMBRE_RASGO[arma.trait]}, ${NOMBRE_DISTANCIA[arma.range]}`;
+    const dano = `${limpiarFormula(arma.damage)} ${arma.types.map((tipo) => NOMBRE_DANO[tipo]).join(' y ')}`.trim();
+    const especial = arma.features
+      .map((rasgo) => `${rasgo.name}: ${rasgo.text}`)
+      .join('; ');
+    const manos = `${arma.hands} ${arma.hands === 1 ? 'mano' : 'manos'}`;
+    const celdas = [celda(arma.name), celda(rasgoAlcance), celda(dano), manos];
+    if (conEspecial) celdas.push(celda(especial));
+    return `| ${celdas.join(' | ')} |`;
+  });
+  const cabecera = conEspecial
+    ? ['| Arma | Rasgo y alcance | Daño | Manos | Rasgo especial |', '| --- | --- | --- | --- | --- |']
+    : ['| Arma | Rasgo y alcance | Daño | Manos |', '| --- | --- | --- | --- |'];
+  return [...cabecera, ...filas].join('\n').concat('\n');
 }
 
 function mdArmaduras(armaduras: ArmorDef[]): string {
-  const filas = [...armaduras]
-    .sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name, 'es'))
-    .map((armadura) => {
+  const salida: string[] = [];
+  for (const tier of [1, 2, 3, 4] as const) {
+    const delRango = armaduras
+      .filter((armadura) => armadura.tier === tier)
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    if (delRango.length === 0) continue;
+    const conEspecial = delRango.some((armadura) => armadura.features.length > 0);
+    salida.push(`## ${NOMBRE_RANGO[tier]} {#rango-${tier}}`, '');
+    salida.push(
+      ...(conEspecial
+        ? ['| Armadura | Valor | Umbrales | Rasgo especial |', '| --- | --- | --- | --- |']
+        : ['| Armadura | Valor | Umbrales |', '| --- | --- | --- |']),
+    );
+    for (const armadura of delRango) {
       const especial = armadura.features
         .map((rasgo) => `${rasgo.name}: ${rasgo.text}`)
         .join('; ');
-      return `| ${NOMBRE_RANGO[armadura.tier]} | ${celda(armadura.name)} | ${armadura.score} | ${armadura.major} | ${armadura.severe} | ${celda(especial)} |`;
-    });
-  return [
-    '| Rango | Armadura | Valor de armadura | Umbral mayor | Umbral grave | Rasgo especial |',
-    '| --- | --- | --- | --- | --- | --- |',
-    ...filas,
-  ]
-    .join('\n')
-    .concat('\n');
+      const celdas = [celda(armadura.name), String(armadura.score), `${armadura.major} / ${armadura.severe}`];
+      if (conEspecial) celdas.push(celda(especial));
+      salida.push(`| ${celdas.join(' | ')} |`);
+    }
+    salida.push('');
+  }
+  return `${salida.join('\n').trim()}\n`;
 }
 
 function mdObjetos(items: ItemDef[]): string {
@@ -486,7 +506,12 @@ function mdAdversario(adversario: AdversaryDef): string {
   salida.push(`**PV** ${adversario.hp}`);
   salida.push(`**Estrés** ${adversario.stress}`);
 
-  const bono = adversario.attack.bonus >= 0 ? `+${adversario.attack.bonus}` : `${adversario.attack.bonus}`;
+  const bonificacion = adversario.attack.bonus;
+  const bono =
+    typeof bonificacion === 'number' && Number.isFinite(bonificacion)
+      ? `${bonificacion >= 0 ? '+' : ''}${bonificacion}`
+      : null;
+  const nombreAtaque = bono ? `${adversario.attack.name} ${bono}` : adversario.attack.name;
   const tipos = adversario.attack.damage.types
     .map((tipo) => NOMBRE_DANO[tipo])
     .join(' y ');
@@ -495,25 +520,29 @@ function mdAdversario(adversario: AdversaryDef): string {
     : '';
   const directo = adversario.attack.damage.direct ? ', directo' : '';
   salida.push(
-    `**Ataque** ${adversario.attack.name} ${bono}, ${NOMBRE_DISTANCIA[adversario.attack.range]}, ${limpiarFormula(adversario.attack.damage.formula)} ${tipos}${directo}${alternativo}`,
+    `**Ataque** ${nombreAtaque}, ${NOMBRE_DISTANCIA[adversario.attack.range]}, ${limpiarFormula(adversario.attack.damage.formula)} ${tipos}${directo}${alternativo}`,
   );
 
-  const experiencias =
-    adversario.experiences.length > 0
-      ? adversario.experiences
-          .map((experiencia) => {
-            const valor = experiencia.value >= 0 ? `+${experiencia.value}` : `${experiencia.value}`;
-            return `${experiencia.name} ${valor}`;
-          })
-          .join(', ')
-      : 'Ninguna';
-  salida.push(`**Experiencias** ${experiencias}`);
+  if (adversario.experiences.length > 0) {
+    const experiencias = adversario.experiences
+      .map((experiencia) => {
+        const valor = experiencia.value >= 0 ? `+${experiencia.value}` : `${experiencia.value}`;
+        return `${experiencia.name} ${valor}`;
+      })
+      .join(', ');
+    salida.push(`**Experiencias** ${experiencias}`);
+  }
 
-  const resistencia = (valor: 'none' | 'resist' | 'immune'): string =>
-    valor === 'none' ? 'ninguna' : valor === 'resist' ? 'resistente' : 'inmune';
-  salida.push(
-    `**Resistencias** física: ${resistencia(adversario.resist.physical)}; mágica: ${resistencia(adversario.resist.magical)}`,
-  );
+  const estadoResistencia = (valor: 'resist' | 'immune'): string =>
+    valor === 'resist' ? 'resistente' : 'inmune';
+  const resistencias: string[] = [];
+  if (adversario.resist.physical !== 'none') {
+    resistencias.push(`${estadoResistencia(adversario.resist.physical)} a daño físico`);
+  }
+  if (adversario.resist.magical !== 'none') {
+    resistencias.push(`${estadoResistencia(adversario.resist.magical)} a daño mágico`);
+  }
+  if (resistencias.length > 0) salida.push(`**Resistencias** ${resistencias.join('; ')}`);
   salida.push(`**Motivos y tácticas** ${adversario.motives.trim()}`, '');
 
   for (const rasgo of adversario.features) {
@@ -651,6 +680,76 @@ function corregirPalabra(token: string, esUltima: boolean, vocab: Vocabulario): 
   return token;
 }
 
+const PAGINAS_PREFERIDAS: Record<string, string> = {
+  escondido: 'estados',
+  escondida: 'estados',
+  escondidos: 'estados',
+  escondidas: 'estados',
+  critico: 'tiradas',
+  critica: 'tiradas',
+  criticos: 'tiradas',
+  criticas: 'tiradas',
+};
+
+function palabrasDeTexto(texto: string): string[] {
+  return sinAcentos(texto).match(/[a-z0-9]+/g) ?? [];
+}
+
+function contienePalabra(texto: string, palabras: string[]): boolean {
+  const tokens = palabrasDeTexto(texto);
+  return palabras.some((palabra) =>
+    tokens.some(
+      (token) =>
+        token === palabra || (token.startsWith(palabra) && token.length - palabra.length <= 2),
+    ),
+  );
+}
+
+function reordenarResultados(
+  hits: SearchHit[],
+  estado: EstadoLibro,
+  consulta: string,
+): SearchHit[] {
+  const clave = sinAcentos(consulta).replace(/[^a-z0-9]+/g, ' ').trim();
+  const palabras = clave.split(' ').filter((palabra) => palabra.length > 1);
+  const preferida = PAGINAS_PREFERIDAS[clave];
+  let lista = [...hits];
+  if (preferida) {
+    const encontrada = lista.findIndex((hit) => hit.page === preferida);
+    if (encontrada >= 0) {
+      const [elegida] = lista.splice(encontrada, 1);
+      if (elegida) lista = [elegida, ...lista];
+    } else if (estado.index) {
+      const pagina = estado.byId.get(preferida)?.page;
+      if (pagina) {
+        const consultaPagina = preferida === 'estados' ? 'oculto' : pagina.title;
+        const alternos = searchRulebook(estado.index, consultaPagina, 40);
+        const elegida = alternos.find((hit) => hit.page === preferida);
+        if (elegida) lista = [elegida, ...lista];
+      }
+    }
+  }
+  const prioridad = (hit: SearchHit): number => {
+    if (preferida && hit.page === preferida) return 2;
+    if (
+      hit.kind === 'rules' &&
+      (contienePalabra(hit.title, palabras) || contienePalabra(hit.heading ?? '', palabras))
+    ) {
+      return 1;
+    }
+    return 0;
+  };
+  return lista
+    .map((hit, orden) => ({ hit, orden }))
+    .sort((a, b) => {
+      const prioridadA = prioridad(a.hit);
+      const prioridadB = prioridad(b.hit);
+      if (prioridadA !== prioridadB) return prioridadB - prioridadA;
+      return b.hit.score - a.hit.score || a.orden - b.orden;
+    })
+    .map(({ hit }) => hit);
+}
+
 export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
   let estado: EstadoLibro | null = null;
 
@@ -723,7 +822,7 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
       }
 
       if (capitulo.id === 'clases') {
-        for (const clase of pack.classes ?? []) {
+        for (const clase of ordenarPorRangoYNombre(pack.classes ?? [])) {
           const id = reservarId(`clase-${slug(clase.name)}`, usados);
           const subclases = (pack.subclasses ?? []).filter((subclase) => subclase.classId === clase.id);
           specs.push({
@@ -735,7 +834,7 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
           });
         }
       } else if (capitulo.id === 'herencia') {
-        for (const ascendencia of pack.ancestries ?? []) {
+        for (const ascendencia of ordenarPorRangoYNombre(pack.ancestries ?? [])) {
           const id = reservarId(`ascendencia-${slug(ascendencia.name)}`, usados);
           specs.push({
             id,
@@ -746,7 +845,7 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
             md: () => mdAscendencia(ascendencia),
           });
         }
-        for (const comunidad of pack.communities ?? []) {
+        for (const comunidad of ordenarPorRangoYNombre(pack.communities ?? [])) {
           const id = reservarId(`comunidad-${slug(comunidad.name)}`, usados);
           specs.push({
             id,
@@ -756,7 +855,7 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
             md: () => mdComunidad(comunidad),
           });
         }
-        for (const transformacion of pack.transformations ?? []) {
+        for (const transformacion of ordenarPorRangoYNombre(pack.transformations ?? [])) {
           const id = reservarId(`transformacion-${slug(transformacion.name)}`, usados);
           specs.push({
             id,
@@ -849,7 +948,7 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
           });
         }
       } else if (capitulo.id === 'adversarios') {
-        for (const adversario of pack.adversaries ?? []) {
+        for (const adversario of ordenarPorRangoYNombre(pack.adversaries ?? [])) {
           const id = reservarId(`adversario-${slug(adversario.name)}`, usados);
           adversariosPorPagina.set(adversario.id, id);
           nombresAdversario.set(adversario.id, adversario.name);
@@ -864,7 +963,7 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
           });
         }
       } else if (capitulo.id === 'entornos') {
-        for (const entorno of pack.environments ?? []) {
+        for (const entorno of ordenarPorRangoYNombre(pack.environments ?? [])) {
           const id = reservarId(`entorno-${slug(entorno.name)}`, usados);
           specs.push({
             id,
@@ -1024,7 +1123,8 @@ export function crearLibro(fuente: FuenteLibro, dir?: string): Libro {
       await actual.indexPromise;
     }
     const consulta = normalizarConsulta(q, actual);
-    return { hits: searchRulebook(actual.index!, consulta, 40) };
+    const hits = searchRulebook(actual.index!, consulta, 40);
+    return { hits: reordenarResultados(hits, actual, consulta) };
   }
 
   return {

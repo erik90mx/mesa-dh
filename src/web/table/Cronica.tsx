@@ -94,6 +94,18 @@ export function tramosHilo(
   return tramos;
 }
 
+/** Los mensajes visibles, sus tramos y los dados en vuelo; memo por mensajes. */
+export function useHiloCronica(mensajes: readonly Message[]): {
+  visibles: Message[];
+  tramos: TramoHilo[];
+  enAire: ReadonlySet<string>;
+} {
+  const enAire = useEnElAire();
+  const visibles = useMemo(() => juntaNotas(mensajes), [mensajes]);
+  const tramos = useMemo(() => tramosHilo(visibles, enAire), [visibles, enAire]);
+  return { visibles, tramos, enAire };
+}
+
 function nombreDeMensaje(mensaje: Message, view: ReturnType<typeof useMesa>['view']): string {
   const personaje = view?.characters.find((entrada) => entrada.character.id === mensaje.characterId)?.character;
   const miembro = view?.members.find((entrada) => entrada.userId === mensaje.userId);
@@ -286,9 +298,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
   const live = useSlice(store, (estado) => estado.live);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const posicionRef = useRef(0);
-  const enAire = useEnElAire();
-  const visibles = useMemo(() => juntaNotas(messages), [messages]);
-  const tramos = useMemo(() => tramosHilo(visibles, enAire), [visibles, enAire]);
+  const { visibles, tramos, enAire } = useHiloCronica(messages);
   const ultimoTramo: TramoHilo = tramos.length > 0 ? tramos[tramos.length - 1]! : 'neutro';
   const ultimoSeq = messages.length > 0 ? messages[messages.length - 1]!.seq : 0;
   const total = messages.length;

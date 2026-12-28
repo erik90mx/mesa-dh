@@ -6,6 +6,14 @@ import { crearLibro } from '../src/server/libro.ts';
 import { authHeaders, makeTestApp } from './servidor-fixture.ts';
 
 const content = loadContent();
+const ordenOriginal = {
+  clases: content.pack.classes.map((clase) => clase.id),
+  ascendencias: content.pack.ancestries.map((ascendencia) => ascendencia.id),
+  comunidades: content.pack.communities.map((comunidad) => comunidad.id),
+  transformaciones: content.pack.transformations.map((transformacion) => transformacion.id),
+  adversarios: content.pack.adversaries.map((adversario) => adversario.id),
+  entornos: content.pack.environments.map((entorno) => entorno.id),
+};
 const libro = crearLibro(content);
 const contenido = libro.contenido;
 const paginas = contenido.chapters.flatMap((chapter) =>
@@ -21,6 +29,12 @@ function slug(texto: string): string {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '') || 'seccion'
   );
+}
+
+function ordenados<T extends { name: string; tier?: number }>(lista: readonly T[]): string[] {
+  return [...lista]
+    .sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0) || a.name.localeCompare(b.name, 'es'))
+    .map((entrada) => entrada.name);
 }
 
 function textoInline(nodos: ReturnType<typeof parseInline>): string {
@@ -43,6 +57,30 @@ describe('libro de reglas', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]{1,96}$/);
     expect(contenido.chapters.find((chapter) => chapter.id === 'clases')?.entries.some((e) => e.id === 'clase-bardo')).toBe(true);
     expect(contenido.chapters.find((chapter) => chapter.id === 'herencia')?.entries.some((e) => e.id === 'ascendencia-elfo')).toBe(true);
+  });
+
+  test('clases, herencias, adversarios y entornos van por rango y nombre sin alterar el paquete', () => {
+    const capitulo = (id: string) => contenido.chapters.find((chapter) => chapter.id === id)!;
+    const titulos = (id: string, prefijos: string[]) =>
+      capitulo(id)
+        .entries.filter((entry) => prefijos.some((prefijo) => entry.id.startsWith(prefijo)))
+        .map((entry) => entry.title);
+
+    expect(titulos('clases', ['clase-'])).toEqual(ordenados(content.pack.classes));
+    expect(titulos('herencia', ['ascendencia-'])).toEqual(ordenados(content.pack.ancestries));
+    expect(titulos('herencia', ['comunidad-'])).toEqual(ordenados(content.pack.communities));
+    expect(titulos('herencia', ['transformacion-'])).toEqual(ordenados(content.pack.transformations));
+    expect(titulos('adversarios', ['adversario-'])).toEqual(ordenados(content.pack.adversaries));
+    expect(titulos('entornos', ['entorno-'])).toEqual(ordenados(content.pack.environments));
+
+    expect(content.pack.classes.map((clase) => clase.id)).toEqual(ordenOriginal.clases);
+    expect(content.pack.ancestries.map((ascendencia) => ascendencia.id)).toEqual(ordenOriginal.ascendencias);
+    expect(content.pack.communities.map((comunidad) => comunidad.id)).toEqual(ordenOriginal.comunidades);
+    expect(content.pack.transformations.map((transformacion) => transformacion.id)).toEqual(
+      ordenOriginal.transformaciones,
+    );
+    expect(content.pack.adversaries.map((adversario) => adversario.id)).toEqual(ordenOriginal.adversarios);
+    expect(content.pack.environments.map((entorno) => entorno.id)).toEqual(ordenOriginal.entornos);
   });
 
   test('ningún enlace page: está roto', () => {
@@ -105,7 +143,7 @@ describe('libro de reglas', () => {
     const problemas: string[] = [];
     for (const pagina of paginas) {
       const texto = JSON.stringify(pagina);
-      for (const token of ['undefined', '[object', '@prof', '@Lookup']) {
+      for (const token of ['null', 'undefined', '[object', '@prof', '@Lookup']) {
         if (texto.includes(token)) problemas.push(`${pagina.id}: ${token}`);
       }
       if (pagina.id !== 'creditos' && texto.includes('Daggerheart')) {
@@ -113,6 +151,68 @@ describe('libro de reglas', () => {
       }
     }
     expect(problemas).toEqual([]);
+  });
+
+  test('adversarios sin bono, resistencias ni experiencias no escriben relleno', () => {
+    const abominacion = libro.pagina('adversario-abominacion-de-los-reinos-exteriores')!.page.md;
+    expect(abominacion).toContain('**Ataque** Pseudópodo masivo, muy cerca,');
+    expect(abominacion).not.toMatch(/\+?null/);
+
+    const oso = libro.pagina('adversario-oso')!.page.md;
+    expect(oso).not.toContain('**Resistencias**');
+
+    const sinExperiencias = content.pack.adversaries.find(
+      (adversario) => adversario.experiences.length === 0,
+    )!;
+    const paginaSinExperiencias = libro.pagina(`adversario-${slug(sinExperiencias.name)}`)!.page.md;
+    expect(paginaSinExperiencias).not.toContain('**Experiencias**');
+
+    const pack = structuredClone(content.pack);
+    const conFisica = pack.adversaries.find((adversario) => adversario.name === sinExperiencias.name)!;
+    conFisica.resist = { physical: 'resist', magical: 'none' };
+    const otro = pack.adversaries.find((adversario) => adversario.id !== sinExperiencias.id)!;
+    otro.resist = { physical: 'none', magical: 'immune' };
+    const copia = crearLibro({ pack, art: content.art });
+    const mdFisica = copia.pagina(`adversario-${slug(conFisica.name)}`)!.page.md;
+    const lineaFisica = mdFisica.split('\n').find((linea) => linea.startsWith('**Resistencias**')) ?? '';
+    expect(lineaFisica).toBe('**Resistencias** resistente a daño físico');
+    const mdMagica = copia.pagina(`adversario-${slug(otro.name)}`)!.page.md;
+    const lineaMagica = mdMagica.split('\n').find((linea) => linea.startsWith('**Resistencias**')) ?? '';
+    expect(lineaMagica).toBe('**Resistencias** inmune a daño mágico');
+  });
+
+  test('armaduras y armas separan rangos y omiten la columna de rasgo vacía', () => {
+    const armaduras = libro.pagina('armaduras')!.page.md;
+    for (const tier of [1, 2, 3, 4]) {
+      expect(armaduras).toContain(`## Rango ${tier} {#rango-${tier}}`);
+    }
+    expect(armaduras).toContain('| Armadura | Valor | Umbrales | Rasgo especial |');
+    expect(armaduras).toContain('| Armadura brigantina | 3 | 6 / 12 |');
+
+    const armas = libro.pagina('armas-principales-1')!.page.md;
+    expect(armas).toContain('| Arma | Rasgo y alcance | Daño | Manos | Rasgo especial |');
+    expect(armas).toMatch(/\| 2 manos \|/);
+    expect(armas).toMatch(/\| 1 mano \|/);
+
+    const pack = structuredClone(content.pack);
+    for (const armadura of pack.armors.filter((item) => item.tier === 1)) armadura.features = [];
+    for (const arma of pack.weapons.filter((item) => item.tier === 1 && !item.secondary)) {
+      arma.features = [];
+    }
+    const copia = crearLibro({ pack, art: content.art });
+    const mdArmaduras = copia.pagina('armaduras')!.page.md;
+    const tablasArmadura = parseBook(mdArmaduras).filter((bloque) => bloque.kind === 'table');
+    expect(tablasArmadura[0]).toMatchObject({
+      head: ['Armadura', 'Valor', 'Umbrales'],
+    });
+    expect(tablasArmadura[1]).toMatchObject({
+      head: ['Armadura', 'Valor', 'Umbrales', 'Rasgo especial'],
+    });
+    const mdArmas = copia.pagina('armas-principales-1')!.page.md;
+    const tablaArmas = parseBook(mdArmas).find((bloque) => bloque.kind === 'table');
+    expect(tablaArmas).toMatchObject({
+      head: ['Arma', 'Rasgo y alcance', 'Daño', 'Manos'],
+    });
   });
 
   test('las tablas no dejan ** sueltos al parsearlas', () => {
@@ -169,6 +269,22 @@ describe('libro de reglas', () => {
     const descanso = await libro.buscar('descanso cor');
     expect(descanso.hits[0]?.page).toBe('descansos');
     expect((await libro.buscar('evasión')).hits[0]?.page).toBe('salud');
+
+    const reglas: Array<[string, string]> = [
+      ['vulnerable', 'estados'],
+      ['apresado', 'estados'],
+      ['escondido', 'estados'],
+      ['descanso largo', 'descansos'],
+      ['umbral', 'salud'],
+      ['crítico', 'tiradas'],
+    ];
+    for (const [consulta, pagina] of reglas) {
+      const resultado = await libro.buscar(consulta);
+      expect(resultado.hits[0]?.page).toBe(pagina);
+      expect(resultado.hits[0]?.kind).toBe('rules');
+    }
+    expect((await libro.buscar('oso')).hits[0]?.page).toBe('adversario-oso');
+    expect((await libro.buscar('torbellino')).hits[0]?.page).toBe('carta-torbellino');
   });
 
   test('las tres rutas responden con y sin sesión', async () => {

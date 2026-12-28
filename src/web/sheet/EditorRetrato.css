@@ -94,7 +94,10 @@
   cursor: not-allowed;
 }
 
-.editor-retrato__ficha--activa {
+.editor-retrato__ficha--activa,
+.editor-retrato__ficha--activa:hover,
+.editor-retrato__ficha--activa:active {
+  --niebla: var(--marfil);
   border-color: var(--esperanza);
   background: var(--tablon-elegido);
   box-shadow: var(--canto-elegido);

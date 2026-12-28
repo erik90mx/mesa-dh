@@ -1,6 +1,7 @@
 // Pestañas de la mesa: ids del motor, hash y clave de refresco. Sin React ni DOM.
 import type { LucideIcon } from 'lucide-react';
-import { BookOpen, Map as MapIcon, MessageSquare, Swords, StickyNote, Users } from 'lucide-react';
+import { paintedRailIcon } from '@/app/campaigns/[campaignId]/SessionGlyph';
+import { TAB_GLYPHS } from '@/app/campaigns/[campaignId]/sessionGlyphs';
 import { visiblePanelTabs } from '@/lib/dm/table-tabs';
 
 /** Las seis pestañas que la mesa toma del juego hermano, en su orden. */
@@ -22,13 +23,16 @@ export interface EntradaPestanas {
   miembros?: number;
 }
 
+/** El icono pintado que el motor da a esa misma pestaña. Se crea una vez: es un componente. */
+const pintado = (id: PestanaMesa): LucideIcon => paintedRailIcon(TAB_GLYPHS[id] ?? id);
+
 const PRESENTACION: Record<PestanaMesa, [string, LucideIcon, string]> = {
-  party: ['Grupo', Users, 'Personajes, salud y vínculos del grupo.'],
-  battle: ['Combate', Swords, 'Los adversarios del combate en curso.'],
-  map: ['Mapa', MapIcon, 'El mapa de la región y los lugares que el grupo conoce.'],
-  story: ['Historia', BookOpen, 'Capítulos, códice, misiones, cronología, hechos y cuentas.'],
-  notes: ['Notas', StickyNote, 'Notas de la partida; quien creó la partida aprueba sugerencias.'],
-  chat: ['Chat', MessageSquare, 'Chat privado entre jugadores. El DJ no lo ve.'],
+  party: ['Grupo', pintado('party'), 'Personajes, salud y vínculos del grupo.'],
+  battle: ['Combate', pintado('battle'), 'Los adversarios del combate en curso.'],
+  map: ['Mapa', pintado('map'), 'El mapa de la región y los lugares que el grupo conoce.'],
+  story: ['Historia', pintado('story'), 'Capítulos, códice, misiones, cronología, hechos y cuentas.'],
+  notes: ['Notas', pintado('notes'), 'Notas de la partida; quien creó la partida aprueba sugerencias.'],
+  chat: ['Chat', pintado('chat'), 'Chat privado entre jugadores. El DJ no lo ve.'],
 };
 
 /**
