@@ -67,6 +67,16 @@ describe('MensajeCronica', () => {
     expect(html).not.toContain('NO MOSTRAR');
   });
 
+  it('dos personas que responden lo mismo conservan su orden y su nombre', () => {
+    const dos = { ...vista, journal: [vista.journal[0], { ...vista.journal[0], id: 'pnj-2', title: 'Tobar' }] } as unknown as CampaignView;
+    const texto = '—No —dice Nara.\n\nEl viento apaga la vela.\n\n—No —dice Tobar.';
+    const html = render(crearMensaje({ id: 'm-7', kind: 'gm', seq: 7, text: texto, userId: null, characterId: null }), dos);
+    const nombres = [...html.matchAll(/<p[^>]*>(Nara|Tobar)<\/p>/g)].map((x) => x[1]);
+    expect(nombres).toEqual(['Nara', 'Tobar']);
+    expect(html.indexOf('>Nara</p>')).toBeLessThan(html.indexOf('El viento apaga'));
+    expect(html.indexOf('El viento apaga')).toBeLessThan(html.indexOf('>Tobar</p>'));
+  });
+
   it('conserva sin atribuir el habla cuando no hay atribución segura', () => {
     const html = render(crearMensaje({ id: 'm-6', kind: 'gm', seq: 6, text: '—¿Hay alguien?', userId: null, characterId: null }));
     expect(html).toContain('—¿Hay alguien?');
