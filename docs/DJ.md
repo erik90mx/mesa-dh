@@ -35,7 +35,7 @@ Nombres y parámetros en español. Los nombres de personas aceptan id o nombre. 
 | `cuenta_regresiva` | `hacer` crear/avanzar/quitar, `nombre`, `pasos?`, `tipo?` cada_tirada/progreso/consecuencia/manual/descanso, `al_llegar?`, `secreta?`, `repite?` | `countdown` |
 | `escena` | `titulo`, `lugar`, `descripcion`, `tipo`, `imagen?`, `entorno?`, `dentro_de?`, `rumbo?`, `distancia?` | `newScene`; pone el lugar en la región |
 | `dar` | `personaje`, `objeto?`, `cantidad?`, `oro?` (puñados; negativo quita) | `give` |
-| `anotar` | `tipo` pnj/lugar/mision/hecho, `titulo`, `texto`, `oculto?`, `estado?`, `saben?`, `secreto?`, `retrato?`; misión: `metas?[]`, `metas_cumplidas?[]`; PNJ: `papel?`, `trato?` (hostil, antipatia, recelo, neutral, cordial, amistad, confianza, devocion), `trato_con?[]`, `trato_motivo?`; lugar: `dentro_de?`, `rumbo?`, `distancia?` | `note` |
+| `anotar` | `tipo` pnj/lugar/mision/hecho, `titulo`, `texto`, `oculto?`, `estado?`, `saben?`, `secreto?`, `retrato?`; misión: `metas?[]`, `metas_cumplidas?[]`; PNJ: `papel?`, `trato?` {`nivel`, `motivo`, `con?[]`} (nivel: hostil, antipatia, recelo, neutral, cordial, amistad, confianza, devocion; motivo: qué pasó para que cambiara, en una frase que leerán los jugadores; con: con qué personajes, si falta con todos); lugar: `dentro_de?`, `rumbo?`, `distancia?` | `note` |
 | `ofrecer_descanso` | `tipo` corto/largo | `startRest`; espera |
 | `subir_nivel` | `motivo` | `grantLevel` |
 | `cerrar_capitulo` | `titulo_nuevo`, `resumen`, `momentos[]`, `titulo?` (si no tenía) | `closeChapter` |

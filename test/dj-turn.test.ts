@@ -8,6 +8,7 @@ import { resolveRoll } from '../src/engine/roll-flow.ts';
 import { defend } from '../src/engine/hits.ts';
 import { makePartidaPack, makePc } from './motor-partida-fixture.ts';
 import { createFakeBase, gameWith } from './dj-base.ts';
+import { INITIAL_PLAY } from '../src/gm/prepare.ts';
 import type { ContentPack } from '../src/shared/types.ts';
 
 const ID = 'camp1';
@@ -1226,4 +1227,123 @@ describe('turno del DJ', () => {
     expect(first.game.c.turn.suggestions).toEqual(['Nueva A']);
     expect(second.game.c.turn.suggestions).toEqual(['Vieja B']);
   });
+  test('una tirada de acción y otra de reacción por personaje, también tras reiniciar', async () => {
+    const { base, pc } = setup();
+    const llm = scriptedLlm([
+      {
+        calls: [
+          call('pedir_tirada', {
+            personajes: ['Kael'],
+            rasgo: 'Agilidad',
+            dificultad: 12,
+            motivo: 'Saltar el muro',
+            tipo: 'accion',
+          }, 'a1'),
+        ],
+      },
+      {
+        calls: [
+          call('pedir_tirada', {
+            personajes: ['Kael'],
+            rasgo: 'Agilidad',
+            dificultad: 12,
+            motivo: 'Saltar otra vez',
+            tipo: 'accion',
+          }, 'a2'),
+        ],
+      },
+      {
+        calls: [
+          call('pedir_tirada', {
+            personajes: ['Kael'],
+            rasgo: 'Instinto',
+            dificultad: 12,
+            motivo: 'Resistir el golpe',
+            tipo: 'reaccion',
+          }, 'r1'),
+        ],
+      },
+      {
+        calls: [
+          call('pedir_tirada', {
+            personajes: ['Kael'],
+            rasgo: 'Instinto',
+            dificultad: 12,
+            motivo: 'Resistir otra vez',
+            tipo: 'reaccion',
+          }, 'r2'),
+        ],
+      },
+      { text: 'Kael salta y aguanta el golpe.' },
+    ]);
+    base.llm = llm;
+    const turns = createTurns(base);
+    await turns.begin(ID, 'Salto el muro.');
+    expect(base.game.c.chapter.plays).toBe(1);
+    expect(base.getTurn()?.rolled).toEqual([{ characterId: pc.id, kind: 'action' }]);
+    expect(llm.requests).toHaveLength(1);
+
+    let guide = '';
+    base.update(ID, (g) => {
+      guide = resolveRoll(g, pc.id, {}).guide;
+    });
+    const restarted = createTurns(base);
+    await restarted.answer(ID, guide);
+    expect(base.game.c.chapter.plays).toBe(1);
+    expect(llm.requests).toHaveLength(3);
+    const rejectedAction = llm.requests[2]!.messages
+      .filter((message) => message.role === 'tool')
+      .at(-1)!;
+    expect(rejectedAction.content).toContain(
+      'Kael ya tiró en esta jugada. Narra lo que provocó y devuelve la palabra a la mesa: ' +
+        'la siguiente tirada sale de lo que digan ellos. ' +
+        'Si tiene que resistir algo ahora mismo, usa tipo reaccion.',
+    );
+    expect(base.game.c.turn.status).toBe('waiting');
+    expect(base.game.c.turn.pending?.type).toBe('roll');
+    if (base.game.c.turn.pending?.type === 'roll') {
+      expect(base.game.c.turn.pending.kind).toBe('reaction');
+    }
+    expect(base.getTurn()?.rolled).toEqual([
+      { characterId: pc.id, kind: 'action' },
+      { characterId: pc.id, kind: 'reaction' },
+    ]);
+
+    base.update(ID, (g) => {
+      guide = resolveRoll(g, pc.id, {}).guide;
+    });
+    await restarted.answer(ID, guide);
+    expect(llm.requests).toHaveLength(5);
+    const rejectedReaction = llm.requests[4]!.messages
+      .filter((message) => message.role === 'tool')
+      .at(-1)!;
+    expect(rejectedReaction.content).toContain('Kael ya tiró en esta jugada.');
+    expect(rejectedReaction.content).not.toContain('usa tipo reaccion');
+    expect(base.game.c.chapter.plays).toBe(1);
+    expect(base.game.c.turn.status).toBe('idle');
+  });
+
+  test('las jugadas suben al empezar, no en apertura, reintento ni respuesta, y deshacer', async () => {
+    const { base } = setup();
+    base.game.c.chapter = { number: 1, title: 'Uno', plays: 0 };
+    base.llm = scriptedLlm([
+      { text: 'Apertura.' },
+      { error: new LlmError('Se cortó la respuesta.', { retry: false }) },
+      { text: 'Respuesta tras reintento.' },
+    ]);
+    const turns = createTurns(base);
+    await turns.begin(ID, INITIAL_PLAY);
+    expect(base.game.c.chapter.plays).toBe(0);
+    base.snapshot(ID, 'input');
+    await turns.begin(ID, 'Miro el faro.');
+    expect(base.game.c.chapter.plays).toBe(1);
+    expect(base.game.c.turn.status).toBe('error');
+
+    await turns.retry(ID);
+    expect(base.game.c.chapter.plays).toBe(1);
+    expect(base.game.c.turn.status).toBe('idle');
+    expect(base.restoreLast('input')).toBe(true);
+    expect(base.game.c.chapter.plays).toBe(0);
+  });
+
 });

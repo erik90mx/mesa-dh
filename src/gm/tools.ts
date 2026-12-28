@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { ActionRef, Square } from '../shared/types.ts';
+import type { ActionRef, Character, Square } from '../shared/types.ts';
 import { BOND_TIERS } from '../shared/types.ts';
 import { tratoDe } from '../shared/trato.ts';
 import { askRoll, attack } from '../engine/roll-flow.ts';
@@ -11,7 +11,7 @@ import {
   splitConditionName,
 } from '../engine/conditions.ts';
 import { RuleError } from '../engine/error.ts';
-import { resolveWho } from '../engine/game.ts';
+import { findPc, isCharacter, resolveWho } from '../engine/game.ts';
 import type { Game } from '../engine/game.ts';
 import {
   activate,
@@ -810,12 +810,38 @@ export function toolDefs(g: Game): ToolDef[] {
           metas_cumplidas: { type: 'array', items: { type: 'string' }, description: 'Pasos ya cumplidos.' },
           papel: { type: 'string', description: 'Quién es el PNJ, en pocas palabras: "herrera de Hollowmere".' },
           trato: {
-            type: 'string',
-            enum: ['hostil', 'antipatia', 'recelo', 'neutral', 'cordial', 'amistad', 'confianza', 'devocion'],
-            description: 'Grado de trato: hostil, antipatia, recelo, neutral, cordial, amistad, confianza o devocion.',
+            type: 'object',
+            description: 'Cambia cómo trata el PNJ a los personajes.',
+            properties: {
+              nivel: {
+                type: 'string',
+                enum: [
+                  'hostil',
+                  'antipatia',
+                  'recelo',
+                  'neutral',
+                  'cordial',
+                  'amistad',
+                  'confianza',
+                  'devocion',
+                ],
+                description:
+                  'Grado de trato: hostil, antipatia, recelo, neutral, cordial, ' +
+                  'amistad, confianza o devocion.',
+              },
+              motivo: {
+                type: 'string',
+                description:
+                  'Qué pasó para que cambiara, en una frase que leerán los jugadores.',
+              },
+              con: {
+                type: 'array',
+                items: { type: 'string' },
+                description: 'Con qué personajes; si falta, con todos.',
+              },
+            },
+            required: ['nivel', 'motivo'],
           },
-          trato_con: { type: 'array', items: { type: 'string' }, description: 'Personajes con quienes cambia el trato; si falta, con todos.' },
-          trato_motivo: { type: 'string', description: 'Por qué cambia el trato.' },
           dentro_de: { type: 'string', description: 'Lugar que lo contiene, si está dentro de otro.' },
           rumbo: { type: 'string', description: 'Rumbo: norte, noreste, este, sureste, sur, suroeste, oeste o noroeste.' },
           distancia: { type: 'string', description: 'Distancia: cerca, unas horas, medio día, un día o varios días.' },
@@ -969,10 +995,48 @@ export interface ToolOutcome {
   failed?: boolean;
 }
 
+export interface RolledRoll {
+  characterId: string;
+  kind: 'action' | 'reaction';
+}
+
 export interface ToolRunContext {
   input?: string;
   results?: string[];
   rejected?: string[];
+  rolled?: RolledRoll[];
+}
+
+interface RequestedRoll extends RolledRoll {
+  name: string;
+}
+
+function requestedRolls(
+  g: Game,
+  args: { personajes: string[]; tipo?: 'action' | 'reaction'; encabeza?: string },
+): RequestedRoll[] {
+  const requested: Character[] = [];
+  const add = (pc: Character): void => {
+    if (!requested.some((entry) => entry.id === pc.id)) requested.push(pc);
+  };
+  for (const name of args.personajes) add(g.pcs.get(name) ?? findPc(g, name));
+  let leaderId: string | undefined;
+  if (args.encabeza) {
+    const leader = resolveWho(g, args.encabeza);
+    if (!isCharacter(leader)) throw new RuleError('Quien encabeza debe ser un personaje.');
+    leaderId = leader.id;
+    if (leader.status === 'alive') add(leader);
+  }
+  const alive = requested.filter((pc) => pc.status === 'alive');
+  const group = Boolean(
+    leaderId && alive.length > 1 && alive.some((pc) => pc.id === leaderId),
+  );
+  const kind: 'action' | 'reaction' = args.encabeza ? 'action' : args.tipo ?? 'action';
+  return alive.map((pc) => ({
+    characterId: pc.id,
+    name: pc.name,
+    kind: group && pc.id !== leaderId ? 'reaction' : kind,
+  }));
 }
 
 function containsUseLine(text: string, useLine: string): boolean {
@@ -1074,6 +1138,26 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
         if (args.dificultad < 5 || args.dificultad > 30 || !Number.isFinite(args.dificultad)) {
           throw new RuleError('La dificultad debe estar entre 5 y 30.');
         }
+        const requests = requestedRolls(g, args);
+        const rolled = context ? (context.rolled ?? (context.rolled = [])) : null;
+        if (rolled) {
+          for (const request of requests) {
+            const already = rolled.some(
+              (entry) => entry.characterId === request.characterId && entry.kind === request.kind,
+            );
+            if (!already) continue;
+            const reacted = rolled.some(
+              (entry) => entry.characterId === request.characterId && entry.kind === 'reaction',
+            );
+            let message =
+              `${request.name} ya tiró en esta jugada. Narra lo que provocó y devuelve la palabra ` +
+              'a la mesa: la siguiente tirada sale de lo que digan ellos.';
+            if (request.kind === 'action' && !reacted) {
+              message += ' Si tiene que resistir algo ahora mismo, usa tipo reaccion.';
+            }
+            throw new RuleError(message);
+          }
+        }
         const kind = args.encabeza ? 'action' : args.tipo!;
         const difficulty = Math.trunc(args.dificultad);
         let condition = args.condicion?.trim();
@@ -1152,6 +1236,14 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           ...(args.encabeza ? { leader: args.encabeza } : {}),
           ...(traits && traits.length > 0 ? { traits } : {}),
         });
+        if (rolled) {
+          for (const request of requests) {
+            const exists = rolled.some(
+              (entry) => entry.characterId === request.characterId && entry.kind === request.kind,
+            );
+            if (!exists) rolled.push({ characterId: request.characterId, kind: request.kind });
+          }
+        }
         outcome = { result: result.guide };
         break;
       }
@@ -1469,6 +1561,12 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
         break;
       }
       case 'anotar': {
+        if (typeof input.trato === 'string') {
+          throw new RuleError(
+            'Argumentos inválidos en anotar: usa trato: { nivel, motivo, con? }. ' +
+              'Ejemplo: trato: { nivel: "amistad", motivo: "Le salvó la forja.", con: ["Kael"] }.',
+          );
+        }
         const schema = z.object({
           tipo: enumOf(
             ['npc', 'place', 'quest', 'fact'] as const,
@@ -1484,9 +1582,14 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           metas: optList(reqStr, 'lines'),
           metas_cumplidas: optList(reqStr, 'lines'),
           papel: optStr,
-          trato: enumOf(BOND_TIERS, (value) => tratoDe(value) ?? '').optional(),
-          trato_con: optList(reqStr),
-          trato_motivo: optStr,
+          trato: z
+            .object({
+              nivel: enumOf(BOND_TIERS, (value) => tratoDe(value) ?? ''),
+              motivo: reqStr,
+              con: optList(reqStr),
+            })
+            .strict()
+            .optional(),
           dentro_de: optStr,
           rumbo: optStr,
           distancia: optStr,
@@ -1507,9 +1610,9 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           ...(args.trato
             ? {
                 bond: {
-                  tier: args.trato,
-                  with: args.trato_con,
-                  why: args.trato_motivo ?? '',
+                  tier: args.trato.nivel,
+                  with: args.trato.con,
+                  why: args.trato.motivo,
                 },
               }
             : {}),

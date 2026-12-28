@@ -309,3 +309,94 @@ describe('frases unidas y memoria con reintentos (07c)', () => {
     expect(base.game.c.secret.summary).toBe('Resumen tras reintento.');
   });
 });
+
+describe('capítulo y misiones en mesa ahora', () => {
+  test('dice las jugadas del capítulo, avisa desde 12 y lista misiones abiertas', () => {
+    const { game } = setup();
+    game.c.chapter = { number: 1, title: 'Uno', plays: 11 };
+    let out = turnMessage(game, 'Miro alrededor.', '').content;
+    expect(out).toContain('Jugadas: 11');
+    expect(out).not.toContain('ya es largo:');
+    expect(out).toContain(
+      'Misiones abiertas: ninguna. Si el grupo ya se propuso algo, anótala con sus metas.',
+    );
+
+    game.c.chapter.plays = 12;
+    game.c.journal.push(
+      {
+        id: 'q1',
+        kind: 'quest',
+        title: 'Encender el faro',
+        text: 'Falta preparar la lámpara.',
+        state: 'open',
+        knownBy: '',
+        secret: false,
+        portrait: null,
+        updatedAt: 'ayer',
+        goals: [
+          { id: 'g1', text: 'Conseguir aceite', done: true },
+          { id: 'g2', text: 'Subir al faro', done: false },
+          { id: 'g3', text: 'Encender la luz', done: false },
+        ],
+      },
+      {
+        id: 'q2',
+        kind: 'quest',
+        title: 'Buscar a Itzel',
+        text: 'Desapareció río abajo.',
+        state: '',
+        knownBy: '',
+        secret: false,
+        portrait: null,
+        updatedAt: 'ayer',
+      },
+      {
+        id: 'q3',
+        kind: 'quest',
+        title: 'Misión cumplida',
+        text: 'Ya pasó.',
+        state: 'done',
+        knownBy: '',
+        secret: false,
+        portrait: null,
+        updatedAt: 'ayer',
+      },
+      {
+        id: 'q4',
+        kind: 'quest',
+        title: 'Misión fallida',
+        text: 'Se perdió.',
+        state: 'failed',
+        knownBy: '',
+        secret: false,
+        portrait: null,
+        updatedAt: 'ayer',
+      },
+      {
+        id: 'q5',
+        kind: 'quest',
+        title: 'Plan oculto',
+        text: 'Solo el DJ lo sabe.',
+        state: 'open',
+        knownBy: '',
+        secret: true,
+        portrait: null,
+        updatedAt: 'ayer',
+        goals: [
+          { id: 'g4', text: 'Abrir la caja', done: true },
+          { id: 'g5', text: 'Leer la carta', done: false },
+        ],
+      },
+    );
+    out = turnMessage(game, 'Miro alrededor.', '').content;
+    expect(out).toContain('ya es largo: ciérralo con cerrar_capitulo en cuanto se resuelva algo');
+    const line = out.split('\n').find((entry) => entry.startsWith('Misiones abiertas:'))!;
+    expect(line).toBe(
+      'Misiones abiertas: Encender el faro (1 de 3 metas), Buscar a Itzel, ' +
+        '[secreta] Plan oculto (1 de 2 metas).',
+    );
+    expect(line).not.toContain('Misión cumplida');
+    expect(line).not.toContain('Misión fallida');
+  });
+});
+

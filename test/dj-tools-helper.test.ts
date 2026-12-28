@@ -834,3 +834,94 @@ describe('configuración y sugerencias del DJ', () => {
     expect(llm2.requests[0]!.opts?.maxMs).toBe(90_000);
   });
 });
+
+describe('una tirada por jugada en herramientas', () => {
+  test('el grupo cuenta por personaje y tipo, y las tiradas sobrantes no se crean', () => {
+    const kael = makePc('pc1', 'Kael');
+    const nia = makePc('pc2', 'Nia');
+    const game = gameWith([kael, nia], [1, 2, 3, 4, 5, 6, 7, 8]);
+    const context = {
+      rolled: [] as Array<{ characterId: string; kind: 'action' | 'reaction' }>,
+    };
+    const group = runTool(game, {
+      id: 'g1',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({
+        personajes: ['Kael', 'Nia'],
+        rasgo: 'Agilidad',
+        encabeza: 'Kael',
+        dificultad: 12,
+        motivo: 'Cruzar el abismo',
+        tipo: 'reaccion',
+      }),
+    }, context);
+    expect(group.waits).toBe(true);
+    expect(context.rolled).toEqual([
+      { characterId: 'pc1', kind: 'action' },
+      { characterId: 'pc2', kind: 'reaction' },
+    ]);
+
+    game.c.turn.pending = null;
+    game.c.turn.queue = [];
+    const duplicate = runTool(game, {
+      id: 'g2',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({
+        personajes: ['Nia'],
+        rasgo: 'Agilidad',
+        dificultad: 12,
+        motivo: 'Otra vez',
+        tipo: 'reaccion',
+      }),
+    }, context);
+    expect(duplicate.failed).toBe(true);
+    expect(duplicate.result).toContain('Nia ya tiró en esta jugada.');
+    expect(duplicate.result).not.toContain('usa tipo reaccion');
+    expect(game.c.turn.pending).toBeNull();
+
+    const kaelReaction = runTool(game, {
+      id: 'g3',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({
+        personajes: ['Kael'],
+        rasgo: 'Instinto',
+        dificultad: 12,
+        motivo: 'Resistir',
+        tipo: 'reaccion',
+      }),
+    }, context);
+    expect(kaelReaction.waits).toBe(true);
+    expect(context.rolled).toContainEqual({ characterId: 'pc1', kind: 'reaction' });
+  });
+
+  test('atacar no gasta ni bloquea la tirada pedida en la misma jugada', () => {
+    const { game } = setup();
+    liveBandit(game);
+    const context = {
+      rolled: [] as Array<{ characterId: string; kind: 'action' | 'reaction' }>,
+    };
+    const attack = runTool(game, {
+      id: 'at1',
+      name: 'atacar',
+      arguments: JSON.stringify({ personaje: 'Kael', objetivos: ['Bandido'] }),
+    }, context);
+    expect(attack.waits).toBe(true);
+    expect(context.rolled).toEqual([]);
+    game.c.turn.pending = null;
+    game.c.turn.queue = [];
+    const asked = runTool(game, {
+      id: 'rt1',
+      name: 'pedir_tirada',
+      arguments: JSON.stringify({
+        personajes: ['Kael'],
+        rasgo: 'Agilidad',
+        dificultad: 12,
+        motivo: 'Saltar',
+        tipo: 'accion',
+      }),
+    }, context);
+    expect(asked.waits).toBe(true);
+    expect(context.rolled).toEqual([{ characterId: 'pc1', kind: 'action' }]);
+  });
+});
+

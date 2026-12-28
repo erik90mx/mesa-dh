@@ -3,6 +3,7 @@ import type {
   JournalEntry,
   Region,
   RegionPlace,
+  Square,
 } from '../shared/types.ts';
 import {
   DEFAULT_OVERWORLD_PARAMS,
@@ -114,6 +115,7 @@ function addLink(region: Region, aId: string, bId: string): void {
   const a = region.places.find((place) => place.id === aId);
   const b = region.places.find((place) => place.id === bId);
   if (!a || !b) return;
+  if (isInsidePlace(region, aId, bId) || isInsidePlace(region, bId, aId)) return;
   if (!a.links.includes(bId)) a.links.push(bId);
   if (!b.links.includes(aId)) b.links.push(aId);
 }
@@ -210,6 +212,83 @@ function isInsidePlace(region: Region, placeId: string, ancestorId: string): boo
   return false;
 }
 
+function subtreeOf(region: Region, rootId: string): RegionPlace[] {
+  const ids = new Set<string>([rootId]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const place of region.places) {
+      if (!ids.has(place.id) && place.insideOf && ids.has(place.insideOf)) {
+        ids.add(place.id);
+        grew = true;
+      }
+    }
+  }
+  return region.places.filter((place) => ids.has(place.id));
+}
+
+function moveSubtree(region: Region, rootId: string, at: Square): void {
+  for (const place of subtreeOf(region, rootId)) place.at = { ...at };
+}
+
+function pruneContainmentLinks(region: Region): void {
+  for (const place of region.places) {
+    place.links = place.links.filter((otherId) => {
+      if (otherId === place.id) return false;
+      if (!region.places.some((other) => other.id === otherId)) return true;
+      return !isInsidePlace(region, place.id, otherId) && !isInsidePlace(region, otherId, place.id);
+    });
+  }
+}
+
+function markVisitedWithContainers(region: Region, placeId: string): void {
+  let current = region.places.find((place) => place.id === placeId);
+  const seen = new Set<string>();
+  while (current && !seen.has(current.id)) {
+    seen.add(current.id);
+    current.visited = true;
+    const parentId = current.insideOf;
+    current = parentId ? region.places.find((place) => place.id === parentId) : undefined;
+  }
+}
+
+function groupAtOrWasIn(region: Region, placeId: string): boolean {
+  const place = region.places.find((entry) => entry.id === placeId);
+  if (!place) return false;
+  if (place.visited) return true;
+  const here = region.hereId;
+  if (!here) return false;
+  return here === placeId || isInsidePlace(region, here, placeId);
+}
+
+function attachPlace(
+  c: Campaign,
+  region: Region,
+  existing: RegionPlace,
+  containerNote: JournalEntry,
+  stack: Set<string>,
+): void {
+  if (containerNote.id === existing.id || stack.has(containerNote.id)) return;
+  let container = region.places.find((place) => place.id === containerNote.id);
+  if (!container) {
+    container = putPlaceInner(c, containerNote.id, {}, new Set([...stack, existing.id]));
+  }
+  if (container.id === existing.id) return;
+  if (isInsidePlace(region, container.id, existing.id)) return;
+  const innerSeen = groupAtOrWasIn(region, existing.id);
+  const containerSeen = groupAtOrWasIn(region, container.id);
+  existing.insideOf = container.id;
+  pruneContainmentLinks(region);
+  if (innerSeen && !containerSeen) {
+    const target = { ...existing.at };
+    moveSubtree(region, container.id, target);
+  } else {
+    const target = { ...container.at };
+    moveSubtree(region, existing.id, target);
+  }
+  if (innerSeen) markVisitedWithContainers(region, existing.id);
+}
+
 function putPlaceInner(
   c: Campaign,
   noteId: string,
@@ -224,14 +303,7 @@ function putPlaceInner(
   if (existing) {
     if (!existing.insideOf) {
       const container = resolveContainer(c, note, options.inside);
-      if (
-        container &&
-        container.id !== existing.id &&
-        !stack.has(container.id) &&
-        !isInsidePlace(region, container.id, existing.id)
-      ) {
-        existing.insideOf = container.id;
-      }
+      if (container) attachPlace(c, region, existing, container, stack);
     }
     const from = options.linkFrom && options.linkFrom !== noteId
       ? placeForRef(c, region, options.linkFrom, stack)
@@ -319,7 +391,7 @@ export function arrive(c: Campaign, noteId: string): RegionPlace {
   if (previousId && previousId !== place.id) {
     addLink(c.region ?? region, previousId, place.id);
   }
-  place.visited = true;
+  markVisitedWithContainers(region, place.id);
   region.hereId = place.id;
   return place;
 }

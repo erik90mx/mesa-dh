@@ -7,7 +7,8 @@ import { cleanProse, dropEcho, spokenRoll } from './prose.ts';
 import { tutear } from './tuteo.ts';
 import { fit, historyMessages, systemPrompt, turnMessage, type NotaGrupo } from './context.ts';
 import { runTool, toolDefs } from './tools.ts';
-import type { ToolOutcome } from './tools.ts';
+import type { RolledRoll, ToolOutcome } from './tools.ts';
+import { INITIAL_PLAY } from './prepare.ts';
 import { markMentions } from '../engine/gm-moves.ts';
 import { updateMemory } from './memory.ts';
 import { updateSuggestions } from './suggest.ts';
@@ -24,6 +25,7 @@ export interface TurnDoc {
   input: string;
   upTo: number;
   rejectedAdjusts?: string[];
+  rolled?: RolledRoll[];
 }
 
 export interface TurnConfig {
@@ -86,6 +88,7 @@ function cloneDoc(doc: TurnDoc): TurnDoc {
     input: doc.input,
     upTo: doc.upTo,
     rejectedAdjusts: doc.rejectedAdjusts ? [...doc.rejectedAdjusts] : [],
+    rolled: doc.rolled ? doc.rolled.map((entry) => ({ ...entry })) : [],
   };
 }
 
@@ -301,6 +304,7 @@ export function createTurns(deps: TurnDeps): Turns {
       input,
       upTo,
       rejectedAdjusts: [],
+      rolled: [],
     };
     save(id, doc);
     return doc;
@@ -334,6 +338,7 @@ export function createTurns(deps: TurnDeps): Turns {
             .filter((message) => message.role === 'tool')
             .map((message) => message.content ?? ''),
           rejected: doc.rejectedAdjusts ?? (doc.rejectedAdjusts = []),
+          rolled: doc.rolled ?? (doc.rolled = []),
         };
         mutate(id, (g) => {
           outcome = runTool(g, call, toolContext);
@@ -700,6 +705,11 @@ export function createTurns(deps: TurnDeps): Turns {
     // Un documento con la mesa en reposo o en error quedó de un turno que no cerró: se reemplaza.
     if (deps.readTurn(id) !== null && !['idle', 'error'].includes(deps.load(id).c.turn.status)) return Promise.resolve();
     const gen = start(id);
+    if (input !== INITIAL_PLAY) {
+      mutate(id, (g) => {
+        g.c.chapter.plays = (g.c.chapter.plays ?? 0) + 1;
+      });
+    }
     return wrap(id, beginTurn(id, input, gen, upTo));
   };
 

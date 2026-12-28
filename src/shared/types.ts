@@ -946,7 +946,8 @@ export interface Campaign {
   members: Member[];
   fear: number;
   session: { number: number; lastActivityAt: string };
-  chapter: { number: number; title: string };
+  /** Jugadas de la mesa desde que empezó el capítulo. */
+  chapter: { number: number; title: string; plays?: number };
   /** Capítulos cerrados, en orden. */
   chapters?: ChapterRecord[];
   scene: Scene;

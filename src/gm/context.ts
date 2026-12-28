@@ -507,14 +507,39 @@ function sheetNow(g: Game, input: string, recentText: string): string {
       .filter(Boolean);
     if (known.length > 0) lines.push(`Lugares conocidos: ${known.join(', ')}.`);
   }
+  const quests = c.journal.filter((entry) => entry.kind === 'quest' && isOpenQuest(entry));
+  if (quests.length > 0) {
+    const open = quests.map((entry) => {
+      const goals = entry.goals ?? [];
+      const done = goals.filter((goal) => goal.done).length;
+      const metas = goals.length > 0 ? ` (${done} de ${goals.length} metas)` : '';
+      return `${entry.secret ? '[secreta] ' : ''}${entry.title}${metas}`;
+    });
+    lines.push(`Misiones abiertas: ${open.join(', ')}.`);
+  } else {
+    lines.push(
+      'Misiones abiertas: ninguna. Si el grupo ya se propuso algo, anótala con sus metas.',
+    );
+  }
   const board = scene.board ?? null;
   if (board) {
     lines.push(`Tablero: ${board.width}×${board.height} casillas, ${boardThemeName(board.theme)}.`);
   }
   const active = activeNames(g);
-  lines.push(
-    `Capítulo ${c.chapter.number}: ${c.chapter.title || '—'} · Sesión ${c.session.number} · Miedo ${c.fear} · Foco ${c.turn.spotlight === 'gm' ? 'DJ' : 'jugadores'} · Activaciones gratis ${c.turn.freeMoves}${active.length > 0 ? ` · Ya activados: ${active.join(', ')}` : ''}`,
-  );
+  const plays = c.chapter.plays ?? 0;
+  const longChapter = plays >= 12
+    ? ' · ya es largo: ciérralo con cerrar_capitulo en cuanto se resuelva algo'
+    : '';
+  const chapterBits = [
+    `Capítulo ${c.chapter.number}: ${c.chapter.title || '—'}`,
+    `Jugadas: ${plays}`,
+    `Sesión ${c.session.number}`,
+    `Miedo ${c.fear}`,
+    `Foco ${c.turn.spotlight === 'gm' ? 'DJ' : 'jugadores'}`,
+    `Activaciones gratis ${c.turn.freeMoves}`,
+    active.length > 0 ? `Ya activados: ${active.join(', ')}` : '',
+  ].filter(Boolean);
+  lines.push(`${chapterBits.join(' · ')}${longChapter}`);
 
   for (const pc of g.pcs.values()) {
     const sheet = sheetOf(pc, g.ix);
@@ -620,7 +645,25 @@ function kindLabel(kind: JournalEntry['kind']): string {
 function isOpenQuest(entry: JournalEntry): boolean {
   if (entry.kind !== 'quest') return true;
   const state = normalize(entry.state);
-  return !['done', 'failed', 'hecha', 'completada', 'cerrada', 'fallida', 'fracasada'].includes(state);
+  return ![
+    'done',
+    'failed',
+    'hecha',
+    'hecho',
+    'completada',
+    'completado',
+    'completed',
+    'cerrada',
+    'cerrado',
+    'resuelta',
+    'resuelto',
+    'fallida',
+    'fallido',
+    'fracasada',
+    'fracasado',
+    'cumplida',
+    'cumplido',
+  ].includes(state);
 }
 
 function noteWords(text: string): string[] {

@@ -1756,6 +1756,9 @@ export function newScene(g: Game, scene: NewSceneInput): OpResult {
     envWarning,
     env ? `Entorno: ${env.name}` : '',
     env ? env.impulses : '',
+    (g.c.chapter.plays ?? 0) >= 5
+      ? 'Si con esto terminó una parte de la historia, ciérrala ahora con cerrar_capitulo.'
+      : '',
   ]);
   return opResult(lines, guide);
 }
@@ -2273,7 +2276,7 @@ export function note(g: Game, entry: NoteInput): OpResult {
   let preparedBond: { tier: BondTier; why: string; targets: Character[] } | null = null;
   if (entry.bond) {
     const why = entry.bond.why?.trim();
-    if (!why) throw new RuleError('El trato necesita un motivo: dilo en trato_motivo.');
+    if (!why) throw new RuleError('El trato necesita un motivo en trato.motivo.');
     const tier = tratoDe(entry.bond.tier);
     if (!tier) throw new RuleError(`Grado de trato desconocido: ${entry.bond.tier}.`);
     let targets: Character[];
@@ -2356,6 +2359,7 @@ export function note(g: Game, entry: NoteInput): OpResult {
     for (const target of targets) {
       const index = bonds.findIndex((bond) => bond.characterId === target.id);
       if (index < 0) {
+        if (tier === 'neutral') continue;
         bonds.push({
           characterId: target.id,
           tier,
@@ -2379,7 +2383,7 @@ export function note(g: Game, entry: NoteInput): OpResult {
         }
       }
     }
-    record.bonds = bonds;
+    if (bonds.length > 0) record.bonds = bonds;
   }
 
   if (kind === 'npc') {
@@ -2446,7 +2450,7 @@ export function closeChapter(g: Game, input: CloseChapterInput): OpResult {
   };
   g.c.chapters = [...(g.c.chapters ?? []), record];
   const number = current.number + 1;
-  g.c.chapter = { number, title: input.nextTitle };
+  g.c.chapter = { number, title: input.nextTitle, plays: 0 };
   const line = `Comienza el capítulo ${number}: ${input.nextTitle}`;
   emit(g, {
     kind: 'chapter',

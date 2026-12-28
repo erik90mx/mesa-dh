@@ -316,6 +316,7 @@ describe('región', () => {
     c.chapters = [
       { number: 1, title: 'Uno', summary: 'RESUMEN_VIEJO', moments: ['m'], closedAt: 'a' },
     ];
+    c.chapter.plays = 7;
     const closed = closeChapter(game, {
       title: 'Mareas',
       nextTitle: 'El faro',
@@ -330,7 +331,7 @@ describe('región', () => {
       summary: 'RESUMEN_CERRADO',
       moments: ['MOMENTO_UNO', 'MOMENTO_DOS'],
     });
-    expect(c.chapter).toEqual({ number: 3, title: 'El faro' });
+    expect(c.chapter).toEqual({ number: 3, title: 'El faro', plays: 0 });
     expect(game.out.some((draft) => draft.kind === 'chapter')).toBe(true);
   });
 
@@ -388,21 +389,29 @@ describe('región', () => {
     const chapterTool = tools.find((tool) => tool.name === 'cerrar_capitulo')!;
     const sceneProps = (sceneTool.parameters as { properties: Record<string, unknown>; required: string[] }).properties;
     expect(Object.keys(sceneProps)).toEqual(expect.arrayContaining(['dentro_de', 'rumbo', 'distancia']));
-    const noteProps = (noteTool.parameters as { properties: Record<string, { enum?: string[] }>; required: string[] }).properties;
+    const noteProps = (noteTool.parameters as {
+      properties: Record<string, {
+        enum?: string[];
+        properties?: Record<string, { enum?: string[] }>;
+        required?: string[];
+      }>;
+      required: string[];
+    }).properties;
     expect(Object.keys(noteProps)).toEqual(
       expect.arrayContaining([
         'metas',
         'metas_cumplidas',
         'papel',
         'trato',
-        'trato_con',
-        'trato_motivo',
         'dentro_de',
         'rumbo',
         'distancia',
       ]),
     );
-    expect(noteProps.trato!.enum).toEqual([
+    expect(noteProps).not.toHaveProperty('trato_con');
+    expect(noteProps).not.toHaveProperty('trato_motivo');
+    expect(noteProps.trato!.required).toEqual(['nivel', 'motivo']);
+    expect(noteProps.trato!.properties!.nivel!.enum).toEqual([
       'hostil',
       'antipatia',
       'recelo',
@@ -481,9 +490,7 @@ describe('región', () => {
         titulo: 'Mira',
         texto: 'Herrera del pueblo.',
         papel: 'herrera de Hollowmere',
-        trato: 'amistad',
-        trato_con: 'Kael',
-        trato_motivo: 'Le salvó la forja.',
+        trato: { nivel: 'amistad', con: 'Kael', motivo: 'Le salvó la forja.' },
       }),
     });
     const mira = game.c.journal.find((entry) => entry.title === 'Mira')!;
@@ -589,9 +596,7 @@ describe('región', () => {
         tipo: 'pnj',
         titulo: 'Tomas',
         texto: 'Tabernero.',
-        trato: 'enemistad',
-        trato_con: 'Kael',
-        trato_motivo: 'Le culpa de una pelea.',
+        trato: { nivel: 'enemistad', con: 'Kael', motivo: 'Le culpa de una pelea.' },
       }),
     });
     expect(tool.failed).toBeUndefined();
@@ -768,4 +773,212 @@ describe('región', () => {
     expect(manyLine.split(', ')).toHaveLength(12);
     expect(manyLine).not.toContain('Actual');
   });
+  test('historia real: el muelle anotado dentro de Vado Tuerto se une y el pueblo queda visitado', () => {
+    const game = gameWith([makePc('pc1', 'Kael')]);
+    const c = game.c;
+    newScene(game, {
+      title: 'El muelle',
+      place: 'El Muelle de la Sal',
+      text: 'Huele a sal y a pescado.',
+      kind: 'exploration',
+    });
+    const muelleNote = findPlace(c, 'El Muelle de la Sal')!;
+    const muelle = c.region!.places.find((place) => place.id === muelleNote.id)!;
+    const at = { ...muelle.at };
+    expect(muelle.visited).toBe(true);
+
+    note(game, { kind: 'place', title: 'Vado Tuerto', text: 'Un pueblo de tejados bajos.' });
+    const vadoNote = findPlace(c, 'Vado Tuerto')!;
+    const vado = c.region!.places.find((place) => place.id === vadoNote.id)!;
+    expect(vado.visited).toBe(false);
+    expect(vado.links).toContain(muelle.id);
+
+    note(game, {
+      kind: 'place',
+      title: 'El Muelle de la Sal',
+      text: 'El muelle del pueblo.',
+      inside: 'Vado Tuerto',
+    });
+    expect(muelle.insideOf).toBe(vado.id);
+    expect(muelle.at).toEqual(at);
+    expect(vado.at).toEqual(at);
+    expect(muelle.links).not.toContain(vado.id);
+    expect(vado.links).not.toContain(muelle.id);
+    expect(muelle.visited).toBe(true);
+    expect(vado.visited).toBe(true);
+
+    newScene(game, {
+      title: 'El Paso',
+      place: 'El Paso de la Culebra',
+      text: 'Viento frío entre los riscos.',
+      kind: 'travel',
+      direction: 'norte',
+      distance: 'a unas horas',
+    });
+    const pasoNote = findPlace(c, 'El Paso de la Culebra')!;
+    const paso = c.region!.places.find((place) => place.id === pasoNote.id)!;
+    expect(paso.at.y).toBeLessThan(at.y);
+    expect(muelle.at).toEqual(at);
+    expect(vado.at).toEqual(at);
+    expect(c.region!.hereId).toBe(paso.id);
+  });
+
+  test('dar contenedor mueve el lado correcto con su interior y quita los caminos', () => {
+    const containerGame = gameWith([makePc('pc1', 'Kael')]);
+    newScene(containerGame, {
+      title: 'Muelle',
+      place: 'Muelle',
+      text: 'Aguas quietas.',
+      kind: 'exploration',
+    });
+    const c = containerGame.c;
+    const muelle = findPlace(c, 'Muelle')!;
+    const punto = { ...c.region!.places.find((place) => place.id === muelle.id)!.at };
+    note(containerGame, { kind: 'place', title: 'Vado', text: 'Pueblo.' });
+    const vado = findPlace(c, 'Vado')!;
+    note(containerGame, {
+      kind: 'place',
+      title: 'Plaza',
+      text: 'La plaza.',
+      inside: 'Vado',
+    });
+    const plaza = findPlace(c, 'Plaza')!;
+    note(containerGame, {
+      kind: 'place',
+      title: 'Muelle',
+      text: 'El muelle del pueblo.',
+      inside: 'Vado',
+    });
+    const places = c.region!.places;
+    expect(places.find((place) => place.id === vado.id)!.at).toEqual(punto);
+    expect(places.find((place) => place.id === plaza.id)!.at).toEqual(punto);
+    expect(places.find((place) => place.id === muelle.id)!.at).toEqual(punto);
+    expect(places.find((place) => place.id === plaza.id)!.insideOf).toBe(vado.id);
+    expect(places.find((place) => place.id === vado.id)!.links).not.toContain(muelle.id);
+
+    const innerGame = gameWith([makePc('pc1', 'Kael')]);
+    newScene(innerGame, { title: 'Plaza', place: 'Plaza', text: 'Pueblo.', kind: 'exploration' });
+    const ic = innerGame.c;
+    const plazaVisitada = findPlace(ic, 'Plaza')!;
+    const atPlaza = { ...ic.region!.places.find((place) => place.id === plazaVisitada.id)!.at };
+    note(innerGame, { kind: 'place', title: 'Cuarto', text: 'Un cuarto.' });
+    note(innerGame, { kind: 'place', title: 'Baúl', text: 'Un baúl.', inside: 'Cuarto' });
+    const cuarto = findPlace(ic, 'Cuarto')!;
+    const baul = findPlace(ic, 'Baúl')!;
+    const oldCuarto = ic.region!.places.find((place) => place.id === cuarto.id)!;
+    expect(oldCuarto.at).not.toEqual(atPlaza);
+    note(innerGame, { kind: 'place', title: 'Cuarto', text: 'Un cuarto.', inside: 'Plaza' });
+    const innerPlaces = ic.region!.places;
+    expect(innerPlaces.find((place) => place.id === cuarto.id)!.at).toEqual(atPlaza);
+    expect(innerPlaces.find((place) => place.id === baul.id)!.at).toEqual(atPlaza);
+    expect(innerPlaces.find((place) => place.id === plazaVisitada.id)!.at).toEqual(atPlaza);
+    expect(innerPlaces.find((place) => place.id === cuarto.id)!.visited).toBe(false);
+    expect(innerPlaces.find((place) => place.id === cuarto.id)!.links).not.toContain(plazaVisitada.id);
+  });
+
+  test('nunca hay camino entre contenido y contenedor a ningún nivel y arrive visita los abuelos', () => {
+    const game = gameWith([makePc('pc1', 'Kael')]);
+    const c = game.c;
+    c.journal.push(
+      placeNote('aldea', 'Aldea'),
+      placeNote('casa', 'Casa'),
+      placeNote('sotano', 'Sótano'),
+      placeNote('cripta', 'Cripta'),
+    );
+    const aldea = putPlace(c, 'aldea');
+    const casa = putPlace(c, 'casa', { inside: 'aldea' });
+    const sotano = putPlace(c, 'sotano', { inside: 'casa' });
+    expect(casa.insideOf).toBe('aldea');
+    expect(sotano.insideOf).toBe('casa');
+    expect(casa.links).not.toContain('aldea');
+    expect(sotano.links).not.toContain('casa');
+    expect(sotano.links).not.toContain('aldea');
+
+    putPlace(c, 'sotano', { linkFrom: 'aldea' });
+    const cripta = putPlace(c, 'cripta', { inside: 'sotano', linkFrom: 'aldea' });
+    expect(cripta.links).not.toContain('aldea');
+    expect(cripta.links).not.toContain('sotano');
+    expect(cripta.links).not.toContain('casa');
+    expect(sotano.links).not.toContain('aldea');
+
+    arrive(c, 'cripta');
+    for (const id of ['aldea', 'casa', 'sotano', 'cripta']) {
+      expect(c.region!.places.find((place) => place.id === id)!.visited, id).toBe(true);
+    }
+    expect(aldea.visited).toBe(true);
+  });
+
+  test('trato neutral nuevo se ignora, ya existente se guarda y el texto suelto enseña la forma', () => {
+    const game = gameWith([makePc('pc1', 'Kael')]);
+    const c = game.c;
+    const neutralNew = runTool(game, {
+      id: 'trato-neutral-nuevo',
+      name: 'anotar',
+      arguments: JSON.stringify({
+        tipo: 'pnj',
+        titulo: 'Mira',
+        texto: 'Herrera.',
+        trato: { nivel: 'neutral', motivo: 'Aún no la conocen.' },
+      }),
+    });
+    expect(neutralNew.failed).toBeUndefined();
+    const mira = c.journal.find((entry) => entry.title === 'Mira')!;
+    expect(mira.bonds ?? []).toHaveLength(0);
+    expect(neutralNew.result).not.toContain('Trato:');
+
+    const loose = runTool(game, {
+      id: 'trato-texto',
+      name: 'anotar',
+      arguments: JSON.stringify({
+        tipo: 'pnj',
+        titulo: 'Tomas',
+        texto: 'Tabernero.',
+        trato: 'cordial',
+      }),
+    });
+    expect(loose.failed).toBe(true);
+    expect(loose.result).toContain('nivel');
+    expect(loose.result).toContain('motivo');
+    expect(loose.result).toContain('con');
+    expect(c.journal.some((entry) => entry.title === 'Tomas')).toBe(false);
+
+    note(game, {
+      kind: 'npc',
+      title: 'Mira',
+      text: 'Herrera.',
+      bond: { tier: 'cordial', with: ['Kael'], why: 'Le fió herramientas.' },
+    });
+    const backToNeutral = runTool(game, {
+      id: 'trato-neutral-viejo',
+      name: 'anotar',
+      arguments: JSON.stringify({
+        tipo: 'pnj',
+        titulo: 'Mira',
+        texto: 'Herrera.',
+        trato: { nivel: 'neutral', con: ['Kael'], motivo: 'Discutieron por el precio.' },
+      }),
+    });
+    expect(backToNeutral.failed).toBeUndefined();
+    expect(mira.bonds?.[0]).toMatchObject({
+      tier: 'neutral',
+      why: 'Discutieron por el precio.',
+    });
+    expect(mira.bonds?.[0]?.history).toHaveLength(2);
+  });
+
+  test('newScene pide cerrar capítulo desde 5 jugadas solo en la guía del DJ', () => {
+    const game = gameWith([makePc('pc1', 'Kael')]);
+    const c = game.c;
+    c.chapter.plays = 4;
+    const four = newScene(game, { title: 'Cuatro', text: 'Sigue la calma.', kind: 'exploration' });
+    expect(four.guide).not.toContain('ciérrala ahora con cerrar_capitulo');
+    c.chapter.plays = 5;
+    const five = newScene(game, { title: 'Cinco', text: 'Termina una parte.', kind: 'exploration' });
+    expect(five.guide).toContain(
+      'Si con esto terminó una parte de la historia, ciérrala ahora con cerrar_capitulo.',
+    );
+    expect(five.lines.join('\n')).not.toContain('ciérrala ahora');
+    expect(game.out.map((draft) => draft.text ?? '').join('\n')).not.toContain('ciérrala ahora');
+  });
+
 });
