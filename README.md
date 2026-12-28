@@ -13,6 +13,7 @@ Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master
 - Combate en tablero de casillas, con cobertura, línea de visión y las distancias del juego.
 - Mapa de la región que se dibuja solo con los lugares que visitan.
 - Historia: capítulos, códice, misiones, cronología y hechos. Grupo con vínculos, notas compartidas y chat entre jugadores.
+- Hoja con el cuerpo del personaje: qué lleva en la mano, qué trae puesto y qué va en la mochila. Se toca o se arrastra.
 - Descansos, cuentas regresivas, movimientos de muerte y subida de nivel, resueltos por un motor de reglas con pruebas.
 - DJ que pide tiradas, mueve adversarios, lleva notas y recuerda la partida.
 - Voz del DJ, retratos propios y varias personas en la misma mesa.

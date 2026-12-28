@@ -34,7 +34,8 @@ Nombres y parámetros en español. Los nombres de personas aceptan id o nombre. 
 | `gastar_miedo` | `cantidad`, `para` | `spendFear`; suma ese número de `freeMoves` si es para actuar en combate |
 | `cuenta_regresiva` | `hacer` crear/avanzar/quitar, `nombre`, `pasos?`, `tipo?` cada_tirada/progreso/consecuencia/manual/descanso, `al_llegar?`, `secreta?`, `repite?` | `countdown` |
 | `escena` | `titulo`, `lugar`, `descripcion`, `tipo`, `imagen?`, `entorno?`, `dentro_de?`, `rumbo?`, `distancia?` | `newScene`; pone el lugar en la región |
-| `dar` | `personaje`, `objeto?`, `cantidad?`, `oro?` (puñados; negativo quita) | `give` |
+| `dar` | `personaje`, `objeto?`, `cantidad?`, `oro?` (puñados; negativo quita), `quitar?` | `give`; con `quitar`, `take` |
+| `equipar` | `personaje`, `objeto`, `guardar?` | `moveGear`, solo si el jugador lo dice |
 | `anotar` | `tipo` pnj/lugar/mision/hecho, `titulo`, `texto`, `oculto?`, `estado?`, `saben?`, `secreto?`, `retrato?`; misión: `metas?[]`, `metas_cumplidas?[]`; PNJ: `papel?`, `trato?` {`nivel`, `motivo`, `con?[]`} (nivel: hostil, antipatia, recelo, neutral, cordial, amistad, confianza, devocion; motivo: qué pasó para que cambiara, en una frase que leerán los jugadores; con: con qué personajes, si falta con todos); lugar: `dentro_de?`, `rumbo?`, `distancia?` | `note` |
 | `ofrecer_descanso` | `tipo` corto/largo | `startRest`; espera |
 | `subir_nivel` | `motivo` | `grantLevel` |

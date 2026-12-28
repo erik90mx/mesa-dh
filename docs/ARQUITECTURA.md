@@ -128,7 +128,7 @@ Todo bajo `/dh`. La web se sirve compilada; `/dh/api/*` es JSON. Error: `{ error
 | `POST …/adjust` | `{ characterId, res, delta }` | Corrección a mano; queda en la crónica |
 | `GET /api/characters` | | `CharacterView[]` propios |
 | `POST /api/characters` | `CharacterDraft` | Crea |
-| `PATCH /api/characters/:id` | parcial | Nombre, aspecto, retrato, notas, equipo, cartas, objetos, `toggles`, `tokens` |
+| `PATCH /api/characters/:id` | parcial | Nombre, aspecto, retrato, notas, cartas, objetos, `toggles`, `tokens`. Equipo: `gear: { key, move, pays? }`, con `key` de `gearOf` y `move` `on`, `off` o `drop`; si cuesta Estrés y falta `pays`, 409 |
 | `POST /api/characters/:id/level` | `LevelRecord` | Sube de nivel |
 | `DELETE /api/characters/:id` | — | Borra uno propio que no esté en una partida viva |
 | `POST /api/characters/suggest` | `{ draft, want }` | La IA propone nombre, aspecto, experiencias o historia |

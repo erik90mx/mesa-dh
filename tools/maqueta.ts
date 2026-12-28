@@ -107,6 +107,31 @@ function nuevoPersonaje(nombre: string, userId: string, ix: ContentIndex): Chara
   throw new Error('No se pudo crear un personaje con el contenido real.');
 }
 
+/** Lo que carga alguien a media campaña: en la mano, puesto, guardado y suelto. */
+function conEquipo(pc: Character, ix: ContentIndex): Character {
+  const id = (lista: readonly { id: string; nameEn: string }[], nameEn: string): string => {
+    const encontrado = lista.find((entrada) => entrada.nameEn === nameEn);
+    if (!encontrado) throw new Error(`Falta ${nameEn} en el contenido.`);
+    return encontrado.id;
+  };
+  const arma = (nameEn: string): string => id(ix.pack.weapons, nameEn);
+  pc.equip = {
+    ...pc.equip,
+    primary: arma('Broadsword'),
+    secondary: arma('Round Shield'),
+    stowed: [arma('Small Dagger'), arma('Shortbow')],
+  };
+  const puestos = ['Arcane Cloak', 'Ring of Silence', 'Ring of Resistance', 'Rings of Alliance'];
+  for (const nameEn of [...puestos, 'Drakemantle', "Hero's Helm"]) {
+    const def = ix.item(id(ix.pack.items, nameEn))!;
+    pc.items.push({ id: NEW_ID(), defId: def.id, name: def.name, qty: 1, note: '', worn: puestos.includes(nameEn) });
+  }
+  // Inventos del DJ, sin ficha en el catálogo.
+  pc.items.push({ id: NEW_ID(), defId: null, name: 'Poción de ceniza (entera)', qty: 2, note: 'Sabe a faro quemado.' });
+  pc.items.push({ id: NEW_ID(), defId: null, name: 'Luces de feria', qty: 1, note: '' });
+  return pc;
+}
+
 function miembro(user: User, character: Character | null, lastSeenAt: string): Member {
   return {
     userId: user.id,
@@ -381,7 +406,7 @@ function sembrarSala(): void {
 }
 
 function sembrarHistoria(): void {
-  const kael = nuevoPersonaje('Kael', 'ana', CONTENT.ix);
+  const kael = conEquipo(nuevoPersonaje('Kael', 'ana', CONTENT.ix), CONTENT.ix);
   const bria = nuevoPersonaje('Bria', 'beto', CONTENT.ix);
   const campaign = crearCampana('historia', {
     title: 'La costa hundida',
@@ -552,7 +577,7 @@ function sembrarHistoria(): void {
 }
 
 function sembrarViva(): void {
-  const kael = nuevoPersonaje('Kael', 'ana', CONTENT.ix);
+  const kael = conEquipo(nuevoPersonaje('Kael', 'ana', CONTENT.ix), CONTENT.ix);
   const bria = nuevoPersonaje('Bria', 'beto', CONTENT.ix);
   const campaign = crearCampana('viva', {
     title: 'La costa hundida',
@@ -626,7 +651,7 @@ function sembrarTirada(): void {
 }
 
 function sembrarCombate(): void {
-  const kael = nuevoPersonaje('Kael', 'ana', CONTENT.ix);
+  const kael = conEquipo(nuevoPersonaje('Kael', 'ana', CONTENT.ix), CONTENT.ix);
   const bria = nuevoPersonaje('Bria', 'beto', CONTENT.ix);
   const campaign = crearCampana('combate', {
     title: 'El asalto del muelle',

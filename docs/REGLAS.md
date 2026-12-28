@@ -108,6 +108,10 @@ Clase y subclase; ascendencia (mixta: primer rasgo de una y segundo de otra) y c
 ## Equipo
 
 - Mano: hasta 5 cartas; el resto en la bóveda. Dos manos como máximo en armas. Hasta 2 armas guardadas; cambiar en peligro cuesta 1 Estrés. La armadura no se cambia en peligro. Nada de rango mayor al propio.
+- Una sola función decide qué se puede (`src/engine/gear.ts`): la usan la hoja, el servidor y el DJ.
+- Objetos que se visten: cabe uno en hombros, cabeza, manos, muñecas y pies; en cuello, cintura, dedos, ojos y cuerpo, varios. Es orden de la mesa, no regla: ponérselos o quitárselos es gratis y no cambia lo que hacen.
+- El lugar sale del catálogo (`content/arte.json`) o, en lo que inventa el DJ, de la primera palabra conocida del nombre (`src/engine/gear-words.ts`).
+- Los objetos con efecto permanente cuentan mientras se llevan. Reliquias (+1 a un rasgo): solo una.
 - Oro: 10 puñados = 1 bolsa; 10 bolsas = 1 cofre; tope 1 cofre.
 
 ## Encuentros
