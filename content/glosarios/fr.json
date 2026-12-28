@@ -224,5 +224,14 @@
     "Vampire": "Vampire",
     "Werewolf": "Loup-garou"
   },
-  "correcciones": {}
+  "correcciones": {
+    "Legendary Brightsword": "Épée lumineuse légendaire",
+    "Advanced Cutlass": "Sabre d'abordage avancé",
+    "Legendary Cutlass": "Sabre d'abordage légendaire",
+    "Improved Hallowed Axe": "Hache bénite améliorée",
+    "Advanced Hallowed Axe": "Hache bénite avancée",
+    "Legendary Hallowed Axe": "Hache bénite légendaire",
+    "Improved Spear": "Lance améliorée",
+    "Improved Tower Shield": "Bouclier tour amélioré"
+  }
 }
