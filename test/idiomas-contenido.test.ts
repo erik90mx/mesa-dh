@@ -340,7 +340,7 @@ describe('contenido CLI con fetch falso', () => {
       expect('reasoning_effort' in p.body).toBe(false);
       expect(p.headers['x-opencode-session']).toBe('mesa-dh-fr');
     }
-    expect(peticionesNombres.every((p) => p.system.includes('Glosario obligatorio'))).toBe(true);
+    expect(peticionesNombres.every((p) => p.system.includes('Mandatory glossary'))).toBe(true);
     expect(peticionesTextos.some((p) => p.system.includes('"Ember Knight": "Ember Knight [fr]"'))).toBe(true);
     expect(peticionesTextos.some((p) => p.system.includes('"Espoir"') && p.system.includes('"Tension"'))).toBe(true);
     const textosPedidos = peticionesTextos.flatMap((p) => Object.values(p.user));
