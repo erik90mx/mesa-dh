@@ -147,7 +147,12 @@ function turnoVacio(): Campaign['turn'] {
     queue: [],
     freeMoves: 0,
     activated: [],
-    suggestions: [],
+    // Largas a propósito: apiladas o cortadas se ven mal antes que en una partida real.
+    suggestions: [
+      'Meto la mano en el agua helada y busco la cuerda a tientas.',
+      'Le grito a Bria que suelte el farol y corra hacia el muelle.',
+      'Pregunto quién encendió la luz del faro si el farero murió.',
+    ],
     error: null,
   };
 }
