@@ -31,6 +31,7 @@ import { useMesa } from '../store/mesa.tsx';
 import { useVoice } from '../store/me.ts';
 import { useSlice } from '../store/table.ts';
 import { enElAire, useEnElAire } from './tirada3d.ts';
+import { juntaNotas } from './cronica-notas.ts';
 import { Tirada } from './Tirada.tsx';
 import { BotonVoz } from './BotonVoz.tsx';
 import './Cronica.css';
@@ -286,7 +287,8 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const posicionRef = useRef(0);
   const enAire = useEnElAire();
-  const tramos = useMemo(() => tramosHilo(messages, enAire), [messages, enAire]);
+  const visibles = useMemo(() => juntaNotas(messages), [messages]);
+  const tramos = useMemo(() => tramosHilo(visibles, enAire), [visibles, enAire]);
   const ultimoTramo: TramoHilo = tramos.length > 0 ? tramos[tramos.length - 1]! : 'neutro';
   const ultimoSeq = messages.length > 0 ? messages[messages.length - 1]!.seq : 0;
   const total = messages.length;
@@ -472,7 +474,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
               </button>
             </div>
           ) : null}
-          {messages.map((mensaje, indice) => (
+          {visibles.map((mensaje, indice) => (
             <Red
               key={mensaje.id}
               tipo="mensaje"
