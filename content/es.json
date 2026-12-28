@@ -11231,7 +11231,7 @@
   },
   "UFR67BUOhNGLFyg9": {
     "name": "Retraerse",
-    "text": "**Marca 1 de Estrés** para retraerte en tu caparazón. Mientras estás en tu caparazón, tienes resistencia al daño físico, tienes desventaja en las tiradas de acción y no puedes moverte.\n\nCuando marques el Estrés, activa manualmente el efecto Retraerse en la pestaña de efectos y marca desventaja cuando hagas cualquier tirada de acción. Desactiva manualmente el efecto Retraerse en la pestaña de efectos cuando ya no estés retraído en tu caparazón."
+    "text": "**Marca 1 de Estrés** para retraerte en tu caparazón. Mientras estás en tu caparazón, tienes resistencia al daño físico, tienes desventaja en las tiradas de acción y no puedes moverte."
   },
   "UFVGl1osOsJTneLf": {
     "attack": "Lanza",
@@ -11819,7 +11819,7 @@
   },
   "W8nmboZ41sij2ybT": {
     "name": "Aplicar efecto",
-    "text": "Elige entre:\n\n- Una casilla de Estrés\n- Una casilla de PV\n- +2 de bonificación a tus umbrales de daño\n\n(Los efectos se aplican desactivados. Por ahora tienes que activar manualmente dos de ellos en tu hoja de personaje."
+    "text": "Elige entre:\n\n- Una casilla de Estrés\n- Una casilla de PV\n- +2 de bonificación a tus umbrales de daño"
   },
   "W9hs5kxOWeY7eA4Q": {
     "name": "Custodio de los elementos",
@@ -15619,7 +15619,7 @@
   },
   "g6I4tRUQNgL4vZ6H": {
     "name": "Diseño con propósito",
-    "text": "Decide quién te hizo y con qué propósito. Al crear tu personaje, elige una de tus Experiencias que mejor se alinee con este propósito y gana una bonificación permanente de +1 a ella.\n\nNota: La automatización no está implementada para la bonificación permanente. Aumenta manualmente la Experiencia en el campo de edición correspondiente."
+    "text": "Decide quién te hizo y con qué propósito. Al crear tu personaje, elige una de tus Experiencias que mejor se alinee con este propósito y gana una bonificación permanente de +1 a ella."
   },
   "g74MjOlwJaJiYvcn": {
     "name": "Gasta 1 de Miedo"
@@ -16358,7 +16358,7 @@
     "text": "Cuando aflijas con un veneno que conoces a un objetivo *Marcado para morir*, puedes gastar una ficha adicional para aplicar también el efecto de un segundo veneno que conozcas."
   },
   "i5dnpOxTtWV1J46k": {
-    "name": "Envalentonado (activar manualmente)",
+    "name": "Envalentonado",
     "text": "Cuando todas tus casillas de Estrés estén marcadas, ganas un bonificador de +1 a tu Competencia para las tiradas de daño."
   },
   "i5rQALLMNFdptbVX": {
@@ -18409,7 +18409,7 @@
   },
   "nwIjDjpLGfuXNYvA": {
     "name": "Implacable (X)",
-    "text": "La Hidra puede recibir el foco X veces por turno del DJ, donde X es el número de cabezas de la Hidra. Gasta Miedo como de costumbre para darle el foco.\n\nNota: No se agregó automatización, así que gasta Miedo manualmente según el texto."
+    "text": "La Hidra puede recibir el foco X veces por turno del DJ, donde X es el número de cabezas de la Hidra. Gasta Miedo como de costumbre para darle el foco."
   },
   "nwZQuJ6aY0i7EerN": {
     "name": "Beber"
