@@ -55,7 +55,22 @@ const TINTES = {
     flor: "#e3c15c #fdf4d8 #f4e0a6 #95761f",
   },
 };
-const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/scripts/lib/font-rem.mjs", "/scripts/postcss-font-rem.mjs", "/src/lib/i18n/es.json", ...[...CSS_MOTOR, ...CSS_CUENTA].map((h) => `/src/app/${h}`), ...ARTE, "/src/types/dice-box-threejs.d.ts"];
+const IDIOMAS_MOTOR = ["fr", "de", "zh", "tr", "ru"];
+const FIJOS = [
+  "/LICENSE",
+  "/scripts/lib/register-alias.mjs",
+  "/scripts/lib/font-rem.mjs",
+  "/scripts/postcss-font-rem.mjs",
+  "/src/lib/i18n/es.json",
+  "/src/lib/i18n/fr.json",
+  "/src/lib/i18n/de.json",
+  "/src/lib/i18n/zh.json",
+  "/src/lib/i18n/tr.json",
+  "/src/lib/i18n/ru.json",
+  ...[...CSS_MOTOR, ...CSS_CUENTA].map((h) => `/src/app/${h}`),
+  ...ARTE,
+  "/src/types/dice-box-threejs.d.ts",
+];
 const correr = (args, opts = {}) => {
   const r = spawnSync(args[0], args.slice(1), { cwd: R, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
   if (r.status !== 0) throw new Error(`Falló ${args.join(" ")}: ${(r.stderr || r.stdout || "").trim()}`);
@@ -275,6 +290,84 @@ function reparte(es, codigoDe, todos) {
   for (const k of Object.keys(inicial)) inicial[k] = { ...sueltos[k], ...inicial[k] };
   return { inicial, partes: partes.map(([nombre, parte]) => [nombre, resta(parte, inicial)]) };
 }
+const vacio = () => ({ messages: {}, contexts: {}, plurals: {} });
+const ordena = (obj) => Object.fromEntries(Object.keys(obj).sort().map((k) => [k, obj[k]]));
+
+function traduceParte(parteEs, idioma, es) {
+  if (!idioma) return vacio();
+  const messages = {};
+  for (const clave of Object.keys(parteEs.messages ?? {})) {
+    const valor = idioma.messages?.[clave] ?? es.messages?.[clave] ?? parteEs.messages[clave];
+    if (valor !== undefined) messages[clave] = valor;
+  }
+  const contexts = {};
+  for (const [clave, propios] of Object.entries(parteEs.contexts ?? {})) {
+    const delIdioma = idioma.contexts?.[clave] ?? {};
+    const delEspanol = es.contexts?.[clave] ?? {};
+    const contextos = {};
+    for (const contexto of Object.keys(propios)) {
+      const valor = delIdioma[contexto] ?? delEspanol[contexto] ?? propios[contexto];
+      if (valor !== undefined) contextos[contexto] = valor;
+    }
+    contexts[clave] = contextos;
+  }
+  const plurals = {};
+  for (const clave of Object.keys(parteEs.plurals ?? {})) {
+    const valor = idioma.plurals?.[clave] ?? es.plurals?.[clave] ?? parteEs.plurals[clave];
+    if (valor !== undefined) plurals[clave] = valor;
+  }
+  return { messages: ordena(messages), contexts: ordena(contexts), plurals: ordena(plurals) };
+}
+
+function leeCorrecciones(idioma) {
+  const ruta = path.join(R, "content/idiomas", `motor.${idioma}.json`);
+  if (!fs.existsSync(ruta)) return null;
+  return JSON.parse(fs.readFileSync(ruta, "utf8"));
+}
+
+function ponCorrecciones(partes, duenos, correcciones) {
+  if (!correcciones) return;
+  for (const campo of ["messages", "contexts", "plurals"]) {
+    for (const [clave, valor] of Object.entries(correcciones[campo] ?? {})) {
+      const nombre = duenos[campo].get(clave) ?? "textos";
+      const parte = partes.get(nombre) ?? partes.get("textos");
+      if (campo === "contexts" && valor && typeof valor === "object" && !Array.isArray(valor)) {
+        parte.contexts[clave] = { ...(parte.contexts[clave] ?? {}), ...valor };
+      } else {
+        parte[campo][clave] = valor;
+      }
+    }
+  }
+}
+
+function escribeIdiomas(dir, esPartes, es) {
+  const duenos = { messages: new Map(), contexts: new Map(), plurals: new Map() };
+  for (const [nombre, parte] of esPartes) {
+    for (const campo of ["messages", "contexts", "plurals"]) {
+      for (const clave of Object.keys(parte[campo] ?? {})) {
+        if (!duenos[campo].has(clave)) duenos[campo].set(clave, nombre);
+      }
+    }
+  }
+  for (const idioma of ["en", ...IDIOMAS_MOTOR]) {
+    const propio = idioma === "en" ? null : JSON.parse(leerMotor(`src/lib/i18n/${idioma}.json`) ?? "{}");
+    const partes = new Map();
+    for (const [nombre, parteEs] of esPartes) {
+      // Inglés es la fuente: solo lleva las correcciones de su archivo.
+      partes.set(nombre, idioma === "en" ? vacio() : traduceParte(parteEs, propio, es));
+    }
+    ponCorrecciones(partes, duenos, leeCorrecciones(idioma));
+    for (const parte of partes.values()) {
+      parte.messages = ordena(parte.messages);
+      parte.contexts = ordena(parte.contexts);
+      parte.plurals = ordena(parte.plurals);
+    }
+    for (const [nombre, parte] of partes) {
+      escribe(path.join(dir, `${nombre}.${idioma}.gen.json`), `${JSON.stringify(parte, null, 2)}\n`);
+    }
+  }
+}
+
 export function genera() {
   if (!fs.existsSync(path.join(M, "src"))) throw new Error("Falta el motor: npm run motor");
   const dir = path.join(R, "src/web/motor");
@@ -288,6 +381,7 @@ export function genera() {
   const { inicial: catalogo, partes } = reparte(es, (r) => [r, codigos.get(r) ?? ""], alcanzados);
   const textos = [["textos", catalogo], ...partes.map(([nombre, parte]) => [`textos-${nombre}`, parte])];
   for (const [nombre, parte] of textos) escribe(path.join(dir, `${nombre}.gen.json`), `${JSON.stringify(parte, null, 2)}\n`);
+  escribeIdiomas(dir, new Map(textos.map(([nombre, parte]) => [nombre.startsWith("textos-") ? nombre : "textos", parte])), es);
   // Cuentan también las clases del motor que nombran nuestras pantallas.
   const nuestro = raices.map((r) => fs.readFileSync(path.join(R, r), "utf8")).join("\n");
   const usadas = new Set([...`${fuente}\n${nuestro}`.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));

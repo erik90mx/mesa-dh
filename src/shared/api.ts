@@ -144,6 +144,7 @@ export const campaignCreateSchema = z.object({
   frame: texto(60, 1),
   premise: texto(2000),
   avoid: texto(2000).default(''),
+  language: z.enum(['es', 'en', 'fr', 'de', 'zh', 'tr', 'ru']).optional(),
 });
 export type CampaignCreateInput = z.infer<typeof campaignCreateSchema>;
 

@@ -22,6 +22,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import type { EventData, Message } from '../../shared/types.ts';
 import { urlVoz } from '../api.ts';
+import { leeLinea } from '../../idiomas/cliente.ts';
 import { Boton } from '../kit/Boton.tsx';
 import { Red } from '../kit/Red.tsx';
 import { Texto } from '../kit/Texto.tsx';
@@ -377,6 +378,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
 
   const errorDJ = view?.turn.status === 'error' ? view.turn.error : null;
   const errorCuota = errorDJ?.startsWith('Se agotó la cuota') ?? false;
+  const errorDJTexto = errorDJ ? leeLinea(errorDJ) : null;
 
   return (
     <div className="cronica-caja">
@@ -435,7 +437,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
           {errorDJ ? (
             errorCuota ? (
               <section className="cronica__cuota" role="status">
-                <p className="cronica__cuota-texto">{errorDJ}</p>
+                <p className="cronica__cuota-texto">{errorDJTexto}</p>
                 <div className="cronica__error-acciones">
                   <Boton variante="secundario" onClick={() => void act.retry()} disabled={sending}>
                     Reintentar
@@ -449,7 +451,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
               <section className="cronica__error" role="alert">
                 <div className="cronica__error-cabeza">
                   <AlertTriangle size={20} strokeWidth={1.75} aria-hidden="true" />
-                  <p>{errorDJ}</p>
+                  <p>{errorDJTexto}</p>
                 </div>
                 <div className="cronica__error-acciones">
                   <Boton variante="principal" onClick={() => void act.retry()} disabled={sending}>

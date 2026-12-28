@@ -4,7 +4,9 @@ import { Dices } from 'lucide-react';
 import type { MarcoCampana } from '../api.ts';
 import { ApiError, createCampaign, getFrames } from '../api.ts';
 import { go } from '../router.ts';
-import { Boton, Campo, Cargando, Encabezado, Plegado, SelectorJuego, avisar } from '../kit/index.ts';
+import { Boton, Campo, Cargando, Encabezado, Opciones, Plegado, SelectorJuego, avisar } from '../kit/index.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { IDIOMAS, NOMBRE_PROPIO, type Idioma } from '../../idiomas/idioma.ts';
 import './NuevaPartida.css';
 
 function mensajeDeError(error: unknown): string {
@@ -18,6 +20,7 @@ export default function NuevaPartida() {
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [recarga, setRecarga] = useState(0);
   const [marcoId, setMarcoId] = useState('');
+  const [idioma, setIdioma] = useState<Idioma>(IDIOMA);
   const [idea, setIdea] = useState('');
   const [evitar, setEvitar] = useState('');
   const [errorIdea, setErrorIdea] = useState<string | undefined>(undefined);
@@ -72,6 +75,7 @@ export default function NuevaPartida() {
         title: marco.name || 'Nueva partida',
         premise: idea.trim(),
         avoid: evitar.trim(),
+        language: idioma,
       });
       go(`/partida/${vista.id}`);
     } catch (error) {
@@ -124,6 +128,23 @@ export default function NuevaPartida() {
               </h2>
               <SelectorJuego />
             </section>
+
+            <fieldset className="nueva__bloque">
+              <legend className="nueva__legend">Idioma de la historia</legend>
+              <Opciones
+                nombre="idioma"
+                opciones={IDIOMAS.map((opcion) => ({
+                  valor: opcion,
+                  etiqueta: NOMBRE_PROPIO[opcion],
+                }))}
+                valor={idioma}
+                onChange={(valor) => setIdioma(valor)}
+                columnas={2}
+              />
+              <p className="nueva__ayuda">
+                En este idioma narra el DJ. Los menús siguen el idioma de cada quien.
+              </p>
+            </fieldset>
 
             <fieldset className="nueva__marcos">
               <legend className="nueva__legend">¿Qué historia quieren jugar?</legend>

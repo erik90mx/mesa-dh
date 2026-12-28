@@ -12,6 +12,7 @@ import { borrarPartida, dejarPartida, sacarPersonaje } from '../store/dejar.ts';
 import { listaNombres } from '../textos.ts';
 import { ParaSentar } from '../table/ParaSentar.tsx';
 import { NOMBRE_JUEGO, RUTA_BASE } from '../../shared/ruta.ts';
+import { leeLinea } from '../../idiomas/cliente.ts';
 import './Sala.css';
 
 function mensajeDeError(error: unknown): string {
@@ -63,6 +64,7 @@ export function Sala() {
   const codigo = view.code;
   const motivo = motivoNoEmpezar(view, isOwner);
   const errorCuota = view.turn.error?.startsWith('Se agotó la cuota') ?? false;
+  const errorTurno = view.turn.error ? leeLinea(view.turn.error) : null;
 
   const nombreClase = (classId: string): string | null => {
     const clase = ix?.cls(classId);
@@ -215,7 +217,7 @@ export function Sala() {
           errorCuota ? (
             <section className="sala__cuota" role="status">
               <div className="sala__error-cuerpo">
-                <p className="sala__error-texto">{view.turn.error}</p>
+                <p className="sala__error-texto">{errorTurno}</p>
               </div>
               <Boton
                 variante="secundario"
@@ -231,7 +233,7 @@ export function Sala() {
               <AlertTriangle className="sala__error-icono" size={20} strokeWidth={1.75} aria-hidden="true" />
               <div className="sala__error-cuerpo">
                 <p className="sala__error-titulo">No llegó la respuesta del DJ.</p>
-                <p className="sala__error-texto">{view.turn.error}</p>
+                <p className="sala__error-texto">{errorTurno}</p>
               </div>
               <Boton
                 variante="secundario"

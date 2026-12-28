@@ -18,10 +18,11 @@ const LEGAL_VIEJO = `              <p className="rb-legal">
                 </button>
               </p>`;
 const LEGAL_NUEVO = `              <p className="rb-legal">
-                Mesa DH es un proyecto de aficionados, sin fines de lucro. No es oficial ni lo respaldan Darrington Press o Critical Role.{" "}
-                <a href="https://darringtonpress.com/license" target="_blank" rel="noreferrer">Licencia</a>{" · "}
-                <a href="https://www.daggerheart.com/srd" target="_blank" rel="noreferrer">Reglas oficiales gratuitas</a>{" · "}
-                <button type="button" className="rb-xref" onClick={() => onOpen("creditos")}>Créditos y licencia</button>
+                {_t("Mesa DH es un proyecto de aficionados, sin fines de lucro.")}{" "}
+                {_t("No es oficial ni lo respaldan Darrington Press o Critical Role.")}{" "}
+                <a href="https://darringtonpress.com/license" target="_blank" rel="noreferrer">{_t("Licencia")}</a>{" · "}
+                <a href="https://www.daggerheart.com/srd" target="_blank" rel="noreferrer">{_t("Reglas oficiales gratuitas")}</a>{" · "}
+                <button type="button" className="rb-xref" onClick={() => onOpen("creditos")}>{_t("Créditos y licencia")}</button>
               </p>`;
 
 // Cada retoque declara cuántas veces debe aparecer su texto en el archivo del motor:
@@ -42,31 +43,31 @@ export const RETOQUES = {
   'DeleteAccountDialog.tsx': [
     [
       '        {graceCopy} Messages you wrote in other people&apos;s campaigns stay in those transcripts\n        without your name on them. Once the account is erased it cannot be brought back.',
-      '        {graceCopy} Los mensajes que escribiste en partidas de otras personas se quedan en esas conversaciones sin tu nombre. Una vez borrada la cuenta no se puede recuperar.',
+      '        {graceCopy} {_t("Los mensajes que escribiste en partidas de otras personas se quedan en esas conversaciones sin tu nombre. Una vez borrada la cuenta no se puede recuperar.")}',
       1,
     ],
-    ['            Cancel\n', '            Cancelar\n', 1],
+    ['            Cancel\n', '            {_t("Cancelar")}\n', 1],
   ],
   'ToolsDroppedLine.tsx': [
     [
       "        The GM&apos;s last turn ({when}) ran without its tools: the model server refused them, so nothing was rolled,\n        moved or applied. Turn on tool calling on that server (for llama.cpp&apos;s llama-server, start it with --jinja).",
-      '        El último turno del DJ ({when}) corrió sin sus herramientas: el servidor del modelo las rechazó, así que no se tiró, movió ni aplicó nada. Activa las llamadas a herramientas en ese servidor (para llama-server de llama.cpp, arráncalo con --jinja).',
+      '        {_t("El último turno del DJ ({0}) corrió sin sus herramientas: el servidor del modelo las rechazó, así que no se tiró, movió ni aplicó nada. Activa las llamadas a herramientas en ese servidor (para llama-server de llama.cpp, arráncalo con --jinja).", [when])}',
       1,
     ],
   ],
   'model-blanks.ts': [
-    ['kind: "narration models"', 'kind: "modelos de narración"', 1],
-    ['kind: "transcription models"', 'kind: "modelos de transcripción"', 1],
+    ['kind: "narration models"', 'kind: _t("modelos de narración")', 1],
+    ['kind: "transcription models"', 'kind: _t("modelos de transcripción")', 1],
   ],
-  'CopyLine.tsx': [['aria-label={`Copy ${label}`}', 'aria-label={`Copiar ${label}`}', 1]],
+  'CopyLine.tsx': [['aria-label={`Copy ${label}`}', 'aria-label={_t("Copiar {0}", [label])}', 1]],
   'PageSkeleton.tsx': [
-    ['<span className="sr-only">Loading the table</span>', '<span className="sr-only">Cargando la mesa</span>', 1],
-    ['<span className="sr-only">Loading</span>', '<span className="sr-only">Cargando</span>', 1],
+    ['<span className="sr-only">Loading the table</span>', '<span className="sr-only">{_t("Cargando la mesa")}</span>', 1],
+    ['<span className="sr-only">Loading</span>', '<span className="sr-only">{_t("Cargando")}</span>', 1],
   ],
   'ImageLightbox.tsx': [
-    ['aria-label={`Enlarge image: ${label}`}', 'aria-label={`Ampliar imagen: ${label}`}', 1],
-    ['aria-label="Download image"', 'aria-label="Descargar imagen"', 1],
-    ['aria-label="Close image"', 'aria-label="Cerrar imagen"', 1],
+    ['aria-label={`Enlarge image: ${label}`}', 'aria-label={_t("Ampliar imagen: {0}", [label])}', 1],
+    ['aria-label="Download image"', 'aria-label={_t("Descargar imagen")}', 1],
+    ['aria-label="Close image"', 'aria-label={_t("Cerrar imagen")}', 1],
   ],
   'LanguageSection.tsx': [seccion('ajustes-idioma')],
   'DictationShortcutSection.tsx': [seccion('ajustes-dictado')],
@@ -82,16 +83,16 @@ export const RETOQUES = {
     ['items={toContextItems(menuActions)}', 'items={message.draft ? [] : toContextItems(menuActions)}', 1],
   ],
   'NotificationBell.tsx': [
-    ['return "just now";', 'return "ahora";', 1],
-    ['return `${minutes}m ago`;', 'return `hace ${minutes} min`;', 1],
-    ['return `${hours}h ago`;', 'return `hace ${hours} h`;', 1],
-    ['return `${Math.round(hours / 24)}d ago`;', 'return `hace ${Math.round(hours / 24)} d`;', 1],
+    ['return "just now";', 'return _t("ahora");', 1],
+    ['return `${minutes}m ago`;', 'return _t("hace {0} min", [minutes]);', 1],
+    ['return `${hours}h ago`;', 'return _t("hace {0} h", [hours]);', 1],
+    ['return `${Math.round(hours / 24)}d ago`;', 'return _t("hace {0} d", [Math.round(hours / 24)]);', 1],
   ],
   'MessageParts.tsx': [
     ['const fallbackName = t("Player");', 'const fallbackName = membersById.get(message.userId)?.name ?? t("Player");', 1],
     ['const ooc = message.content.startsWith("(ooc)");', 'const ooc = message.aside;', 1],
     ['text: ooc ? body.slice(5).trim() : body', 'text: body', 1],
-    ['<span className="session-speaker truncate">', '<span className="session-speaker truncate">{ooc && "Entre jugadores · "}', 1],
+    ['<span className="session-speaker truncate">', '<span className="session-speaker truncate">{ooc && _t("Entre jugadores · ")}', 1],
   ],
   'MessageContent.tsx': [
     // D&D lee las voces ya guardadas. DH solo guarda prosa, así que en ese
@@ -217,6 +218,13 @@ function aplicarRetoques(codigo, ruta, base) {
       partes[1] = partes[1].slice(partes[1].indexOf(hasta));
     }
     salida = partes.join(a.replaceAll('/dh/', `${base}/`));
+  }
+  if (/\b_t\s*\(/.test(salida) && !/import\s*\{[^}]*\b_t\b[^}]*\}\s*from\s*["']@\/idiomas\/cliente["']/.test(salida)) {
+    const importacion = 'import { _t } from "@/idiomas/cliente";\n';
+    const directiva = /^(["'])use client\1;\r?\n/.exec(salida);
+    salida = directiva
+      ? salida.slice(0, directiva[0].length) + importacion + salida.slice(directiva[0].length)
+      : importacion + salida;
   }
   return salida;
 }

@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Member } from '../../shared/types.ts';
 import { RUTA_MOTOR } from '../../shared/ruta.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { etiquetaDe } from '../../idiomas/idioma.ts';
 export interface NotaMotor {
   characterId: string | null;
   status: string;
@@ -58,7 +60,7 @@ export function ordenarLugares(lugares: readonly LugarMotor[]): LugarMotor[] {
   return [...lugares].sort((uno, otro) => {
     const grupo = grupoLugar(uno) - grupoLugar(otro);
     if (grupo !== 0) return grupo;
-    return uno.name.localeCompare(otro.name, 'es');
+    return uno.name.localeCompare(otro.name, etiquetaDe(IDIOMA));
   });
 }
 

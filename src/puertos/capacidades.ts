@@ -2,12 +2,13 @@
 // panel y dictado sí, y van dentro de `CapacidadesReales`.
 import { createContext, createElement, useContext, type ReactNode } from 'react';
 import { useCapabilities as delServidor, type ClientCapabilities } from '../../motor/src/lib/use-capabilities.ts';
+import { IDIOMA } from '../idiomas/cliente.ts';
 
 export * from '../../motor/src/lib/use-capabilities.ts';
 
 // Todo apagado, y no null: con null el motor supone que sí hay.
 const NADA: ClientCapabilities = {
-  language: 'es',
+  language: IDIOMA,
   story: { configured: false, reachable: false },
   utility: { configured: false },
   images: { configured: false, reachable: false, backend: '' },

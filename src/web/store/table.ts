@@ -4,6 +4,7 @@ import type { LiveEvent } from '../../shared/types.ts';
 import { ApiError, SIN_CONEXION, getCampaign, getCampaigns, getMessages, urlEventos } from '../api.ts';
 import type { TableState } from './merge.ts';
 import { estadoInicialTabla, mergeLiveEvent, unirMensajes } from './merge.ts';
+import { suscribirTraduccion, traduceEstado } from './traduce.ts';
 
 export type { TableState } from './merge.ts';
 
@@ -19,7 +20,8 @@ const REINTENTOS = [1000, 2000, 5000, 10000];
 const NO_EXISTE = 'Esta partida ya no existe o no eres parte de ella.';
 
 export function createTable(id: string): TableStore {
-  let estado: TableState = estadoInicialTabla();
+  let crudo: TableState = estadoInicialTabla();
+  let estado: TableState = crudo;
   const oyentes = new Set<() => void>();
   let fuente: EventSource | null = null;
   let temporizador: ReturnType<typeof setTimeout> | null = null;
@@ -36,10 +38,19 @@ export function createTable(id: string): TableStore {
   };
 
   const actualizar = (siguiente: TableState): void => {
+    if (siguiente === crudo) return;
+    crudo = siguiente;
+    estado = traduceEstado(crudo);
+    emitir();
+  };
+
+  suscribirTraduccion(() => {
+    if (cerrado) return;
+    const siguiente = traduceEstado(crudo);
     if (siguiente === estado) return;
     estado = siguiente;
     emitir();
-  };
+  });
 
   const limpiarTemporizador = (): void => {
     if (temporizador !== null) {
@@ -67,7 +78,7 @@ export function createTable(id: string): TableStore {
     limpiarTemporizador();
     cerrarFuente();
     actualizar({
-      ...estado,
+      ...crudo,
       connected: false,
       error: new ApiError(404, NO_EXISTE),
     });
@@ -79,7 +90,7 @@ export function createTable(id: string): TableStore {
     try {
       const campana = await getCampaign(id);
       if (cerrado || recibidoHello || perdida) return;
-      actualizar({ ...estado, view: campana });
+      actualizar({ ...crudo, view: campana });
     } catch (error) {
       if (cerrado) return;
       if (error instanceof ApiError && error.status === 404) marcarPerdida();
@@ -127,13 +138,13 @@ export function createTable(id: string): TableStore {
       recibidoHello = true;
       perdida = false;
     }
-    actualizar(mergeLiveEvent(estado, datos));
+    actualizar(mergeLiveEvent(crudo, datos));
   };
 
   const conectar = (): void => {
     if (cerrado || perdida) return;
     if (typeof EventSource === 'undefined') {
-      actualizar({ ...estado, connected: false, error: new ApiError(0, SIN_CONEXION) });
+      actualizar({ ...crudo, connected: false, error: new ApiError(0, SIN_CONEXION) });
       if (!recibidoHello) void verificarExistencia();
       return;
     }
@@ -141,7 +152,7 @@ export function createTable(id: string): TableStore {
     try {
       fuente = new EventSource(urlEventos(id));
     } catch {
-      actualizar({ ...estado, connected: false, error: new ApiError(0, SIN_CONEXION) });
+      actualizar({ ...crudo, connected: false, error: new ApiError(0, SIN_CONEXION) });
       if (!recibidoHello) void verificarExistencia();
       programarReconexion();
       return;
@@ -149,13 +160,13 @@ export function createTable(id: string): TableStore {
     fuente.onopen = () => {
       intento = 0;
       limpiarTemporizador();
-      actualizar({ ...estado, connected: true, error: null });
+      actualizar({ ...crudo, connected: true, error: null });
     };
     fuente.onmessage = manejarEvento;
     fuente.onerror = () => {
       if (cerrado || perdida) return;
       cerrarFuente();
-      actualizar({ ...estado, connected: false, error: new ApiError(0, SIN_CONEXION) });
+      actualizar({ ...crudo, connected: false, error: new ApiError(0, SIN_CONEXION) });
       if (!recibidoHello) void verificarExistencia();
       else void verificarMembresia();
       programarReconexion();
@@ -207,17 +218,17 @@ export function createTable(id: string): TableStore {
       conectar();
     },
     loadMore: async () => {
-      if (cargandoMas || !estado.hasMore || cerrado || perdida) return;
-      const primero = estado.messages[0];
+      if (cargandoMas || !crudo.hasMore || cerrado || perdida) return;
+      const primero = crudo.messages[0];
       if (!primero) return;
       cargandoMas = true;
       try {
         const pagina = await getMessages(id, primero.seq);
-        const messages = unirMensajes(estado.messages, pagina.messages);
-        actualizar({ ...estado, messages, hasMore: pagina.hasMore, error: null });
+        const messages = unirMensajes(crudo.messages, pagina.messages);
+        actualizar({ ...crudo, messages, hasMore: pagina.hasMore, error: null });
       } catch (error) {
         const apiError = error instanceof ApiError ? error : new ApiError(0, SIN_CONEXION);
-        actualizar({ ...estado, error: apiError });
+        actualizar({ ...crudo, error: apiError });
       } finally {
         cargandoMas = false;
       }

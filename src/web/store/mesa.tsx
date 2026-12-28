@@ -27,6 +27,8 @@ import {
   useAction as apiUse,
 } from '../api.ts';
 import { useNarrationAudio } from '@/app/campaigns/[campaignId]/useNarrationAudio';
+import { noteTableLanguage } from '@/lib/dictation-language';
+import { languageFromLocale } from '@/lib/language/server-language';
 import type { NarrationAudio } from '@/app/campaigns/[campaignId]/useNarrationAudio';
 import { useContent } from './content.ts';
 import { useMe } from './me.ts';
@@ -114,6 +116,13 @@ export function MesaProvider({ id, children }: MesaProviderProps) {
   const me = meCargado ?? null;
   const ix = useContent();
   const view = useSlice(store, (estado) => estado.view);
+  const hayVista = Boolean(view);
+  const idiomaMesa = view?.language ?? 'es';
+  useEffect(() => {
+    if (!hayVista) return;
+    const tableLanguage = languageFromLocale(idiomaMesa);
+    if (tableLanguage) noteTableLanguage(id, tableLanguage);
+  }, [id, hayVista, idiomaMesa]);
   const [sending, setSending] = useState(false);
   const [pick, setPick] = useState<Pick | null>(null);
   const voz = useNarrationAudio();

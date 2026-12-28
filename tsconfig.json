@@ -26,6 +26,7 @@
       "@/lib/events": ["./src/puertos/events.ts"],
       "@/lib/server-env": ["./src/puertos/server-env.ts"],
       "@/lib/request-locale": ["./src/puertos/request-locale.ts"],
+      "@/idiomas/cliente": ["./src/idiomas/cliente.ts"],
       "@/lib/db/app-settings": ["./src/puertos/ajustes.ts"],
       "@/lib/locale": ["./src/puertos/idioma.ts"],
       "@/lib/db/rolls": ["./src/puertos/tirada.ts"],

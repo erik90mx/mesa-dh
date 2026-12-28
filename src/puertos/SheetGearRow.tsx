@@ -4,6 +4,8 @@ import { Trash2 } from 'lucide-react';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { GameIcon } from '@/components/ui/GameIcon';
 import type { GearMove } from '../engine/gear.ts';
+import { IDIOMA } from '../idiomas/cliente.ts';
+import { etiquetaDe } from '../idiomas/idioma.ts';
 import type { FilaEquipo } from './equipo.ts';
 import { Boton, BotonIcono } from '../web/kit/index.ts';
 
@@ -120,7 +122,7 @@ export function SheetGearRows({
                   onGear({ key: fila.name, move });
                 }}
               >
-                Pagar y {verbo.toLocaleLowerCase('es')}
+                Pagar y {verbo.toLocaleLowerCase(etiquetaDe(IDIOMA))}
               </Boton>
               <Boton variante="secundario" onClick={() => onPending(null)}>
                 Cancelar

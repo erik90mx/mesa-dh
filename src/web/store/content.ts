@@ -9,6 +9,7 @@ let indice: ContentIndex | null = null;
 let retratos: Record<string, string[]> = {};
 let carga: Promise<void> | null = null;
 const oyentes = new Set<() => void>();
+const oyentesContenido = new Set<() => void>();
 
 function emitir(): void {
   for (const oyente of [...oyentes]) oyente();
@@ -35,6 +36,7 @@ function asegurarCarga(): void {
         environments: [],
       };
       indice = indexContent(pack);
+      for (const oyente of [...oyentesContenido]) oyente();
     })
     .catch(() => {
       // Si falla, la próxima pantalla que monte puede intentar de nuevo.
@@ -62,6 +64,26 @@ export function useContent(): ContentIndex | null {
     asegurarCarga();
   }, []);
   return valor;
+}
+
+export function indiceDeContenido(): ContentIndex | null {
+  return indice;
+}
+
+export function contenidoActual(): ContentIndex | null {
+  return indice;
+}
+
+export function suscribirContenido(oyente: () => void): () => void {
+  oyentesContenido.add(oyente);
+  return () => {
+    oyentesContenido.delete(oyente);
+  };
+}
+
+export function ponIndiceDeContenido(ix: ContentIndex | null): void {
+  indice = ix;
+  for (const oyente of [...oyentesContenido]) oyente();
 }
 
 export function retratosDe(id: string): string[] {
