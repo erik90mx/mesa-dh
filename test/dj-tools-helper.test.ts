@@ -500,6 +500,72 @@ describe('herramientas del DJ', () => {
     expect(damage.result).toContain('Kael');
     expect(damage.waits).toBe(true);
   });
+
+  test('mover con con sin distancia queda cuerpo a cuerpo y motivo sobrante se ignora', () => {
+    const { game } = setup();
+    liveBandit(game);
+    const close = runTool(game, {
+      id: 'm2',
+      name: 'mover',
+      arguments: JSON.stringify({ quien: 'Bandido', con: 'Kael' }),
+    });
+    expect(close.failed).toBeUndefined();
+    expect(game.c.scene.adversaries[0]!.range).toBe('melee');
+    expect(game.c.scene.adversaries[0]!.engaged).toEqual(['pc1']);
+
+    const noTarget = runTool(game, {
+      id: 'm3',
+      name: 'mover',
+      arguments: JSON.stringify({ quien: 'Bandido' }),
+    });
+    expect(noTarget.failed).toBe(true);
+    expect(JSON.parse(noTarget.result).error).toBe('Indica la distancia o la casilla.');
+
+    const other = setup();
+    liveBandit(other.game);
+    const withMotivo = runTool(other.game, {
+      id: 'a1',
+      name: 'activar_adversario',
+      arguments: JSON.stringify({
+        adversario: 'Bandido',
+        accion: 'ataque',
+        objetivos: ['Kael'],
+        motivo: 'Atacar por sorpresa',
+      }),
+    });
+    expect(withMotivo.failed).toBeUndefined();
+
+    const otherExtra = runTool(other.game, {
+      id: 'a2',
+      name: 'activar_adversario',
+      arguments: JSON.stringify({
+        adversario: 'Bandido',
+        accion: 'ataque',
+        objetivos: ['Kael'],
+        causa: 'Atacar por sorpresa',
+      }),
+    });
+    expect(otherExtra.failed).toBe(true);
+    expect(JSON.parse(otherExtra.result).error).toContain('sobra «causa»');
+
+    const numericMotivo = runTool(other.game, {
+      id: 'a3',
+      name: 'activar_adversario',
+      arguments: JSON.stringify({
+        adversario: 'Bandido',
+        accion: 'ataque',
+        objetivos: ['Kael'],
+        motivo: 3,
+      }),
+    });
+    expect(numericMotivo.failed).toBe(true);
+    expect(JSON.parse(numericMotivo.result).error).toContain('sobra «motivo»');
+
+    const mover = toolDefs(game).find((tool) => tool.name === 'mover')!;
+    const properties = (mover.parameters as { properties: { distancia: { description: string } } }).properties;
+    expect(properties.distancia.description).toContain('si falta');
+    expect(properties.distancia.description).toContain('cuerpo a cuerpo');
+  });
 });
 
 describe('sugerencia de personaje', () => {

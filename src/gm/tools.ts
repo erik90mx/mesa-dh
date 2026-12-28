@@ -547,6 +547,7 @@ function parseTool<S extends z.ZodRawShape>(
   const valid = Object.keys(schema.shape);
   // El modelo a veces confunde singular y plural; corregir la clave evita una vuelta extra.
   const input = normalizeKeys(schema, raw);
+  if (!('motivo' in schema.shape) && typeof raw.motivo === 'string') delete input.motivo;
   for (const key of Object.keys(input)) {
     if (!(key in schema.shape)) {
       throw new RuleError(`Argumentos inválidos en ${tool}: sobra «${key}». Válidos: ${valid.join(', ')}.`);
@@ -980,7 +981,7 @@ export function toolDefs(g: Game): ToolDef[] {
           distancia: {
             type: 'string',
             enum: ['cuerpo a cuerpo', 'muy cerca', 'cerca', 'lejos', 'muy lejos'],
-            description: 'cuerpo a cuerpo, muy cerca, cerca, lejos o muy lejos; opcional si llega casilla.',
+            description: 'cuerpo a cuerpo, muy cerca, cerca, lejos o muy lejos; si falta y llega con, vale cuerpo a cuerpo; opcional si llega casilla.',
           },
           casilla: {
             type: 'string',
@@ -1411,7 +1412,7 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           con: optList(reqStr),
         });
         const args = parseTool(schema, input, name);
-        if (!args.distancia && !args.casilla) {
+        if (!args.distancia && !args.casilla && !(args.con && args.con.length > 0)) {
           throw new RuleError('Indica la distancia o la casilla.');
         }
         const square = args.casilla ? parseSquare(args.casilla) : undefined;

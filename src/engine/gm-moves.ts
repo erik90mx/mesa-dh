@@ -1440,11 +1440,13 @@ export function move(
 ): OpResult {
   const who = resolveWho(g, idRef);
   const board = g.c.scene.board ?? null;
+  const hasEngaged = Array.isArray(engaged) ? engaged.length > 0 : Boolean(engaged);
+  const effectiveRange = rangeValue ?? (hasEngaged ? 'melee' : rangeValue);
   if (!board) {
-    if (rangeValue === null || rangeValue === undefined) {
+    if (effectiveRange === null || effectiveRange === undefined) {
       throw new RuleError('Indica la distancia o la casilla.');
     }
-    const range = parseRange(rangeValue);
+    const range = parseRange(effectiveRange);
     const lines = [`${who.name} ahora está ${rangeName(range)}`];
     if (isCharacter(who)) return opResult(lines, joinSentences(lines));
     who.range = range;
@@ -1466,7 +1468,7 @@ export function move(
   }
 
   const requestedRange =
-    rangeValue === null || rangeValue === undefined ? null : parseRange(rangeValue);
+    effectiveRange === null || effectiveRange === undefined ? null : parseRange(effectiveRange);
   refreshBoard(g);
   const token = board.tokens.find((entry) => entry.id === who.id);
   if (!token) throw new RuleError(`${who.name} no está en el tablero.`);
