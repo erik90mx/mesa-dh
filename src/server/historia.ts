@@ -235,7 +235,7 @@ export function chapters(campaign: Campaign) {
       };
     });
   const openNumber = campaign.chapter?.number ?? ((closed.at(-1)?.index ?? 0) + 1);
-  const openTitle = campaign.chapter?.title?.trim() || `Capítulo ${openNumber}`;
+  const openTitle = campaign.chapter?.title?.trim() ?? '';
   const open: Chapter = {
     id: `chapter-${openNumber}`,
     campaignId: campaign.id,

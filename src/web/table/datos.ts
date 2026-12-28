@@ -7,6 +7,14 @@ export interface NotaMotor {
   status: string;
 }
 
+export interface LugarMotor {
+  id: string;
+  name: string;
+  parentName: string | null;
+  visited: boolean;
+  isCurrent: boolean;
+}
+
 export type HechoMotor = Record<string, unknown>;
 export type CapituloMotor = Record<string, unknown>;
 
@@ -38,6 +46,25 @@ export function notasPendientes(notes: readonly NotaMotor[]): NotaMotor[] {
 
 export function noLeidos(threads: readonly HiloLateral[]): number {
   return threads.reduce((total, thread) => total + (Number.isFinite(thread.unread) ? Math.max(0, thread.unread) : 0), 0);
+}
+
+function grupoLugar(lugar: LugarMotor): number {
+  if (lugar.isCurrent) return 0;
+  return lugar.visited ? 1 : 2;
+}
+
+/** El actual, los visitados y luego los que solo se conocen; dentro de cada grupo, por nombre en español. */
+export function ordenarLugares(lugares: readonly LugarMotor[]): LugarMotor[] {
+  return [...lugares].sort((uno, otro) => {
+    const grupo = grupoLugar(uno) - grupoLugar(otro);
+    if (grupo !== 0) return grupo;
+    return uno.name.localeCompare(otro.name, 'es');
+  });
+}
+
+export function fraseLugar(lugar: Pick<LugarMotor, 'isCurrent' | 'visited' | 'parentName'>): string {
+  const base = lugar.isCurrent ? 'Aquí están' : lugar.visited ? 'Ya estuvieron aquí' : 'Sin visitar';
+  return lugar.parentName ? `${base}, en ${lugar.parentName}` : base;
 }
 
 function urlCampana(campaignId: string, resto: string): string {
@@ -107,6 +134,10 @@ export function useHechos(campaignId: string, side: number, clave: string): Dato
 
 export function useCapitulos(campaignId: string, side: number, clave: string): DatosRemotos<CapituloMotor[]> {
   return useListaRemota<CapituloMotor>(campaignId, 'chapters', 'chapters', 'No se pudieron cargar los capítulos.', side, clave);
+}
+
+export function useLugares(campaignId: string, side: number, clave: string): DatosRemotos<LugarMotor[]> {
+  return useListaRemota<LugarMotor>(campaignId, 'overworld', 'locations', 'No se pudieron cargar los lugares.', side, clave);
 }
 
 export function useSideChat(campaignId: string, side: number, clave: string): DatosRemotos<HiloLateral[]> {

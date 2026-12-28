@@ -2,8 +2,11 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { OverworldPanel } from '@/app/campaigns/[campaignId]/OverworldPanel';
 import { SHOW_PLACE_EVENT, type ShowPlaceDetail } from '@/lib/overworld/places';
 import { useMesa } from '../store/mesa.tsx';
+import { useSlice } from '../store/table.ts';
+import { fraseLugar, ordenarLugares, useLugares } from './datos.ts';
+import { ErrorPanel, PanelMarco } from './Datos.tsx';
 import { claveRefresco } from './pestanas.ts';
-import { PanelMarco } from './Datos.tsx';
+import './PanelMapa.css';
 
 const CodexEntrySheet = lazy(() =>
   import('@/app/campaigns/[campaignId]/CodexEntrySheet').then((modulo) => ({ default: modulo.CodexEntrySheet })),
@@ -12,9 +15,12 @@ const CodexEntrySheet = lazy(() =>
 type Ficha = { kind: 'place' | 'person'; id: string };
 
 export function PanelMapa() {
-  const { id, view } = useMesa();
+  const { id, store, view } = useMesa();
+  const side = useSlice(store, (estado) => estado.side);
   const clave = claveRefresco(view ?? null);
   const [ficha, setFicha] = useState<Ficha | null>(null);
+  const { datos, error, recargar } = useLugares(id, side, clave);
+  const lugares = ordenarLugares(datos);
 
   useEffect(() => {
     const mostrar = (evento: Event) => {
@@ -36,20 +42,38 @@ export function PanelMapa() {
         placesKey={clave}
         livingVersion={0}
       />
-      {ficha ? (
-        <Suspense fallback={null}>
-          <CodexEntrySheet
-            campaignId={id}
-            steersStory={false}
-            picturesOn={false}
-            open={ficha}
-            onOpen={(siguiente) => setFicha(siguiente)}
-            refreshKey={clave}
-            onChanged={() => undefined}
-            onRenamed={() => undefined}
-          />
-        </Suspense>
+      {error ? <ErrorPanel mensaje={error} onReintentar={() => void recargar()} /> : null}
+      {lugares.length > 0 ? (
+        <section className="mapa-lugares" aria-labelledby="mapa-lugares-titulo">
+          <h3 id="mapa-lugares-titulo" className="mapa-lugares__titulo">Lugares</h3>
+          <ul className="mapa-lugares__lista">
+            {lugares.map((lugar) => (
+              <li key={lugar.id}>
+                <button
+                  type="button"
+                  className={`mapa-lugar${lugar.isCurrent ? ' mapa-lugar--actual' : ''}`}
+                  onClick={() => setFicha({ kind: 'place', id: lugar.id })}
+                >
+                  <span className="mapa-lugar__nombre">{lugar.name}</span>
+                  <span className="mapa-lugar__frase">{fraseLugar(lugar)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
+      <Suspense fallback={null}>
+        <CodexEntrySheet
+          campaignId={id}
+          steersStory={false}
+          picturesOn={false}
+          open={ficha}
+          onOpen={(siguiente) => setFicha(siguiente)}
+          refreshKey={clave}
+          onChanged={() => undefined}
+          onRenamed={() => undefined}
+        />
+      </Suspense>
     </PanelMarco>
   );
 }

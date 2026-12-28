@@ -93,7 +93,7 @@ describe('historia del motor', () => {
     }
 
     expect(await (await getMotor(app, paths[2]!)).json()).toMatchObject({
-      chapters: [{ index: 1, title: 'Capítulo 1', status: 'open', highlights: [] }],
+      chapters: [{ index: 1, title: '', status: 'open', highlights: [] }],
       acts: [],
       rewindableChapters: [],
     });

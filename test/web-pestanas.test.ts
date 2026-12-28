@@ -20,6 +20,7 @@ import { useSharedRecord } from '../src/puertos/shared-record.ts';
 import { ExportMenu, NpcReviewPanel, OverworldAuthoring } from '../src/puertos/vacios.ts';
 import { motorApi } from '../src/puertos/vite-motor.mjs';
 import { estadoInicialTabla, mergeLiveEvent } from '../src/web/store/merge.ts';
+import { fraseLugar, ordenarLugares, type LugarMotor } from '../src/web/table/datos.ts';
 import {
   PESTANAS_MOTOR,
   accionHistorial,
@@ -246,7 +247,40 @@ describe('pestañas de la mesa', () => {
     expect(useT()('Done')).toBe('Completada');
     expect(useT()('Close')).toBe('Cerrar');
     expect(useT()('Close', { context: 'table.bonds.tier.close' })).toBe('Cercano');
+    expect(useT()('New')).toBe('Nueva');
+    expect(useT()('New', { context: 'table.sideChat.new' })).toBe('Nuevo');
+    expect(useT()('No side chats yet. Whisper a party member from their card, or start one here.')).toBe(
+      'Aún no hay chats privados. Empieza uno aquí.',
+    );
     expect(useTp()('{n} tile', '{n} tiles', { count: 2, n: 2 })).toBe('2 losetas');
+  });
+
+  test('lugares: actual, visitados y conocidos; dentro de cada grupo por nombre en español', () => {
+    const lugar = (
+      id: string,
+      name: string,
+      visited: boolean,
+      isCurrent: boolean,
+      parentName: string | null = null,
+    ): LugarMotor => ({ id, name, parentName, visited, isCurrent });
+    const ordenados = ordenarLugares([
+      lugar('c', 'Zoco', false, false),
+      lugar('v2', 'Árbol', true, false),
+      lugar('v1', 'Bosque', true, false),
+      lugar('k2', 'Ñandú', false, false),
+      lugar('k1', 'Nido', false, false),
+      lugar('a', 'Puerto', true, true),
+      lugar('v3', 'Casa', true, false),
+    ]);
+    expect(ordenados.map((l) => l.id)).toEqual(['a', 'v2', 'v1', 'v3', 'k1', 'k2', 'c']);
+    expect(fraseLugar(ordenados[0]!)).toBe('Aquí están');
+    expect(fraseLugar(lugar('p', 'El Faro', true, true, 'Costa de Hollowmere'))).toBe(
+      'Aquí están, en Costa de Hollowmere',
+    );
+    expect(fraseLugar(lugar('p', 'El Faro', true, false, 'Costa de Hollowmere'))).toBe(
+      'Ya estuvieron aquí, en Costa de Hollowmere',
+    );
+    expect(fraseLugar(lugar('x', 'Cripta', false, false))).toBe('Sin visitar');
   });
 
   test('SubTabs del motor pinta las pestañas y marca la activa', () => {

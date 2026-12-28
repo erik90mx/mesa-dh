@@ -12,8 +12,13 @@ type Catalog = {
 
 const generado = (generated ?? { messages: {}, contexts: {}, plurals: {} }) as Catalog;
 const catalogo: Catalog = {
-  messages: { ...generado.messages, ...(ours as Record<string, string>) },
-  contexts: generado.contexts,
+  messages: { ...generado.messages, ...ours.messages },
+  contexts: {
+    ...generado.contexts,
+    ...Object.fromEntries(
+      Object.entries(ours.contexts).map(([clave, propios]) => [clave, { ...generado.contexts[clave], ...propios }]),
+    ),
+  },
   plurals: generado.plurals,
 };
 installCatalog("es", catalogo);

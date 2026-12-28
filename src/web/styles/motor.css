@@ -546,6 +546,10 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   min-width: var(--toque);
 }
 
+.table-panel--chat label {
+  min-height: var(--toque);
+}
+
 .motor.table-panel--notas :is(input, textarea),
 .motor.table-panel--chat :is(input, textarea) {
   min-height: var(--toque);
