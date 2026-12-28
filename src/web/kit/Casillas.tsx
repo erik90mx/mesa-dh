@@ -18,7 +18,7 @@ const ETIQUETA: Record<TipoCasillas, string> = {
 };
 
 const ORIGEN_BRILLO: Record<TipoCasillas, number> = {
-  pv: 3,
+  pv: 7, // El reflejo queda debajo de la hendidura del corazón.
   estres: 2,
   esperanza: 2,
   armadura: 1,
@@ -35,13 +35,9 @@ function FormaCasilla({
 }) {
   if (tipo === 'pv') {
     return (
-      <rect
+      <path
         className={clase}
-        x="2"
-        y="3"
-        width="12"
-        height="14"
-        rx="2"
+        d="M8 17 C6.5 15.5 1 11.5 1 7 C1 2.8 5.6 1.6 8 6 C10.4 1.6 15 2.8 15 7 C15 11.5 9.5 15.5 8 17 Z"
         transform={transform}
       />
     );

@@ -27,14 +27,18 @@ describe('carta de papel', () => {
 });
 
 describe('casillas como esmalte engastado', () => {
-  test('llena lleva color, brillo blanco al 45 % y canto; vacía lleva hueco oscuro', () => {
+  test('los corazones de PV comparten contorno y solo los marcados llevan relleno, brillo y canto', () => {
     const html = renderToStaticMarkup(createElement(Casillas, { tipo: 'pv', total: 4, marcadas: 2 }));
     expect(html).toContain('aria-label="2 de 4 puntos de vida marcados"');
     expect((html.match(/<svg/g) ?? []).length).toBe(4);
     expect((html.match(/casillas__figura--llena/g) ?? []).length).toBe(2);
     expect((html.match(/casillas__brillo/g) ?? []).length).toBe(2);
     expect((html.match(/casillas__canto/g) ?? []).length).toBe(2);
-    expect(html.match(/<rect /g)?.length).toBe(8);
+    const formas = [...html.matchAll(/<path [^>]*d="([^"]+)"/g)].map((marca) => marca[1]);
+    expect(formas).toHaveLength(8);
+    expect(new Set(formas).size).toBe(1);
+    expect(formas[0]).toMatch(/^M8 17 C.+ 8 6 C.+ 8 17 Z$/);
+    expect(html.match(/class="casillas__figura"/g)).toHaveLength(2);
   });
 
   test('cada recurso conserva su forma y la compacta usa figura y número', () => {
