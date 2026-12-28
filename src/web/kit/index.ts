@@ -13,7 +13,7 @@ export { Cargando } from './Cargando.tsx';
 export type { CargandoProps } from './Cargando.tsx';
 export { Carta } from './Carta.tsx';
 export type { CartaProps } from './Carta.tsx';
-export { Casillas } from './Casillas.tsx';
+export { Casillas, contarCasillas } from './Casillas.tsx';
 export type { CasillasProps, TipoCasillas } from './Casillas.tsx';
 export { Dado, geometriaDado, geometriaDeDado } from './Dado.tsx';
 export type { DadoProps, EstadoDado, GeometriaDado, PuntoDado, TonoDado } from './Dado.tsx';

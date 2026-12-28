@@ -4,6 +4,7 @@ import type { CharacterView } from '../../shared/types.ts';
 import { ApiError, getCharacters, seatCharacter } from '../api.ts';
 import { Enlace } from '../router.ts';
 import { retratoDe } from '../store/content.ts';
+import { recursosDe } from '../recursos.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { Boton } from '../kit/Boton.tsx';
 import { Casillas } from '../kit/Casillas.tsx';
@@ -141,7 +142,7 @@ export function FranjaPersonaje() {
   const [abierto, setAbierto] = useState(false);
 
   if (!mine) return null;
-  const { character, sheet } = mine;
+  const { character } = mine;
   const condiciones = character.conditions ?? [];
   const nivelPendiente = character.level + (character.levelsPending ?? 0);
 
@@ -167,25 +168,13 @@ export function FranjaPersonaje() {
             </span>
           ) : null}
           <span className="franja__recursos">
-            <span className="franja__recurso" title="PV">
-              <Casillas tipo="pv" total={sheet.hpMax} marcadas={character.marks.hp} compacta />
-            </span>
-            <span className="franja__recurso" title="Estrés">
-              <Casillas tipo="estres" total={sheet.stressMax} marcadas={character.marks.stress} compacta />
-            </span>
-            <span className="franja__recurso" title="Esperanza">
-              <Casillas tipo="esperanza" total={sheet.hopeMax} marcadas={character.hope} compacta />
-            </span>
-            {sheet.armorMax > 0 ? (
-              <span className="franja__recurso" title="Armadura">
-                <Casillas
-                  tipo="armadura"
-                  total={sheet.armorMax}
-                  marcadas={character.marks.armor}
-                  compacta
-                />
-              </span>
-            ) : null}
+            {recursosDe(mine).map(({ res, etiqueta, ...casillas }) =>
+              res === 'armor' && casillas.total === 0 ? null : (
+                <span key={res} className="franja__recurso" title={etiqueta}>
+                  <Casillas {...casillas} compacta />
+                </span>
+              ),
+            )}
           </span>
         </button>
       </section>

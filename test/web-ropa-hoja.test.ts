@@ -27,15 +27,15 @@ describe('carta de papel', () => {
 });
 
 describe('casillas como esmalte engastado', () => {
-  test('los corazones de PV comparten contorno y solo los marcados llevan relleno, brillo y canto', () => {
-    const html = renderToStaticMarkup(createElement(Casillas, { tipo: 'pv', total: 4, marcadas: 2 }));
-    expect(html).toContain('aria-label="2 de 4 puntos de vida marcados"');
-    expect((html.match(/<svg/g) ?? []).length).toBe(4);
-    expect((html.match(/casillas__figura--llena/g) ?? []).length).toBe(2);
-    expect((html.match(/casillas__brillo/g) ?? []).length).toBe(2);
-    expect((html.match(/casillas__canto/g) ?? []).length).toBe(2);
+  test('solo los corazones de los PV disponibles llevan relleno, brillo y canto', () => {
+    const html = renderToStaticMarkup(createElement(Casillas, { tipo: 'pv', total: 6, marcadas: 2 }));
+    expect(html).toContain('aria-label="4 de 6 puntos de vida disponibles"');
+    expect((html.match(/<svg/g) ?? []).length).toBe(6);
+    expect((html.match(/casillas__figura--llena/g) ?? []).length).toBe(4);
+    expect((html.match(/casillas__brillo/g) ?? []).length).toBe(4);
+    expect((html.match(/casillas__canto/g) ?? []).length).toBe(4);
     const formas = [...html.matchAll(/<path [^>]*d="([^"]+)"/g)].map((marca) => marca[1]);
-    expect(formas).toHaveLength(8);
+    expect(formas).toHaveLength(14);
     expect(new Set(formas).size).toBe(1);
     expect(formas[0]).toMatch(/^M8 17 C.+ 8 6 C.+ 8 17 Z$/);
     expect(html.match(/class="casillas__figura"/g)).toHaveLength(2);
@@ -48,7 +48,7 @@ describe('casillas como esmalte engastado', () => {
     const compacta = renderToStaticMarkup(
       createElement(Casillas, { tipo: 'esperanza', total: 12, marcadas: 5, compacta: true }),
     );
-    expect(compacta).toContain('aria-label="5 de 12 puntos de esperanza marcados"');
+    expect(compacta).toContain('aria-label="5 de 12 puntos de esperanza disponibles"');
     expect(compacta).toContain('5/12');
     expect((compacta.match(/<svg/g) ?? []).length).toBe(1);
     expect(compacta).toContain('casillas__brillo');
