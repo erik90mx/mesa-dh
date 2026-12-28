@@ -1,7 +1,7 @@
 // Contexto de una mesa: estado en vivo, sesión, contenido y acciones de juego.
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { CampaignView, CharacterView, DeathMove, Pending, RestMove, User } from '../../shared/types.ts';
+import type { CampaignView, CharacterView, DeathMove, Pending, RestMove, Square, User } from '../../shared/types.ts';
 import type { CharacterPatchInput, RollInput } from '../../shared/api.ts';
 import type { ContentIndex } from '../../engine/content.ts';
 import { avisar } from '../kit/Avisos.tsx';
@@ -22,6 +22,7 @@ import {
   roll as apiRoll,
   say as apiSay,
   undo as apiUndo,
+  walk as apiWalk,
   unroll as apiUnroll,
   useAction as apiUse,
 } from '../api.ts';
@@ -43,8 +44,9 @@ export interface Pick {
 }
 
 export interface MesaAct {
-  say: (text: string, aside?: boolean) => Promise<boolean>;
+  say: (text: string, aside?: boolean, square?: Square | null) => Promise<boolean>;
   attack: (weaponId: string | null, targets: string[]) => Promise<boolean>;
+  walk: (square: Square) => Promise<boolean>;
   use: (sourceId: string, actionId: string, targets?: string[], scale?: number) => Promise<boolean>;
   roll: (input?: Partial<RollInput>) => Promise<boolean>;
   help: () => Promise<boolean>;
@@ -135,8 +137,10 @@ export function MesaProvider({ id, children }: MesaProviderProps) {
   };
 
   const act: MesaAct = {
-    say: (text, aside = false) => ejercer(() => apiSay(id, { text, aside })),
+    say: (text, aside = false, square = null) =>
+      ejercer(() => apiSay(id, { text, aside, ...(square ? { square } : {}) })),
     attack: (weaponId, targets) => ejercer(() => apiAttack(id, { weaponId, targets })),
+    walk: (square) => ejercer(() => apiWalk(id, square)),
     use: (sourceId, actionId, targets = [], scale = 1) =>
       ejercer(() => apiUse(id, { sourceId, actionId, targets, scale })),
     roll: (input = {}) => ejercer(() => apiRoll(id, input)),

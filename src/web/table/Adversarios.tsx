@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useMesa } from '../store/mesa.tsx';
-import { Hoja } from '../kit/Hoja.tsx';
 import { Retrato } from '../kit/Retrato.tsx';
-import { Texto } from '../kit/Texto.tsx';
-import { NOMBRE_DISTANCIA, NOMBRE_TIPO_ADVERSARIO } from '../labels.ts';
+import { NOMBRE_DISTANCIA } from '../labels.ts';
 import { claseSalud, palabraSalud } from './reglas.ts';
+import { HojaAdversario } from './HojaAdversario.tsx';
 import './Adversarios.css';
 
 export function Adversarios() {
@@ -18,9 +17,6 @@ export function Adversarios() {
   const detalle = seleccionado
     ? adversarios.find((adversario) => adversario.id === seleccionado) ?? null
     : null;
-  const nombresPersonajes = new Map(
-    view.characters.map((entrada) => [entrada.character.id, entrada.character.name]),
-  );
 
   return (
     <section className="adversarios" aria-label="Adversarios de la escena">
@@ -50,7 +46,9 @@ export function Adversarios() {
                     <span className={`adversarios__estado adversarios__estado--${estado}`}>
                       {palabraSalud(adv.health)}
                     </span>
-                    <span className="adversarios__distancia">{NOMBRE_DISTANCIA[adv.range] ?? 'distancia desconocida'}</span>
+                    <span className="adversarios__distancia">
+                      {NOMBRE_DISTANCIA[adv.range] ?? 'distancia desconocida'}
+                    </span>
                     {adv.conditions.map((condicion) => (
                       <span key={condicion.id} className="adversarios__condicion">
                         {condicion.name}
@@ -65,56 +63,11 @@ export function Adversarios() {
         })}
       </ul>
 
-      <Hoja
-        abierto={Boolean(detalle)}
+      <HojaAdversario
+        adversario={detalle}
+        view={view}
         onCerrar={() => setSeleccionado(null)}
-        titulo={detalle?.name ?? 'Adversario'}
-      >
-        {detalle ? (
-          <div className="adversarios__hoja">
-            <div className="adversarios__hoja-cabecera">
-              <Retrato src={detalle.portrait} nombre={detalle.name} tam={56} />
-              <div>
-                <p className="adversarios__hoja-tipo">
-                  {NOMBRE_TIPO_ADVERSARIO[detalle.type] ?? 'Adversario'}
-                </p>
-                <p className={`adversarios__hoja-estado adversarios__estado--${claseSalud(detalle.health)}`}>
-                  {palabraSalud(detalle.health)}
-                </p>
-              </div>
-            </div>
-            <Texto texto={detalle.text} />
-            <p className="adversarios__hoja-dato">
-              Distancia: {NOMBRE_DISTANCIA[detalle.range] ?? 'desconocida'}.
-            </p>
-            {detalle.difficulty !== null ? (
-              <p className="adversarios__hoja-dato">Dificultad {detalle.difficulty}.</p>
-            ) : (
-              <p className="adversarios__hoja-dato">Aún no conoces su Dificultad.</p>
-            )}
-            <p className="adversarios__hoja-dato">
-              {detalle.engaged.length > 0
-                ? `Pelea cuerpo a cuerpo con ${detalle.engaged
-                    .map((id) => nombresPersonajes.get(id) ?? id)
-                    .join(', ')}.`
-                : 'No está cuerpo a cuerpo con nadie.'}
-            </p>
-            {detalle.conditions.length > 0 ? (
-              <div className="adversarios__hoja-condiciones">
-                <h3>Condiciones</h3>
-                <ul>
-                  {detalle.conditions.map((condicion) => (
-                    <li key={condicion.id}>
-                      {condicion.name}
-                      {condicion.until ? `: ${condicion.until}` : ''}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-      </Hoja>
+      />
     </section>
   );
 }

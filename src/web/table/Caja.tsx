@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent, KeyboardEvent } from 'react';
 import type { Message } from '../../shared/types.ts';
-import { LoaderCircle, MessagesSquare, Send } from 'lucide-react';
+import { LoaderCircle, MessagesSquare, Send, X } from 'lucide-react';
 import { BotonIcono } from '../kit/BotonIcono.tsx';
 import { useMesa } from '../store/mesa.tsx';
 import { useSlice } from '../store/table.ts';
+import { leerIntencion, quitarCasilla, useIntencionCasilla } from './intencion.ts';
 import './Caja.css';
 
 export interface BorradorAlmacen {
@@ -82,10 +83,20 @@ function esComputadora(): boolean {
   return window.matchMedia('(pointer: fine)').matches;
 }
 
+function esTactil(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) {
+    return true;
+  }
+  return typeof navigator !== 'undefined' && (navigator.maxTouchPoints ?? 0) > 0;
+}
+
 export function Caja() {
   const { id, store, me, view, narrating, sending, act, voz } = useMesa();
   const [texto, setTexto] = useState(() => leerBorrador(id));
   const [aside, setAside] = useState(false);
+  const [sinTeclado, setSinTeclado] = useState(false);
+  const intencion = useIntencionCasilla();
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const envioPendienteRef = useRef<EnvioPendienteCaja | null>(null);
   const textoRef = useRef(texto);
@@ -97,6 +108,32 @@ export function Caja() {
   useEffect(() => {
     guardarBorrador(id, texto);
   }, [id, texto]);
+
+  useEffect(() => {
+    if (!intencion) return undefined;
+    // El tablero deja el texto y la casilla en la caja; es una entrada externa.
+    // oxlint-disable-next-line react/set-state-in-effect
+    setTexto(intencion.texto);
+    textoRef.current = intencion.texto;
+    // oxlint-disable-next-line react/set-state-in-effect
+    setAside(false);
+    // oxlint-disable-next-line react/set-state-in-effect
+    setSinTeclado(esTactil());
+    const raf = requestAnimationFrame(() => {
+      const area = areaRef.current;
+      if (!area) return;
+      area.focus({ preventScroll: true });
+      if (!esTactil()) {
+        const fin = intencion.texto.length;
+        try {
+          area.setSelectionRange(fin, fin);
+        } catch {
+          // Si el navegador no deja seleccionar, el texto ya quedó puesto.
+        }
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [intencion]);
 
   useEffect(() => {
     const pendiente = envioPendienteRef.current;
@@ -135,6 +172,19 @@ export function Caja() {
     setTexto(evento.target.value);
   };
 
+  const limpiarEnvio = (textoEnviado: string, intencionEnviada: number | null): void => {
+    if (textoRef.current === textoEnviado) {
+      textoRef.current = '';
+      setTexto('');
+      borrarBorrador(id);
+      setAside(false);
+      setSinTeclado(false);
+    }
+    if (intencionEnviada !== null && leerIntencion()?.id === intencionEnviada) {
+      quitarCasilla();
+    }
+  };
+
   const enviar = async (): Promise<void> => {
     const limpio = texto.trim();
     if (!limpio || sending || (!esAside && narrating)) return;
@@ -143,25 +193,21 @@ export function Caja() {
       .get()
       .messages.reduce((maximo, mensaje) => Math.max(maximo, mensaje.seq), 0);
     const pendiente: EnvioPendienteCaja = { texto: limpio, seqPrevio, userId: me?.id ?? null };
-    const ok = esAside ? await act.say(limpio, true) : await act.say(limpio);
+    const intencionEnviada = intencion?.id ?? null;
+    const square = intencion && !esAside ? intencion.square : null;
+    const ok = esAside
+      ? await act.say(limpio, true)
+      : square
+        ? await act.say(limpio, false, square)
+        : await act.say(limpio);
     if (ok) {
-      if (textoRef.current === limpio) {
-        textoRef.current = '';
-        setTexto('');
-        borrarBorrador(id);
-        setAside(false);
-      }
+      limpiarEnvio(limpio, intencionEnviada);
       return;
     }
     envioPendienteRef.current = pendiente;
     if (mensajeNuevoEnCronica(store.get().messages, pendiente)) {
       envioPendienteRef.current = null;
-      if (textoRef.current === limpio) {
-        textoRef.current = '';
-        setTexto('');
-        borrarBorrador(id);
-        setAside(false);
-      }
+      limpiarEnvio(limpio, intencionEnviada);
     }
   };
 
@@ -213,6 +259,23 @@ export function Caja() {
           ))}
         </div>
       ) : null}
+      {intencion ? (
+        <div className="caja__casilla">
+          <span className="caja__casilla-texto">A la casilla marcada</span>
+          <button
+            type="button"
+            className="caja__casilla-quitar"
+            aria-label="Quitar casilla marcada"
+            title="Quitar casilla marcada"
+            onClick={() => {
+              quitarCasilla();
+              setSinTeclado(false);
+            }}
+          >
+            <X size={20} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
       <div className="caja__fila">
         {mostrarEntre ? (
           <button
@@ -235,6 +298,10 @@ export function Caja() {
           rows={1}
           maxLength={4000}
           value={texto}
+          readOnly={sinTeclado}
+          onPointerDown={() => {
+            if (sinTeclado) setSinTeclado(false);
+          }}
           onChange={cambiar}
           onKeyDown={teclado}
         />

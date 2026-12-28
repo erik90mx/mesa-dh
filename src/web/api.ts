@@ -25,6 +25,7 @@ import type {
   SeatInput,
   SuggestInput,
   UseInput,
+  WalkInput,
 } from '../shared/api.ts';
 import { RUTA_BASE } from '../shared/ruta.ts';
 
@@ -251,6 +252,9 @@ export const say = (id: string, cuerpo: SayInput | string, aside = false): Promi
 export const attack = (id: string, body: AttackInput): Promise<RespuestaJuego> =>
   pedir(`/campaigns/${encodeURIComponent(id)}/attack`, conCuerpo('POST', body));
 
+export const walk = (id: string, body: WalkInput): Promise<RespuestaJuego> =>
+  pedir(`/campaigns/${encodeURIComponent(id)}/walk`, conCuerpo('POST', body));
+
 export const useAction = (id: string, body: UseInput): Promise<RespuestaJuego> =>
   pedir(`/campaigns/${encodeURIComponent(id)}/use`, conCuerpo('POST', body));
 
@@ -343,6 +347,7 @@ export const api = {
   getMessages,
   say,
   attack,
+  walk,
   use: useAction,
   usar,
   roll,

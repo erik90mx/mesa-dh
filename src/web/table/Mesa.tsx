@@ -168,6 +168,7 @@ export function Mesa() {
   const enCombate = Boolean(
     view && view.scene.kind === 'combat' && view.scene.adversaries.length > 0,
   );
+  const hayTablero = Boolean(view?.scene.board);
   const tabs: PestanaDef[] = buildPanelTabs(t, {
     enCombate,
     miembros: view?.members.length ?? 0,
@@ -253,11 +254,13 @@ export function Mesa() {
     }
   })();
 
-  const mostrarPanel = pestanaActiva !== null;
+  const combateCentro = !ancha && enCombate && hayTablero && pestanaActiva === 'battle';
+  const mostrarPanel = pestanaActiva !== null && !combateCentro;
   const clasesMesa = [
     'mesa',
     medidas?.teclado ? 'mesa--teclado' : '',
     !ancha && mostrarPanel ? 'mesa--panel' : '',
+    enCombate && hayTablero && pestanaActiva === 'battle' ? 'mesa--combate' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -292,6 +295,13 @@ export function Mesa() {
               </div>
             ) : null}
             <div className="mesa__cronica">
+              {combateCentro ? (
+                <Red tipo="zona" resetKeys={[pestanaActiva, id]}>
+                  <Suspense fallback={abriendo()}>
+                    <PanelCombate onMesa={() => irAPestana(null)} />
+                  </Suspense>
+                </Red>
+              ) : null}
               <Cronica visible={ancha || pestanaActiva === null} />
             </div>
             {mine ? (

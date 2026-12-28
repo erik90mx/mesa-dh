@@ -60,6 +60,12 @@
       "@/app/campaigns/[campaignId]/BondsPanel": ["./src/puertos/tipos/BondsPanel.d.ts"],
       "@/app/campaigns/[campaignId]/NotesPanel": ["./src/puertos/tipos/NotesPanel.d.ts"],
       "@/app/campaigns/[campaignId]/SideChatPanel": ["./src/puertos/tipos/SideChatPanel.d.ts"],
+      "@/app/campaigns/[campaignId]/BattleMapGrid": ["./src/puertos/tipos/BattleMapGrid.d.ts"],
+      "@/app/campaigns/[campaignId]/useBoardCamera": ["./src/puertos/tipos/useBoardCamera.d.ts"],
+      "@/app/campaigns/[campaignId]/usePaintedMap": ["./src/puertos/tipos/usePaintedMap.d.ts"],
+      "@/app/campaigns/[campaignId]/BoardCameraControls": ["./src/puertos/tipos/BoardCameraControls.d.ts"],
+      "@/lib/battlemap/view-types": ["./src/puertos/tipos/BattleMapView.d.ts"],
+      "@/lib/form-face-logic": ["./src/puertos/form-face-logic.ts"],
       "@/components/ui/IconRail": ["./src/puertos/tipos/IconRail.d.ts"],
       "@/*": ["./motor/src/*"]
     }

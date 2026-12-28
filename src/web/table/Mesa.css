@@ -240,3 +240,44 @@
     animation: none;
   }
 }
+
+/* Combate en escritorio: el tablero ocupa la columna del panel y crece. */
+@media (min-width: 1100px) {
+  .mesa {
+    --mesa-combate-min: 480px;
+    --mesa-combate-ratio: 1.3fr;
+  }
+
+  .mesa--combate .mesa__cuerpo {
+    grid-template-columns:
+      minmax(var(--mesa-cronica-min), 1fr)
+      minmax(var(--mesa-combate-min), var(--mesa-combate-ratio))
+      var(--mesa-rail);
+  }
+
+  .mesa--combate .mesa__panel {
+    padding: var(--espacio-4);
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 1240px) {
+  .mesa--combate .mesa__cuerpo {
+    grid-template-columns:
+      var(--mesa-hoja)
+      minmax(var(--mesa-cronica-min), 1fr)
+      minmax(var(--mesa-combate-min), var(--mesa-combate-ratio))
+      var(--mesa-rail);
+  }
+}
+
+/* En celular la crónica deja su sitio al tablero; lo de abajo sigue vivo. */
+@media (max-width: 1099.98px) {
+  .mesa__cronica > .combate {
+    flex: 1 1 auto;
+  }
+
+  .mesa--combate .mesa__cronica > .cronica {
+    display: none;
+  }
+}

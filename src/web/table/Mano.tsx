@@ -10,6 +10,7 @@ import { Texto } from '../kit/Texto.tsx';
 import { DOMINIOS, NOMBRE_DISTANCIA } from '../labels.ts';
 import { filtrarMano, opcionesDeMano, ordenarMano, palabraSalud, rangoDeAdversario } from './reglas.ts';
 import type { AccionMano, EfectoMano, EntradaMano } from './reglas.ts';
+import { cerrarOpcionMano, useAperturaMano } from './manoApertura.ts';
 import './Mano.css';
 
 interface BlancoMano {
@@ -23,13 +24,16 @@ interface FilaAccionProps {
   blancos: BlancoMano[];
   enviando: boolean;
   nivel: 3 | 4;
+  blancoInicial?: string | null;
   onEjecutar: (ids: string[], escala: number) => void;
 }
 
-function FilaAccion({ accion, blancos, enviando, nivel, onEjecutar }: FilaAccionProps) {
+function FilaAccion({ accion, blancos, enviando, nivel, blancoInicial, onEjecutar }: FilaAccionProps) {
   const Etiqueta = nivel === 4 ? 'h4' : 'h3';
   const [cantidad, setCantidad] = useState(1);
-  const [elegidos, setElegidos] = useState<string[]>([]);
+  const [elegidos, setElegidos] = useState<string[]>(() =>
+    blancoInicial && blancos.some((blanco) => blanco.id === blancoInicial) ? [blancoInicial] : [],
+  );
   const alcance = accion.teAcercas
     ? 'cerca, te acercas'
     : accion.range
@@ -42,8 +46,10 @@ function FilaAccion({ accion, blancos, enviando, nivel, onEjecutar }: FilaAccion
   const varios = blancos.length > 1;
   const variosPorElegir = varios && accion.maxBlancos <= 1;
   const variosMultiples = varios && accion.maxBlancos > 1;
+  const seleccionable = variosPorElegir && Boolean(blancoInicial);
   const maxBlancos = Math.max(1, accion.maxBlancos);
   const elegidosValidos = elegidos.filter((id) => blancos.some((blanco) => blanco.id === id));
+  const blancoElegido = blancos.find((blanco) => blanco.id === elegidosValidos[0]) ?? null;
 
   const alternarBlanco = (id: string): void => {
     setElegidos((actuales) => {
@@ -123,12 +129,12 @@ function FilaAccion({ accion, blancos, enviando, nivel, onEjecutar }: FilaAccion
                 <button
                   key={blanco.id}
                   type="button"
-                  className={`mano__blanco${variosMultiples && elegido ? ' mano__blanco--elegido' : ''}`}
+                  className={`mano__blanco${(variosMultiples || seleccionable) && elegido ? ' mano__blanco--elegido' : ''}`}
                   disabled={!accion.puede}
-                  aria-pressed={variosMultiples ? elegido : undefined}
+                  aria-pressed={variosMultiples || seleccionable ? elegido : undefined}
                   onClick={() => {
                     if (!accion.puede) return;
-                    if (variosPorElegir) {
+                    if (variosPorElegir && !seleccionable) {
                       onEjecutar([blanco.id], cantidadSegura);
                       return;
                     }
@@ -143,7 +149,7 @@ function FilaAccion({ accion, blancos, enviando, nivel, onEjecutar }: FilaAccion
         </div>
       ) : null}
       <div className="mano__accion-pie">
-        {variosPorElegir ? null : requiere && unico ? (
+        {variosPorElegir && !seleccionable ? null : requiere && unico ? (
           <Boton
             variante="principal"
             disabled={!accion.puede}
@@ -156,14 +162,18 @@ function FilaAccion({ accion, blancos, enviando, nivel, onEjecutar }: FilaAccion
           >
             {`${accion.textoBoton} a ${blancos[0]?.nombre ?? 'ese blanco'}`}
           </Boton>
-        ) : requiere && variosMultiples ? (
+        ) : requiere && (variosMultiples || seleccionable) ? (
           <Boton
             variante="principal"
             disabled={!accion.puede || elegidosValidos.length === 0}
             busy={enviando ? 'Enviando…' : false}
-            onClick={() => onEjecutar(elegidosValidos, cantidadSegura)}
+            onClick={() =>
+              onEjecutar(variosPorElegir ? elegidosValidos.slice(0, 1) : elegidosValidos, cantidadSegura)
+            }
           >
-            {accion.textoBoton}
+            {seleccionable && blancoElegido
+              ? `${accion.textoBoton} a ${blancoElegido.nombre}`
+              : accion.textoBoton}
           </Boton>
         ) : (
           <Boton
@@ -280,7 +290,9 @@ function etiquetaBlanco(
 
 export function Mano() {
   const { view, mine, ix, act, sending } = useMesa();
-  const [abiertoId, setAbiertoId] = useState<string | null>(null);
+  const apertura = useAperturaMano();
+  const [abiertoElegido, setAbiertoElegido] = useState<string | null>(null);
+  const abiertoId = apertura?.clave ?? abiertoElegido;
   const [ordenFijo, setOrdenFijo] = useState<string[] | null>(null);
 
   const entradas =
@@ -291,6 +303,7 @@ export function Mano() {
           adversarios: view.scene.adversaries,
           miedo: view.fear,
           ix,
+          view,
         })
       : [];
   const entrada = abiertoId ? entradas.find((item) => item.clave === abiertoId) ?? null : null;
@@ -308,11 +321,17 @@ export function Mano() {
   }
   const abrir = (clave: string): void => {
     setOrdenFijo(visibles.map((item) => item.clave));
-    setAbiertoId(clave);
+    setAbiertoElegido(clave);
   };
   const cerrarHoja = (): void => {
-    setAbiertoId(null);
+    setAbiertoElegido(null);
     setOrdenFijo(null);
+    cerrarOpcionMano();
+  };
+
+  const blancoDeApertura = (accion: AccionMano): string | null => {
+    if (!apertura?.blanco) return null;
+    return accion.blancos.includes(apertura.blanco) ? apertura.blanco : null;
   };
 
   const ejecutar = (accion: AccionMano, ids: string[], escala: number): void => {
@@ -399,6 +418,7 @@ export function Mano() {
                         blancos={blancosDe(accion)}
                         enviando={sending}
                         nivel={entrada.carta ? 4 : 3}
+                        blancoInicial={blancoDeApertura(accion)}
                         onEjecutar={(ids, escala) => {
                           cerrarHoja();
                           ejecutar(accion, ids, escala);
@@ -421,6 +441,7 @@ export function Mano() {
                     blancos={blancosDe(accion)}
                     enviando={sending}
                     nivel={entrada.carta ? 4 : 3}
+                    blancoInicial={blancoDeApertura(accion)}
                     onEjecutar={(ids, escala) => {
                       cerrarHoja();
                       ejecutar(accion, ids, escala);
