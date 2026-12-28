@@ -28,6 +28,8 @@ import type {
   WalkInput,
 } from '../shared/api.ts';
 import { RUTA_BASE } from '../shared/ruta.ts';
+import { IDIOMA } from '../idiomas/cliente.ts';
+import { odmLocaleHeaders } from '../puertos/idioma.ts';
 import { cierraSesionLocal } from './store/me.ts';
 
 export const API_BASE = `${RUTA_BASE}/api`;
@@ -95,6 +97,7 @@ export interface RespuestaBorradoRetrato {
 
 export async function pedir<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
   const headers = new Headers(opciones.headers);
+  for (const [clave, valor] of Object.entries(odmLocaleHeaders())) headers.set(clave, valor);
   if (!headers.has('accept')) headers.set('accept', 'application/json');
   let cuerpo: BodyInit | undefined;
   if (opciones.body !== undefined) {
@@ -171,9 +174,11 @@ export const getHealth = (): Promise<{ ok: boolean; version: string }> => pedir(
 /** `fresco`: sin la copia de la sesión que el servidor guarda unos segundos. */
 export const getMe = (fresco = false): Promise<Me> => pedir(fresco ? '/me?fresco=1' : '/me');
 
-export const getContent = (): Promise<ContenidoJugador> => pedir('/content');
+export const getContent = (): Promise<ContenidoJugador> =>
+  pedir(`/content?idioma=${encodeURIComponent(IDIOMA)}`);
 
-export const getFrames = (): Promise<MarcoCampana[]> => pedir('/frames');
+export const getFrames = (): Promise<MarcoCampana[]> =>
+  pedir(`/frames?idioma=${encodeURIComponent(IDIOMA)}`);
 
 export const getCampaigns = (): Promise<CampaignCard[]> => pedir('/campaigns');
 

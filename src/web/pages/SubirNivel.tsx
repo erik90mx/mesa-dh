@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { etiquetaDe } from '../../idiomas/idioma.ts';
 import { Wand2 } from 'lucide-react';
 import type {
   Advance,
@@ -230,7 +232,7 @@ export default function SubirNivel() {
       if (!card) return false;
       return !ocupadasNivel.has(card.id);
     })
-    .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name, 'es'));
+    .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name, etiquetaDe(IDIOMA)));
   const extrasEsperadas = ch.companion ? extrasCompaneroEsperadas(ch, avances, ix) : 0;
 
   const abrirEditor = (slot: LevelSlot): void => {

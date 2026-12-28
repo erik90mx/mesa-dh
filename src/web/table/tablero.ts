@@ -55,17 +55,17 @@ function normalizar(texto: string): string {
 
 function etiquetaCondicion(condicion: { id: string; name: string }): string {
   const nombre = (condicion.name ?? '').trim();
-  if (/^(vulnerable|apresad[oa]|ocult[oa]|inconsciente)$/i.test(nombre)) return nombre;
-  const clave = normalizar(condicion.id || nombre);
-  if (NOMBRES_CONDICION[clave]) return NOMBRES_CONDICION[clave]!;
+  const porId = normalizar(condicion.id ?? '');
+  if (NOMBRES_CONDICION[porId]) return NOMBRES_CONDICION[porId]!;
+  const porNombre = normalizar(nombre);
+  if (NOMBRES_CONDICION[porNombre]) return NOMBRES_CONDICION[porNombre]!;
   return conditionLabel(nombre || condicion.id);
 }
 
 function esApresado(character: Character): boolean {
   return (character.conditions ?? []).some((condicion) => {
     const id = normalizar(condicion.id ?? '');
-    const nombre = normalizar(condicion.name ?? '');
-    return id === 'restrained' || id === 'apresado' || nombre === 'apresado' || nombre === 'apresada';
+    return id === 'restrained' || id === 'apresado' || id === 'apresada';
   });
 }
 

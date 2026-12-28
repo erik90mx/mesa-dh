@@ -35,9 +35,10 @@ function QueHacer({
 }) {
   const { mine, ix } = useMesa();
   if (!mine || !ix || !view.scene.board || adversario.defeated) return null;
-  const apresado = (mine.character.conditions ?? []).some(
-    (condicion) => condicion.id === 'restrained' || /apresad/i.test(condicion.name ?? ''),
-  );
+  const apresado = (mine.character.conditions ?? []).some((condicion) => {
+    const id = (condicion.id ?? '').toLowerCase();
+    return id === 'restrained' || id === 'apresado' || id === 'apresada';
+  });
   const entradas = opcionesDeMano({
     personaje: mine,
     personajes: view.characters,

@@ -1,10 +1,12 @@
 import type { EventData, Message } from '../../shared/types.ts';
+import { original } from '../store/traduce.ts';
 
+// idiomas: no
 const PREFIJO = 'Nota: ';
 
 function esNota(mensaje: Message): mensaje is Message & { data: EventData } {
   if (mensaje.kind !== 'event') return false;
-  const data = mensaje.data;
+  const data = original(mensaje).data;
   if (!data || data.type !== 'event' || data.icon !== 'journal') return false;
   if (!Array.isArray(data.lines) || data.lines.length === 0) return false;
   return data.lines.every((line) => line.startsWith(PREFIJO));
@@ -35,7 +37,7 @@ export function juntaNotas(mensajes: readonly Message[]): Message[] {
       const titulos: string[] = [];
       const vistos = new Set<string>();
       for (let j = i; j < fin; j++) {
-        const data = mensajes[j]!.data as EventData;
+        const data = original(mensajes[j]!).data as EventData;
         for (const line of data.lines) {
           const titulo = line.slice(PREFIJO.length);
           if (vistos.has(titulo)) continue;

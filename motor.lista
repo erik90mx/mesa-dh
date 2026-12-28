@@ -369,11 +369,16 @@
 /src/lib/help/rules-text.ts
 /src/lib/homebrew/hazard-data.ts
 /src/lib/homebrew/species-pictures-logic.ts
+/src/lib/i18n/de.json
 /src/lib/i18n/distance.ts
 /src/lib/i18n/es.json
 /src/lib/i18n/fr-tables.ts
+/src/lib/i18n/fr.json
 /src/lib/i18n/locale.ts
+/src/lib/i18n/ru.json
+/src/lib/i18n/tr.json
 /src/lib/i18n/translate.ts
+/src/lib/i18n/zh.json
 /src/lib/icons.ts
 /src/lib/image-encode.ts
 /src/lib/image-models/catalog-more.ts

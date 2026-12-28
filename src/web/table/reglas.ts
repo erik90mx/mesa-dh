@@ -28,6 +28,9 @@ import type {
   Trait,
 } from '../../shared/types.ts';
 import type { ContentIndex } from '../../engine/content.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { etiquetaDe } from '../../idiomas/idioma.ts';
+import { enLista } from '../../idiomas/texto.ts';
 import { applyDefense } from '../../engine/damage.ts';
 import { describeFormula, evalNumber } from '../../engine/formula.ts';
 import type { Vars } from '../../engine/formula.ts';
@@ -66,7 +69,7 @@ export function claseSalud(health: AdversaryView['health']): string {
 export function nombreTiposDano(types: readonly DamageType[]): string {
   const unicos = [...new Set(types)];
   if (unicos.length === 0) return NOMBRE_DANO.physical;
-  return unicos.map((tipo) => NOMBRE_DANO[tipo] ?? tipo).join(' y ');
+  return enLista(unicos.map((tipo) => NOMBRE_DANO[tipo] ?? tipo), IDIOMA);
 }
 
 export function textoDano(total: number, types: readonly DamageType[]): string {
@@ -156,7 +159,7 @@ export function ordenarExperiencias(
     const ia = peso(a);
     const ib = peso(b);
     if (ia !== ib) return ia - ib;
-    return a.name.localeCompare(b.name, 'es');
+    return a.name.localeCompare(b.name, etiquetaDe(IDIOMA));
   });
 }
 
@@ -194,7 +197,7 @@ export { ORDEN_RANGO, dentroDeAlcance };
 export { distanceTo as rangoDeAdversario };
 
 function esApresado(character: Character): boolean {
-  return (character.conditions ?? []).some((condition) => condition.id === 'restrained');
+  return esCondicionApresado((character.conditions ?? []).map((condition) => condition.id));
 }
 
 function alcanceDeAccion(accion: ActionDef, character: Character): Range | 'self' | undefined {
@@ -206,10 +209,17 @@ function cercaDelAlcance(alcance: Range | 'self' | undefined, base: Range | 'sel
   return ORDEN_RANGO[alcance] > ORDEN_RANGO[base];
 }
 
+function esCondicionApresado(ids: readonly (string | undefined)[]): boolean {
+  return ids.some((id) => {
+    const clave = normalizarTexto(id ?? '');
+    return clave === 'restrained' || clave === 'apresado' || clave === 'apresada';
+  });
+}
+
 function apresadoEnVista(view: CampaignView, actorId: string): boolean {
   const entrada = view.characters.find((item) => item.character.id === actorId);
-  return (entrada?.character.conditions ?? []).some(
-    (condicion) => condicion.id === 'restrained' || /apresad/i.test(condicion.name ?? ''),
+  return esCondicionApresado(
+    (entrada?.character.conditions ?? []).map((condicion) => condicion.id),
   );
 }
 
@@ -450,7 +460,7 @@ function textoBotonAccion(accion: ActionDef, esAtaque: boolean, costes: readonly
   const costeEsperanza = costes.find((cost) => cost.res === 'hope' && cost.amount > 0);
   if (costeEsperanza) return `Gastar ${costeEsperanza.amount} de Esperanza`;
   const costeEstres = costes.find((cost) => cost.res === 'stress' && cost.amount > 0);
-  if (costeEstres && /gastar/i.test(accion.name)) return `Gastar ${costeEstres.amount} de Estrés`;
+  if (costeEstres && /spend/i.test(accion.nameEn ?? '')) return `Gastar ${costeEstres.amount} de Estrés`;
   return 'Usar';
 }
 
@@ -685,7 +695,7 @@ function accionDelMotor(
     maxBlancos: Math.max(1, Math.trunc(accion.targetCount ?? 1)),
     textoBoton: textoBotonAccion(accion, esAtaque, costes),
     costes,
-    costesTexto: costes.length > 0 ? costes.map((cost) => cost.texto).join(' y ') : 'Sin costo',
+    costesTexto: costes.length > 0 ? enLista(costes.map((cost) => cost.texto), IDIOMA) : 'Sin costo',
     escalable,
     maxEscala,
     usosTexto,
@@ -735,7 +745,7 @@ function accionDeAtaque(
     : cercaDelAlcance(alcance, attack.range);
   return {
     clave: `ataque:${attack.id}`,
-    nombre: attack.name.startsWith('Sin ') ? 'Ataque sin arma' : `Ataque con ${attack.name}`,
+    nombre: attack.id === 'unarmed' ? 'Ataque sin arma' : `Ataque con ${attack.name}`,
     kind: 'attack',
     sourceId: attack.id,
     actionId: 'attack',
@@ -793,7 +803,7 @@ function efectoDe(
     texto: effect.text ?? feature.text ?? '',
     encendido,
     costes,
-    costesTexto: costes.length > 0 ? costes.map((cost) => cost.texto).join(' y ') : 'Sin costo',
+    costesTexto: costes.length > 0 ? enLista(costes.map((cost) => cost.texto), IDIOMA) : 'Sin costo',
     puede: !motivo,
     ...(motivo ? { motivo } : {}),
   };

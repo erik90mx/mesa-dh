@@ -62,6 +62,13 @@
   line-height: 1.2;
 }
 
+.nueva__ayuda {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
 .nueva__rejilla {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

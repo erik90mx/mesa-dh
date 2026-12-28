@@ -24,6 +24,8 @@ import { describeFormula } from '../../engine/formula.ts';
 import { emptySheetVars } from '../../engine/sheet.ts';
 import type { ContentIndex } from '../../engine/content.ts';
 import { NOMBRE_DANO, NOMBRE_RASGO } from '../labels.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { enLista } from '../../idiomas/texto.ts';
 import { retratosDe } from '../store/content.ts';
 
 export const CLAVE_BORRADOR = 'dh:borrador-personaje';
@@ -658,7 +660,7 @@ export function textoFormula(formula: string, prof = 1): string {
 
 export function textoArma(weapon: WeaponDef): string {
   const dano = textoFormula(weapon.damage, 1);
-  const tipo = (weapon.types ?? []).map((entry) => NOMBRE_DANO[entry]).join(' y ') || 'físico';
+  const tipo = enLista((weapon.types ?? []).map((entry) => NOMBRE_DANO[entry]), IDIOMA) || 'físico';
   const manos = weapon.hands === 2 ? 'dos manos' : 'una mano';
   const rasgo = NOMBRE_RASGO[weapon.trait];
   return `Daño ${dano} ${tipo}, ${manos}, ${rasgo}`;

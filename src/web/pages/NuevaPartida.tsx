@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Dices } from 'lucide-react';
 import type { MarcoCampana } from '../api.ts';
+import type { CampaignCreateInput } from '../../shared/api.ts';
 import { ApiError, createCampaign, getFrames } from '../api.ts';
 import { go } from '../router.ts';
-import { Boton, Campo, Cargando, Encabezado, Plegado, SelectorJuego, avisar } from '../kit/index.ts';
+import { Boton, Campo, Cargando, Encabezado, Opciones, Plegado, SelectorJuego, avisar } from '../kit/index.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { IDIOMAS, NOMBRE_PROPIO, type Idioma } from '../../idiomas/idioma.ts';
 import './NuevaPartida.css';
 
 function mensajeDeError(error: unknown): string {
@@ -13,11 +16,32 @@ function mensajeDeError(error: unknown): string {
   return 'No se pudo crear la partida. Revisa tu red e inténtalo de nuevo.';
 }
 
+
+export function opcionesIdioma(): { valor: Idioma; etiqueta: string }[] {
+  return IDIOMAS.map((opcion) => ({ valor: opcion, etiqueta: NOMBRE_PROPIO[opcion] }));
+}
+
+export function datosNuevaPartida(
+  marco: MarcoCampana,
+  idea: string,
+  evitar: string,
+  idioma: Idioma,
+): CampaignCreateInput {
+  return {
+    frame: marco.id,
+    title: marco.name || 'Nueva partida',
+    premise: idea.trim(),
+    avoid: evitar.trim(),
+    language: idioma,
+  };
+}
+
 export default function NuevaPartida() {
   const [frames, setFrames] = useState<MarcoCampana[] | null>(null);
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [recarga, setRecarga] = useState(0);
   const [marcoId, setMarcoId] = useState('');
+  const [idioma, setIdioma] = useState<Idioma>(IDIOMA);
   const [idea, setIdea] = useState('');
   const [evitar, setEvitar] = useState('');
   const [errorIdea, setErrorIdea] = useState<string | undefined>(undefined);
@@ -67,12 +91,7 @@ export default function NuevaPartida() {
     setCreando(true);
     setErrorGeneral(null);
     try {
-      const vista = await createCampaign({
-        frame: marco.id,
-        title: marco.name || 'Nueva partida',
-        premise: idea.trim(),
-        avoid: evitar.trim(),
-      });
+      const vista = await createCampaign(datosNuevaPartida(marco, idea, evitar, idioma));
       go(`/partida/${vista.id}`);
     } catch (error) {
       const mensaje = mensajeDeError(error);
@@ -124,6 +143,20 @@ export default function NuevaPartida() {
               </h2>
               <SelectorJuego />
             </section>
+
+            <fieldset className="nueva__bloque">
+              <legend className="nueva__legend">Idioma de la historia</legend>
+              <Opciones
+                nombre="idioma"
+                opciones={opcionesIdioma()}
+                valor={idioma}
+                onChange={(valor) => setIdioma(valor)}
+                columnas={2}
+              />
+              <p className="nueva__ayuda">
+                En este idioma narra el DJ. Los menús siguen el idioma de cada quien.
+              </p>
+            </fieldset>
 
             <fieldset className="nueva__marcos">
               <legend className="nueva__legend">¿Qué historia quieren jugar?</legend>

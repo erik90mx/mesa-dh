@@ -10,10 +10,11 @@ export * from '../../motor/src/components/PageShell.tsx';
 const LOS_DOS = [
   'admin-server', 'admin-accounts', 'admin-text', 'admin-utility', 'admin-speech', 'admin-discord',
   'settings-profile', 'settings-signin', 'ajustes-dictado', 'ajustes-bloqueados',
+  'admin-language', 'ajustes-idioma',
 ];
 const SOLO_DND = [
-  'admin-language', 'admin-harness', 'admin-images', 'admin-ambience', 'admin-voice', 'admin-player-agents',
-  'admin-backup', 'admin-storage', 'settings-dice', 'ajustes-idioma', 'ajustes-agentes',
+  'admin-harness', 'admin-images', 'admin-ambience', 'admin-voice', 'admin-player-agents',
+  'admin-backup', 'admin-storage', 'settings-dice', 'ajustes-agentes',
 ];
 
 export const alcance = (id = ''): string | undefined =>

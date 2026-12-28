@@ -1,4 +1,2 @@
-import parte from "../web/motor/textos-mesa.gen.json";
-import { agregaTextos } from "./idioma.ts";
-
-agregaTextos(parte);
+import { agregaTextos, cargaTextos } from './idioma.ts';
+agregaTextos(await cargaTextos('textos-mesa'));
