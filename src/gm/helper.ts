@@ -194,6 +194,7 @@ export async function suggestCharacter(
     tools: [tool],
     ...(effort !== undefined ? { effort } : {}),
     purpose: 'personaje',
+    role: 'utility',
   });
   const call = result.calls.find((entry) => entry.name === 'entregar_personaje') ?? result.calls[0];
   let data: Record<string, unknown> = call ? parseArgs(call) : {};

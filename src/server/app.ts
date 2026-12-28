@@ -30,7 +30,10 @@ import { createLive } from './live.ts';
 import { createTable } from './table.ts';
 import { startBackupLoop } from './backup.ts';
 import { trackedLlm, withUsageScope } from './usage.ts';
-import { PUENTE_INERTE, type Puente } from './puente-tipos.ts';
+import type { Puente } from './puente-tipos.ts';
+import { creaPuente } from './puente.ts';
+import { destino } from '../gm/destino.ts';
+import { ponAjustesComunes, ponPropias } from '../puertos/ajustes.ts';
 import { createVoice } from './voice.ts';
 import { createMeRoutes } from './routes/me.ts';
 import { createContentRoutes } from './routes/content.ts';
@@ -84,8 +87,24 @@ function resolveContent(deps: AppDeps): LoadedContent {
   return loadContent();
 }
 
+function propiasDeConfig(cfg: Config): Record<string, string> {
+  return {
+    DEFAULT_TEXT_PROVIDER: 'custom',
+    OPENAI_COMPAT_BASE_URL: cfg.llmBaseUrl,
+    OPENAI_COMPAT_MODEL: cfg.llmModel,
+    OPENAI_COMPAT_API_KEY: cfg.llmApiKey ?? '',
+    TTS_PROVIDER: cfg.ttsUrl ? 'kokoro' : 'off',
+    KOKORO_URL: cfg.ttsUrl ?? '',
+    TTS_MODEL: cfg.ttsModel ?? '',
+    TTS_VOICE: cfg.ttsVoice ?? '',
+    OGM_ESFUERZO: cfg.llmEffort,
+  };
+}
+
 export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   const cfg: Config = { ...defaultConfig, ...(deps.config ?? {}) };
+  const propias = propiasDeConfig(cfg);
+  ponPropias(propias);
 
   const dbInput = deps.db;
   const db =
@@ -117,16 +136,12 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     resolve: deps.session,
   });
 
-  const puente = deps.puente ?? PUENTE_INERTE;
+  const puente = deps.puente ?? creaPuente(cfg.puente);
+  ponAjustesComunes(null);
+  void puente.actualiza();
 
-  const baseLlm: Llm =
-    deps.llm ??
-    compatLlm({
-      baseUrl: cfg.llmBaseUrl,
-      apiKey: cfg.llmApiKey ?? '',
-      model: cfg.llmModel,
-    });
-  const llm = trackedLlm(baseLlm, db, cfg.llmModel);
+  const baseLlm: Llm = deps.llm ?? compatLlm({ destino });
+  const llm = trackedLlm(baseLlm, db, puente);
   const turns = createTurns({
     llm,
     update: (id, fn) => table.updateTable(id, fn),
@@ -159,7 +174,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     },
     config: { effort: cfg.llmEffort },
   });
-  const voice = createVoice({ config: cfg, dataDir: cfg.dataDir });
+  const voice = createVoice({ config: cfg, dataDir: cfg.dataDir, puente });
 
   const context: AppContext = {
     config: cfg,
