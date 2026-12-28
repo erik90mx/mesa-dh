@@ -189,6 +189,12 @@ function catalogoTraducido(es, codigoPorArchivo) {
   const orden = (obj) => Object.fromEntries(Object.keys(obj).sort().map((k) => [k, obj[k]]));
   return { messages: orden(messages), contexts: orden(contexts), plurals: orden(plurals) };
 }
+// Sin cambios no se reescribe: con fecha nueva, despliega.sh creería vieja la web ya compilada.
+function escribe(ruta, texto) {
+  if (fs.existsSync(ruta) && fs.readFileSync(ruta, "utf8") === texto) return;
+  fs.writeFileSync(ruta, texto);
+}
+
 export function genera() {
   if (!fs.existsSync(path.join(M, "src"))) throw new Error("Falta el motor: npm run motor");
   const dir = path.join(R, "src/web/motor");
@@ -199,10 +205,10 @@ export function genera() {
   const fuente = codigoPorArchivo.map(([, codigo]) => codigo).join("\n");
   const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}");
   const catalogo = catalogoTraducido(es, codigoPorArchivo);
-  fs.writeFileSync(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
+  escribe(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
   const usadas = new Set([...fuente.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
   const css = CSS_MOTOR.map((h) => recortarCss(leerMotor(`src/app/${h}`) ?? "", usadas)).join("\n");
-  fs.writeFileSync(path.join(dir, "estilos.gen.css"), `${css}\n`);
+  escribe(path.join(dir, "estilos.gen.css"), `${css}\n`);
   const sinDefinir = variablesSinDefinir(css, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);
   return { textos: Object.keys(catalogo.messages).length, contextos: Object.keys(catalogo.contexts).length, plurales: Object.keys(catalogo.plurals).length, estilos: css.length, sinDefinir };
