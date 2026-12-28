@@ -125,6 +125,93 @@ describe('extracción de frases', () => {
     }
   });
 
+  test('las frases con mayúscula inicial no se confunden con CSS ni con clases', () => {
+    const codigo = [
+      'const a = `Escena: ${x} (${y})`;',
+      'const b = `Partida: ${x}`;',
+      'const c = `Rasgos: ${x}`;',
+      "const d = 'Vicioso: más alcance';",
+      'const e = `Listo: otra copia de ${x}. Cada una avanza por su cuenta.`;',
+      "const f = 'La aplicación hace las cuentas: daño, Estrés, …; …';",
+      "const g = '- Ninguno';",
+      'const h = `- Uno de: ${x}`;',
+    ].join('\n');
+    const r = analiza(codigo, '/repo/src/web/X.ts');
+    const claves = r.frases.map((f) => f.clave);
+    expect(claves).toContain('Escena: {0} ({1})');
+    expect(claves).toContain('Partida: {0}');
+    expect(claves).toContain('Rasgos: {0}');
+    expect(claves).toContain('Vicioso: más alcance');
+    expect(claves).toContain('Listo: otra copia de {0}. Cada una avanza por su cuenta.');
+    expect(claves).toContain('La aplicación hace las cuentas: daño, Estrés, …; …');
+    expect(claves).toContain('- Ninguno');
+    expect(claves).toContain('- Uno de: {0}');
+  });
+
+  test('las plantillas con etiqueta t y las llamadas t(clave, valores) son una frase y no cambian el código', () => {
+    const etiqueta = 'const x = t`Capítulo ${n} de ${m}`;';
+    const r = analiza(etiqueta, '/repo/src/server/libro.ts');
+    expect(r.codigo).toBe(etiqueta);
+    expect(r.frases).toEqual([
+      { clave: 'Capítulo {0} de {1}', valores: ['n', 'm'], linea: 1, tipo: 'cadena' },
+    ]);
+
+    const condicion = "const x = t`Hola ${n === 1 ? 'carta' : 'cartas'}`;";
+    const r2 = analiza(condicion, '/repo/src/server/libro.ts');
+    expect(r2.codigo).toBe(condicion);
+    expect(r2.frases.map((f) => f.clave)).toContain('Hola {0}');
+    expect(r2.frases.find((f) => f.clave === 'Hola {0}')?.valores).toEqual(["n === 1 ? 'carta' : 'cartas'"]);
+    expect(r2.frases.map((f) => f.clave)).toContain('carta');
+    expect(r2.frases.map((f) => f.clave)).toContain('cartas');
+
+    const llamada = "const x = t('Capítulo {0}', [n]); const y = t('Ninguno');";
+    const r3 = analiza(llamada, '/repo/src/server/libro.ts');
+    expect(r3.codigo).toBe(llamada);
+    expect(r3.frases).toEqual([
+      { clave: 'Capítulo {0}', valores: ['n'], linea: 1, tipo: 'cadena' },
+      { clave: 'Ninguno', valores: [], linea: 1, tipo: 'cadena' },
+    ]);
+  });
+
+  test('nunca es frase una cadena que empieza con una orden SQL en mayúsculas', () => {
+    const codigo = [
+      "const a = 'SELECT * FROM mensajes';",
+      "const b = 'INSERT INTO mensajes VALUES (?)';",
+      "const c = `UPDATE mensajes SET doc = ?`;",
+      "const d = 'CREATE TABLE IF NOT EXISTS meta (key TEXT)';",
+    ].join('\n');
+    const r = analiza(codigo, '/repo/src/server/db.ts');
+    expect(r.frases).toEqual([]);
+    expect(r.codigo).toBe(codigo);
+  });
+
+  test('el primer comentario // idiomas: no en este archivo apaga el archivo entero', () => {
+    const codigo = "// idiomas: no en este archivo\nconst x = 'Hola mundo';\nconst y = <p>Hola</p>;";
+    const r = analiza(codigo, '/repo/src/gm/X.tsx');
+    expect(r.frases).toEqual([]);
+    expect(r.codigo).toBe(codigo);
+    const otro = "// otra cosa\n// idiomas: no en este archivo\nconst x = 'Hola mundo';";
+    expect(analiza(otro, '/repo/src/gm/X.ts').frases.map((f) => f.clave)).toEqual(['Hola mundo']);
+  });
+
+  test('los archivos que ningún jugador ve llevan el aviso en la primera línea', () => {
+    const archivos = [
+      'src/gm/names.ts', 'src/gm/context.ts', 'src/gm/suggest.ts', 'src/gm/helper.ts',
+      'src/gm/memory.ts', 'src/gm/tools.ts', 'src/engine/gear-words.ts', 'src/engine/formula.ts',
+      'src/shared/trato.ts', 'src/server/db.ts', 'src/server/relleno.ts', 'src/server/usage.ts',
+      'src/gm/idioma.ts', 'src/gm/variety.ts', 'src/gm/tuteo.ts', 'src/gm/prose.ts',
+    ];
+    for (const rel of archivos) {
+      expect(fs.readFileSync(path.join(RAIZ, rel), 'utf8').split('\n')[0], rel).toBe('// idiomas: no en este archivo');
+    }
+    for (const rel of ['src/engine/region.ts', 'src/web/crear/logica.ts']) {
+      const r = analiza(fs.readFileSync(path.join(RAIZ, rel), 'utf8'), path.join(RAIZ, rel));
+      const claves = r.frases.map((f) => f.clave);
+      expect(claves, rel).not.toContain('a few hours');
+      expect(claves, rel).not.toContain('Kael');
+    }
+  });
+
   test('los avisos // idiomas: textos y // idiomas: no mandan en una declaración o propiedad', () => {
     const codigo = [
       '// idiomas: textos',

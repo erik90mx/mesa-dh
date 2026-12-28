@@ -1,6 +1,6 @@
 // Lo que el servidor manda ya armado en español ("Kael marca 2 de Estrés."), en el idioma de quien lee.
-import type { Idioma } from './idioma.ts';
-import { plantilla, rellena, type Catalogo } from './texto.ts';
+import { etiquetaDe, type Idioma } from './idioma.ts';
+import { enLista, plantilla, rellena, type Catalogo } from './texto.ts';
 
 /** Nombres del contenido: en el idioma de la mesa, y en el de quien lee. */
 export type Nombres = ReadonlyMap<string, string>;
@@ -64,24 +64,31 @@ function recuerda<T>(cache: Map<string, T>, clave: string, valor: T): void {
 }
 
 function minusculaInicial(texto: string): string {
-  return texto.replace(/\p{L}/u, (letra) => letra.toLocaleLowerCase());
+  return texto.replace(/\p{L}/u, (letra) => letra.toLowerCase());
 }
 
-function ajustaInicial(original: string, traducido: string): string {
+function ajustaInicial(original: string, traducido: string, idioma: Idioma): string {
+  if (idioma === 'zh') return traducido;
   const enOriginal = /\p{L}/u.exec(original);
   if (!enOriginal) return traducido;
   const letraOriginal = enOriginal[0];
-  const esMayuscula = letraOriginal !== letraOriginal.toLocaleLowerCase() && letraOriginal === letraOriginal.toLocaleUpperCase();
+  const esMayuscula = letraOriginal !== letraOriginal.toLowerCase();
   const enTraducido = /\p{L}/u.exec(traducido);
   if (!enTraducido) return traducido;
   const letra = enTraducido[0];
-  const nueva = esMayuscula ? letra.toLocaleUpperCase() : letra.toLocaleLowerCase();
+  const etiqueta = etiquetaDe(idioma);
+  let nueva;
+  if (esMayuscula) nueva = letra.toLocaleUpperCase(etiqueta);
+  else if (idioma === 'de') nueva = letra;
+  else nueva = letra.toLocaleLowerCase(etiqueta);
   const i = enTraducido.index;
   return `${traducido.slice(0, i)}${nueva}${traducido.slice(i + letra.length)}`;
 }
 
 export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres = new Map()): Lector {
-  const patrones: Patron[] = Object.keys(catalogo.mesa)
+  const clavesMesa = Object.keys(catalogo.mesa);
+  const clavesWeb = Object.keys(catalogo.web);
+  const patrones: Patron[] = clavesMesa
     .filter((clave) => /\{\d+\}/.test(clave))
     .map((clave) => ({ clave, fijas: cuentaFijas(clave), regex: null, grupos: [] }))
     .filter((p) => p.fijas >= 4)
@@ -89,6 +96,11 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
 
   const cacheValor = new Map<string, Resultado>();
   const cacheLinea = new Map<string, string>();
+  const iniciales = new Map<string, string>();
+  for (const clave of [...clavesMesa, ...clavesWeb]) {
+    const normal = minusculaInicial(clave);
+    if (!iniciales.has(normal)) iniciales.set(normal, clave);
+  }
 
   function tieneClave(clave: string): boolean {
     return Object.hasOwn(catalogo.mesa, clave) || Object.hasOwn(catalogo.web, clave);
@@ -100,17 +112,9 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
   }
 
   function buscaInicial(texto: string): { clave: string; valor: string } | null {
-    const normal = minusculaInicial(texto);
-    const mirar = (frases: Record<string, unknown>): { clave: string; valor: string } | null => {
-      for (const clave of Object.keys(frases)) {
-        if (clave === texto || clave.includes('{')) continue;
-        if (minusculaInicial(clave) === normal) {
-          return { clave, valor: ajustaInicial(texto, traduceExacta(clave)) };
-        }
-      }
-      return null;
-    };
-    return mirar(catalogo.mesa) ?? mirar(catalogo.web);
+    const clave = iniciales.get(minusculaInicial(texto));
+    if (!clave || clave === texto) return null;
+    return { clave, valor: ajustaInicial(texto, traduceExacta(clave), idioma) };
   }
 
   function coincidenciaPatron(texto: string, pila: Set<string>): { clave: string; valores: unknown[] } | null {
@@ -139,28 +143,37 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     return null;
   }
 
-  function parteLista(texto: string): string[] | null {
-    if (!texto.includes(', ') && !texto.includes(' y ')) return null;
+  function ultimaConjuncion(texto: string): { idx: number; tipo: 'y' | 'o' } | null {
+    const iy = texto.lastIndexOf(' y ');
+    const io = texto.lastIndexOf(' o ');
+    if (iy < 0 && io < 0) return null;
+    return io > iy ? { idx: io, tipo: 'o' } : { idx: iy, tipo: 'y' };
+  }
+
+  function parteLista(texto: string): { items: string[]; tipo: 'y' | 'o' } | null {
+    if (!texto.includes(', ') && !texto.includes(' y ') && !texto.includes(' o ')) return null;
     if (/[.!?]\s*$/u.test(texto) && !texto.includes(', ')) {
-      // Una frase con " y " no es una lista; las listas de valores no suelen terminar en punto.
       return null;
     }
     let items: string[];
+    let tipo: 'y' | 'o';
     if (texto.includes(', ')) {
       const trozos = texto.split(', ');
       const ultimo = trozos.pop() ?? '';
-      const idx = ultimo.lastIndexOf(' y ');
-      if (idx < 0) return null;
-      items = [...trozos, ultimo.slice(0, idx), ultimo.slice(idx + 3)];
+      const sep = ultimaConjuncion(ultimo);
+      if (!sep) return null;
+      items = [...trozos, ultimo.slice(0, sep.idx), ultimo.slice(sep.idx + 3)];
+      tipo = sep.tipo;
     } else {
-      const idx = texto.lastIndexOf(' y ');
-      if (idx <= 0) return null;
-      items = [texto.slice(0, idx), texto.slice(idx + 3)];
+      const sep = ultimaConjuncion(texto);
+      if (!sep || sep.idx <= 0) return null;
+      items = [texto.slice(0, sep.idx), texto.slice(sep.idx + 3)];
+      tipo = sep.tipo;
     }
     if (items.length < 2) return null;
     const limpios = items.map((item) => item.trim());
     if (limpios.some((item) => !item)) return null;
-    return limpios;
+    return { items: limpios, tipo };
   }
 
   function valorConPila(texto: string, pila: Set<string>): Resultado {
@@ -188,19 +201,11 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     const inicial = buscaInicial(texto);
     if (inicial) return { ok: true, valor: inicial.valor };
 
-    // 4. Listas: A, B y C, por partes, con la conjunción traducida si existe.
-    const partes = parteLista(texto);
-    if (partes) {
-      const claveY = '{0} y {1}';
-      const leidas = partes.map((parte) => valorConPila(parte, pila).valor);
-      const une = (a: string, b: string): string => {
-        const valores = [a, b];
-        return rellena(plantilla(claveY, catalogo, idioma, valores), valores);
-      };
-      const n = leidas.length;
-      const final = une(leidas[n - 2], leidas[n - 1]);
-      const salida = n === 2 ? final : `${leidas.slice(0, n - 2).join(', ')}, ${final}`;
-      return { ok: true, valor: salida };
+    // 4. Listas: A, B y C / A, B o C, por partes, con enLista.
+    const lista = parteLista(texto);
+    if (lista) {
+      const leidas = lista.items.map((parte) => valorConPila(parte, pila).valor);
+      return { ok: true, valor: enLista(leidas, idioma, lista.tipo) };
     }
 
     // 5. Plantilla de las claves de mesa con huecos.

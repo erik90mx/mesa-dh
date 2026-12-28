@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import type { Idioma } from '../idiomas/idioma.ts';
 
 const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]/gu;

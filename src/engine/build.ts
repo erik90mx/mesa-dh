@@ -22,6 +22,7 @@ import { tierOf } from './sheet.ts';
 
 export const TRAIT_SPREAD = [2, 1, 1, 0, 0, -1] as const;
 
+// idiomas: no
 const POTION_NAMES = ['Minor Health Potion', 'Minor Stamina Potion'] as const;
 
 /** Ids de las pociones menores, buscados por nombre inglés en el contenido. */

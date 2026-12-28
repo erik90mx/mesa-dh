@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 type Terminacion = 'ar' | 'er' | 'ir';
 
 interface Irregular {

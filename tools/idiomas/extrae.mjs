@@ -191,6 +191,14 @@ function esCss(texto) {
   return false;
 }
 
+function empiezaFrase(texto) {
+  return /^(?:(?:[¿¡«"(]+)|(?:-\s+))?\p{Lu}\p{Ll}/u.test(texto.trimStart());
+}
+
+function esSql(texto) {
+  return /^(?:SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|PRAGMA|WITH|BEGIN|COMMIT|ROLLBACK|VACUUM|ANALYZE|REPLACE|ATTACH|DETACH|REINDEX|SAVEPOINT|RELEASE)\b/.test(texto.trim());
+}
+
 function esRuta(texto) {
   const t = texto.trim();
   return /^(?:\/|\.{1,2}\/|https?|data:|mailto:|blob:)/i.test(t) || /https?:\/\//i.test(t);
@@ -204,18 +212,22 @@ function esNombreError(texto) {
 function valorBloqueado(texto) {
   const t = texto.trim();
   if (!t) return true;
+  if (esSql(t)) return true;
   if (esRuta(t)) return true;
   if (TECLAS.has(t)) return true;
   if (METODOS_HTTP.has(t.toUpperCase())) return true;
   if (esNombreError(t)) return true;
-  if (esListaClases(texto)) return true;
-  if (esCss(texto)) return true;
+  if (!empiezaFrase(t)) {
+    if (esListaClases(texto)) return true;
+    if (esCss(texto)) return true;
+  }
   return false;
 }
 
 function permiteClave(texto, force) {
   const t = texto.trim();
   if (!t || !tieneLetra(t)) return false;
+  if (esSql(t)) return false;
   if (force) return true;
   if (valorBloqueado(t)) return false;
   const partes = t.split(/\s+/u).filter(Boolean);
@@ -226,6 +238,7 @@ function permiteClave(texto, force) {
 function permitePosicionTexto(texto, force) {
   const t = texto.trim();
   if (!t || !tieneLetra(t)) return false;
+  if (esSql(t)) return false;
   if (force) return true;
   return !valorBloqueado(t);
 }
@@ -317,6 +330,10 @@ function combinaPartes(partes) {
 export function analiza(codigo, archivo = 'archivo.tsx') {
   const fuente = codigo;
   const ast = parseSync(archivo, fuente);
+  const primerComentario = (ast.comments ?? [])[0];
+  if (primerComentario && String(primerComentario.value ?? '').trim() === 'idiomas: no en este archivo') {
+    return { frases: [], codigo: fuente };
+  }
   const lineas = [0];
   for (let i = 0; i < fuente.length; i += 1) {
     if (fuente[i] === '\n') lineas.push(i + 1);
@@ -335,6 +352,7 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
   const comentarios = new Map();
   for (const c of ast.comments ?? []) {
     const texto = String(c.value ?? '').trim();
+    if (/^idiomas\s*:\s*no\s+en\s+este\s+archivo$/u.test(texto)) continue;
     const m = /^idiomas\s*:\s*(textos|no)\b/u.exec(texto);
     if (!m) continue;
     const fin = typeof c.end === 'number' ? c.end : c.start + 1;
@@ -774,10 +792,69 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
     return { nombre: null, objeto: null };
   }
 
+  function claveDePlantillaEtiqueta(quasi) {
+    const quasis = quasi?.quasis ?? [];
+    const exprs = quasi?.expressions ?? [];
+    let clave = '';
+    for (let i = 0; i < quasis.length; i += 1) {
+      const q = quasis[i];
+      clave += typeof q.value?.cooked === 'string' ? q.value.cooked : (q.value?.raw ?? '');
+      if (i < exprs.length) clave += `{${i}}`;
+    }
+    return { clave, exprs };
+  }
+
+  function buscaEnHuecos(exprs, ctx) {
+    for (const expr of exprs) {
+      if (!expr || typeof expr.start !== 'number') continue;
+      const antesT = estado.usaT;
+      const antesR = estado.usaR;
+      transformaNodo(expr, { ...ctx, textPos: true, tipo: 'cadena', paren: false });
+      estado.usaT = antesT;
+      estado.usaR = antesR;
+    }
+  }
+
+  function transformaEtiqueta(node, ctx) {
+    const original = raw(node);
+    const tag = desenvuelve(node.tag);
+    if (!tag || tag.type !== 'Identifier' || tag.name !== 't') return original;
+    const { clave, exprs } = claveDePlantillaEtiqueta(node.quasi);
+    const valores = exprs.map((expr) => raw(expr).trim());
+    registraFrase(clave, valores, lineaDe(node.start), 'cadena');
+    buscaEnHuecos(exprs, ctx);
+    return original;
+  }
+
+  function transformaTraductor(node, ctx) {
+    const original = raw(node);
+    const args = node.arguments ?? [];
+    const primero = args[0] ? desenvuelve(args[0]) : null;
+    if (!esLiteralTexto(primero)) return null;
+    const clave = primero.value;
+    const valores = [];
+    const huecos = [];
+    const segundo = args[1] ? desenvuelve(args[1]) : null;
+    if (segundo && segundo.type === 'ArrayExpression') {
+      for (const elem of segundo.elements ?? []) {
+        if (!elem) continue;
+        valores.push(raw(elem).trim());
+        huecos.push(elem);
+      }
+    }
+    registraFrase(clave, valores, lineaDe(node.start), 'cadena');
+    buscaEnHuecos(huecos, ctx);
+    return original;
+  }
+
   function transformaLlamada(node, ctx) {
     const original = raw(node);
     const info = infoLlamada(node.callee);
     if (info.nombre === '_t' || info.nombre === '_r') return original;
+    if (node.type === 'CallExpression' && info.objeto === null && info.nombre === 't') {
+      const especial = transformaTraductor(node, ctx);
+      if (especial !== null) return especial;
+    }
     if (info.objeto === 'console') return original;
     if (node.type === 'NewExpression' && info.nombre === 'RegExp') return original;
     if (node.callee?.type === 'Identifier' && node.callee.name === 'RegExp') return original;
@@ -815,8 +892,9 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
       case 'ImportDeclaration':
       case 'ExportAllDeclaration':
       case 'ImportExpression':
-      case 'TaggedTemplateExpression':
         return original;
+      case 'TaggedTemplateExpression':
+        return transformaEtiqueta(node, c);
       case 'ExportNamedDeclaration': {
         if (!node.declaration) return original;
         const nuevo = transformaNodo(node.declaration, c);

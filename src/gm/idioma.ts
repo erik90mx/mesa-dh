@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 // El idioma de la historia: el DJ recibe sus instrucciones en español, pero narra en el idioma de la partida.
 import { readFileSync } from 'node:fs';
 import { NOMBRE_IDIOMA, type Idioma } from '../idiomas/idioma.ts';

@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
