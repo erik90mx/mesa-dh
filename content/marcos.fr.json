@@ -1,0 +1,26 @@
+{
+  "witherwild": {
+    "name": "La Sylve flétrie",
+    "text": "Une armée a arraché un œil à la déesse chouette qui gouvernait les saisons. Depuis, le printemps est sans fin et la forêt grandit jusqu’à dévorer les villages."
+  },
+  "heroica": {
+    "name": "Routes et légendes",
+    "text": "Fantasy lumineuse : de longues routes, des villages aux ennuis étranges, des ruines qui respirent encore et des amis qu’il faut mériter."
+  },
+  "oscura": {
+    "name": "La Dernière Lampe",
+    "text": "Dark fantasy : de longues nuits, des marchés qui se paient cher et une petite lumière qui mérite qu’on la garde."
+  },
+  "intriga": {
+    "name": "Masques et marées",
+    "text": "Intrigues dans une cité de canaux : familles, guildes et secrets. On se bat peu et on risque tout dans une conversation."
+  },
+  "piratas": {
+    "name": "Mer sans carte",
+    "text": "Un vieux navire, un équipage pire encore et un archipel qui change de place à chaque pleine lune."
+  },
+  "libre": {
+    "name": "Votre propre idée",
+    "text": "Dites-moi ce que vous voulez jouer et je prépare le monde à partir de là."
+  }
+}
