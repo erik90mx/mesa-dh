@@ -113,6 +113,7 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
   };
   const view = {
     ...cloneValue(rest),
+    language: c.language ?? 'es',
     scene,
     journal,
     countdowns,

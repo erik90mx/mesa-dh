@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
+import type { Context } from 'hono';
 import { COMPRESSIBLE_CONTENT_TYPE_REGEX, compress } from 'hono/compress';
 import { ZodError } from 'zod';
 import type { ContentPack } from '../shared/types.ts';
@@ -47,6 +48,8 @@ import { createAmigosRoutes } from './routes/amigos.ts';
 import { avisarMiembros } from './avisos.ts';
 import { publicNotes } from './historia.ts';
 import { RUTA_BASE, RUTA_MOTOR } from '../shared/ruta.ts';
+import { etiquetaDe, type Idioma } from '../idiomas/idioma.ts';
+import { idiomaDe, traductorDe } from '../idiomas/servidor.ts';
 
 export interface AppDeps {
   db?: Database | string | OpenOptions;
@@ -61,13 +64,13 @@ export interface AppDeps {
   live?: LiveHub;
   heartbeatMs?: number;
   puente?: Puente;
+  webDir?: string;
 }
 
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
   version: string;
 };
-const webDir = fileURLToPath(new URL('../../dist/web', import.meta.url));
-const indexPath = join(webDir, 'index.html');
+const defaultWebDir = fileURLToPath(new URL('../../dist/web', import.meta.url));
 const selectorPath = fileURLToPath(new URL('../../public/selector.js', import.meta.url));
 
 function resolveContent(deps: AppDeps): LoadedContent {
@@ -102,6 +105,8 @@ function propiasDeConfig(cfg: Config): Record<string, string> {
 }
 
 export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
+  const webDir = deps.webDir ?? defaultWebDir;
+  const indexPath = join(webDir, 'index.html');
   const cfg: Config = { ...defaultConfig, ...(deps.config ?? {}) };
   const propias = propiasDeConfig(cfg);
   ponPropias(propias);
@@ -115,7 +120,19 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
         : dbInput && typeof dbInput === 'object' && 'raw' in dbInput
           ? (dbInput as Database)
           : openDatabase(dbInput ?? { dataDir: cfg.dataDir });
+  const injectedContent = deps.content !== undefined;
   const content = resolveContent(deps);
+  const cacheIdiomas = new Map<Idioma, LoadedContent>();
+  const contentFor = (idioma: Idioma): LoadedContent => {
+    if (injectedContent) return content;
+    if (idioma === 'es') return content;
+    let loaded = cacheIdiomas.get(idioma);
+    if (!loaded) {
+      loaded = loadContent({ idioma });
+      cacheIdiomas.set(idioma, loaded);
+    }
+    return loaded;
+  };
   const live = deps.live ?? createLive({ heartbeatMs: deps.heartbeatMs });
   const now = deps.now ?? (() => new Date().toISOString());
   const newId = deps.newId ?? (() => randomUUID());
@@ -123,7 +140,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
 
   const table = createTable({
     db,
-    content,
+    contentFor,
     live,
     now,
     newId,
@@ -180,7 +197,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     config: cfg,
     db,
     content,
-    contentFor: () => content,
+    contentFor,
     live,
     table,
     auth,
@@ -229,7 +246,11 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
       c.res.headers.set('X-Content-Type-Options', 'nosniff');
       c.res.headers.set('Referrer-Policy', 'same-origin');
       const path = c.req.path;
-      if (path === `${RUTA_BASE}/api/content` || path === `${RUTA_BASE}/api/frames`) {
+      if (
+        path === `${RUTA_BASE}/api/content` ||
+        path === `${RUTA_BASE}/api/frames` ||
+        path === `${RUTA_BASE}/api/nombres`
+      ) {
         c.res.headers.set('Cache-Control', 'private, no-cache');
       } else if (path.startsWith(`${RUTA_BASE}/api/`)) {
         const rutaLibro =
@@ -260,6 +281,34 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   app.use(`${RUTA_BASE}/assets/*`, comprimir);
 
   app.use(`${RUTA_BASE}/api/*`, async (c, next) => {
+    await next();
+    const response = c.res;
+    if (response.status < 400) return;
+    if (!(response.headers.get('content-type') ?? '').toLowerCase().includes('application/json')) return;
+    const idioma = idiomaDe(c.req.raw);
+    if (idioma === 'es') return;
+    let body: unknown;
+    try {
+      body = await response.clone().json();
+    } catch {
+      return;
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return;
+    const record = body as Record<string, unknown>;
+    if (typeof record.error !== 'string') return;
+    const translated = { ...record, error: traductorDe(idioma).linea(record.error) };
+    const headers = new Headers(response.headers);
+    headers.delete('content-length');
+    headers.delete('content-encoding');
+    headers.set('content-type', 'application/json; charset=utf-8');
+    c.res = new Response(JSON.stringify(translated), {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  });
+
+  app.use(`${RUTA_BASE}/api/*`, async (c, next) => {
     const method = c.req.method.toUpperCase();
     if (method === 'POST' || method === 'PATCH' || method === 'DELETE' || method === 'PUT') {
       const origin = c.req.header('origin');
@@ -283,7 +332,8 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     const open =
       path === `${RUTA_BASE}/api/health` ||
       path === `${RUTA_BASE}/api/content` ||
-      path === `${RUTA_BASE}/api/frames`;
+      path === `${RUTA_BASE}/api/frames` ||
+      path === `${RUTA_BASE}/api/nombres`;
     if (open) {
       await next();
       return;
@@ -306,7 +356,9 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
       const path = c.req.path;
       response.headers.set(
         'Cache-Control',
-        path === `${RUTA_BASE}/api/content` || path === `${RUTA_BASE}/api/frames`
+        path === `${RUTA_BASE}/api/content` ||
+        path === `${RUTA_BASE}/api/frames` ||
+        path === `${RUTA_BASE}/api/nombres`
           ? 'private, no-cache'
           : 'no-store',
       );
@@ -346,7 +398,44 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   });
   app.get(RUTA_BASE, (c) => c.redirect(`${RUTA_BASE}/`));
 
+  let indexCache: { mtimeMs: number; size: number; html: string } | null = null;
+  const readIndex = (): string | null => {
+    try {
+      const stats = statSync(indexPath);
+      if (!indexCache || indexCache.mtimeMs !== stats.mtimeMs || indexCache.size !== stats.size) {
+        indexCache = {
+          mtimeMs: stats.mtimeMs,
+          size: stats.size,
+          html: readFileSync(indexPath, 'utf8'),
+        };
+      }
+      return indexCache.html;
+    } catch {
+      return null;
+    }
+  };
+  const withLanguage = (html: string, lang: string): string =>
+    html.replace(/<html\b[^>]*>/i, (tag) => {
+      const langAttr = /(?<![-\w])lang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i;
+      if (langAttr.test(tag)) return tag.replace(langAttr, `lang="${lang}"`);
+      return tag.replace(/>$/, ` lang="${lang}">`);
+    });
+  const servePage = (c: Context<AppEnv>) => {
+    const html = readIndex();
+    if (html === null) return c.text('No encontrado', 404);
+    const lang = etiquetaDe(idiomaDe(c.req.raw));
+    const body = withLanguage(html, lang);
+    return c.body(body, 200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-cache',
+      Vary: 'Cookie, Accept-Language',
+      'Content-Length': String(Buffer.byteLength(body)),
+    });
+  };
+
   app.all(`${RUTA_BASE}/api/*`, (c) => c.json({ error: 'No encontrado' }, 404));
+  app.get(`${RUTA_BASE}/`, servePage);
+  app.get(`${RUTA_BASE}/index.html`, servePage);
   app.use(
     `${RUTA_BASE}/*`,
     serveStatic({
@@ -354,7 +443,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
       rewriteRequestPath: (path) => path.slice(RUTA_BASE.length) || '/',
     }),
   );
-  app.get(`${RUTA_BASE}/*`, serveStatic({ path: indexPath }));
+  app.get(`${RUTA_BASE}/*`, servePage);
 
   return app;
 }

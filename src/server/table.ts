@@ -14,6 +14,7 @@ import type {
   Message,
   Pending,
 } from '../shared/types.ts';
+import type { Idioma } from '../idiomas/idioma.ts';
 import type { LoadedContent } from './content.ts';
 import type { Database } from './db.ts';
 import { HttpError } from './http.ts';
@@ -21,7 +22,8 @@ import type { LiveHub } from './live.ts';
 
 export interface TableDeps {
   db: Database;
-  content: LoadedContent;
+  content?: LoadedContent;
+  contentFor?: (idioma: Idioma) => LoadedContent;
   live: LiveHub;
   now?: () => string;
   newId?: () => string;
@@ -115,7 +117,15 @@ function diffView(previous: CampaignView | undefined, current: CampaignView): Pa
 }
 
 export function createTable(deps: TableDeps): TableApi {
-  const { db, content, live } = deps;
+  const { db, live } = deps;
+  const contentFor =
+    deps.contentFor ??
+    (() => {
+      if (!deps.content) throw new Error('createTable necesita contentFor o content.');
+      return deps.content;
+    });
+  const ixFor = (campaign: Pick<Campaign, 'language'>): ContentIndex =>
+    contentFor(campaign.language ?? 'es').ix as ContentIndex;
   const now = deps.now ?? (() => new Date().toISOString());
   const newId = deps.newId ?? (() => randomUUID());
   const makeRng = (): Rng => {
@@ -135,7 +145,7 @@ export function createTable(deps: TableDeps): TableApi {
     return {
       c: campaign,
       pcs,
-      ix: content.ix as ContentIndex,
+      ix: ixFor(campaign),
       rng: makeRng(),
       now: now(),
       newId,
@@ -203,6 +213,7 @@ export function createTable(deps: TableDeps): TableApi {
     result = db.tx(() => {
       const g = loadTable(id);
       if (!g) throw new HttpError(404, 'La partida no existe.');
+      const idiomaTabla = g.c.language ?? 'es';
       const hadParty = Array.isArray(g.c.party);
       const originalPcs = new Map<string, string>();
       for (const [pcId, pc] of g.pcs) originalPcs.set(pcId, JSON.stringify(pc));
@@ -250,7 +261,8 @@ export function createTable(deps: TableDeps): TableApi {
         db.insertMessage(id, message);
         messages.push(message);
       }
-      view = viewOf(g.c, g.pcs, g.ix);
+      const viewIx = (g.c.language ?? 'es') === idiomaTabla ? g.ix : ixFor(g.c);
+      view = viewOf(g.c, g.pcs, viewIx);
       return value;
     });
 
@@ -347,6 +359,7 @@ export function createTable(deps: TableDeps): TableApi {
         updatedAt: stamp,
         members: current.members.map((member) => ({ ...member })),
       };
+      const restoredIx = ixFor(restored);
 
       const currentCharacterIds = new Set(
         db.listCharactersByCampaign(id).map((character) => character.id),
@@ -409,7 +422,7 @@ export function createTable(deps: TableDeps): TableApi {
         const undoGame: Game = {
           c: restored,
           pcs,
-          ix: content.ix as ContentIndex,
+          ix: restoredIx,
           rng: makeRng(),
           now: stamp,
           newId,
@@ -448,7 +461,7 @@ export function createTable(deps: TableDeps): TableApi {
       db.deleteSnapshot(latest.id);
       db.pruneSnapshots(id, kind, 40);
 
-      const restoredView = viewOf(restored, pcs, content.ix as ContentIndex);
+      const restoredView = viewOf(restored, pcs, restoredIx);
       const page = db.pageMessages(id, null, 40);
       result = { view: restoredView, messages: page.messages, hasMore: page.hasMore };
     });
