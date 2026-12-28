@@ -61,11 +61,14 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
     adversaries,
   };
 
+  const secretIds = new Set(c.journal.filter((entry) => entry.secret).map((entry) => entry.id));
   const journal: JournalEntry[] = c.journal
     .filter((entry) => !entry.secret)
     .map((entry) => {
       const { hidden: _hidden, ...rest } = entry;
-      return cloneValue({ ...rest, secret: false });
+      const safe = cloneValue({ ...rest, secret: false });
+      if (safe.placeId && secretIds.has(safe.placeId)) safe.placeId = null;
+      return safe;
     });
 
   const countdowns: Countdown[] = c.countdowns
@@ -86,7 +89,7 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
     return { character, sheet };
   });
 
-  const { secret: _secret, scene: _scene, journal: _journal, countdowns: _countdowns, turn, ...rest } = c;
+  const { secret: _secret, scene: _scene, journal: _journal, countdowns: _countdowns, region: _region, turn, ...rest } = c;
   const sanitizePending = (pending: Pending): Pending => {
     if (pending.type !== 'roll') return cloneValue(pending);
     const { difficulty: _difficulty, stakes: _stakes, threat, ...rollRest } = pending;

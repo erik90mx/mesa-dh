@@ -4,6 +4,8 @@ import type {
   ActiveEffect,
   AdversaryDef,
   AdversaryInstance,
+  BondTier,
+  ChapterRecord,
   Character,
   DamageRoll,
   DamageType,
@@ -13,13 +15,18 @@ import type {
   GmRollData,
   JournalEntry,
   JournalKind,
+  NpcBond,
   PendingRoll,
+  QuestGoal,
   Range,
   Scene,
   SceneKind,
   Threat,
 } from '../shared/types.ts';
 import { RANGES } from '../shared/types.ts';
+import { NOMBRE_TRATO, tratoDe } from '../shared/trato.ts';
+import { containsPhrase, namesPattern, textKey, words } from '@/lib/language/text-logic';
+import { arrive, ensureRegion, findPlace, putPlace } from './region.ts';
 import { advance } from './countdown.ts';
 import { rollDamage } from './damage.ts';
 import { rateEncounter } from './encounter.ts';
@@ -1256,6 +1263,9 @@ export interface NewSceneInput {
   entorno?: string | null;
   adversaries?: AdversaryInstance[];
   adversarios?: AdversaryInstance[];
+  inside?: string | null;
+  direction?: string | null;
+  distance?: string | null;
 }
 
 function normalizeSceneKind(value: string | undefined): SceneKind {
@@ -1292,6 +1302,46 @@ export function newScene(g: Game, scene: NewSceneInput): OpResult {
       envWarning = `No se encontró el entorno "${envQuery}"; la escena empieza sin entorno.`;
     }
   }
+  if (place) {
+    const region = ensureRegion(g.c);
+    let note = findPlace(g.c, place);
+    if (!note) {
+      note = {
+        id: g.newId(),
+        kind: 'place',
+        title: place,
+        text,
+        state: '',
+        knownBy: '',
+        secret: false,
+        portrait: null,
+        updatedAt: g.now,
+        createdAt: g.now,
+        seen: [g.c.chapter.number],
+      };
+      g.c.journal.push(note);
+    } else {
+      if (note.secret) {
+        const moved = [note.hidden, note.text]
+          .map((part) => part?.trim())
+          .filter((part): part is string => Boolean(part));
+        if (moved.length > 0) note.hidden = moved.join('\n');
+        note.secret = false;
+        note.text = text;
+        note.updatedAt = g.now;
+      }
+      addSeen(note, g.c.chapter.number);
+      if (!note.createdAt) note.createdAt = g.now;
+    }
+    putPlace(g.c, note.id, {
+      inside: scene.inside,
+      direction: scene.direction,
+      distance: scene.distance,
+      linkFrom: region.hereId,
+    });
+    arrive(g.c, note.id);
+  }
+
   const nextScene: Scene = {
     id: g.newId(),
     title,
@@ -1736,6 +1786,13 @@ export interface NoteInput {
   secreto?: boolean;
   portrait?: string | null;
   retrato?: string | null;
+  goals?: string[];
+  doneGoals?: string[];
+  role?: string;
+  bond?: { tier: BondTier | string; with?: string[]; why: string };
+  inside?: string | null;
+  direction?: string | null;
+  distance?: string | null;
 }
 
 function normalizeJournalKind(value: string | undefined): JournalKind {
@@ -1755,9 +1812,78 @@ function normalizeJournalKind(value: string | undefined): JournalKind {
   throw new RuleError(`Tipo de nota desconocido: ${value}.`);
 }
 
+function addSeen(entry: JournalEntry, chapter: number): void {
+  const seen = Array.isArray(entry.seen) ? [...entry.seen] : [];
+  if (!seen.includes(chapter)) seen.push(chapter);
+  entry.seen = seen;
+}
+
+function isDoneQuestState(state: string): boolean {
+  return ['done', 'hecha', 'hecho', 'completada', 'completado', 'cerrada', 'cerrado', 'resuelta', 'resuelto', 'completed'].includes(
+    norm(state),
+  );
+}
+
+function titleWords(title: string): string[] {
+  return words(title).filter((word) => {
+    const letters = word.replace(/[^\p{L}\p{N}]/gu, '');
+    return letters.length >= 4 && /^\p{Lu}/u.test(word);
+  });
+}
+
+function wordKey(word: string): string {
+  return word.normalize('NFC').toLowerCase();
+}
+
+function resolveInsidePlaceId(c: Game['c'], inside: string | null | undefined): string | undefined {
+  if (!inside) return undefined;
+  const byId = c.journal.find((entry) => entry.kind === 'place' && entry.id === inside);
+  if (byId) return byId.id;
+  const byTitle = findPlace(c, inside);
+  if (byTitle) return byTitle.id;
+  return c.region?.places.find((place) => place.id === inside)?.id;
+}
+
+export function markMentions(g: Game, text: string): void {
+  if (!text || !text.trim()) return;
+  const region = ensureRegion(g.c);
+  const npcs = g.c.journal.filter((entry) => entry.kind === 'npc');
+  const owners = new Map<string, Set<string>>();
+  for (const npc of npcs) {
+    for (const word of words(npc.title ?? '')) {
+      const letters = word.replace(/[^\p{L}\p{N}]/gu, '');
+      if (letters.length < 4) continue;
+      const key = wordKey(word);
+      const set = owners.get(key) ?? new Set<string>();
+      set.add(npc.id);
+      owners.set(key, set);
+    }
+  }
+  const paragraphs = text
+    .split(/\r?\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  if (paragraphs.length === 0) paragraphs.push(text);
+  for (const entry of npcs) {
+    if (entry.secret || !entry.title) continue;
+    const uniqueWords = titleWords(entry.title).filter(
+      (word) => (owners.get(wordKey(word))?.size ?? 0) === 1,
+    );
+    const matched = paragraphs.filter((paragraph) => {
+      if (containsPhrase(paragraph, entry.title)) return true;
+      return uniqueWords.some((word) => namesPattern([word], 'u').test(paragraph));
+    });
+    if (matched.length === 0) continue;
+    addSeen(entry, g.c.chapter.number);
+    const dialogue = matched.some((paragraph) => paragraph.includes('—'));
+    if (!entry.placeId || dialogue) entry.placeId = region.hereId ?? null;
+  }
+}
+
 export function note(g: Game, entry: NoteInput): OpResult {
   const title = entry.title ?? entry.titulo;
   if (!title) throw new RuleError('Indica el título de la nota.');
+  const region = ensureRegion(g.c);
   const key = norm(title);
   const existing = g.c.journal.find((item) => norm(item.title) === key || item.id === entry.id);
   const kind = normalizeJournalKind(entry.kind ?? entry.tipo ?? existing?.kind);
@@ -1769,6 +1895,29 @@ export function note(g: Game, entry: NoteInput): OpResult {
   const state = entry.state ?? entry.estado ?? existing?.state ?? '';
   const knownBy = entry.knownBy ?? entry.saben ?? existing?.knownBy ?? '';
   const portrait = entry.portrait ?? entry.retrato ?? existing?.portrait ?? null;
+  let preparedBond: { tier: BondTier; why: string; targets: Character[] } | null = null;
+  if (entry.bond) {
+    const why = entry.bond.why?.trim();
+    if (!why) throw new RuleError('El trato necesita un motivo: dilo en trato_motivo.');
+    const tier = tratoDe(entry.bond.tier);
+    if (!tier) throw new RuleError(`Grado de trato desconocido: ${entry.bond.tier}.`);
+    let targets: Character[];
+    if (entry.bond.with && entry.bond.with.length > 0) {
+      const seen = new Set<string>();
+      targets = [];
+      for (const ref of entry.bond.with) {
+        const who = resolveWho(g, ref);
+        if (!isCharacter(who)) throw new RuleError(`El trato solo se anota con personajes: ${ref}.`);
+        if (!seen.has(who.id)) {
+          seen.add(who.id);
+          targets.push(who);
+        }
+      }
+    } else {
+      targets = [...g.pcs.values()];
+    }
+    preparedBond = { tier, why, targets };
+  }
   let record: JournalEntry;
   if (existing) {
     existing.kind = kind;
@@ -1796,17 +1945,141 @@ export function note(g: Game, entry: NoteInput): OpResult {
     };
     g.c.journal.push(record);
   }
+
+  if (entry.role !== undefined) {
+    const role = entry.role.trim();
+    if (role) record.role = role;
+    else delete record.role;
+  }
+
+  const goalsProvided = Array.isArray(entry.goals) && entry.goals.length > 0;
+  const doneGoalsProvided = Array.isArray(entry.doneGoals) && entry.doneGoals.length > 0;
+  if (goalsProvided || doneGoalsProvided) {
+    const goals: QuestGoal[] = record.goals ? [...record.goals] : [];
+    const merge = (raw: string, done: boolean): void => {
+      const goalText = raw.trim();
+      if (!goalText) return;
+      const goalKey = textKey(goalText);
+      const found = goals.find((goal) => textKey(goal.text) === goalKey || goal.id === raw);
+      if (found) {
+        if (done) found.done = true;
+        return;
+      }
+      goals.push({ id: g.newId(), text: goalText, done });
+    };
+    for (const goal of entry.goals ?? []) merge(goal, false);
+    for (const goal of entry.doneGoals ?? []) merge(goal, true);
+    record.goals = goals;
+  }
+  if (kind === 'quest' && isDoneQuestState(state) && record.goals?.length) {
+    record.goals = record.goals.map((goal) => ({ ...goal, done: true }));
+  }
+
+  if (preparedBond) {
+    const { tier, why, targets } = preparedBond;
+    const bonds: NpcBond[] = record.bonds ? [...record.bonds] : [];
+    for (const target of targets) {
+      const index = bonds.findIndex((bond) => bond.characterId === target.id);
+      if (index < 0) {
+        bonds.push({
+          characterId: target.id,
+          tier,
+          why,
+          history: [{ tier, why, chapter: g.c.chapter.number, at: g.now }],
+        });
+      } else {
+        const current = bonds[index]!;
+        if (current.tier !== tier) {
+          bonds[index] = {
+            ...current,
+            tier,
+            why,
+            history: [
+              ...(current.history ?? []),
+              { tier, why, chapter: g.c.chapter.number, at: g.now },
+            ],
+          };
+        } else {
+          bonds[index] = { ...current, why };
+        }
+      }
+    }
+    record.bonds = bonds;
+  }
+
+  if (kind === 'npc') {
+    const insidePlaceId = resolveInsidePlaceId(g.c, entry.inside);
+    if (isNew) {
+      record.placeId = insidePlaceId ?? region.hereId ?? null;
+    } else if (entry.inside !== undefined && entry.inside !== null && entry.inside !== '') {
+      record.placeId = insidePlaceId ?? region.hereId ?? null;
+    }
+  }
+  addSeen(record, g.c.chapter.number);
+  if (!record.createdAt) record.createdAt = g.now;
+
+  if (kind === 'place') {
+    putPlace(g.c, record.id, {
+      inside: entry.inside,
+      direction: entry.direction,
+      distance: entry.distance,
+      linkFrom: region.hereId,
+    });
+  }
+
   const lines = secret ? [] : isNew || textChanged ? [`Nota: ${record.title}`] : [];
   if (lines.length > 0) event(g, 'journal', lines);
+  const goalText = record.goals?.length
+    ? `Metas: ${record.goals.map((goal) => `${goal.done ? '[x]' : '[ ]'} ${goal.text}`).join('; ')}`
+    : '';
+  const bondsText = record.bonds?.length
+    ? `Trato: ${record.bonds
+        .map((bond) => `${g.pcs.get(bond.characterId)?.name ?? 'personaje'}: ${NOMBRE_TRATO[bond.tier] ?? bond.tier} (${bond.why})`)
+        .join('; ')}`
+    : '';
   return opResult(
     lines,
     joinSentences([
       `${isNew ? 'Nota creada' : 'Nota actualizada'}: ${record.title} (${record.kind})`,
       record.text,
       record.hidden ? `Solo tú: ${record.hidden}` : '',
+      record.role ? `Papel: ${record.role}` : '',
       record.state ? `Estado: ${record.state}` : '',
+      goalText,
+      bondsText,
       record.knownBy ? `Lo saben: ${record.knownBy}` : '',
       record.secret ? '[secreta]' : '',
     ]),
   );
+}
+
+export interface CloseChapterInput {
+  nextTitle: string;
+  summary: string;
+  moments: string[];
+  title?: string;
+}
+
+export function closeChapter(g: Game, input: CloseChapterInput): OpResult {
+  const current = g.c.chapter;
+  const record: ChapterRecord = {
+    number: current.number,
+    title: current.title.trim() ? current.title : (input.title ?? ''),
+    summary: input.summary,
+    moments: [...input.moments],
+    closedAt: g.now,
+  };
+  g.c.chapters = [...(g.c.chapters ?? []), record];
+  const number = current.number + 1;
+  g.c.chapter = { number, title: input.nextTitle };
+  const line = `Comienza el capítulo ${number}: ${input.nextTitle}`;
+  event(g, 'journal', [line]);
+  emit(g, {
+    kind: 'chapter',
+    userId: null,
+    characterId: null,
+    text: line,
+    data: null,
+  });
+  return opResult([line], `${line}.`);
 }

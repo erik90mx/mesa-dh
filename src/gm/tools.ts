@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import type { ActionRef } from '../shared/types.ts';
+import { BOND_TIERS } from '../shared/types.ts';
+import { tratoDe } from '../shared/trato.ts';
 import { askRoll, attack } from '../engine/roll-flow.ts';
 import { actionUseLineFor, useAction } from '../engine/actions.ts';
 import {
@@ -9,11 +11,12 @@ import {
   splitConditionName,
 } from '../engine/conditions.ts';
 import { RuleError } from '../engine/error.ts';
-import { emit, event, resolveWho } from '../engine/game.ts';
+import { resolveWho } from '../engine/game.ts';
 import type { Game } from '../engine/game.ts';
 import {
   activate,
   adjust,
+  closeChapter,
   countdown,
   endCombat,
   give,
@@ -329,6 +332,30 @@ function listOf<T>(item: z.ZodType<T>, mode: ListMode = 'names'): z.ZodType<T[]>
 
 function optList<T>(item: z.ZodType<T>, mode: ListMode = 'names'): z.ZodType<T[] | undefined> {
   return listOf(item, mode).optional() as unknown as z.ZodType<T[] | undefined>;
+}
+
+function sentenceList(item: z.ZodType<string>): z.ZodType<string[]> {
+  return z.preprocess((value) => {
+    if (value === undefined || value === null) return value;
+    if (Array.isArray(value)) {
+      return value.map((entry) => (typeof entry === 'string' ? entry.trim() : entry));
+    }
+    if (typeof value !== 'string') return [value];
+    const parts = value
+      .split(/\n|;/)
+      .map((entry) => entry.trim())
+      .filter(Boolean);
+    const out: string[] = [];
+    for (const part of parts) {
+      const sentences = part
+        .split(/(?<=[.!?…])\s+/u)
+        .map((entry) => entry.trim())
+        .filter(Boolean);
+      if (sentences.length > 1) out.push(...sentences);
+      else out.push(part);
+    }
+    return out;
+  }, z.array(item)) as unknown as z.ZodType<string[]>;
 }
 
 function enumOf<T extends string>(values: readonly T[], mapper: (value: unknown) => string): z.ZodType<T> {
@@ -730,6 +757,9 @@ export function toolDefs(g: Game): ToolDef[] {
             ...(images.length > 0 ? { enum: images } : {}),
           },
           entorno: { type: 'string', description: 'Nombre del entorno.' },
+          dentro_de: { type: 'string', description: 'Lugar que lo contiene, si está dentro de otro.' },
+          rumbo: { type: 'string', description: 'Rumbo: norte, noreste, este, sureste, sur, suroeste, oeste o noroeste.' },
+          distancia: { type: 'string', description: 'Distancia: cerca, unas horas, medio día, un día o varios días.' },
         },
         ['titulo', 'lugar', 'descripcion', 'tipo'],
       ),
@@ -766,6 +796,19 @@ export function toolDefs(g: Game): ToolDef[] {
             description: 'Retrato del PNJ.',
             ...(portraits.length > 0 ? { enum: portraits } : {}),
           },
+          metas: { type: 'array', items: { type: 'string' }, description: 'Pasos de la misión.' },
+          metas_cumplidas: { type: 'array', items: { type: 'string' }, description: 'Pasos ya cumplidos.' },
+          papel: { type: 'string', description: 'Quién es el PNJ, en pocas palabras: "herrera de Hollowmere".' },
+          trato: {
+            type: 'string',
+            enum: ['hostil', 'antipatia', 'recelo', 'neutral', 'cordial', 'amistad', 'confianza', 'devocion'],
+            description: 'Grado de trato: hostil, antipatia, recelo, neutral, cordial, amistad, confianza o devocion.',
+          },
+          trato_con: { type: 'array', items: { type: 'string' }, description: 'Personajes con quienes cambia el trato; si falta, con todos.' },
+          trato_motivo: { type: 'string', description: 'Por qué cambia el trato.' },
+          dentro_de: { type: 'string', description: 'Lugar que lo contiene, si está dentro de otro.' },
+          rumbo: { type: 'string', description: 'Rumbo: norte, noreste, este, sureste, sur, suroeste, oeste o noroeste.' },
+          distancia: { type: 'string', description: 'Distancia: cerca, unas horas, medio día, un día o varios días.' },
         },
         ['tipo', 'titulo', 'texto'],
       ),
@@ -795,8 +838,17 @@ export function toolDefs(g: Game): ToolDef[] {
       description:
         'Cierra el capítulo y abre el siguiente; no la uses al final de cada escena.',
       parameters: schemaProps(
-        { titulo_nuevo: { type: 'string', description: 'Título del capítulo siguiente.' } },
-        ['titulo_nuevo'],
+        {
+          titulo_nuevo: { type: 'string', description: 'Título del capítulo siguiente.' },
+          resumen: { type: 'string', description: 'Resumen del capítulo que cierra, de 2 a 4 frases.' },
+          momentos: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'Momentos que se recordarán, de 2 a 5 frases.',
+          },
+          titulo: { type: 'string', description: 'Título del capítulo que cierra, si no tenía.' },
+        },
+        ['titulo_nuevo', 'resumen', 'momentos'],
       ),
     },
     {
@@ -1343,6 +1395,9 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           ),
           imagen: optStr,
           entorno: optStr,
+          dentro_de: optStr,
+          rumbo: optStr,
+          distancia: optStr,
         });
         const args = parseTool(schema, input, name);
         const scene: NewSceneInput = {
@@ -1352,6 +1407,9 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           kind: args.tipo,
           image: args.imagen ?? null,
           environment: args.entorno ?? null,
+          inside: args.dentro_de ?? null,
+          direction: args.rumbo ?? null,
+          distance: args.distancia ?? null,
         };
         const result = newScene(g, scene);
         outcome = { result: result.guide };
@@ -1397,6 +1455,15 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           oculto: optStr,
           secreto: optBool,
           retrato: optStr,
+          metas: optList(reqStr, 'lines'),
+          metas_cumplidas: optList(reqStr, 'lines'),
+          papel: optStr,
+          trato: enumOf(BOND_TIERS, (value) => tratoDe(value) ?? '').optional(),
+          trato_con: optList(reqStr),
+          trato_motivo: optStr,
+          dentro_de: optStr,
+          rumbo: optStr,
+          distancia: optStr,
         });
         const args = parseTool(schema, input, name);
         const entry: NoteInput = {
@@ -1408,6 +1475,21 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
           knownBy: args.saben,
           secret: args.secreto,
           portrait: args.retrato ?? null,
+          role: args.papel,
+          goals: args.metas,
+          doneGoals: args.metas_cumplidas,
+          ...(args.trato
+            ? {
+                bond: {
+                  tier: args.trato,
+                  with: args.trato_con,
+                  why: args.trato_motivo ?? '',
+                },
+              }
+            : {}),
+          inside: args.dentro_de ?? null,
+          direction: args.rumbo ?? null,
+          distance: args.distancia ?? null,
         };
         const result = note(g, entry);
         outcome = { result: result.guide };
@@ -1435,20 +1517,30 @@ export function runTool(g: Game, call: ToolCall, context?: ToolRunContext): Tool
         break;
       }
       case 'cerrar_capitulo': {
-        const schema = z.object({ titulo_nuevo: reqStr });
-        const args = parseTool(schema, input, name);
-        const number = g.c.chapter.number + 1;
-        g.c.chapter = { number, title: args.titulo_nuevo };
-        const line = `Comienza el capítulo ${number}: ${args.titulo_nuevo}`;
-        event(g, 'journal', [line]);
-        emit(g, {
-          kind: 'chapter',
-          userId: null,
-          characterId: null,
-          text: line,
-          data: null,
+        if (
+          input.resumen === undefined ||
+          input.resumen === null ||
+          (typeof input.resumen === 'string' && !input.resumen.trim())
+        ) {
+          throw new RuleError('Falta el resumen del capítulo (de 2 a 4 frases).');
+        }
+        const schema = z.object({
+          titulo_nuevo: reqStr,
+          resumen: reqStr,
+          momentos: sentenceList(reqStr).refine(
+            (list) => list.length >= 1,
+            'Indica los momentos del capítulo.',
+          ),
+          titulo: optStr,
         });
-        outcome = { result: `${line}.` };
+        const args = parseTool(schema, input, name);
+        const result = closeChapter(g, {
+          nextTitle: args.titulo_nuevo,
+          summary: args.resumen,
+          moments: args.momentos,
+          title: args.titulo,
+        });
+        outcome = { result: result.guide };
         break;
       }
       case 'buscar_adversarios': {

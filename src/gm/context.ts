@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
-import type { Character, JournalEntry, Message } from '../shared/types.ts';
+import type { ChapterRecord, Character, JournalEntry, Message } from '../shared/types.ts';
 import { TRAITS } from '../shared/types.ts';
+import { NOMBRE_TRATO } from '../shared/trato.ts';
 import type { Game } from '../engine/game.ts';
 import { adversaryDifficulty, damageTypeNames, joinNames, joinSentences, rangeName, traitName } from '../engine/game.ts';
 import { outcomeName } from '../engine/rolls.ts';
+import { ensureRegion } from '../engine/region.ts';
 import { sheetOf, tierOf } from '../engine/sheet.ts';
 import type { ChatMessage } from './llm.ts';
 import { pickNames } from './names.ts';
@@ -408,6 +410,52 @@ function sheetNow(g: Game, input: string, recentText: string): string {
     scene.text ? `— ${scene.text}` : '',
   ].filter(Boolean);
   lines.push(sceneBits.join(' '));
+  const region = ensureRegion(c);
+  if (region.hereId) {
+    const here = region.places.find((place) => place.id === region.hereId);
+    const hereNote = here ? c.journal.find((entry) => entry.id === here.id) : undefined;
+    if (here && hereNote) {
+      const parent = here.insideOf
+        ? c.journal.find((entry) => entry.id === here.insideOf)
+        : undefined;
+      lines.push(`Están en: ${hereNote.title}${parent ? ` (dentro de ${parent.title})` : ''}.`);
+    }
+  }
+  if (region.places.length > 0) {
+    const here = region.hereId
+      ? region.places.find((place) => place.id === region.hereId)
+      : undefined;
+    const linked = new Set(here?.links ?? []);
+    const noteIndex = new Map(c.journal.map((entry, index) => [entry.id, index]));
+    const recency = (place: (typeof region.places)[number]): [number, number] => {
+      const note = c.journal.find((entry) => entry.id === place.id);
+      const at =
+        Date.parse(note?.updatedAt || '') ||
+        Date.parse(note?.createdAt || '') ||
+        0;
+      return [at, noteIndex.get(place.id) ?? -1];
+    };
+    const ordered = region.places
+      .filter((place) => place.id !== region.hereId)
+      .sort((a, b) => {
+        const aLinked = linked.has(a.id) ? 0 : 1;
+        const bLinked = linked.has(b.id) ? 0 : 1;
+        if (aLinked !== bLinked) return aLinked - bLinked;
+        const [aAt, aIndex] = recency(a);
+        const [bAt, bIndex] = recency(b);
+        if (aAt !== bAt) return bAt - aAt;
+        return bIndex - aIndex;
+      })
+      .slice(0, 12);
+    const known = ordered
+      .map((place) => {
+        const note = c.journal.find((entry) => entry.id === place.id);
+        if (!note) return '';
+        return `${note.title} (${place.visited ? 'visitado' : 'sin visitar'})`;
+      })
+      .filter(Boolean);
+    if (known.length > 0) lines.push(`Lugares conocidos: ${known.join(', ')}.`);
+  }
   const active = activeNames(g);
   lines.push(
     `Capítulo ${c.chapter.number}: ${c.chapter.title || '—'} · Sesión ${c.session.number} · Miedo ${c.fear} · Foco ${c.turn.spotlight === 'gm' ? 'DJ' : 'jugadores'} · Activaciones gratis ${c.turn.freeMoves}${active.length > 0 ? ` · Ya activados: ${active.join(', ')}` : ''}`,
@@ -519,6 +567,57 @@ function noteScore(entry: JournalEntry, targetWords: Set<string>): number {
   return score + bodyHits;
 }
 
+function bondText(entry: JournalEntry, g: Game): string {
+  if (!entry.bonds || entry.bonds.length === 0) return '';
+  const parts = entry.bonds
+    .map((bond) => {
+      const name = g.pcs.get(bond.characterId)?.name;
+      if (!name) return '';
+      const tier = NOMBRE_TRATO[bond.tier] ?? bond.tier;
+      return `${name}: ${tier}${bond.why ? ` (${bond.why})` : ''}`;
+    })
+    .filter(Boolean);
+  return parts.length > 0 ? `Trato: ${parts.join('; ')}.` : '';
+}
+
+function goalsText(entry: JournalEntry): string {
+  if (!entry.goals || entry.goals.length === 0) return '';
+  return `Metas: ${entry.goals
+    .map((goal) => `${goal.done ? '[x]' : '[ ]'} ${goal.text}`)
+    .join('; ')}.`;
+}
+
+function chapterLines(chapters: ChapterRecord[], maxTokens: number): string[] {
+  if (chapters.length === 0) return [];
+  const raw: string[] = ['Capítulos cerrados:'];
+  const withSummaryFrom = Math.max(0, chapters.length - 3);
+  chapters.forEach((chapter, index) => {
+    const title = chapter.title?.trim() || 'Sin título';
+    if (index >= withSummaryFrom) {
+      const summary = chapter.summary?.trim() ?? '';
+      raw.push(`- ${chapter.number}. ${title}${summary ? `: ${summary}` : ''}`);
+    } else {
+      raw.push(`- ${chapter.number}. ${title}`);
+    }
+  });
+  const out: string[] = [];
+  let tokens = 0;
+  for (const line of raw) {
+    let kept = line;
+    let cost = estimate(`${kept}\n`);
+    if (tokens + cost > maxTokens) {
+      const room = Math.max(20, Math.floor((maxTokens - tokens) * 3.5) - 1);
+      if (room < 20 || tokens >= maxTokens) break;
+      kept = `${kept.slice(0, room).trimEnd()}…`;
+      cost = estimate(`${kept}\n`);
+      if (tokens + cost > maxTokens) break;
+    }
+    out.push(kept);
+    tokens += cost;
+  }
+  return out;
+}
+
 function notesBlock(g: Game, input: string, recentText: string): string {
   const inputWords = new Set(noteWords(input));
   const recentWords = new Set(noteWords(recentText));
@@ -535,32 +634,39 @@ function notesBlock(g: Game, input: string, recentText: string): string {
     return b.index - a.index;
   });
 
+  const chapters = chapterLines(g.c.chapters ?? [], 1200);
+  const chapterTokens = chapters.reduce((sum, line) => sum + estimate(`${line}\n`), 0);
+  const maxNoteTokens = Math.max(400, 2500 - chapterTokens);
   const lines: string[] = ['[NOTAS]'];
-  let tokens = estimate('[NOTAS]');
+  let tokens = estimate('[NOTAS]\n');
   let added = 0;
   for (const { entry } of entries) {
     const parts = [
       `[${kindLabel(entry.kind)}] ${entry.title}`,
+      entry.role ? `Papel: ${entry.role}.` : '',
       entry.state ? `(${entry.state})` : '',
       entry.knownBy ? `Lo saben: ${entry.knownBy}.` : '',
       entry.secret ? '[secreta]' : '',
       entry.text,
       entry.hidden ? `Solo tú: ${entry.hidden}` : '',
+      goalsText(entry),
+      bondText(entry, g),
     ].filter(Boolean);
     let line = `- ${parts.join(' ')}`;
-    let cost = estimate(line);
-    if (tokens + cost > 2500) {
+    let cost = estimate(`${line}\n`);
+    if (tokens + cost > maxNoteTokens) {
       if (added > 0) break;
-      const room = Math.max(80, Math.floor((2500 - tokens) * 3.5));
+      const room = Math.max(80, Math.floor((maxNoteTokens - tokens) * 3.5) - 1);
       line = `${line.slice(0, room).trimEnd()}…`;
-      cost = estimate(line);
+      cost = estimate(`${line}\n`);
     }
     lines.push(line);
     tokens += cost;
     added += 1;
-    if (tokens >= 2500) break;
+    if (tokens >= maxNoteTokens) break;
   }
   if (added === 0) lines.push('Sin notas.');
+  if (chapters.length > 0) lines.push(...chapters);
   return lines.join('\n');
 }
 

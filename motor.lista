@@ -76,6 +76,8 @@
 /src/lib/motion/pill.ts
 /src/lib/motion/pointer.ts
 /src/lib/openai-responses.ts
+/src/lib/overworld/logic.ts
+/src/lib/overworld/places.ts
 /src/lib/placeholders.ts
 /src/lib/safe-storage.ts
 /src/lib/schemas/game-settings-options.ts

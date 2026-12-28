@@ -8,6 +8,7 @@ import { tutear } from './tuteo.ts';
 import { fit, historyMessages, systemPrompt, turnMessage } from './context.ts';
 import { runTool, toolDefs } from './tools.ts';
 import type { ToolOutcome } from './tools.ts';
+import { markMentions } from '../engine/gm-moves.ts';
 import { updateMemory } from './memory.ts';
 import { updateSuggestions } from './suggest.ts';
 
@@ -631,6 +632,7 @@ export function createTurns(deps: TurnDeps): Turns {
               text: clean,
               data: null,
             });
+            markMentions(fresh, clean);
           });
         }
         save(id, doc);
