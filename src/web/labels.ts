@@ -12,42 +12,31 @@ import {
   Sword,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import type {
-  AdversaryType,
-  CardDef,
-  DamageType,
-  Domain,
-  DualityOutcome,
-  Range,
-  Tier,
-  Trait,
-} from '../shared/types.ts';
+import type { Domain } from '../shared/types.ts';
+import {
+  EJEMPLOS_RASGO,
+  NOMBRE_DANO,
+  NOMBRE_DISTANCIA,
+  NOMBRE_DOMINIO,
+  NOMBRE_RANGO,
+  NOMBRE_RASGO,
+  NOMBRE_RESULTADO,
+  NOMBRE_TIPO_ADVERSARIO,
+  NOMBRE_TIPO_CARTA,
+  NOMBRE_TIPO_ENTORNO,
+} from '../shared/nombres.ts';
 
-export const NOMBRE_RASGO: Record<Trait, string> = {
-  agility: 'Agilidad',
-  strength: 'Fuerza',
-  finesse: 'Destreza',
-  instinct: 'Instinto',
-  presence: 'Presencia',
-  knowledge: 'Conocimiento',
-};
-
-export const EJEMPLOS_RASGO: Record<Trait, string> = {
-  agility: 'Correr, esquivar, saltar, trepar',
-  strength: 'Cargar, empujar, golpear, levantar',
-  finesse: 'Colarte, ocultarte, maniobrar con precisión',
-  instinct: 'Observar, rastrear, percibir, reaccionar',
-  presence: 'Convencer, intimidar, inspirar, mandar',
-  knowledge: 'Recordar, analizar, descifrar, invocar',
-};
-
-export const NOMBRE_DISTANCIA: Record<Range | 'self', string> = {
-  melee: 'cuerpo a cuerpo',
-  veryClose: 'muy cerca',
-  close: 'cerca',
-  far: 'lejos',
-  veryFar: 'muy lejos',
-  self: 'ti mismo',
+export {
+  EJEMPLOS_RASGO,
+  NOMBRE_DANO,
+  NOMBRE_DISTANCIA,
+  NOMBRE_DOMINIO,
+  NOMBRE_RANGO,
+  NOMBRE_RASGO,
+  NOMBRE_RESULTADO,
+  NOMBRE_TIPO_ADVERSARIO,
+  NOMBRE_TIPO_CARTA,
+  NOMBRE_TIPO_ENTORNO,
 };
 
 export interface InfoDominio {
@@ -57,29 +46,16 @@ export interface InfoDominio {
 }
 
 export const DOMINIOS: Record<Domain, InfoDominio> = {
-  arcana: { nombre: 'Arcano', color: 'var(--dominio-arcana)', icono: Sparkles },
-  blade: { nombre: 'Hoja', color: 'var(--dominio-blade)', icono: Sword },
-  bone: { nombre: 'Hueso', color: 'var(--dominio-bone)', icono: Bone },
-  codex: { nombre: 'Códice', color: 'var(--dominio-codex)', icono: BookOpen },
-  dread: { nombre: 'Pavor', color: 'var(--dominio-dread)', icono: Eye },
-  grace: { nombre: 'Gracia', color: 'var(--dominio-grace)', icono: HeartHandshake },
-  midnight: { nombre: 'Medianoche', color: 'var(--dominio-midnight)', icono: Moon },
-  sage: { nombre: 'Salvia', color: 'var(--dominio-sage)', icono: Leaf },
-  splendor: { nombre: 'Esplendor', color: 'var(--dominio-splendor)', icono: Sun },
-  valor: { nombre: 'Valor', color: 'var(--dominio-valor)', icono: Flame },
-};
-
-export const NOMBRE_DOMINIO: Record<Domain, string> = {
-  arcana: DOMINIOS.arcana.nombre,
-  blade: DOMINIOS.blade.nombre,
-  bone: DOMINIOS.bone.nombre,
-  codex: DOMINIOS.codex.nombre,
-  dread: DOMINIOS.dread.nombre,
-  grace: DOMINIOS.grace.nombre,
-  midnight: DOMINIOS.midnight.nombre,
-  sage: DOMINIOS.sage.nombre,
-  splendor: DOMINIOS.splendor.nombre,
-  valor: DOMINIOS.valor.nombre,
+  arcana: { nombre: NOMBRE_DOMINIO.arcana, color: 'var(--dominio-arcana)', icono: Sparkles },
+  blade: { nombre: NOMBRE_DOMINIO.blade, color: 'var(--dominio-blade)', icono: Sword },
+  bone: { nombre: NOMBRE_DOMINIO.bone, color: 'var(--dominio-bone)', icono: Bone },
+  codex: { nombre: NOMBRE_DOMINIO.codex, color: 'var(--dominio-codex)', icono: BookOpen },
+  dread: { nombre: NOMBRE_DOMINIO.dread, color: 'var(--dominio-dread)', icono: Eye },
+  grace: { nombre: NOMBRE_DOMINIO.grace, color: 'var(--dominio-grace)', icono: HeartHandshake },
+  midnight: { nombre: NOMBRE_DOMINIO.midnight, color: 'var(--dominio-midnight)', icono: Moon },
+  sage: { nombre: NOMBRE_DOMINIO.sage, color: 'var(--dominio-sage)', icono: Leaf },
+  splendor: { nombre: NOMBRE_DOMINIO.splendor, color: 'var(--dominio-splendor)', icono: Sun },
+  valor: { nombre: NOMBRE_DOMINIO.valor, color: 'var(--dominio-valor)', icono: Flame },
 };
 
 export const COLOR_DOMINIO: Record<Domain, string> = {
@@ -107,46 +83,3 @@ export const ICONO_DOMINIO: Record<Domain, LucideIcon> = {
   splendor: DOMINIOS.splendor.icono,
   valor: DOMINIOS.valor.icono,
 };
-
-export const NOMBRE_DANO: Record<DamageType, string> = {
-  physical: 'físico',
-  magical: 'mágico',
-};
-
-export const NOMBRE_RESULTADO: Record<DualityOutcome, string> = {
-  crit: 'crítico',
-  successHope: 'éxito con Esperanza',
-  successFear: 'éxito con Miedo',
-  failHope: 'fallo con Esperanza',
-  failFear: 'fallo con Miedo',
-  success: 'éxito',
-  fail: 'fallo',
-};
-
-export const NOMBRE_RANGO: Record<Tier, string> = {
-  1: 'Rango 1',
-  2: 'Rango 2',
-  3: 'Rango 3',
-  4: 'Rango 4',
-};
-
-export const NOMBRE_TIPO_CARTA: Record<CardDef['type'], string> = {
-  ability: 'Habilidad',
-  spell: 'Hechizo',
-  grimoire: 'Grimorio',
-};
-
-export const NOMBRE_TIPO_ADVERSARIO: Record<AdversaryType, string> = {
-  bruiser: 'Bruto',
-  horde: 'Horda',
-  leader: 'Líder',
-  minion: 'Esbirro',
-  ranged: 'Tirador',
-  skulk: 'Acechador',
-  social: 'Social',
-  solo: 'Solitario',
-  standard: 'Estándar',
-  support: 'Apoyo',
-  colossus: 'Coloso',
-};
-
