@@ -1,6 +1,8 @@
+import { resolve } from 'node:path';
 import { describe, expect, test, vi } from 'vitest';
 import { defaultDraft } from '../src/engine/build.ts';
 import { createApp } from '../src/server/app.ts';
+import { readConfig } from '../src/server/config.ts';
 import { openDatabase } from '../src/server/db.ts';
 import type { CampaignView, Character, CharacterView, LiveEvent, User } from '../src/shared/types.ts';
 import {
@@ -19,6 +21,11 @@ const jsonHeaders = (token: string, extra: Record<string, string> = {}) =>
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 describe('correcciones del servidor', () => {
+  test('la carpeta de datos es siempre una ruta completa', () => {
+    expect(readConfig({}).dataDir).toBe(resolve('datos'));
+    expect(readConfig({ DATA_DIR: '/datos' }).dataDir).toBe('/datos');
+  });
+
   test('1. auth usa username y user null con 200 es sin sesión', async () => {
     const game = fakeGame();
     let payload: unknown = {

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 export interface Config {
   port: number;
@@ -57,7 +58,8 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     port: Number.isFinite(portValue) && portValue > 0 ? portValue : 3006,
     host: clean(env.HOST) || '0.0.0.0',
-    dataDir: clean(env.DATA_DIR) || './datos',
+    // Completa: con una relativa, si borran la carpeta de trabajo, el respaldo de cada hora no termina nunca.
+    dataDir: resolve(clean(env.DATA_DIR) || './datos'),
     gameUrl: (clean(env.GAME_URL) || 'http://127.0.0.1:3005').replace(/\/+$/, ''),
     llmBaseUrl: (clean(env.LLM_BASE_URL) || 'https://ollama.com/v1').replace(/\/+$/, ''),
     llmModel: clean(env.LLM_MODEL) || 'deepseek-v4.1-flash:1214',
