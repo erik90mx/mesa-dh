@@ -3,14 +3,13 @@ import type { FormEvent } from 'react';
 import type { CampaignCard } from '../../shared/types.ts';
 import {
   ApiError,
-  deleteCampaign,
   getCampaigns,
   patchCampaign,
 } from '../api.ts';
 import { Enlace, go } from '../router.ts';
-import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { GameIcon } from '@/components/ui/GameIcon';
 import { MesasInicio } from './MesasInicio.tsx';
+import { borrarPartida } from '../store/dejar.ts';
 import { useMe } from '../store/me.ts';
 import {
   Boton,
@@ -100,8 +99,8 @@ export default function Inicio() {
   const [errorTitulo, setErrorTitulo] = useState<string | undefined>(undefined);
   const [guardandoTitulo, setGuardandoTitulo] = useState(false);
 
-  const [ocultandoId, setOcultandoId] = useState<string | null>(null);
-  const ocultandoRef = useRef(false);
+  const [borrandoId, setBorrandoId] = useState<string | null>(null);
+  const borrandoRef = useRef(false);
 
   useEffect(() => {
     let vivo = true;
@@ -163,24 +162,19 @@ export default function Inicio() {
     }
   };
 
-  const ocultar = async (card: CampaignCard): Promise<void> => {
-    if (ocultandoId || ocultandoRef.current) return;
-    ocultandoRef.current = true;
+  const borrar = async (card: CampaignCard): Promise<void> => {
+    if (borrandoId || borrandoRef.current) return;
+    borrandoRef.current = true;
     try {
-      const confirmado = await appConfirm(
-        `«${card.title || 'Partida sin título'}» desaparecerá para todo el grupo. Los personajes quedarán libres.`,
-        { title: '¿Ocultar la partida?', actionLabel: 'Ocultar', tone: 'danger' },
+      const hecho = await borrarPartida(
+        { id: card.id, title: card.title, status: card.status },
+        () => setBorrandoId(card.id),
       );
-      if (!confirmado) return;
-      setOcultandoId(card.id);
-      await deleteCampaign(card.id);
+      if (!hecho) return;
       setCampaigns((previos) => (previos ? previos.filter((item) => item.id !== card.id) : previos));
-      avisar('Se ocultó la partida.', { tono: 'exito' });
-    } catch (error) {
-      avisar(mensajeDeError(error), { tono: 'error' });
     } finally {
-      ocultandoRef.current = false;
-      setOcultandoId(null);
+      borrandoRef.current = false;
+      setBorrandoId(null);
     }
   };
 
@@ -231,9 +225,9 @@ export default function Inicio() {
             cards={campaigns}
             userId={me?.id ?? ''}
             canCreate={canCreate}
-            hidingId={ocultandoId}
+            deletingId={borrandoId}
             onRename={abrirRenombrar}
-            onHide={ocultar}
+            onDelete={borrar}
           />
           <TablonesInicio onUnirme={abrirUnirme} canCreate={canCreate} />
         </>

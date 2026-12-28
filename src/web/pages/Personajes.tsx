@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronRight, MoreVertical, Plus, Trash2, Trophy, Users } from 'lucide-react';
+import { ChevronRight, Copy, MoreVertical, Plus, Trash2, Trophy, UserMinus, Users } from 'lucide-react';
 import type { CharacterView } from '../../shared/types.ts';
-import { ApiError, deleteCharacter, getCampaigns, getCharacters } from '../api.ts';
+import { ApiError, copyCharacter, deleteCharacter, getCampaigns, getCharacters } from '../api.ts';
 import { Enlace } from '../router.ts';
 import { retratoDe, useContent } from '../store/content.ts';
+import { sacarPersonaje } from '../store/dejar.ts';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { Boton, Cargando, Encabezado, Retrato, Vacio, avisar } from '../kit/index.ts';
 import './Personajes.css';
@@ -22,7 +23,11 @@ export default function Personajes() {
   const [recarga, setRecarga] = useState(0);
   const [menuAbierto, setMenuAbierto] = useState<string | null>(null);
   const [borrandoId, setBorrandoId] = useState<string | null>(null);
+  const [duplicandoId, setDuplicandoId] = useState<string | null>(null);
+  const [sacandoId, setSacandoId] = useState<string | null>(null);
   const borrandoRef = useRef(false);
+  const duplicandoRef = useRef(false);
+  const sacandoRef = useRef(false);
 
   useEffect(() => {
     let vivo = true;
@@ -72,6 +77,45 @@ export default function Personajes() {
     }
   };
 
+  const sacar = async (entrada: CharacterView): Promise<void> => {
+    const campana = entrada.character.campaignId;
+    if (!campana || sacandoRef.current) return;
+    sacandoRef.current = true;
+    try {
+      const hecho = await sacarPersonaje(
+        campana,
+        entrada.character.name,
+        () => setSacandoId(entrada.character.id),
+      );
+      if (hecho) {
+        setRecarga((valor) => valor + 1);
+        setMenuAbierto(null);
+      }
+    } finally {
+      sacandoRef.current = false;
+      setSacandoId(null);
+    }
+  };
+
+  const duplicar = async (entrada: CharacterView): Promise<void> => {
+    if (duplicandoRef.current) return;
+    duplicandoRef.current = true;
+    setDuplicandoId(entrada.character.id);
+    try {
+      await copyCharacter(entrada.character.id);
+      setRecarga((valor) => valor + 1);
+      avisar(`Listo: otra copia de ${entrada.character.name}. Cada una avanza por su cuenta.`, {
+        tono: 'exito',
+      });
+      setMenuAbierto(null);
+    } catch (error) {
+      avisar(mensajeDeError(error), { tono: 'error' });
+    } finally {
+      duplicandoRef.current = false;
+      setDuplicandoId(null);
+    }
+  };
+
   return (
     <div className="personajes">
       <div className="personajes__contenido">
@@ -117,6 +161,17 @@ export default function Personajes() {
                 const partida = personaje.campaignId
                   ? campanas.get(personaje.campaignId) || 'En una partida'
                   : 'Sin partida';
+                const tituloPartida = personaje.campaignId
+                  ? campanas.get(personaje.campaignId) || null
+                  : null;
+                const lineaPartida =
+                  personaje.status === 'dead'
+                    ? tituloPartida
+                      ? `Murió en «${tituloPartida}»`
+                      : 'Murió'
+                    : personaje.campaignId
+                      ? `Partida: ${partida}`
+                      : 'Sin partida';
                 const pendientes = personaje.levelsPending ?? 0;
                 return (
                   <li key={personaje.id} className="personajes__item">
@@ -133,30 +188,46 @@ export default function Personajes() {
                           <p className="personajes__datos">
                             {clase}, nivel {personaje.level}
                           </p>
-                          <p className="personajes__datos">
-                            {personaje.campaignId ? `Partida: ${partida}` : 'Sin partida'}
-                          </p>
+                          <p className="personajes__datos">{lineaPartida}</p>
                         </div>
                         <ChevronRight className="personajes__flecha" size={20} strokeWidth={1.75} aria-hidden="true" />
                       </Enlace>
-                      {!personaje.campaignId ? (
-                        <details
-                          className="personajes__menu"
-                          open={menuAbierto === personaje.id}
-                          onToggle={(evento) => {
-                            const abierto = evento.currentTarget.open;
-                            setMenuAbierto((actual) =>
-                              abierto ? personaje.id : actual === personaje.id ? null : actual,
-                            );
-                          }}
+                      <details
+                        className="personajes__menu"
+                        open={menuAbierto === personaje.id}
+                        onToggle={(evento) => {
+                          const abierto = evento.currentTarget.open;
+                          setMenuAbierto((actual) =>
+                            abierto ? personaje.id : actual === personaje.id ? null : actual,
+                          );
+                        }}
+                      >
+                        <summary
+                          className="personajes__menu-boton"
+                          aria-label={`Opciones de ${personaje.name}`}
                         >
-                          <summary
-                            className="personajes__menu-boton"
-                            aria-label={`Opciones de ${personaje.name}`}
+                          <MoreVertical size={20} strokeWidth={1.75} aria-hidden="true" />
+                        </summary>
+                        <div className="personajes__menu-panel">
+                          {personaje.campaignId ? (
+                            <Boton
+                              variante="discreto"
+                              icono={<UserMinus size={20} strokeWidth={1.75} />}
+                              busy={sacandoId === personaje.id ? 'Sacando…' : false}
+                              onClick={() => void sacar(entrada)}
+                            >
+                              Sacar de la partida
+                            </Boton>
+                          ) : null}
+                          <Boton
+                            variante="discreto"
+                            icono={<Copy size={20} strokeWidth={1.75} />}
+                            busy={duplicandoId === personaje.id ? 'Duplicando…' : false}
+                            onClick={() => void duplicar(entrada)}
                           >
-                            <MoreVertical size={20} strokeWidth={1.75} aria-hidden="true" />
-                          </summary>
-                          <div className="personajes__menu-panel">
+                            Duplicar
+                          </Boton>
+                          {!personaje.campaignId ? (
                             <Boton
                               variante="discreto"
                               icono={<Trash2 size={20} strokeWidth={1.75} />}
@@ -165,9 +236,9 @@ export default function Personajes() {
                             >
                               Borrar
                             </Boton>
-                          </div>
-                        </details>
-                      ) : null}
+                          ) : null}
+                        </div>
+                      </details>
                     </div>
                     {pendientes > 0 ? (
                       <div className="personajes__aviso" role="status">

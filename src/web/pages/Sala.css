@@ -136,81 +136,12 @@
   text-decoration: none;
 }
 
-.sala__subapartado {
-  margin: 0;
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-17);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .sala__nota {
   margin: 0;
   color: var(--niebla);
   font-size: var(--tam-15);
   line-height: 1.4;
   max-width: var(--renglon);
-}
-
-.sala__libres {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-2);
-  list-style: none;
-}
-
-.sala__libre {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-3);
-  min-width: 0;
-  padding: var(--espacio-2);
-  border: 1px solid var(--linea);
-  border-radius: var(--bisel-ficha);
-  corner-shape: bevel;
-  background: var(--hueco);
-  box-shadow: var(--canto-hondo);
-}
-
-.sala__libre-info {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.sala__libre-nombre {
-  margin: 0;
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-17);
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.sala__libre-datos {
-  margin: 0;
-  color: var(--niebla);
-  font-size: var(--tam-13);
-  line-height: 1.35;
-}
-
-.sala__aviso {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espacio-3);
-  padding: var(--espacio-3);
-  border: 1px solid var(--sangre);
-  border-radius: var(--bisel-ficha);
-  corner-shape: bevel;
-  background: var(--sangre-hondo);
-}
-
-.sala__aviso p {
-  margin: 0;
-  flex: 1 1 200px;
 }
 
 .sala__preparando {
@@ -319,7 +250,6 @@
   }
 }
 
-
 .sala__quitar {
   flex: 0 0 auto;
 }
@@ -346,5 +276,16 @@
 }
 
 .sala__cuota .sala__error-cuerpo {
+  flex: 1 1 200px;
+}
+
+.sala__personaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.sala__personaje .sala__nota {
   flex: 1 1 200px;
 }

@@ -1,78 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import type { CharacterView } from '../../shared/types.ts';
-import { ApiError, getCharacters, seatCharacter } from '../api.ts';
 import { Enlace } from '../router.ts';
-import { retratoDe } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
-import { Boton } from '../kit/Boton.tsx';
 import { Casillas } from '../kit/Casillas.tsx';
 import { Hoja } from '../kit/Hoja.tsx';
-import { Retrato } from '../kit/Retrato.tsx';
-import { avisar } from '../kit/Avisos.tsx';
 import { HojaPersonaje } from '../sheet/HojaPersonaje.tsx';
+import { ParaSentar } from './ParaSentar.tsx';
 import './FranjaPersonaje.css';
 
-function mensajeDeError(error: unknown): string {
-  if (error instanceof ApiError) return error.message;
-  if (error instanceof Error && error.message) return error.message;
-  return 'No se pudo completar la acción. Revisa tu red e inténtalo de nuevo.';
+export interface ElegirPersonajeProps {
+  caido?: CharacterView | null;
 }
 
-export function ElegirPersonaje() {
-  const { view, ix } = useMesa();
-  const [personajes, setPersonajes] = useState<CharacterView[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [recarga, setRecarga] = useState(0);
-  const [sentandoId, setSentandoId] = useState<string | null>(null);
-  const viewId = view?.id ?? null;
+function notaDeCaido(caido: CharacterView): string {
+  const personaje = caido.character;
+  const inicio =
+    personaje.status === 'retired'
+      ? `${personaje.name} terminó su historia.`
+      : `${personaje.name} murió.`;
+  return `${inicio} Trae a otro personaje para seguir: entra en nivel ${personaje.level} y el DJ lo suma a la historia.`;
+}
 
-  useEffect(() => {
-    if (!viewId) return undefined;
-    let vivo = true;
-    getCharacters()
-      .then((lista) => {
-        if (vivo) {
-          setPersonajes(lista);
-          setError(null);
-        }
-      })
-      .catch((fallo: unknown) => {
-        if (vivo) setError(mensajeDeError(fallo));
-      });
-    return () => {
-      vivo = false;
-    };
-  }, [viewId, recarga]);
-
+export function ElegirPersonaje({ caido = null }: ElegirPersonajeProps = {}) {
+  const { view } = useMesa();
   if (!view) return null;
-  const libres = (personajes ?? []).filter((entrada) => entrada.character.campaignId === null);
-
-  const sentar = async (characterId: string): Promise<void> => {
-    if (sentandoId) return;
-    setSentandoId(characterId);
-    try {
-      await seatCharacter(view.id, characterId);
-      setPersonajes((previos) =>
-        previos
-          ? previos.map((entrada) =>
-              entrada.character.id === characterId
-                ? { ...entrada, character: { ...entrada.character, campaignId: view.id } }
-                : entrada,
-            )
-          : previos,
-      );
-    } catch (fallo) {
-      avisar(mensajeDeError(fallo), { tono: 'error' });
-    } finally {
-      setSentandoId(null);
-    }
-  };
 
   return (
     <section className="elegir" aria-label="Elegir personaje">
       <div className="elegir__cabecera">
-        <h2 className="elegir__titulo">Elige con quién juegas</h2>
+        <h2 className="elegir__titulo">
+          {caido ? 'Elige con quién sigues' : 'Elige con quién juegas'}
+        </h2>
         <Enlace
           to={`/personajes/nuevo?partida=${encodeURIComponent(view.id)}`}
           className="boton boton--secundario elegir__crear"
@@ -81,57 +40,8 @@ export function ElegirPersonaje() {
           <span>Crear personaje</span>
         </Enlace>
       </div>
-      {error ? (
-        <div className="elegir__aviso" role="alert">
-          <p>{error}</p>
-          <Boton
-            variante="secundario"
-            onClick={() => {
-              setError(null);
-              setRecarga((valor) => valor + 1);
-            }}
-          >
-            Reintentar
-          </Boton>
-        </div>
-      ) : personajes === null ? (
-        <p className="elegir__nota">Cargando tus personajes…</p>
-      ) : libres.length === 0 ? (
-        <p className="elegir__nota">
-          No tienes personajes libres para sentar. Crea uno para entrar a la mesa.
-        </p>
-      ) : (
-        <ul className="elegir__lista">
-          {libres.map((entrada) => {
-            const personaje = entrada.character;
-            const clase = ix?.cls(personaje.classId)?.name ?? null;
-            return (
-              <li key={personaje.id} className="elegir__fila">
-                <Retrato
-                  src={retratoDe(personaje)}
-                  nombre={personaje.name}
-                  alt={`Retrato de ${personaje.name}`}
-                  tam={44}
-                />
-                <div className="elegir__info">
-                  <p className="elegir__nombre">{personaje.name}</p>
-                  <p className="elegir__datos">
-                    {clase ? `${clase}, ` : ''}nivel {personaje.level}
-                  </p>
-                </div>
-                <Boton
-                  variante="secundario"
-                  busy={sentandoId === personaje.id ? 'Sentando…' : false}
-                  disabled={sentandoId !== null}
-                  onClick={() => void sentar(personaje.id)}
-                >
-                  Sentar
-                </Boton>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      {caido ? <p className="elegir__nota">{notaDeCaido(caido)}</p> : null}
+      <ParaSentar />
     </section>
   );
 }
