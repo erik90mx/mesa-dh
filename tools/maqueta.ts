@@ -23,6 +23,7 @@ import { attack as engineAttack, askRoll, resolveRoll, help as engineHelp, unrol
 import { useAction } from '../src/engine/actions.ts';
 import { emit, event } from '../src/engine/game.ts';
 import { sheetOf } from '../src/engine/sheet.ts';
+import { llenarHistoria, llenarMesa } from './maqueta-viva.ts';
 import { createTurns } from '../src/gm/turn.ts';
 import type { TurnDoc } from '../src/gm/turn.ts';
 import type { ChatMessage, ChatOptions, ChatResult, Llm } from '../src/gm/llm.ts';
@@ -127,6 +128,7 @@ function codigoPara(id: string): string {
     error: 'ERROAA',
     invitado: 'INVITA',
     cuota: 'CUOTAA',
+    viva: 'VIVAAA',
   };
   return codigos[id] ?? 'MESAAB';
 }
@@ -541,6 +543,34 @@ function sembrarHistoria(): void {
       });
     }
   });
+}
+
+function sembrarViva(): void {
+  const kael = nuevoPersonaje('Kael', 'ana', CONTENT.ix);
+  const bria = nuevoPersonaje('Bria', 'beto', CONTENT.ix);
+  const campaign = crearCampana('viva', {
+    title: 'La costa hundida',
+    status: 'playing',
+    members: [miembro(USUARIOS.ana!, kael, NOW()), miembro(USUARIOS.beto!, bria, NOW())],
+    chapter: { number: 1, title: 'El faro que gime' },
+    fear: 4,
+  });
+  campaign.countdowns = [
+    { id: NEW_ID(), name: 'La marea sube', now: 3, start: 6, kind: 'progress', loop: false, effect: 'La cantera se inunda', secret: false },
+    { id: NEW_ID(), name: 'La voz despierta', now: 2, start: 4, kind: 'consequence', loop: false, effect: 'Sale del agua', secret: true },
+  ];
+  guardarCampana(campaign, [kael, bria]);
+  TABLA.updateTable('viva', (g) => {
+    llenarHistoria(g);
+    g.c.scene.image = IMAGEN_ESCENA;
+    emit(g, { kind: 'gm', userId: null, characterId: null, text: 'El agua de la cantera sube otro escalón. Desde el fondo, una voz repite la última palabra que dijo Kael.\n\n¿Qué hacen?', data: null });
+  });
+  // Cada escena, a la hora en que llegaron a ese lugar.
+  const lugares = new Map(DB.getCampaign('viva')!.journal.map((nota) => [nota.title, nota.createdAt]));
+  for (const mensaje of DB.listAllMessages('viva')) {
+    const at = mensaje.data?.type === 'scene' ? lugares.get(mensaje.data.place) : undefined;
+    if (at) DB.raw.prepare("UPDATE messages SET at = ?, doc = json_set(doc, '$.at', ?) WHERE id = ?").run(at, at, mensaje.id);
+  }
 }
 
 function sembrarTirada(): void {
@@ -1323,6 +1353,7 @@ function sembrarTodo(): void {
   sembrarError();
   sembrarInvitado();
   sembrarCuota();
+  sembrarViva();
 }
 
 sembrarTodo();
@@ -1400,13 +1431,21 @@ APP.onError((error, c) => {
   return c.json({ error: mensaje }, 500);
 });
 
+await llenarMesa('viva', async (ruta, como, cuerpo) =>
+  APP.request(ruta, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', cookie: `dh_como=${como}` },
+    body: JSON.stringify(cuerpo),
+  }),
+);
+
 const servidor = serve({ fetch: APP.fetch, port: PORT, hostname: HOST }, (info) => {
   const base = `http://127.0.0.1:${info.port}`;
   console.log(`Maqueta en ${base}/dh/`);
   console.log('Direcciones:');
   console.log(`  ${base}/  — Inicio de D&D`);
   console.log(`  ${base}/dh/  — Inicio`);
-  for (const id of ['sala', 'historia', 'tirada', 'combate', 'golpe', 'descanso', 'muerte', 'error', 'invitado', 'cuota']) {
+  for (const id of ['sala', 'historia', 'tirada', 'combate', 'golpe', 'descanso', 'muerte', 'error', 'invitado', 'cuota', 'viva']) {
     console.log(`  ${base}/dh/partida/${id}  — ${id}`);
   }
   console.log(`  ${base}/dh/api/campaigns/sala?como=beto  — sesión de Beto con cookie`);

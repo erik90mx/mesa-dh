@@ -504,7 +504,7 @@ function sentenceJoin(parts: Array<string | null | undefined>): string {
   return parts
     .map((part) => (part ?? '').trim())
     .filter(Boolean)
-    .map((part) => (/[.!?…]$/.test(part) ? part : `${part}.`))
+    .map((part) => part[0]!.toUpperCase() + part.slice(1) + (/[.!?…]$/.test(part) ? '' : '.'))
     .join(' ');
 }
 
