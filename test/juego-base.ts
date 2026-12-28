@@ -10,6 +10,7 @@ import { content, fakeGame } from './servidor-fixture.ts';
 import type { FakeGame } from './servidor-fixture.ts';
 import { openDatabase } from '../src/server/db.ts';
 import { createLive } from '../src/server/live.ts';
+import type { Puente } from '../src/server/puente-tipos.ts';
 
 export interface TtsCall {
   url: string;
@@ -40,6 +41,7 @@ export interface JuegoOptions {
   config?: Partial<Config>;
   db?: ReturnType<typeof openDatabase>;
   game?: FakeGame;
+  puente?: Puente;
 }
 
 export function deterministicRng(): Rng {
@@ -87,6 +89,7 @@ export function makeJuegoApp(options: JuegoOptions = {}): JuegoApp {
     live,
     llm,
     fetch: fetchImpl,
+    puente: options.puente,
     rng: options.rng ?? deterministicRng(),
     config: {
       dataDir,

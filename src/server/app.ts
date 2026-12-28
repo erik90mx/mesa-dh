@@ -40,6 +40,8 @@ import { createPlayRoutes } from './routes/play.ts';
 import { createPortraitRoutes } from './routes/portraits.ts';
 import { createMotorRoutes } from './routes/motor.ts';
 import { createLibroRoutes } from './routes/libro.ts';
+import { createAmigosRoutes } from './routes/amigos.ts';
+import { avisarMiembros } from './avisos.ts';
 import { publicNotes } from './historia.ts';
 import { RUTA_BASE, RUTA_MOTOR } from '../shared/ruta.ts';
 
@@ -142,6 +144,19 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     },
     newId,
     publicNotes: (id) => publicNotes(db, id),
+    onTurnClosed: (id, { first }) => {
+      if (first) return;
+      const g = table.loadTable(id);
+      if (!g) return;
+      avisarMiembros(
+        puente,
+        live,
+        g.c,
+        'dh_turn',
+        `La historia avanzó en «${g.c.title}».`,
+        `/dh/partida/${id}`,
+      );
+    },
     config: { effort: cfg.llmEffort },
   });
   const voice = createVoice({ config: cfg, dataDir: cfg.dataDir });
@@ -301,6 +316,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   app.route(`${RUTA_BASE}/api`, createCharacterRoutes(context));
   app.route(`${RUTA_BASE}/api`, createPortraitRoutes(context));
   app.route(`${RUTA_BASE}/api`, createLibroRoutes(context));
+  app.route(`${RUTA_BASE}/api`, createAmigosRoutes(context));
   app.route(`${RUTA_BASE}/api`, createPlayRoutes(context));
   app.route(RUTA_MOTOR, createMotorRoutes(context));
 

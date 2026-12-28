@@ -1115,6 +1115,10 @@ export interface User {
   name: string;
   avatar: string | null;
   isAdmin: boolean;
+  deletionDueAt?: string | null;
+  canCreate?: boolean;
+  /** Entró con una contraseña temporal: antes de seguir debe poner la suya. */
+  mustChangePassword?: boolean;
 }
 
 export interface Me {

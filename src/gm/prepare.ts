@@ -17,6 +17,7 @@ export interface PrepareDeps {
   update<T>(id: string, fn: (g: Game) => T): T | void;
   load(id: string): Game;
   begin?: (id: string, input: string) => unknown;
+  onReady?: (id: string) => void;
   effort?: string;
   delays?: { busy: number[]; fail: number[] };
   sleep?: (ms: number) => Promise<void> | void;
@@ -222,6 +223,13 @@ export async function prepareCampaign(deps: PrepareDeps, id: string): Promise<Pr
     });
     if (typeof deps.begin === 'function') {
       await deps.begin(id, INITIAL_PLAY);
+    }
+    if (typeof deps.onReady === 'function') {
+      try {
+        deps.onReady(id);
+      } catch {
+        // Un gancho de novedades nunca puede tumbar la preparación.
+      }
     }
     return { ok: true, plan: planText, title };
   } catch (error) {
