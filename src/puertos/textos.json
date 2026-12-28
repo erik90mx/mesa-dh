@@ -113,7 +113,26 @@
     "Invite {name} to a campaign": "Invitar a {name} a una partida de DH",
     "Campaign plugins": "Plugins (solo D&D)",
     "Addons": "Complementos (solo D&D)",
-    "Kept on this device: the theme, text size, motion and reading font.": "Se guarda en este aparato y vale para los dos juegos: tamaño de letra, movimiento y letra de lectura."
+    "Kept on this device: the theme, text size, motion and reading font.": "Se guarda en este aparato y vale para los dos juegos: tamaño de letra, movimiento y letra de lectura.",
+    "Theme": "Apariencia",
+    "Help contents": "Contenido de la ayuda",
+    "Hold to talk, or hold {key}": "Mantén pulsado para hablar, o mantén {key}",
+    "The words wait in the box until you send them.": "Las palabras esperan en la caja hasta que las envíes.",
+    "Microphone access needs HTTPS. This page is plain http, so the browser blocks the mic before asking permission. Reach the app over https, or on localhost.": "El micrófono necesita HTTPS. Esta página va en http simple, así que el navegador bloquea el micrófono antes de pedir permiso. Entra por https o en localhost.",
+    "This browser does not support microphone capture.": "Este navegador no permite usar el micrófono.",
+    "No words came through. Try again a little closer to the mic.": "No llegó ninguna palabra. Inténtalo otra vez más cerca del micrófono.",
+    "Transcription failed.": "No se pudo transcribir.",
+    "The part before that is in the field.": "La parte anterior quedó en la caja.",
+    "The device's speech recognizer stopped.": "El reconocedor de voz del dispositivo se detuvo.",
+    "This device's speech recognizer is unavailable.": "El reconocedor de voz de este dispositivo no está disponible.",
+    "This server has no speech-to-text. An admin can install it under Admin > Speech.": "Este servidor no tiene dictado. Quien administra puede instalarlo en Panel > Voz.",
+    "This browser cannot record audio.": "Este navegador no puede grabar audio.",
+    "Microphone unavailable. Check the permission for this page.": "Micrófono no disponible. Revisa el permiso de esta página.",
+    "The built-in speech engine could not transcribe that.": "El motor de voz integrado no pudo transcribir eso.",
+    "The speech service could not transcribe that.": "El servicio de voz no pudo transcribir eso.",
+    "Speech service unreachable. Is odm-stt running on this server?": "No se pudo conectar con el servicio de voz. ¿Está funcionando odm-stt en este servidor?",
+    "Recording too long.": "La grabación es demasiado larga.",
+    "This server wants 16 kHz WAV for dictation. Reload the page and try again.": "Este servidor necesita WAV de 16 kHz para el dictado. Recarga la página e inténtalo de nuevo."
   },
   "contexts": {
     "New": {

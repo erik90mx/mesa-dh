@@ -881,6 +881,7 @@
   bottom: 0;
   z-index: var(--capa-franjas);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--espacio-3);
   padding: var(--espacio-3) var(--orilla) calc(var(--espacio-3) + env(safe-area-inset-bottom));

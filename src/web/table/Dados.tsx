@@ -137,7 +137,7 @@ export function Dados() {
       {quieto ? null : <div className={`dados__velo${veloVisible ? ' dados__velo--visible' : ''}`} aria-hidden="true" />}
       {contenido}
       <div className="dados__bandeja">
-        <DiceOverlay key={`${view.id}:${clave.generacion}`} rolls={rolls} enabled={enabled} sounds={true} onStage={alCaer} />
+        <DiceOverlay key={`${view.id}:${clave.generacion}`} rolls={rolls} enabled={enabled && !quieto} sounds={true} onStage={alCaer} />
       </div>
     </>
   );

@@ -134,6 +134,12 @@ export const RETOQUES = {
       1,
     ],
   ],
+  'PushToTalk.tsx': [
+    ['import { useDictation } from "@/lib/use-dictation";', 'import { useDictation } from "@/lib/use-dictation";\nimport { useT } from "@/lib/locale";', 1],
+    ['  const { state: rawState, hint, clearHint, start, stop, available } = useDictation({ onTranscript });', '  const t = useT();\n  const { state: rawState, hint, clearHint, start, stop, available } = useDictation({ onTranscript });', 1],
+    ['const label = keyName ? `Hold to talk, or hold ${keyName}` : "Hold to talk";', 'const label = keyName ? t("Hold to talk, or hold {key}", { key: keyName }) : t("Hold to talk");', 1],
+    ['title={keyName ? `${label}. The words wait in the box until you send them.` : label}', 'title={keyName ? `${label} ${t("The words wait in the box until you send them.")}` : label}', 1],
+  ],
   'RulebookReader.tsx': [
     ['"odm.rulebook.last"', '"mesa-dh.libro.ultima"', 1],
     ['"odm.rulebook.bookmarks"', '"mesa-dh.libro.separadores"', 1],

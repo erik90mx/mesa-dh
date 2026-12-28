@@ -1,5 +1,5 @@
 /* Libro de reglas: el lector es del motor (RulebookReader) y llega ya teñido (tools/motor.mjs); aquí solo se viste. Ver design-system/MASTER.md. */
-.libro { display: flex; flex-direction: column; min-height: 100dvh; background: var(--suelo); }
+.libro { display: flex; flex-direction: column; min-height: 100dvh; background: var(--suelo); overflow-x: clip; }
 /* Encima de las flores, que asoman sobre la barra. */
 .libro__barra { position: relative; z-index: 7; flex: 0 0 auto; padding: 0 var(--espacio-2); }
 .libro__cuerpo { display: flex; flex: 1 1 auto; min-height: 0; padding: 0 var(--espacio-3) var(--espacio-3); }
@@ -51,7 +51,7 @@
 .rb-cover-frame::before { top: -34px; right: -34px; left: auto; transform: scaleX(-1); }
 .rb-cover-frame::after { right: auto; bottom: -34px; left: -34px; transform: scaleY(-1); }
 .rb-cover-title { background: none; color: var(--marfil); font-family: var(--fuente-gotica); font-size: clamp(3.4rem, 8.5vw, 6.6rem); font-weight: 600; line-height: 0.95; text-shadow: var(--sombra-letra); }
-.rb-cover-sub { color: var(--marfil); font-family: var(--fuente-texto); font-size: var(--tam-17); opacity: 1; text-shadow: 0 1px 2px black; }
+.rb-cover-sub { max-width: calc(100% - 84px); text-align: center; color: var(--marfil); font-family: var(--fuente-texto); font-size: var(--tam-17); opacity: 1; text-shadow: 0 1px 2px black; }
 .rb-cover-seal { order: -1; width: clamp(150px, 20vw, 230px); margin: 0 0 0.6rem; filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.55)); }
 
 /* Controles de papel, biselados y de 44 px; con ratón, los de la barra bajan a 36. */
@@ -98,4 +98,8 @@
   .rb-leaf-scroll { padding: 1.4rem 1.2rem 1.6rem; }
   .rb-title { font-size: 2.3rem; }
   .libro__arte { width: 96px; height: 96px; }
+}
+
+html[data-reduced-motion='reduce'] .rb-cover {
+  display: none;
 }

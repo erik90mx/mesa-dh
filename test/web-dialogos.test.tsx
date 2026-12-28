@@ -4,6 +4,8 @@ import { MensajeCronica } from '../src/web/table/Cronica.tsx';
 import type { CampaignView, Message } from '../src/shared/types.ts';
 
 vi.mock('../src/web/store/me.ts', () => ({ useVoice: () => false }));
+const estilo = vi.hoisted(() => ({ valor: 'cards' }));
+vi.mock('@/lib/dialogue-style', () => ({ useDialogueStyle: () => estilo.valor }));
 
 const vista = {
   id: 'campana-prueba',
@@ -75,6 +77,19 @@ describe('MensajeCronica', () => {
     expect(nombres).toEqual(['Nara', 'Tobar']);
     expect(html.indexOf('>Nara</p>')).toBeLessThan(html.indexOf('El viento apaga'));
     expect(html.indexOf('El viento apaga')).toBeLessThan(html.indexOf('>Tobar</p>'));
+  });
+
+  it('con «Tal como está escrito» no enmarca a quien habla', () => {
+    const mensaje = crearMensaje({ id: 'm-8', kind: 'gm', seq: 8, text: '—Alto ahí —dice Nara.', userId: null, characterId: null });
+    expect(render(mensaje)).toMatch(/<p[^>]*>Nara<\/p>/);
+    estilo.valor = 'prose';
+    try {
+      const html = render(mensaje);
+      expect(html).not.toMatch(/<p[^>]*>Nara<\/p>/);
+      expect(html).toContain('—Alto ahí —dice Nara.');
+    } finally {
+      estilo.valor = 'cards';
+    }
   });
 
   it('conserva sin atribuir el habla cuando no hay atribución segura', () => {

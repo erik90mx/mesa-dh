@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { prefersReducedMotion } from '@/lib/effects-mode';
 import './Dado.css';
 
 export type TonoDado = 'esperanza' | 'miedo' | 'neutro';
@@ -87,14 +88,6 @@ function normalizarValor(valor: number | null | undefined): number | null {
   return valor;
 }
 
-function prefiereQuieto(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
-
 export interface DadoProps {
   tono?: TonoDado;
   valor?: number | null;
@@ -113,7 +106,7 @@ export function Dado({
   const idClip = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const valorNormalizado = normalizarValor(valor);
   const [caraGiro, setCaraGiro] = useState<number | null>(() => caraAlAzar());
-  const quieto = prefiereQuieto();
+  const quieto = prefersReducedMotion();
   const mostrado = estado === 'girando' && !quieto ? caraGiro : valorNormalizado;
 
   useEffect(() => {

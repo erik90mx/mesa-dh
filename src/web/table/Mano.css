@@ -11,7 +11,6 @@
   display: flex;
   align-items: center;
   gap: var(--espacio-2);
-  height: 51px;
   min-height: 51px;
   max-width: 100%;
   padding: 0 var(--orilla);
@@ -36,7 +35,6 @@
   flex: 0 0 auto;
   max-width: 260px;
   min-height: 44px;
-  height: 44px;
   padding: 0 var(--espacio-3) 0 0;
   border: 1px solid var(--corteza-clara);
   border-radius: var(--bisel-ficha);

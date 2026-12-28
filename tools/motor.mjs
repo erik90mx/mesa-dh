@@ -41,7 +41,7 @@ const TINTES = {
     flor: "#e3c15c #fdf4d8 #f4e0a6 #95761f",
   },
 };
-const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/src/lib/i18n/es.json", ...CSS_MOTOR.map((h) => `/src/app/${h}`), ...ARTE, "/src/types/dice-box-threejs.d.ts"];
+const FIJOS = ["/LICENSE", "/scripts/lib/register-alias.mjs", "/scripts/lib/font-rem.mjs", "/scripts/postcss-font-rem.mjs", "/src/lib/i18n/es.json", ...CSS_MOTOR.map((h) => `/src/app/${h}`), ...ARTE, "/src/types/dice-box-threejs.d.ts"];
 const correr = (args, opts = {}) => {
   const r = spawnSync(args[0], args.slice(1), { cwd: R, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, ...opts });
   if (r.status !== 0) throw new Error(`Falló ${args.join(" ")}: ${(r.stderr || r.stdout || "").trim()}`);

@@ -4,6 +4,7 @@ import './styles/motor.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/materiales.css';
+import './styles/apariencia.css';
 import { App } from './App.tsx';
 import { vigilarImagenes } from './imagenes.ts';
 import { vigilarVersion } from './recarga.ts';

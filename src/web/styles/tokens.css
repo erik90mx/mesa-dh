@@ -193,6 +193,13 @@
   --foco-sep: 2px;
 }
 
+html[data-lettering='plain'] {
+  --fuente-gotica: var(--fuente-texto);
+  --fuente-titulo: var(--fuente-texto);
+  --font-display: var(--fuente-texto);
+  --font-source-serif: var(--fuente-texto);
+}
+
 @media (min-width: 700px) {
   :root {
     --orilla: 24px;
