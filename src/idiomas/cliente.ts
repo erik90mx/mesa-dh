@@ -1,13 +1,42 @@
 // La web en el idioma elegido. `_t` y `_r` los pone la construcción (tools/idiomas/vite.mjs):
 // en el código las frases se escriben en español, como siempre.
 import { createElement, Fragment, type ReactNode } from 'react';
-import type { Idioma } from './idioma.ts';
+import { readStored } from '@/lib/safe-storage';
+import { localeOfTag } from '@/lib/i18n/locale';
+import { esIdioma, etiquetaDe, type Idioma } from './idioma.ts';
 import { creaLector, type Nombres } from './lineas.ts';
 import { plantilla, rellena, SIN_CATALOGO, type Catalogo } from './texto.ts';
 
 /** El de esta visita. Cambiarlo recarga la página: también cambian las constantes de los módulos. */
-export const IDIOMA: Idioma = 'es';
-const catalogo: Catalogo = SIN_CATALOGO;
+const guardado = typeof document === 'undefined' ? null : readStored('odm.locale');
+export const IDIOMA: Idioma = esIdioma(guardado)
+  ? guardado
+  : typeof document === 'undefined'
+    ? 'es'
+    : localeOfTag(document.documentElement.lang) ?? 'es';
+
+if (typeof document !== 'undefined') document.documentElement.lang = etiquetaDe(IDIOMA);
+
+let catalogo: Catalogo = SIN_CATALOGO;
+if (IDIOMA !== 'es') {
+  const direcciones = import.meta.glob('../../content/idiomas/??.json', {
+    query: '?url',
+    import: 'default',
+    eager: true,
+  }) as Record<string, string>;
+  try {
+    const entrada = Object.entries(direcciones).find(([ruta]) => ruta.endsWith(`/${IDIOMA}.json`));
+    if (entrada) {
+      const respuesta = await fetch(entrada[1]);
+      if (respuesta.ok) {
+        const cargado = (await respuesta.json()) as Partial<Catalogo>;
+        catalogo = { mesa: cargado.mesa ?? {}, web: cargado.web ?? {} };
+      }
+    }
+  } catch {
+    catalogo = SIN_CATALOGO;
+  }
+}
 
 export function _t(clave: string, valores: readonly unknown[] = []): string {
   return rellena(plantilla(clave, catalogo, IDIOMA, valores), valores);

@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { RUTA_BASE, RUTA_MOTOR } from './src/shared/ruta.ts';
 import { aliasVite } from './src/puertos/alias.mjs';
 import { motorApi, soloRaton } from './src/puertos/vite-motor.mjs';
+import { idiomas } from './tools/idiomas/vite.mjs';
 import fontRem from './motor/scripts/postcss-font-rem.mjs';
 import { genera } from './tools/motor.mjs';
 
@@ -16,7 +17,7 @@ export default defineConfig({
   root: 'src/web',
   base: `${RUTA_BASE}/`,
   publicDir: fileURLToPath(new URL('./public', import.meta.url)),
-  plugins: [motorApi(RUTA_MOTOR), react(), tailwindcss()],
+  plugins: [motorApi(RUTA_MOTOR), idiomas(), react(), tailwindcss()],
   css: { postcss: { plugins: [soloRaton, fontRem()] } },
   resolve: {
     dedupe: ['react', 'react-dom'],
