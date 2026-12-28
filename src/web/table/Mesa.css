@@ -280,4 +280,9 @@
   .mesa--combate .mesa__cronica > .cronica-caja {
     display: none;
   }
+
+  /* Las sugerencias esperan en Mesa: aquí el alto es para el mapa. */
+  .mesa--combate .caja__sugerencias {
+    display: none;
+  }
 }
