@@ -23,6 +23,8 @@ import { recursosDe } from '../recursos.ts';
 import { useContent } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { NOMBRE_DISTANCIA, NOMBRE_RASGO } from '../labels.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { enLista } from '../../idiomas/texto.ts';
 import { RetratoEditable } from './EditorRetrato.tsx';
 import { Equipo } from './Equipo.tsx';
 import {
@@ -416,7 +418,7 @@ function VistaHoja({ view, ix, mesa, propio, peligro, pausa, editar }: VistaHoja
                   <span className="hoja__ataque-dano">{attack.damageText}</span>
                 </div>
                 <p className="hoja__ataque-datos">
-                  {textoAtaqueRasgo(attack)}, {NOMBRE_DISTANCIA[attack.range] ?? attack.range}, {attack.types.map((tipo) => (tipo === 'magical' ? 'mágico' : 'físico')).join(' y ')}
+                  {textoAtaqueRasgo(attack)}, {NOMBRE_DISTANCIA[attack.range] ?? attack.range}, {enLista(attack.types.map((tipo) => (tipo === 'magical' ? 'mágico' : 'físico')), IDIOMA)}
                 </p>
               </li>
             ))}

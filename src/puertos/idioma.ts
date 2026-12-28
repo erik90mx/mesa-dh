@@ -47,7 +47,7 @@ try {
   // Node sin Vite: los textos se cargan por ruta más abajo.
 }
 
-async function cargaTextos(nombre: string): Promise<Catalog> {
+export async function cargaTextos(nombre: string): Promise<Catalog> {
   const cargar = modulos[`../web/motor/${nombre}${sufijo}.gen.json`];
   if (cargar) return (await cargar()).default ?? VACIO;
   try {

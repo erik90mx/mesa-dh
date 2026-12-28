@@ -70,10 +70,6 @@ export function indiceDeContenido(): ContentIndex | null {
   return indice;
 }
 
-export function contenidoActual(): ContentIndex | null {
-  return indice;
-}
-
 export function suscribirContenido(oyente: () => void): () => void {
   oyentesContenido.add(oyente);
   return () => {
@@ -81,10 +77,6 @@ export function suscribirContenido(oyente: () => void): () => void {
   };
 }
 
-export function ponIndiceDeContenido(ix: ContentIndex | null): void {
-  indice = ix;
-  for (const oyente of [...oyentesContenido]) oyente();
-}
 
 export function retratosDe(id: string): string[] {
   const lista = retratos[id];

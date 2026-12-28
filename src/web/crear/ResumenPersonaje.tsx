@@ -5,6 +5,8 @@ import { sheetOf } from '../../engine/sheet.ts';
 import { Boton } from '../kit/index.ts';
 import { retratosDe } from '../store/content.ts';
 import { DOMINIOS, NOMBRE_RASGO } from '../labels.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { enLista } from '../../idiomas/texto.ts';
 import { firmar, textoDesglose } from '../sheet/partes.ts';
 import { RetratoEditable } from '../sheet/EditorRetrato.tsx';
 import { personajeDeBorrador } from './logica.ts';
@@ -73,7 +75,7 @@ export function ResumenPersonaje({
           </p>
           {cls ? (
             <p className="crear-resumen__dominios">
-              Dominios: {cls.domains.map((domain) => DOMINIOS[domain].nombre).join(' y ')}
+              Dominios: {enLista(cls.domains.map((domain) => DOMINIOS[domain].nombre), IDIOMA)}
             </p>
           ) : null}
         </div>

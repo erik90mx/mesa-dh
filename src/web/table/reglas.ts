@@ -30,6 +30,7 @@ import type {
 import type { ContentIndex } from '../../engine/content.ts';
 import { IDIOMA } from '../../idiomas/cliente.ts';
 import { etiquetaDe } from '../../idiomas/idioma.ts';
+import { enLista } from '../../idiomas/texto.ts';
 import { applyDefense } from '../../engine/damage.ts';
 import { describeFormula, evalNumber } from '../../engine/formula.ts';
 import type { Vars } from '../../engine/formula.ts';
@@ -68,7 +69,7 @@ export function claseSalud(health: AdversaryView['health']): string {
 export function nombreTiposDano(types: readonly DamageType[]): string {
   const unicos = [...new Set(types)];
   if (unicos.length === 0) return NOMBRE_DANO.physical;
-  return unicos.map((tipo) => NOMBRE_DANO[tipo] ?? tipo).join(' y ');
+  return enLista(unicos.map((tipo) => NOMBRE_DANO[tipo] ?? tipo), IDIOMA);
 }
 
 export function textoDano(total: number, types: readonly DamageType[]): string {
@@ -694,7 +695,7 @@ function accionDelMotor(
     maxBlancos: Math.max(1, Math.trunc(accion.targetCount ?? 1)),
     textoBoton: textoBotonAccion(accion, esAtaque, costes),
     costes,
-    costesTexto: costes.length > 0 ? costes.map((cost) => cost.texto).join(' y ') : 'Sin costo',
+    costesTexto: costes.length > 0 ? enLista(costes.map((cost) => cost.texto), IDIOMA) : 'Sin costo',
     escalable,
     maxEscala,
     usosTexto,
@@ -802,7 +803,7 @@ function efectoDe(
     texto: effect.text ?? feature.text ?? '',
     encendido,
     costes,
-    costesTexto: costes.length > 0 ? costes.map((cost) => cost.texto).join(' y ') : 'Sin costo',
+    costesTexto: costes.length > 0 ? enLista(costes.map((cost) => cost.texto), IDIOMA) : 'Sin costo',
     puede: !motivo,
     ...(motivo ? { motivo } : {}),
   };

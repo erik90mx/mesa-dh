@@ -15,6 +15,8 @@ import { Boton } from '../kit/Boton.tsx';
 import { Campo } from '../kit/Campo.tsx';
 import { Dado } from '../kit/Dado.tsx';
 import { NOMBRE_RASGO } from '../labels.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { enLista } from '../../idiomas/texto.ts';
 import {
   costesDefensa,
   frasePvResultantes,
@@ -533,7 +535,7 @@ export function PanelDescanso({
       {faltan.length > 0 ? (
         <p className="espera__nota">
           {faltan.length === 1 ? 'Falta' : 'Faltan'}{' '}
-          {faltan.map((id) => nombreDeUsuario(id)).join(' y ')}.
+          {enLista(faltan.map((id) => nombreDeUsuario(id)), IDIOMA)}.
         </p>
       ) : (
         <p className="espera__nota">Ya eligieron todos.</p>

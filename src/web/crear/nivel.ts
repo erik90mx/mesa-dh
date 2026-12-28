@@ -12,6 +12,8 @@ import type {
 import type { ContentIndex } from '../../engine/content.ts';
 import { sheetOf, tierOf } from '../../engine/sheet.ts';
 import { NOMBRE_RASGO } from '../labels.ts';
+import { IDIOMA } from '../../idiomas/cliente.ts';
+import { enLista } from '../../idiomas/texto.ts';
 
 export const NOMBRE_AVANCE: Record<AdvanceKind, string> = {
   traits: 'Mejorar dos rasgos',
@@ -66,14 +68,14 @@ export function disponiblesDeCasilla(ch: Character, advances: Advance[], slot: L
 
 export function etiquetaAvance(advance: Advance, ix: ContentIndex, ch?: Character): string {
   if (advance.kind === 'traits' && advance.traits) {
-    return `Rasgos: ${advance.traits.map((trait) => NOMBRE_RASGO[trait]).join(' y ')}`;
+    return `Rasgos: ${enLista(advance.traits.map((trait) => NOMBRE_RASGO[trait]), IDIOMA)}`;
   }
   if (advance.kind === 'experiences' && advance.experiences) {
     const nombres = advance.experiences.map((key) => {
       const encontrada = ch?.experiences.find((exp) => exp.id === key || exp.name === key);
       return encontrada?.name ?? key;
     });
-    return `Experiencias: ${nombres.join(' y ')}`;
+    return `Experiencias: ${enLista(nombres, IDIOMA)}`;
   }
   if (advance.kind === 'card' && advance.cardId) {
     return `Carta: ${ix.card(advance.cardId)?.name ?? advance.cardId}`;

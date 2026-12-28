@@ -293,32 +293,28 @@ function reparte(es, codigoDe, todos) {
 const vacio = () => ({ messages: {}, contexts: {}, plurals: {} });
 const ordena = (obj) => Object.fromEntries(Object.keys(obj).sort().map((k) => [k, obj[k]]));
 
-function traduceParte(parteEs, idioma, es) {
+function traduceParte(parteEs, idioma) {
   if (!idioma) return vacio();
   const messages = {};
   for (const clave of Object.keys(parteEs.messages ?? {})) {
-    const valor = idioma.messages?.[clave] ?? es.messages?.[clave] ?? parteEs.messages[clave];
-    if (valor !== undefined) messages[clave] = valor;
+    if (Object.hasOwn(idioma.messages ?? {}, clave)) messages[clave] = idioma.messages[clave];
   }
   const contexts = {};
   for (const [clave, propios] of Object.entries(parteEs.contexts ?? {})) {
-    const delIdioma = idioma.contexts?.[clave] ?? {};
-    const delEspanol = es.contexts?.[clave] ?? {};
+    const delIdioma = idioma.contexts?.[clave];
+    if (!delIdioma) continue;
     const contextos = {};
     for (const contexto of Object.keys(propios)) {
-      const valor = delIdioma[contexto] ?? delEspanol[contexto] ?? propios[contexto];
-      if (valor !== undefined) contextos[contexto] = valor;
+      if (Object.hasOwn(delIdioma, contexto)) contextos[contexto] = delIdioma[contexto];
     }
-    contexts[clave] = contextos;
+    if (Object.keys(contextos).length > 0) contexts[clave] = contextos;
   }
   const plurals = {};
   for (const clave of Object.keys(parteEs.plurals ?? {})) {
-    const valor = idioma.plurals?.[clave] ?? es.plurals?.[clave] ?? parteEs.plurals[clave];
-    if (valor !== undefined) plurals[clave] = valor;
+    if (Object.hasOwn(idioma.plurals ?? {}, clave)) plurals[clave] = idioma.plurals[clave];
   }
   return { messages: ordena(messages), contexts: ordena(contexts), plurals: ordena(plurals) };
 }
-
 function leeCorrecciones(idioma) {
   const ruta = path.join(R, "content/idiomas", `motor.${idioma}.json`);
   if (!fs.existsSync(ruta)) return null;
@@ -340,7 +336,7 @@ function ponCorrecciones(partes, duenos, correcciones) {
   }
 }
 
-function escribeIdiomas(dir, esPartes, es) {
+function escribeIdiomas(dir, esPartes) {
   const duenos = { messages: new Map(), contexts: new Map(), plurals: new Map() };
   for (const [nombre, parte] of esPartes) {
     for (const campo of ["messages", "contexts", "plurals"]) {
@@ -354,7 +350,7 @@ function escribeIdiomas(dir, esPartes, es) {
     const partes = new Map();
     for (const [nombre, parteEs] of esPartes) {
       // Inglés es la fuente: solo lleva las correcciones de su archivo.
-      partes.set(nombre, idioma === "en" ? vacio() : traduceParte(parteEs, propio, es));
+      partes.set(nombre, idioma === "en" ? vacio() : traduceParte(parteEs, propio));
     }
     ponCorrecciones(partes, duenos, leeCorrecciones(idioma));
     for (const parte of partes.values()) {
@@ -381,7 +377,7 @@ export function genera() {
   const { inicial: catalogo, partes } = reparte(es, (r) => [r, codigos.get(r) ?? ""], alcanzados);
   const textos = [["textos", catalogo], ...partes.map(([nombre, parte]) => [`textos-${nombre}`, parte])];
   for (const [nombre, parte] of textos) escribe(path.join(dir, `${nombre}.gen.json`), `${JSON.stringify(parte, null, 2)}\n`);
-  escribeIdiomas(dir, new Map(textos.map(([nombre, parte]) => [nombre.startsWith("textos-") ? nombre : "textos", parte])), es);
+  escribeIdiomas(dir, new Map(textos.map(([nombre, parte]) => [nombre.startsWith("textos-") ? nombre : "textos", parte])));
   // Cuentan también las clases del motor que nombran nuestras pantallas.
   const nuestro = raices.map((r) => fs.readFileSync(path.join(R, r), "utf8")).join("\n");
   const usadas = new Set([...`${fuente}\n${nuestro}`.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));

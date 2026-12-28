@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Dices } from 'lucide-react';
 import type { MarcoCampana } from '../api.ts';
+import type { CampaignCreateInput } from '../../shared/api.ts';
 import { ApiError, createCampaign, getFrames } from '../api.ts';
 import { go } from '../router.ts';
 import { Boton, Campo, Cargando, Encabezado, Opciones, Plegado, SelectorJuego, avisar } from '../kit/index.ts';
@@ -13,6 +14,26 @@ function mensajeDeError(error: unknown): string {
   if (error instanceof ApiError) return error.message;
   if (error instanceof Error && error.message) return error.message;
   return 'No se pudo crear la partida. Revisa tu red e inténtalo de nuevo.';
+}
+
+
+export function opcionesIdioma(): { valor: Idioma; etiqueta: string }[] {
+  return IDIOMAS.map((opcion) => ({ valor: opcion, etiqueta: NOMBRE_PROPIO[opcion] }));
+}
+
+export function datosNuevaPartida(
+  marco: MarcoCampana,
+  idea: string,
+  evitar: string,
+  idioma: Idioma,
+): CampaignCreateInput {
+  return {
+    frame: marco.id,
+    title: marco.name || 'Nueva partida',
+    premise: idea.trim(),
+    avoid: evitar.trim(),
+    language: idioma,
+  };
 }
 
 export default function NuevaPartida() {
@@ -70,13 +91,7 @@ export default function NuevaPartida() {
     setCreando(true);
     setErrorGeneral(null);
     try {
-      const vista = await createCampaign({
-        frame: marco.id,
-        title: marco.name || 'Nueva partida',
-        premise: idea.trim(),
-        avoid: evitar.trim(),
-        language: idioma,
-      });
+      const vista = await createCampaign(datosNuevaPartida(marco, idea, evitar, idioma));
       go(`/partida/${vista.id}`);
     } catch (error) {
       const mensaje = mensajeDeError(error);
@@ -133,10 +148,7 @@ export default function NuevaPartida() {
               <legend className="nueva__legend">Idioma de la historia</legend>
               <Opciones
                 nombre="idioma"
-                opciones={IDIOMAS.map((opcion) => ({
-                  valor: opcion,
-                  etiqueta: NOMBRE_PROPIO[opcion],
-                }))}
+                opciones={opcionesIdioma()}
                 valor={idioma}
                 onChange={(valor) => setIdioma(valor)}
                 columnas={2}
