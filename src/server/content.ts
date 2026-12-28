@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { isWornPlace, type WornPlace } from '@/lib/srd/worn-places';
 import { indexContent, mergeSpanish } from '../engine/content.ts';
 import type { ContentIndex } from '../engine/content.ts';
 import type { ContentPack, EnvironmentDef, AdversaryDef } from '../shared/types.ts';
@@ -22,6 +23,8 @@ export interface ArtTable {
   retratos: Record<string, string[]>;
   escenas: Record<string, string>;
   pnj: Record<string, string>;
+  objetos: Record<string, string[]>;
+  lugares: Record<string, string[]>;
 }
 
 export interface PlayerContent extends Omit<ContentPack, 'adversaries' | 'environments'> {
@@ -89,6 +92,8 @@ function normalizeArt(input?: Partial<ArtTable> | null): ArtTable {
     retratos: portraitMap(input?.retratos),
     escenas: stringMap(input?.escenas),
     pnj: stringMap(input?.pnj),
+    objetos: portraitMap(input?.objetos),
+    lugares: portraitMap(input?.lugares),
   };
 }
 
@@ -100,6 +105,31 @@ function applyArt(pack: ContentPack, art: ArtTable): ContentPack {
   for (const environment of pack.environments ?? []) {
     const image = art.entornos[environment.id];
     if (image) environment.art = image;
+  }
+  const objectArt = new Map<string, string>();
+  for (const [image, ids] of Object.entries(art.objetos)) {
+    for (const id of ids) objectArt.set(id, image);
+  }
+  for (const weapon of pack.weapons ?? []) {
+    const image = objectArt.get(weapon.id);
+    if (image) weapon.art = image;
+  }
+  for (const armor of pack.armors ?? []) {
+    const image = objectArt.get(armor.id);
+    if (image) armor.art = image;
+  }
+  for (const item of pack.items ?? []) {
+    const image = objectArt.get(item.id);
+    if (image) item.art = image;
+  }
+  const objectPlace = new Map<string, WornPlace>();
+  for (const [place, ids] of Object.entries(art.lugares)) {
+    if (!isWornPlace(place)) continue;
+    for (const id of ids) objectPlace.set(id, place);
+  }
+  for (const item of pack.items ?? []) {
+    const place = objectPlace.get(item.id);
+    if (place) item.place = place;
   }
   return pack;
 }
