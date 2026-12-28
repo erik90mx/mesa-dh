@@ -99,6 +99,7 @@
 /src/components/LanguageBookDialog.tsx
 /src/components/LanguagePassage.tsx
 /src/components/ParticleCanvas.tsx
+/src/components/ThemeOrnaments.tsx
 /src/components/language-books.tsx
 /src/components/sheet/SheetDollDrag.tsx
 /src/components/sheet/SheetPaperdoll.tsx

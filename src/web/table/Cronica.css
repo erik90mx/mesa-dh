@@ -251,8 +251,11 @@
 .cronica__escena-titulo {
   margin: 0;
   padding: var(--espacio-3) var(--espacio-4) var(--espacio-1);
-  font-size: var(--tam-20);
-  line-height: 1.15;
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .cronica__escena-lugar {
@@ -271,8 +274,11 @@
 
 .cronica__capitulo {
   margin: var(--espacio-2) 0 var(--espacio-1);
-  font-size: var(--tam-26);
-  line-height: 1.12;
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .cronica__pensando {
@@ -448,4 +454,16 @@
   display: flex;
   justify-content: center;
   margin-top: var(--espacio-3);
+}
+
+@media (max-width: 1099.98px) {
+  .cronica {
+    padding-top: calc(var(--espacio-3) + 22px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .cronica {
+    padding-top: var(--espacio-3);
+  }
 }
