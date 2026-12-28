@@ -90,6 +90,12 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - **Bandeja**: toda la pantalla menos una franja abajo (232 px, o 35 % del alto si la pantalla es baja). Ahí sale el resultado, y los dados nunca quedan detrás.
 - **Resultado de la tirada**: ficha abajo al centro, 420 px como máximo, sobre la caja de texto: los dos dados dibujados a 56 px, el total grande, la frase con su color y el daño. Se va sola o con un toque.
 - **Radios y casillas de marcar**: propias (`appearance: none`), 20 px, borde `--linea-fuerte`, relleno `--esperanza` al elegir; nunca el gris del navegador.
+- **Equipo** (`InfoChipList`, `SheetPaperdoll` y `useDollDrag` del motor): cómo se ve y se acomoda lo que lleva el personaje. Tres partes, de arriba abajo:
+  1. *Lo que lleva*: una ficha de 44 px por cosa, con su dibujo redondo de 32 px, nombre y cantidad. En uso: relleno `--musgo`, borde `--linea-fuerte` y la palabra ("en la mano", "puesta"). Guardado: fondo `--noche`, borde `--linea`. Tocarla abre su texto. El oro va junto al título.
+  2. *El cuerpo*: la figura en línea `--linea-fuerte` y un lugar por prenda. Lleno: borde continuo, dibujo de 24 px y nombre. Vacío: borde punteado y qué va ahí. En la figura, punto `--hueso` donde hay algo y contorno donde no. Debajo, "Arma principal", "Arma secundaria" y "Lo demás".
+  3. *El lugar abierto*: sus filas, con dibujo, nombre, datos y un botón secundario con el verbo ("Empuñar", "Guardar", "Ponerte", "Quitarte"). El costo va en el botón ("Empuñar por 1 de Estrés"). Si no se puede, en vez del botón va la razón. "Soltar" es discreto, está aparte y pregunta antes.
+
+  Dorado solo en lo elegido: el lugar abierto y el que espera lo que se arrastra. Los colores por tipo del motor no se usan, porque el violeta es del Miedo. Con ratón también se arrastra; con el dedo y el teclado, se toca. En personajes ajenos se mira y no hay botones. En la columna de 300 la figura mide 48 px, los lugares de los lados van sin dibujo y los tres de abajo, a todo el ancho.
 - Iconos: `lucide-react`, trazo 1.75, 20 px. Nunca emojis. Botón de solo icono con `aria-label`.
 
 ## Selector de juego
@@ -127,7 +133,7 @@ La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan 
 
 **Celular acostado** (horizontal, hasta 540 px de alto y menos de 1100 de ancho). Dos columnas a todo el ancho: a la izquierda la crónica o el tablero, con todo el alto; a la derecha (de 300 a 380), adversarios, personaje, mano y caja, con la caja abajo. Una tirada, daño, descanso o muerte pendiente toma el lugar de mano y caja y se desplaza sola. Pestañas de 44, con icono y nombre en el mismo renglón. Lo último que dijo el DJ, en un renglón. El mapa de la región cabe completo sin desplazar la página. Las sugerencias del DJ siguen en un renglón que se desliza, y el botón "Entre jugadores" se queda con su icono. Acostado, y en vertical con 380 px o menos, el nombre del personaje va arriba de sus recursos.
 
-**Hoja de personaje.** Arriba, retrato, nombre y una línea con clase, subclase, nivel y pronombre; enseguida lo que se usa jugando: recursos, rasgos, defensa, ataques. El aspecto y las respuestas de la creación van al final, en "Historia y notas". Jugando, los seis rasgos van en tres columnas del ancho de su palabra.
+**Hoja de personaje.** Arriba, retrato, nombre y una línea con clase, subclase, nivel y pronombre; enseguida lo que se usa jugando: recursos, rasgos, defensa, ataques y equipo. El aspecto y las respuestas de la creación van al final, en "Historia y notas". Jugando, los seis rasgos van en tres columnas del ancho de su palabra.
 
 **Mesa, desde 1100 px.** Hoja (300, desde 1240), crónica (hasta 720), panel (de 340 a 620) y riel (76). Cada columna se desplaza sola. Al empezar una pelea el panel cambia a Combate y crece; al terminar regresa a lo que estaba. De 700 a 1099 se usa la mesa de celular, centrada.
 
