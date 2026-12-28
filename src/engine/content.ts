@@ -12,6 +12,7 @@ import type {
   EffectDef,
   EnvironmentDef,
   Feature,
+  InventoryItem,
   ItemDef,
   SubclassDef,
   TransformationDef,
@@ -290,6 +291,18 @@ function applyTranslations(value: unknown, es: Record<string, Record<string, unk
     }
   }
   for (const entry of Object.values(object)) applyTranslations(entry, es);
+}
+
+export function itemsNamed(items: InventoryItem[], ix: ContentIndex): InventoryItem[] {
+  let changed = false;
+  const out = items.map((item) => {
+    if (!item.defId) return item;
+    const def = ix.item(item.defId) ?? ix.weapon(item.defId) ?? ix.armor(item.defId);
+    if (!def || def.name === item.name) return item;
+    changed = true;
+    return { ...item, name: def.name };
+  });
+  return changed ? out : items;
 }
 
 export function mergeTexts(

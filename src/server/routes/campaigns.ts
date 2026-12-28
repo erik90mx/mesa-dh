@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
 import { clipRecap } from '@/lib/recap';
 import { copyCharacter, restAtHome } from '../../engine/copy.ts';
+import { itemsNamed } from '../../engine/content.ts';
 import { event } from '../../engine/game.ts';
 import { cardOf, viewOf } from '../../engine/view.ts';
 import type {
@@ -344,6 +345,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
       if (g.c.status === 'playing' && member.previous) {
         highest = Math.max(highest, member.previous.level);
       }
+      seated.items = itemsNamed(seated.items, g.ix);
       seated.campaignId = id;
       seated.updatedAt = now;
       if (highest > seated.level) {
