@@ -85,10 +85,10 @@
 
 .dialog-overlay { background: var(--velo); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-[role='dialog'] { background: var(--bosque); background-image: none; border: 1px solid var(--linea); border-radius: var(--bisel-panel); corner-shape: bevel; box-shadow: none; color: var(--hueso); }
-[role='dialog']::before, [role='dialog']::after { content: none; display: none; background: none; }
-[role='dialog'] :is(button, input, select, textarea), [role='dialog'] input[type='radio'] { corner-shape: bevel; }
-[role='dialog'] .sticky { background: var(--tablon); box-shadow: var(--canto); }
+[role='dialog'], [role='alertdialog'] { background: var(--panel); border: 1px solid var(--linea); border-radius: var(--bisel-panel); corner-shape: bevel; box-shadow: var(--talla); color: var(--hueso); }
+[role='dialog']::before, [role='dialog']::after, [role='alertdialog']::before, [role='alertdialog']::after { content: none; display: none; background: none; }
+[role='dialog'] :is(button, input, select, textarea), [role='alertdialog'] :is(button, input, select, textarea), [role='dialog'] input[type='radio'], [role='alertdialog'] input[type='radio'] { corner-shape: bevel; }
+[role='dialog'] .sticky, [role='alertdialog'] .sticky { background: var(--tablon); box-shadow: var(--canto); }
 
 [role='dialog'] h2, .gold-title {
   font-family: var(--font-display);
@@ -97,6 +97,20 @@
   line-height: 1.2;
   letter-spacing: 0;
   color: var(--hueso);
+  background: none;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  filter: none;
+}
+
+:is([role='dialog'], [role='alertdialog']) :is(h2, .gold-title) {
+  font-family: var(--fuente-gotica);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--flor) !important;
   background: none;
   background-image: none;
   -webkit-background-clip: border-box;
@@ -116,7 +130,7 @@
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  box-shadow: none;
+  box-shadow: var(--canto);
 }
 .theme-key:hover, .theme-key:active { background: var(--tablon-vivo); }
 .theme-key-primary { border-color: #ffe3a1; background: var(--oro); color: var(--tinta); box-shadow: var(--canto-oro); }
@@ -238,20 +252,20 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 /* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):not(.mesa__barra *):not(.mesa__rail *) {
   color: var(--hueso) !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.mesa__barra *):not(.mesa__rail *) {
   border-color: var(--linea) !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.mesa__barra *):not(.mesa__rail *) {
   background-color: var(--musgo) !important;
   background-image: none !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *):not(.mesa__barra *):not(.mesa__rail *) {
   background-image: none !important;
   box-shadow: none !important;
 }
@@ -404,11 +418,13 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   display: flex;
   align-items: stretch;
   gap: 0;
+  height: calc(var(--mesa-barra-inferior) + env(safe-area-inset-bottom));
   min-height: var(--mesa-barra-inferior);
   padding: 0 var(--espacio-1) env(safe-area-inset-bottom);
-  border-top: 1px solid var(--linea);
+  border: 0;
+  border-top: 1px solid rgb(0 0 0 / 0.5);
   background: var(--tablon);
-  box-shadow: var(--canto);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--corteza-clara) 80%, transparent);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -423,7 +439,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   gap: var(--espacio-1);
   min-height: var(--mesa-barra-inferior);
   min-width: 0;
-  padding: var(--espacio-1) 1px;
+  padding: var(--espacio-1) 0;
   border: 0;
   border-radius: var(--bisel-ficha);
   background: transparent;
@@ -437,6 +453,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .mesa__barra nav > button {
   flex: 1 1 0;
+  min-height: var(--toque);
 }
 
 .mesa__rail nav > button {
@@ -452,9 +469,8 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 .mesa__barra nav > button[aria-current='page'],
 .mesa__rail nav > button[aria-current='page'] {
   background: var(--tablon-vivo);
-  background-image: none;
   box-shadow: none;
-  color: var(--hueso);
+  color: var(--flor);
   filter: none;
 }
 
@@ -464,9 +480,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 .mesa__barra nav > button > svg,
-.mesa__rail nav > button > svg,
-.mesa__barra .rail-glyph,
-.mesa__rail .rail-glyph {
+.mesa__rail nav > button > svg {
   width: 20px;
   height: 20px;
   min-width: 20px;
@@ -480,15 +494,43 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 
 .mesa__barra .rail-glyph,
 .mesa__rail .rail-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  flex: 0 0 28px;
   padding: 0;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--redondo);
+  background: radial-gradient(circle at 50% 36%, var(--musgo), var(--noche) 80%);
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
+  scale: 1;
+  overflow: hidden;
+}
+
+.mesa__rail .rail-glyph {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  flex: 0 0 34px;
 }
 
 .mesa__barra .rail-glyph > img,
 .mesa__rail .rail-glyph > img {
   width: 100%;
   height: 100%;
+  max-width: none;
+  object-fit: contain;
+  transform: scale(1.2);
+  scale: 1 !important;
+  filter: none !important;
+  opacity: 1;
 }
 
 .mesa__barra .eyebrow,
@@ -713,9 +755,9 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
 }
 
 [role='dialog']:has(.kit-book) .gold-title {
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-26);
-  color: var(--hueso);
+  font-family: var(--fuente-gotica);
+  font-size: 1.625rem;
+  color: var(--flor);
 }
 
 .kit-book {
@@ -884,8 +926,8 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
     height: var(--toque);
     min-height: var(--toque);
     padding: 0 var(--espacio-1);
-    border: 0;
-    box-shadow: inset 0 1px 0 var(--linea);
+    border-top: 1px solid rgb(0 0 0 / 0.5);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--corteza-clara) 80%, transparent);
   }
 
   .mesa__barra nav > button {
@@ -894,6 +936,14 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
     height: var(--toque);
     min-height: var(--toque);
     padding: 0 var(--espacio-1);
+  }
+
+  .mesa__barra .rail-glyph {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    flex: 0 0 22px;
   }
 
   .mesa__barra .eyebrow {

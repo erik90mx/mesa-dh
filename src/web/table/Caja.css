@@ -135,6 +135,7 @@
   align-items: center;
   flex: 0 0 auto;
   gap: 4px;
+  min-width: var(--toque);
   min-height: var(--toque);
   padding: 0 var(--espacio-2);
   border: 1px solid var(--corteza-clara);
