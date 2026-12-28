@@ -143,7 +143,10 @@
     "connections": "connections",
     "advancement": "advancement",
     "stat block": "stat block",
-    "GM move": "GM move"
+    "GM move": "GM move",
+    "Major": "Major",
+    "Severe": "Severe",
+    "Minor": "Minor"
   },
   "dominios": {
     "Arcana": "Arcana",

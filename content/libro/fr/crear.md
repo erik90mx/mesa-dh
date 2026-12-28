@@ -87,7 +87,7 @@ Une Expérience est un mot ou une phrase qui résume un ensemble spécifique de 
 
 ## 8. Choisis tes cartes de domaine {#cartas}
 
-Ta classe a accès à deux des dix domaines. Choisis deux cartes de niveau 1 des domaines de ta classe, qui apparaissent dans le coin supérieur gauche de ta Lame de PJ. Tu peux prendre une carte de chaque domaine ou deux d'un seul domaine, comme tu préfères.
+Ta classe a accès à deux des dix domaines. Choisis deux cartes de niveau 1 parmi les domaines de ta classe, qui figurent dans le coin supérieur gauche de ta fiche de personnage. Tu peux prendre une carte de chaque domaine ou deux d'un seul domaine, comme tu préfères.
 
 ## 9. Crée tes liens {#conexiones}
 

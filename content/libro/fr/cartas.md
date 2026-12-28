@@ -24,7 +24,7 @@ Les PJ obtiennent deux cartes de domaine de niveau 1 à la création du personna
 
 ## Les cartes {#cartas}
 
-Chaque carte de domaine offre une ou plusieurs capacités spéciales que ton PJ peut utiliser pendant ses aventures. Certaines cartes de domaine offrent des actions que tu peux effectuer, comme une attaque unique ou un sort. D'autres offrent des effets passifs, de nouvelles capacités de repos ou pour les rencontres sociales, ou des avantages à usage unique.
+Chaque carte de domaine offre une ou plusieurs capacités spéciales que ton personnage peut utiliser pendant ses aventures. Certaines cartes de domaine offrent des actions que tu peux effectuer, comme une attaque unique ou un sort. D'autres offrent des effets passifs, de nouvelles capacités de repos ou pour les rencontres sociales, ou des avantages à usage unique.
 
 ### Anatomie de la carte de domaine {#anatomia-de-la-carta-de-dominio}
 

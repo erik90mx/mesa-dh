@@ -52,9 +52,9 @@ Jede Rüstung hat einen Namen, Basis-Schadensschwellen und einen Basis-Rüstungs
 
 Solange dein SC **ohne Rüstung** ist, beträgt sein Basis-Rüstungswert 0, seine große Schwelle entspricht seiner Stufe und seine schwere Schwelle dem Doppelten seiner Stufe.
 
-### Schaden reduzieren {#reducir-el-dano-recibido}
+### Erlittenen Schaden reduzieren {#reducir-el-dano-recibido}
 
-Wenn du Schaden erhältst, kannst du einen Rüstungsplatz markieren, um den Schweregrad des Schadens um eine Stufe zu reduzieren (von Schwer auf Mittel, von Mittel auf Leicht, von Leicht auf nichts). Wenn dein SC einen Rüstungswert von 0 hat, kannst du keine Rüstungsplätze markieren. Wenn ein Effekt deinen Rüstungswert vorübergehend erhöht, erhöhen sich deine verfügbaren Rüstungsplätze um denselben Betrag; wenn der Effekt endet, endet auch die Verfügbarkeit dieser Rüstungsplätze.
+Wenn du Schaden erleidest, kannst du einen Rüstungsplatz markieren, um die Schadensschwere um eine Stufe zu reduzieren (von Schwer zu Groß, von Groß zu Leicht, von Leicht zu nichts). Wenn dein SC einen Rüstungswert von 0 hat, kannst du keine Rüstungsplätze markieren. Wenn ein Effekt deinen Rüstungswert vorübergehend erhöht, erhöht er um denselben Betrag deine verfügbaren Rüstungsplätze; wenn der Effekt endet, endet auch die Verfügbarkeit dieser Rüstungsplätze.
 
 ## Beute {#botin}
 

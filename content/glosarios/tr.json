@@ -143,7 +143,10 @@
     "connections": "bağlar",
     "advancement": "ilerleme",
     "stat block": "istatistik bloğu",
-    "GM move": "OY hamlesi"
+    "GM move": "OY hamlesi",
+    "Major": "Büyük",
+    "Severe": "Ağır",
+    "Minor": "Küçük"
   },
   "dominios": {
     "Arcana": "Arkana",

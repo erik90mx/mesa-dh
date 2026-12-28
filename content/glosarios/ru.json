@@ -143,7 +143,10 @@
     "connections": "связи",
     "advancement": "улучшение",
     "stat block": "блок статистики",
-    "GM move": "приём Мастера"
+    "GM move": "приём Мастера",
+    "Major": "Большой",
+    "Severe": "Тяжёлый",
+    "Minor": "Малый"
   },
   "dominios": {
     "Arcana": "Аркана",

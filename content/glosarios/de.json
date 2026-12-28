@@ -143,7 +143,10 @@
     "connections": "Verbindungen",
     "advancement": "Fortschritt",
     "stat block": "Statblock",
-    "GM move": "SL-Zug"
+    "GM move": "SL-Zug",
+    "Major": "Groß",
+    "Severe": "Schwer",
+    "Minor": "Leicht"
   },
   "dominios": {
     "Arcana": "Arkana",

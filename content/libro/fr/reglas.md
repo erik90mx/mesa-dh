@@ -515,10 +515,10 @@ Augmente tous les seuils de dégâts de 1.
 
 ## 4. Cartes de domaine {#cartas}
 
-Acquiers une nouvelle carte de domaine d'un niveau égal ou inférieur au tien, de l'un des domaines de ta classe, et ajoute-la à ta sélection ou à ta réserve. Si ta sélection est déjà pleine, tu ne peux pas y ajouter la nouvelle carte tant que tu n'en déplaces pas une autre vers ta réserve. Tu peux aussi échanger une carte de domaine que tu as acquise auparavant contre une autre carte de domaine différente de même niveau ou inférieur.
+Acquiers une nouvelle carte de domaine de ton niveau ou inférieure de l'un des domaines de ta classe et ajoute-la à ta sélection ou à ta réserve. Si ta sélection est déjà pleine, tu ne peux pas y ajouter la nouvelle carte avant d'en déplacer une autre vers ta réserve. Tu peux aussi échanger une carte de domaine que tu as acquise auparavant contre une autre carte de domaine différente de même niveau ou de niveau inférieur.
 
-# Multiclasse {#multiclase}
+# Multiclassage {#multiclase}
 
-À partir du niveau 5, tu peux choisir la multiclasse comme option lorsque tu montes de niveau. Lorsque tu choisis la multiclasse, tu choisis une classe supplémentaire, tu obtiens accès à l'un de ses domaines et tu acquiers sa capacité de classe. Choisis ensuite une carte de Fondation de l'une de ses sous-classes. Si tes cartes de Fondation précisent différents traits, tu peux choisir lequel appliquer lorsque tu fais un jet d'incantation.
+À partir du niveau 5, tu peux choisir le multiclassage comme option lorsque tu montes de niveau. Lorsque tu choisis le multiclassage, tu choisis une classe supplémentaire, tu obtiens accès à l'un de ses domaines et tu acquiers sa capacité de classe. Choisis ensuite une carte de Fondation de l'une de ses sous-classes. Si tes cartes de Fondation spécifient différents traits d'incantation, tu peux choisir lequel appliquer lorsque tu fais un jet d'incantation.
 
-Chaque fois que tu as la possibilité d'acquérir une nouvelle carte de domaine, tu peux choisir parmi des cartes dont le niveau est égal ou inférieur à la moitié de ton niveau actuel (arrondie à l'unité supérieure), du domaine que tu as choisi en sélectionnant l'avancement de multiclasse.
+Chaque fois que tu as l'option d'acquérir une nouvelle carte de domaine, tu peux choisir parmi des cartes dont le niveau est égal ou inférieur à la moitié de ton niveau actuel (arrondie à l'unité supérieure), du domaine que tu as choisi en sélectionnant l'avancée de multiclassage.

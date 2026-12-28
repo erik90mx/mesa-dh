@@ -143,7 +143,10 @@
     "connections": "liens",
     "advancement": "avancée",
     "stat block": "bloc de statistiques",
-    "GM move": "action du MJ"
+    "GM move": "action du MJ",
+    "Major": "Majeur",
+    "Severe": "Grave",
+    "Minor": "Mineur"
   },
   "dominios": {
     "Arcana": "Arcanes",

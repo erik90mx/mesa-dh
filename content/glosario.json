@@ -118,7 +118,10 @@
     "Duality Dice": "dados de dualidad",
     "Hope Die": "dado de Esperanza",
     "Fear Die": "dado de Miedo",
-    "damage roll": "tirada de daño"
+    "damage roll": "tirada de daño",
+    "Major": "Mayor",
+    "Severe": "Grave",
+    "Minor": "Menor"
   },
   "nombres": {
     "Assassin": "Asesino",

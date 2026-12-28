@@ -108,6 +108,7 @@ interface ContextoFrases {
   lotesFallidos: number;
 }
 
+const GRAVEDADES = new Set(['Mayor', 'Menor', 'Grave']);
 const FIJOS_ES: Record<IdiomaFrase, Array<[string, string]>> = {
   en: [['partida', 'campaign'], ['mesa', 'table'], ['DJ', 'GM']],
   fr: [['partida', 'campagne'], ['mesa', 'table'], ['DJ', 'MJ']],
@@ -252,8 +253,8 @@ function construirVocabulario(ctx: ContextoFrases, textos: string[], origen: 'es
           : (destino?.correcciones?.[ingles] ?? destino?.[seccion]?.[ingles] ?? '');
         if (!xx) continue;
         if (!apareceTermino(combinado, espanol)) continue;
-        // «Hoja» es un dominio; «la hoja», no.
-        if (seccion === 'dominios' && !combinado.includes(espanol)) continue;
+        // «Hoja» es un dominio y «Mayor» una gravedad; «la hoja» y «un número mayor», no.
+        if ((seccion === 'dominios' || GRAVEDADES.has(espanol)) && !combinado.includes(espanol)) continue;
         agregar(espanol, xx);
       }
     }
@@ -276,6 +277,21 @@ function construirVocabulario(ctx: ContextoFrases, textos: string[], origen: 'es
     : 'Vocabulario (English = translation):';
   const lineas = [...pares.values()].map((p) => `- ${p.fuente} = ${p.destino}`);
   return `${cabecera}\n${lineas.join('\n')}`;
+}
+
+/** Los botones y pestañas que nombra el texto, como los dice la app en ese idioma. */
+function botonesNombrados(ctx: ContextoFrases, texto: string): string {
+  const ruta = join(ctx.rootDir, 'content', 'idiomas', `${ctx.idioma}.json`);
+  if (!existsSync(ruta)) return '';
+  const { mesa = {}, web = {} } = JSON.parse(readFileSync(ruta, 'utf8')) as Record<string, Record<string, unknown>>;
+  const pares = Object.entries({ ...mesa, ...web }).filter(
+    ([clave, valor]) =>
+      typeof valor === 'string' &&
+      /^\p{Lu}\p{Ll}{2,}(?: \p{Ll}+){0,2}$/u.test(clave) &&
+      new RegExp(`(?<!\\p{L})${clave}(?!\\p{L})`, 'u').test(texto),
+  );
+  if (pares.length === 0) return '';
+  return `Botones y pestañas que el texto puede nombrar, tal como los dice la app:\n${pares.map(([clave, valor]) => `- ${clave} = ${String(valor)}`).join('\n')}`;
 }
 
 function promptRelleno(ctx: ContextoFrases): string {
@@ -1422,7 +1438,8 @@ async function procesarLibro(ctx: ContextoFrases, soloInforme: boolean): Promise
         'las listas, **, las líneas que empiezan con >, los saltos de línea, los dados y los números. ' +
         'Si aparece una marca @@CREDITO_n@@, déjala tal cual.',
       unidad.archivo ? `El texto es del capítulo «${basename(unidad.archivo, '.md')}».` : 'Es un título o resumen del índice.',
-    ];
+      ...(unidad.archivo === 'primeros-pasos.md' ? [botonesNombrados(ctx, unidad.original)] : []),
+    ].filter(Boolean);
     return bloquesSistema(ctx, [unidad.original], 'es', extra, motivo);
   };
 

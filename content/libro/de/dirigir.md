@@ -120,74 +120,74 @@ Wenn der Zug, den du machen solltest, nicht aus dem Erzählten offensichtlich is
 
 ## Weiche und harte Züge {#movimientos-suaves-y-duros}
 
-**Weiche Züge** sind wohlwollender gegenüber den Spielern: Sie geben der Gruppe neue Informationen über die Szene und bieten eine Gelegenheit zur Reaktion. **Harte Züge** sind strenger, wirkungsvoller oder direkter: Die SC haben keine Gelegenheit, das Ergebnis zu unterbrechen, zu ändern oder vorherzusehen.
+**Weiche Züge** sind wohlwollender gegenüber den Spielern: Sie geben der Gruppe neue Informationen über die Szene und bieten ihr eine Gelegenheit zu reagieren. **Harte Züge** sind strenger, haben mehr Wirkung oder sind direkter: Die SC haben keine Gelegenheit, das Ergebnis zu unterbrechen, zu ändern oder vorherzusehen.
 
-Nutze weichere Züge bei Würfen mit Hoffnung und härtere Züge bei Würfen mit Furcht.
+Verwende weichere Züge bei Würfen mit Hoffnung und härtere Züge bei Würfen mit Furcht.
 
-**Beispiele für SL-Züge**
+**Beispiele für Züge des SL**
 
 - Zeige, wie die Welt reagiert
 - Stelle eine Frage und baue auf der Antwort auf
 - Lass einen NSC gemäß seinem Motiv handeln
-- Lass einen SC handeln, indem du ihn mit seinen Zielen lockst
+- Lass einen SC handeln, indem du ihn mit seinen Zielen in Versuchung führst
 - Kündige eine unmittelbare Bedrohung außerhalb der Szene an
-- Enthülle eine unbequeme Wahrheit oder eine unerwartete Gefahr
+- Enthülle eine unangenehme Wahrheit oder eine unerwartete Gefahr
 - Zwinge die Gruppe, sich zu trennen
 - Lass einen SC 1 Stress markieren
-- Mache einen Zug, der den SC verborgen bleibt
+- Führe einen Zug aus, der den SC unbemerkt bleibt
 - Zeige die Kollateralschäden
 - Entferne einem Widersacher einen Zustand
 - Ändere die Umgebung
 - Setze den Fokus auf einen Widersacher
-- Fange jemanden oder etwas Wichtiges ein
+- Fange jemanden oder etwas Wichtiges
 - Nutze den Hintergrund eines SC gegen ihn
 - Nimm eine Gelegenheit für immer weg
 
 # Furcht ausgeben {#gastar-miedo}
 
-Du beginnst eine Kampagne mit 1 Furcht pro SC in der Gruppe.
+Du beginnst eine Kampagne mit 1 Furcht für jeden SC in der Gruppe.
 
-Du erhältst 1 Furcht, wenn ein SC mit Furcht würfelt, wenn die SC eine Rast einlegen (siehe [Rasten](page:descansos)) oder wenn eine Fähigkeit oder ein Effekt es dir angibt.
+Du bekommst 1 Furcht, immer wenn ein SC mit Furcht würfelt, wenn die SC eine Rast einlegen (siehe [Rasten](page:descansos)) oder wenn eine Fähigkeit oder ein Effekt es dir angibt.
 
 Du kannst nie mehr als 12 Furcht gleichzeitig haben.
 
-Furcht bleibt zwischen Sitzungen erhalten.
+Furcht bleibt zwischen den Sitzungen erhalten.
 
 Gib 1 Furcht aus, um:
 
-- Die Spieler zu unterbrechen, um den Fokus zu stehlen und einen Zug zu machen
-- Einen zusätzlichen SL-Zug zu machen
-- Das besondere Furcht-Merkmal eines Widersachers zu nutzen
-- Das besondere Furcht-Merkmal einer Umgebung zu nutzen
-- Die Erfahrung eines Widersachers zu einem Wurf zu addieren
+- die Spieler zu unterbrechen, um den Fokus zu rauben und einen Zug auszuführen
+- einen zusätzlichen Zug des SL auszuführen
+- das Furcht-Merkmal eines Widersachers zu nutzen
+- das Furcht-Merkmal einer Umgebung zu nutzen
+- die Erfahrung eines Widersachers zu einem Wurf hinzuzurechnen
 
-Die dramatische Spannung einer Szene hängt davon ab, wie viel Furcht du während ihr ausgibst. Zur Orientierung, wie viel Furcht du in einer Szene ausgeben solltest, siehe die folgende Tabelle:
+Die dramatische Spannung einer Szene hängt davon ab, wie viel Furcht du während der Szene ausgibst. Um dich zu orientieren, wie viel Furcht du in einer Szene ausgeben solltest, sieh dir die folgende Tabelle an:
 
 | Szene | Zum Beispiel | Furcht |
 | --- | --- | --- |
-| **Beiläufig** | Ein Austausch zwischen SC nach einer emotional aufgeladenen Szene; Informationen sammeln; sich auf einem lokalen Markt neu eindecken; eine Rast einlegen. | 0–1 |
-| **Gering** | Eine Reisesequenz; ein kleines Gefecht, das neue Feinde vorstellt oder zukünftige Probleme ankündigt. | 1–3 |
-| **Standard** | Eine beträchtliche Schlacht mit einem bemerkenswerten Ziel; eine gefährliche Reise, die Stärke und Einfallsreichtum auf die Probe stellt; eine angespannte soziale Begegnung, in der Informationen oder entscheidende Hilfe gesucht werden. | 2–4 |
-| **Groß** | Eine große Schlacht gegen einen einzelnen Widersacher oder Anführer; eine Szene, die einen SC durch eine bedeutende Veränderung in seiner persönlichen Geschichte definiert (wie eine Enthüllung, ein Wachstum oder einen Verrat). | 4–8 |
-| **Klimatisch** | Eine wichtige Konfrontation mit dem Schurken eines Handlungsbogens; eine epische Schlacht mit großem Aufgebot; ein Gerichtszweikampf, der das Schicksal eines wichtigen NSC bestimmt. | 6–12 |
+| **Beiläufig** | Ein Austausch zwischen SC nach einer emotional aufgeladenen Szene; Informationen sammeln; sich auf einem lokalen Markt eindecken; eine Rast einlegen. | 0–1 |
+| **Leicht** | Eine Reiseabfolge; ein kleines Scharmützel, das neue Feinde einführt oder künftige Probleme ankündigt. | 1–3 |
+| **Standard** | Eine beträchtliche Schlacht mit einem bemerkenswerten Ziel; eine gefährliche Reise, die Kraft und Einfallsreichtum auf die Probe stellt; eine angespannte soziale Begegnung, in der man Informationen oder entscheidende Hilfe sucht. | 2–4 |
+| **Groß** | Eine große Schlacht gegen einen Einzelkämpfer oder Anführer als Widersacher; eine Szene, die einen SC durch eine bedeutende Veränderung in seiner persönlichen Geschichte definiert (wie eine Offenbarung, Entwicklung oder einen Verrat). | 4–8 |
+| **Klimaktisch** | Eine wichtige Konfrontation mit dem Schurken eines Handlungsbogens; eine epische Schlacht großen Ausmaßes; ein gerichtliches Duell, das das Schicksal eines wichtigen NSC bestimmt. | 6–12 |
 
-Wenn du eine **große Menge Furcht,** hast, erwäge:
+Wenn du **eine große Menge Furcht** hast, erwäge:
 
 - **Schnell ausgeben:** Gib Furcht aus, bevor die Spieler reagieren können
-- **Häufig ausgeben:** Gib Furcht aus, jedes Mal wenn der Fokus zu dir wechselt
-- **Groß ausgeben:** Gib Furcht aus, um mehrere Züge nacheinander zu machen
+- **Häufig ausgeben:** Gib Furcht aus, immer wenn der Fokus auf dich übergeht
+- **In großem Stil ausgeben:** Gib Furcht aus, um mehrere Züge hintereinander auszuführen
 
-Furcht auszugeben, um einen Zug zu machen, vermittelt die größere Wirkung deiner Aktion. Furcht-Züge enthalten oft eines oder mehrere dieser Elemente:
+Furcht auszugeben, um einen Zug auszuführen, signalisiert die größere Wirkung deiner Aktion. Furcht-Züge enthalten oft eines oder mehrere dieser Elemente:
 
-- Neue Widersacher in einer Szene auftauchen lassen, wenn ihr Erscheinen nicht angekündigt wurde oder es keinen Kontext hat.
-- Dass ein Widersacher einen mächtigen Zauber oder eine Verwandlung aktiviert, um massiven Schaden zu verursachen oder seine Fähigkeiten zu erhöhen.
-- Dass eine Umgebung einen starken negativen Effekt auf die Gruppe ausübt.
+- neue Widersacher in einer Szene auftreten zu lassen, wenn ihr Erscheinen nicht angekündigt wurde oder es an Kontext fehlt.
+- einen Widersacher einen mächtigen Zauber oder eine Verwandlung aktivieren zu lassen, um massiven Schaden zu verursachen oder seine Fähigkeiten zu erhöhen.
+- eine Umgebung einen starken negativen Effekt auf die Gruppe ausüben zu lassen.
 
 # Referenzschwierigkeiten {#dificultades}
 
-Die Schwierigkeit eines Angriffswurfs gegen einen Widersacher ist gleich dem Schwierigkeitswert des Widersachers. Die Schwierigkeit jedes anderen Aktionswurfs gegen einen Widersacher ist gleich dem Schwierigkeitswert des Widersachers plus (falls zutreffend) dem Wert eines relevanten Erfahrungsmodifikators des Widersachers.
+Die Schwierigkeit eines Angriffswurfs gegen einen Widersacher entspricht dem Schwierigkeitswert des Widersachers. Die Schwierigkeit jedes anderen Aktionswurfs gegen einen Widersacher entspricht dem Schwierigkeitswert des Widersachers plus (falls zutreffend) dem Wert eines der relevanten Erfahrungsmodifikatoren des Widersachers.
 
-Wenn ein Spieler einen Aktionswurf ohne angegebene Schwierigkeit macht, legt der SL die Schwierigkeit anhand der Gesamtheit der Umstände fest. Siehe die folgende Referenztabelle für weitere Orientierung:
+Wenn ein Spieler einen Aktionswurf ohne festgelegte Schwierigkeit ausführt, legt der SL die Schwierigkeit anhand der Gesamtheit der Umstände fest. Sieh dir für weitere Orientierung die folgende Referenztabelle an:
 
 ## Gewandtheit {#agilidad}
 

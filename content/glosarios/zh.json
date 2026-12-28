@@ -143,7 +143,10 @@
     "connections": "羁绊",
     "advancement": "进阶",
     "stat block": "数据块",
-    "GM move": "GM动作"
+    "GM move": "GM动作",
+    "Major": "重度",
+    "Severe": "严重",
+    "Minor": "轻微"
   },
   "dominios": {
     "Arcana": "奥术",
