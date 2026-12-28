@@ -1,6 +1,6 @@
 # Sistema de diseño: Mesa DH
 
-Fuente de verdad de toda la interfaz. Hermana del Open Game Master (noche índigo, dorado, Cinzel) pero reconocible de un vistazo: aquí la noche es verde petróleo, la letra tiene cortes de daga y las esquinas van biseladas.
+Fuente de verdad de toda la interfaz. Hermana de Open Game Master (noche índigo, dorado, Cinzel) pero reconocible de un vistazo: aquí la noche es verde petróleo, la letra tiene cortes de daga y las esquinas van biseladas.
 
 ## Idea
 
@@ -75,6 +75,12 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 - **Hoja que sube** (`Hoja`, sobre `Sheet` del motor): en celular desde abajo, hasta 88 % del alto, con botón Cerrar de 44 px y sin asa, porque no se arrastra; desde 1024 px, diálogo centrado. Fondo `--bosque`, borde `--linea`, bisel de hoja o de panel. Las acciones van en un pie fijo. Encierra el foco, cierra con Escape o tocando fuera y devuelve el foco.
 - **Confirmar** (`appConfirm` del motor): solo para lo que no se deshace o afecta a otros. Diálogo centrado con la pregunta como título, una frase con la consecuencia y dos botones: "Cancelar" y el verbo exacto ("Borrar", "Dejar la partida") en `--sangre`.
 - **Pestañas** (`SegmentedControl` del motor): fila de opciones de 44 px; la activa, rellena de `--esperanza` con texto `--tinta`. Grenze 17, minúscula normal.
+- **Barra de pestañas** (`BottomTabBar` del motor), solo en celular: 56 px más la zona segura, fondo `--noche`, línea arriba `--linea`. Cada celda, icono de 20 px y nombre de 13 px en Grenze 600, `--niebla`. La activa sube: relleno `--musgo`, todo en `--hueso`. No es dorada: aquí no se apuesta nada. El número de pendientes, en ficha `--hueso` con texto `--noche`.
+- **Riel** (`IconRail` del motor), desde 1100 px: las mismas celdas en vertical, columna de 76 px a la derecha, con globo de ayuda hacia la izquierda.
+- **Secciones** (`SubTabs` del motor): pastillas de 44 px que bajan de renglón; borde `--linea`, texto `--niebla`; la activa con relleno `--musgo`, borde `--linea-fuerte` y texto `--hueso`. Nunca una fila que se desliza y esconde opciones.
+- **Panel del motor** (`.motor`): sus ventanas traen nuestra ropa: fichas `--bosque` con borde `--linea` y bisel de ficha, títulos Grenze sin mayúsculas ni espaciado, lectura Ysabeau Office, 13 px como mínimo, blancos de 44 px. Sin vidrio, sin brillo y sin degradados. Sus dorados de adorno pasan a `--hueso` o `--niebla`; solo quedan dorados el botón principal y lo elegido.
+- **Tablero** (`BattleMapGrid` del motor): el piso pintado del motor, sin marco. Fichas redondas con retrato: aro `--esperanza` para quien juega aquí, `--hueso` para el resto del grupo, `--sangre` para adversarios. Alcance a pie: casillas con velo `--hueso` al 14 %. Camino: línea `--hueso` y, al final, la distancia con su palabra ("Cerca"). Encima del tablero solo tres botones de 44 px: acercar, alejar y ver todo.
+- **Mapa de la región** (`OverworldPanel` del motor): terreno por casillas en nuestros verdes, ocres y grises; lugares con punto y nombre de 13 px con contorno `--noche`; dónde está el grupo, aro `--esperanza`. Debajo, la lista de los mismos lugares, para leerlos sin mapa.
 - **Aviso** (`Aviso`): abajo, sobre la caja; 4 s; `aria-live="polite"`.
 - **Retrato que se cambia** (`RetratoEditable`): el retrato con la palabra "Cambiar" debajo (13 px, `--niebla`); los dos juntos son un solo botón. Abre la hoja "Retrato": vista de 160 px, "Subir imagen" como acción principal, y fichas de 56 px en dos grupos, "Tus imágenes" y "Del juego"; la elegida con borde `--esperanza` y relleno `--esperanza-hondo`. Solo en personajes propios: en los ajenos el retrato es una imagen y nada más.
 - **Encuadre** (`AvatarCropDialog` del motor): se abre solo al elegir archivo. Marco redondo sobre la imagen completa; se arrastra, se acerca con dos dedos o con la barra "Acercar", y se mueve con las flechas del teclado. Botones "Otra imagen", "Cancelar" y "Guardar". Cerrar a media subida cancela: el retrato no cambia.
@@ -101,7 +107,7 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 
 **Mesa, celular (427 × 860):**
 ```
-┌ ‹  La costa hundida         ◆ 4   ▤  ⋮ ┐ 52   volver, título, Miedo, diario, más
+┌ ‹  La costa hundida             ◆ 4   ⋮ ┐ 52   volver, título, Miedo, más
 ├ (combate) Bandido  Bandido 2  Arquera   ┤ 52   solo con adversarios
 │ ┃ El faro gime cuando la marea sube…    │
 │ ◆ Kael tira Agilidad: 17                │      nudo en el hilo
@@ -109,11 +115,18 @@ Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos:
 │ ┃ Saltas la grieta y…                   │
 ├ ◯ Kael  ▮▮▯▯▯▯  ▲▲△△△△  ◆◆◇◇◇◇  ⛨ 3   ┤ 48   toca: hoja completa
 ├ [Espada] [No es suficiente] [Sin piedad]┤ 52   mano, se desliza
-└ [ ¿Qué haces?                       ➤ ] ┘ 60
+├ [ ¿Qué haces?                       ➤ ] ┤ 60
+└ Mesa  Grupo  Combate  Mapa  Historia  … ┘ 56   pestañas
 ```
-La historia ocupa al menos 60 % del alto. Con el teclado abierto se ocultan las franjas de personaje y mano. Cuando hay una tirada, daño, descanso o muerte pendiente, su panel reemplaza mano y caja.
+La historia ocupa al menos la mitad del alto. Con el teclado abierto se ocultan las franjas de personaje, mano y pestañas. Cuando hay una tirada, daño, descanso o muerte pendiente, su panel reemplaza mano y caja.
 
-**Mesa, desde 1100 px.** Tres columnas: hoja (320), crónica (hasta 720), escena (320: adversarios, cuentas, grupo, diario). De 700 a 1099: crónica y escena; la hoja sube desde la franja.
+**Pestañas.** Mesa, Grupo, Combate (solo en pelea), Mapa, Historia, Notas y Chat (solo con dos o más personas). Cada una abre su panel en el lugar de la crónica y guarda dónde iba la lectura; "atrás" regresa a la mesa. En Grupo, Mapa, Historia, Notas y Chat se ocultan personaje, mano y caja: ahí se consulta, no se actúa. Si algo espera a esta persona, una franja lo dice ("Te toca responder") con "Ir a la mesa". Empezar una pelea no cambia de pestaña en celular: solo aparece Combate, con su marca.
+
+**Combate, celular.** El tablero toma el lugar de la crónica; todo lo demás sigue igual, así que se puede atacar o escribir viendo el mapa. Bajo el tablero, lo último que dijo el DJ en dos renglones; tocarlo regresa a la crónica. Un toque en una casilla enseña el camino y el botón "Caminar aquí"; un segundo toque en la misma casilla camina. Un toque en un adversario abre su ficha con lo que se le puede hacer.
+
+**Mesa, desde 1100 px.** Hoja (300, desde 1240), crónica (hasta 720), panel (de 340 a 620) y riel (76). Cada columna se desplaza sola. Al empezar una pelea el panel cambia a Combate y crece; al terminar regresa a lo que estaba. De 700 a 1099 se usa la mesa de celular, centrada.
+
+**Historia.** Capítulos, Códice, Misiones, Cronología, Hechos y Cuentas. Todo se llena solo con lo que pasa en la partida: nadie captura nada.
 
 **Tirada pendiente.** Los dos dados quietos y sin número; debajo, qué se tira y contra qué ("Agilidad +2 contra 14"); fichas de Experiencias ("Rastrear +2, gasta 1 Esperanza"); botón "Tirar". Después los dados 3D caen, sale el resultado abajo y el nudo entra al hilo.
 
