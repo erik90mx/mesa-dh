@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import type { Rng } from '../engine/formula.ts';
 
 export const NAMES: string[] = [

@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 // Dibujo y lugar de lo que inventa el DJ, según la primera palabra conocida de su nombre.
 // Los dibujos son de Open Game Master (familia/clave, como los pide GameIcon); los lugares, los de su cuerpo.
 import type { WornPlace } from '@/lib/srd/worn-places';

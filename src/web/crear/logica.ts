@@ -55,6 +55,7 @@ export const ASPECTOS = [
   'Lleva una cuerda al hombro y el pelo hacia atrás.',
 ] as const;
 
+// idiomas: no
 export const IDENTIDADES = [
   { nombre: 'Kael', pronombres: 'ella' },
   { nombre: 'Alba', pronombres: 'ella' },

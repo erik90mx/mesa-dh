@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import { randomUUID } from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
 import type { Campaign, JournalEntry, Message } from '../shared/types.ts';

@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import type { CharacterDraft } from '../shared/types.ts';
 import type { ContentIndex } from '../engine/content.ts';
 import { withRetry } from './llm.ts';

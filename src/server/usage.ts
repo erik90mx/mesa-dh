@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import { AsyncLocalStorage } from 'node:async_hooks';
 import {
   LlmError,

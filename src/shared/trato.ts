@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 // Cómo se llama cada grado de trato y con qué palabras puede pedirlo el DJ.
 import type { BondTier } from './types.ts';
 import { BOND_TIERS } from './types.ts';

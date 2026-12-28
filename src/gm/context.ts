@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import { readFileSync } from 'node:fs';
 import type { ChapterRecord, Character, JournalEntry, Message } from '../shared/types.ts';
 import { TRAITS } from '../shared/types.ts';

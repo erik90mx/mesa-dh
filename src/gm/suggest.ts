@@ -1,3 +1,4 @@
+// idiomas: no en este archivo
 import type { Game } from '../engine/game.ts';
 import type { Message } from '../shared/types.ts';
 import type { ChatMessage, ChatResult, Llm, ToolDef } from './llm.ts';
