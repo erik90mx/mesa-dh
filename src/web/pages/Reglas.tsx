@@ -198,6 +198,14 @@ function ContenidoJuego() {
           </p>
         </article>
         <article className="reglas__bloque">
+          <h3>Combate</h3>
+          <p>
+            No hay orden de turnos: actúa quien quiera, y el DJ responde cuando fallas o sale Miedo. En el tablero, 1
+            casilla es cuerpo a cuerpo; hasta 3, muy cerca; hasta 6, cerca; hasta 12, lejos. Entre una acción y otra
+            caminas hasta 6 casillas sin tirar. Toca una casilla para ver el camino, o a un adversario para atacarlo.
+          </p>
+        </article>
+        <article className="reglas__bloque">
           <h3>Descanso</h3>
           <p>
             Un descanso corto da 2 acciones de descanso para curar 1d4 + rango de PV o Estrés, reparar armadura o
@@ -211,6 +219,14 @@ function ContenidoJuego() {
             Al marcar el último PV eliges: Gloria, una última acción crítica antes de despedirte; Evitar la muerte, que
             te deja inconsciente y puede darte una cicatriz; o Arriesgarlo todo, una tirada de dualidad donde Esperanza
             mayor te levanta y Miedo mayor te lleva.
+          </p>
+        </article>
+        <article className="reglas__bloque">
+          <h3>Mapa, historia y notas</h3>
+          <p>
+            El mapa, las misiones, los capítulos y la gente que conocen se llenan solos mientras juegan. En Grupo están
+            las hojas y los vínculos. En Notas escribes lo que quieras recordar: el DJ lee las del grupo; las privadas
+            solo las ves tú.
           </p>
         </article>
       </div>
