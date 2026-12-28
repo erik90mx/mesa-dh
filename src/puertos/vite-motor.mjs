@@ -27,6 +27,56 @@ const LEGAL_NUEVO = `              <p className="rb-legal">
 // Cada retoque declara cuántas veces debe aparecer su texto en el archivo del motor:
 // si el motor cambia, la construcción falla en vez de quedarse en silencio.
 export const RETOQUES = {
+  'MessageItem.tsx': [
+    ['level="h4"', 'level="h2"', 1], // La partida tiene un h1 y sus escenas son h2.
+    // La misma fila durante el dictado y al quedar guardada. DH ya tiene
+    // control de reproducción y de parada para el audio de cada mensaje.
+    ['<MessageActions actions={actions} menuActions={menuActions} menuLabel={t("Passage actions")} />',
+      '{message.voice}{!message.draft && <MessageActions actions={actions} menuActions={menuActions} menuLabel={t("Passage actions")} />}', 1],
+    ['speaker={message.speaker} />', 'speaker={message.speaker} caret={message.draft} />', 1],
+    ['items={toContextItems(menuActions)}', 'items={message.draft ? [] : toContextItems(menuActions)}', 1],
+  ],
+  'MessageParts.tsx': [
+    ['const fallbackName = t("Player");', 'const fallbackName = membersById.get(message.userId)?.name ?? t("Player");', 1],
+    ['const ooc = message.content.startsWith("(ooc)");', 'const ooc = message.aside;', 1],
+    ['text: ooc ? body.slice(5).trim() : body', 'text: body', 1],
+    ['<span className="session-speaker truncate">', '<span className="session-speaker truncate">{ooc && "Entre jugadores · "}', 1],
+  ],
+  'MessageContent.tsx': [
+    // D&D lee las voces ya guardadas. DH solo guarda prosa, así que en ese
+    // caso pasa los segmentos del lector directamente a las mismas tarjetas.
+    ['import { segmentsOf,', 'import { dialogosDH } from "@/app/campaigns/[campaignId]/translated-words";\nimport { segmentsOf,', 1],
+    ['cardsOf(segmentsOf(text.trim(), faced))',
+      'cardsOf(asWritten || lines.length ? segmentsOf(text.trim(), faced) : dialogosDH(text.trim(), cast))', 1],
+  ],
+  'speaker-faces.ts': [
+    // La última opción es el retrato de clase de DH, servido por esta mesa.
+    ['characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender })', 'sheet.plate', 1],
+    ['sheet ? plateOf(sheet) : userId ? avatarPlaceholder(userId) : undefined', 'sheet?.plate ?? "/dh/dados.svg"', 1],
+  ],
+  'ContinueHero.tsx': [
+    ['<h1 className="ts-title ', '<h2 className="ts-title ', 3],
+    ['</h1>', '</h2>', 3],
+    ['faces.slice(0, 5)', 'faces.slice(0, 6)', 1],
+    ['{seatLine(t, campaign, userId)}', '{campaign.partyLine}', 1],
+    ['className="ts-enter motion-magnet" data-tour', 'className="ts-enter boton boton--principal" data-tour', 1],
+    ['const bits: string[] = [];', 'const bits = [...campaign.details];', 1],
+    ['t("When last we left")', 'campaign.recapTitle', 2],
+    ['{recap ? (', '{campaign.location && <strong className="ts-place">{campaign.location}</strong>}\n      {recap ? (', 1],
+  ],
+  'CampaignList.tsx': [
+    // La puerta, el arte, las insignias y la fila son del motor. Las opciones
+    // para exportar, preparar o duplicar en D&D no tienen destino en DH.
+    ['const router = useRouter();', 'const menu = campaign.menu;\n  ', 1, 'return (\n    <ContextMenu'],
+    ['<span className="ts-slot-meta">', `<span className="ts-slot-meta">{campaign.meta}</span>
+        </Link>
+        {campaign.actions}
+      </div>
+    `, 1, '</ContextMenu>'],
+    ['{statusLabel(t, campaign)}', '{campaign.badge ?? statusLabel(t, campaign)}', 1],
+    ['<li className="ts-slot-cell">', '{onNewCampaign && <li className="ts-slot-cell">', 1],
+    ['</li>\n        </ul>', '</li>}\n        </ul>', 1],
+  ],
   'regionPlaces.ts': [
     ['"rgba(20, 16, 10, 0.8)"', NOCHE, 1],
     ['const NAME_FONT = 11;', 'const NAME_FONT = 13;', 1],
@@ -91,13 +141,20 @@ function aplicarRetoques(codigo, archivo, base) {
   const retoques = RETOQUES[archivo];
   if (!retoques) return codigo;
   let salida = codigo;
-  for (const [de, a, veces] of retoques) {
+  for (const [de, a, veces, hasta] of retoques) {
     const partes = salida.split(de);
     const cuenta = partes.length - 1;
     if (cuenta !== veces) {
       throw new Error(
         `[motor] ${archivo}: se esperaba que ${JSON.stringify(de)} apareciera ${veces} ${veces === 1 ? 'vez' : 'veces'} y aparece ${cuenta}.`,
       );
+    }
+    // Para un bloque completo exigimos dos anclas únicas y en orden.
+    if (hasta) {
+      if (cuenta !== 1 || salida.split(hasta).length !== 2 || !partes[1].includes(hasta)) {
+        throw new Error(`[motor] ${archivo}: cambió el bloque entre ${de} y ${hasta}.`);
+      }
+      partes[1] = partes[1].slice(partes[1].indexOf(hasta));
     }
     salida = partes.join(a.replaceAll('/dh/', `${base}/`));
   }

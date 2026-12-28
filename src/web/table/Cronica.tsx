@@ -24,16 +24,14 @@ import type { EventData, Message } from '../../shared/types.ts';
 import { urlVoz } from '../api.ts';
 import { Boton } from '../kit/Boton.tsx';
 import { Red } from '../kit/Red.tsx';
-import { Retrato } from '../kit/Retrato.tsx';
 import { Texto } from '../kit/Texto.tsx';
-import { retratoDe } from '../store/content.ts';
 import { useMesa } from '../store/mesa.tsx';
 import { useVoice } from '../store/me.ts';
 import { useSlice } from '../store/table.ts';
 import { enElAire, useEnElAire } from './tirada3d.ts';
 import { juntaNotas } from './cronica-notas.ts';
 import { Tirada } from './Tirada.tsx';
-import { BotonVoz } from './BotonVoz.tsx';
+import { Conversacion, repartoDe } from './Conversacion.tsx';
 import './Cronica.css';
 
 export type TramoHilo = 'neutro' | 'esperanza' | 'miedo';
@@ -106,72 +104,27 @@ export function useHiloCronica(mensajes: readonly Message[]): {
   return { visibles, tramos, enAire };
 }
 
-function nombreDeMensaje(mensaje: Message, view: ReturnType<typeof useMesa>['view']): string {
-  const personaje = view?.characters.find((entrada) => entrada.character.id === mensaje.characterId)?.character;
-  const miembro = view?.members.find((entrada) => entrada.userId === mensaje.userId);
-  return personaje?.name ?? miembro?.name ?? 'Jugador';
-}
-
-function retratoDeMensaje(mensaje: Message, view: ReturnType<typeof useMesa>['view']): string | null {
-  const personaje = view?.characters.find((entrada) => entrada.character.id === mensaje.characterId)?.character;
-  const miembro = view?.members.find((entrada) => entrada.userId === mensaje.userId);
-  return (personaje ? retratoDe(personaje) : null) ?? miembro?.avatar ?? null;
-}
-
 export interface MensajeProps {
   mensaje: Message;
   tramo: TramoHilo;
   tramoAnterior: TramoHilo;
   view: ReturnType<typeof useMesa>['view'];
   enAire?: boolean;
+  mesa?: ReturnType<typeof repartoDe>;
 }
 
-export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire }: MensajeProps) {
-  const hayVoz = useVoice();
+export function MensajeCronica({ mensaje, tramo, tramoAnterior, view, enAire, mesa }: MensajeProps) {
   const datosHilo = {
     'data-tramo': tramo,
     'data-tramo-antes': tramoAnterior,
     ...(tramo !== tramoAnterior ? { 'data-cambio': 'true' } : {}),
   };
-  if (mensaje.kind === 'gm') {
+  if (mensaje.kind === 'gm' || mensaje.kind === 'player' || mensaje.kind === 'aside') {
     return (
-      <article className="cronica__msg cronica__msg--gm" {...datosHilo}>
+      <article className={`cronica__msg cronica__msg--${mensaje.kind}`} {...datosHilo}>
         <span className="cronica__rail" aria-hidden="true" />
-        <div className="cronica__contenido">
-          <Texto texto={mensaje.text} />
-          {hayVoz && mensaje.text.trim() ? <BotonVoz id={mensaje.id} /> : null}
-        </div>
-      </article>
-    );
-  }
-
-  if (mensaje.kind === 'player') {
-    const nombre = nombreDeMensaje(mensaje, view);
-    return (
-      <article className="cronica__msg cronica__msg--player" {...datosHilo}>
-        <span className="cronica__rail" aria-hidden="true" />
-        <div className="cronica__contenido">
-          <header className="cronica__autor">
-            <Retrato src={retratoDeMensaje(mensaje, view)} nombre={nombre} tam={28} />
-            <span className="cronica__nombre">{nombre}</span>
-          </header>
-          <Texto texto={mensaje.text} />
-        </div>
-      </article>
-    );
-  }
-
-  if (mensaje.kind === 'aside') {
-    const nombre = nombreDeMensaje(mensaje, view);
-    return (
-      <article className="cronica__msg cronica__msg--aside" {...datosHilo}>
-        <span className="cronica__rail" aria-hidden="true" />
-        <div className="cronica__contenido">
-          <header className="cronica__autor">
-            <span className="cronica__etiqueta">Entre jugadores</span>
-            <span className="cronica__nombre">{nombre}</span>
-          </header>
-          <Texto texto={mensaje.text} />
+        <div className="cronica__contenido motor">
+          <Conversacion mensaje={mensaje} mesa={mesa ?? repartoDe(view)} />
         </div>
       </article>
     );
@@ -291,7 +244,9 @@ export interface CronicaProps {
 }
 
 export function Cronica({ visible = true }: CronicaProps = {}) {
-  const { id, store, view, narrating, sending, act, voz } = useMesa();
+  const { id, store, view, narrating, sending, act, voz, me, ix } = useMesa();
+  // La galería de retratos de clase llega con el índice, a veces después de la partida.
+  const mesa = useMemo(() => repartoDe(view, me?.id, !!ix), [view, me?.id, ix]);
   const hayVoz = useVoice();
   const messages = useSlice(store, (estado) => estado.messages);
   const hasMore = useSlice(store, (estado) => estado.hasMore);
@@ -404,6 +359,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
       if (pegadoRef.current) el.scrollTop = el.scrollHeight;
     });
     observador.observe(el);
+    if (el.firstElementChild) observador.observe(el.firstElementChild);
     return () => observador.disconnect();
   }, []);
 
@@ -497,6 +453,7 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
                 tramo={tramos[indice] ?? 'neutro'}
                 tramoAnterior={indice > 0 ? tramos[indice - 1] ?? 'neutro' : 'neutro'}
                 view={view}
+                mesa={mesa}
                 enAire={enAire.has(mensaje.id)}
               />
             </Red>
@@ -504,8 +461,8 @@ export function Cronica({ visible = true }: CronicaProps = {}) {
           {liveTexto ? (
             <article className="cronica__msg cronica__msg--gm cronica__msg--vivo" data-tramo={ultimoTramo} aria-hidden="true">
               <span className="cronica__rail" aria-hidden="true" />
-              <div className="cronica__contenido">
-                <Texto texto={liveTexto} />
+              <div className="cronica__contenido motor" inert>
+                <Conversacion borrador={liveTexto} mesa={mesa} />
               </div>
             </article>
           ) : null}

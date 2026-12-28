@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
-const RUTA_HOGAR = ['', 'home', ''].join('/');
+// La carpeta app/home del motor es parte del código. Las rutas privadas
+// empiezan en la raíz, incluso si van tras una comilla o un signo igual.
+const RUTA_HOGAR = /(?<![\w.-])\/home\//;
 const CASA_LAN = ['casa', 'lan'].join('.');
 const IP_PRIVADA =
   /(?<!\d)(?<!\d\.)(?:10(?:\.\d{1,3}){3}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}|192\.168(?:\.\d{1,3}){2})(?!\d|\.\d)/g;
@@ -26,6 +28,12 @@ function archivosDeGit(): string[] {
 }
 
 describe('repositorio publicable', () => {
+  test('distingue el inicio del motor de una ruta personal', () => {
+    expect(RUTA_HOGAR.test('@/app/home/ContinueHero')).toBe(false);
+    expect(RUTA_HOGAR.test('/src/app/home/CampaignList.tsx')).toBe(false);
+    expect(RUTA_HOGAR.test('carpeta=' + ['', 'home', 'persona', 'archivo'].join('/'))).toBe(true);
+  });
+
   test('sin datos de una casa ni títulos con la marca', () => {
     const problemas: string[] = [];
     for (const archivo of archivosDeGit()) {
@@ -34,7 +42,7 @@ describe('repositorio publicable', () => {
         if (coincidencia[0] === '172.17.0.1') continue;
         problemas.push(`${archivo}: IP privada ${coincidencia[0]}`);
       }
-      if (contenido.includes(RUTA_HOGAR)) problemas.push(`${archivo}: contiene ${RUTA_HOGAR}`);
+      if (RUTA_HOGAR.test(contenido)) problemas.push(`${archivo}: contiene una ruta personal`);
       if (contenido.includes(CASA_LAN)) problemas.push(`${archivo}: contiene ${CASA_LAN}`);
       for (const coincidencia of contenido.matchAll(CORREO)) {
         if (!esNoreply(coincidencia[0])) problemas.push(`${archivo}: correo ${coincidencia[0]}`);

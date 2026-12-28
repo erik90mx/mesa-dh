@@ -7,7 +7,7 @@ import postcss from "postcss";
 import { descritos, puertos } from "../src/puertos/alias.mjs";
 const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos(), D = descritos();
 const EXT = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
-const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "session", "furniture", "menus", "board", "board-parts", "maps", "theme-ornaments", "rulebook"].map((h) => `styles/${h}.css`)];
+const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "sheet", "session", "furniture", "menus", "board", "board-parts", "maps", "theme-ornaments", "rulebook"].map((h) => `styles/${h}.css`)];
 // Arte que piden nuestros estilos: se compila con la web y no depende de que el D&D esté encendido.
 const ARTE = [...["oak-grain-v1", "ivy-oak-frame-v2", "autumn-moonflower-corner-v2", "elderwood-canopy-v1"].map((h) => `themes/woodland/${h}`), "ui/parchment-body"].map((h) => `/public/assets/${h}.webp`);
 // El libro del motor viene en cuero y tinta sangre; aquí se tiñe con las variables del bosque.

@@ -21,6 +21,7 @@
   width: 100%;
   max-width: var(--renglon);
   margin: 0 auto;
+  container: session-log / inline-size;
 }
 
 .cronica__msg {
@@ -105,14 +106,86 @@
   max-width: var(--renglon);
 }
 
-.cronica__msg--gm .cronica__contenido {
-  padding-right: var(--toque);
+.cronica__contenido.motor {
+  overflow-wrap: anywhere;
+}
+
+.cronica__contenido .session-bubble {
+  font-size: var(--tam-17);
+  background: var(--tablon);
+  border-color: var(--linea);
+  color: var(--hueso);
+}
+
+.cronica__contenido .session-bubble-ooc {
+  color: var(--niebla);
+  background: var(--panel);
+}
+
+.cronica__contenido .session-speaker {
+  color: var(--esperanza);
+  font-size: var(--tam-15);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.cronica__contenido .session-dm .section-head-title {
+  color: var(--esperanza) !important;
+  white-space: nowrap;
+}
+
+.cronica__contenido .session-dm .section-head {
+  margin-bottom: var(--espacio-2);
+}
+
+.cronica__contenido .narration .eyebrow {
+  font-size: var(--tam-15) !important;
+  color: var(--esperanza);
+}
+
+.cronica__contenido .section-head:has(.cronica__voz-error) {
+  flex-wrap: wrap;
+}
+
+.cronica__contenido .section-head-aside:has(.cronica__voz-error) {
+  white-space: normal;
+}
+
+/* La columna central puede ser estrecha aun en escritorio. El menú reúne
+   todas las acciones cuando no caben los tres botones junto al nombre. */
+@container session-log (max-width: 30rem) {
+  .cronica__contenido .session-actions button:not(:last-child) {
+    display: none;
+  }
+}
+
+@container session-log (max-width: 19rem) {
+  .cronica__contenido .session-dm .section-head {
+    gap: var(--espacio-1);
+  }
+
+  .cronica__contenido .session-dm .section-head-title {
+    font-size: var(--tam-17);
+    white-space: normal;
+  }
+
+  .cronica__contenido .section-head-rule {
+    min-width: 0;
+  }
+}
+
+.cronica__contenido .narration [data-words] {
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-cronica);
+  line-height: var(--interlinea-cronica);
+}
+
+.cronica__contenido .narration .speech-tag {
+  font-style: normal;
+  color: var(--niebla);
 }
 
 .cronica__voz {
-  position: absolute;
-  top: -8px;
-  right: -8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -140,44 +213,6 @@
   color: var(--niebla);
   font-size: var(--tam-13);
   line-height: 1.4;
-}
-
-.cronica__autor {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-2);
-  margin-bottom: var(--espacio-1);
-}
-
-.cronica__nombre {
-  color: var(--hueso);
-  font-family: var(--fuente-titulo);
-  font-size: var(--tam-15);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.cronica__etiqueta {
-  color: var(--niebla);
-  font-size: var(--tam-13);
-}
-
-.cronica__msg--player .cronica__contenido .texto {
-  font-size: var(--tam-17);
-}
-
-.cronica__msg--aside {
-  color: var(--niebla);
-}
-
-.cronica__msg--aside .cronica__contenido {
-  opacity: 0.78;
-}
-
-.cronica__msg--aside .texto {
-  color: var(--niebla);
-  font-size: var(--tam-15);
-  line-height: 1.5;
 }
 
 .cronica__nudo {

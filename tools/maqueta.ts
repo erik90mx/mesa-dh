@@ -563,7 +563,7 @@ function sembrarHistoria(): void {
       { kind: 'event', text: 'El grupo respira', data: { type: 'event', icon: 'rest', lines: ['El grupo respira', 'Kael libera 1 Estrés'] } },
       { kind: 'gm', text: 'El agua empieza a subir más rápido. La puerta de arriba se cierra sola.' },
       { kind: 'player', text: 'Grito para que nos abran y busco una salida por el techo.', userId: 'beto', characterId: bria.id },
-      { kind: 'gm', text: 'Una voz desde la escalera contesta: «El faro no se abre dos veces».\n\nLa marea sigue subiendo.' },
+      { kind: 'gm', text: 'La farera levanta el candil desde lo alto de la escalera.\n\n—El faro no se abre dos veces.\n\nLa marea sigue subiendo.' },
     ];
     for (let i = 0; i < fila.length; i += 1) {
       const entrada = fila[i]!;

@@ -30,3 +30,10 @@ export const ExportDialog = (_props: Props) => null;
 export function NpcReviewPanel(_props: Props) {
   return null;
 }
+
+// Ramas exclusivas de los turnos de D&D. Tiradas y errores de DH son filas propias.
+export const RollCard = () => null;
+export const RitualOutcomeCard = () => null;
+export const HaltedTurnBanner = () => null;
+export const CardReturnedNote = () => null;
+export const InlineMessageEditor = () => null;

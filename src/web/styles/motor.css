@@ -231,7 +231,7 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   color: var(--hueso);
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) .section-head-rule,
+:is(.motor, [role='dialog'], [role='alertdialog']) .section-head-rule:where(:not(.session-dm *)),
 :is(.motor, [role='dialog'], [role='alertdialog']) .section-head::before,
 :is(.motor, [role='dialog'], [role='alertdialog']) .section-head::after {
   display: none !important;

@@ -17,6 +17,15 @@ export function turnLabel(card: TurnLabelCard | CampaignCard | CampaignView | nu
   if (status === 'lobby') return 'En la sala';
   if (status === 'preparing') return 'El DJ prepara la historia';
   if (status === 'finished') return 'Partida terminada';
+  if (turn?.status === 'error') return 'Narración en pausa';
+  if ('pending' in card && card.pending) {
+    const { type, characterName } = card.pending;
+    if (type === 'rest') return 'Descanso en curso';
+    if (!characterName) return 'Respuesta pendiente';
+    if (type === 'roll') return `${characterName} tiene que tirar`;
+    if (type === 'damage') return `${characterName} tiene que defenderse`;
+    return `${characterName} debe elegir su movimiento de muerte`;
+  }
   if (turn?.status === 'thinking' || turn?.status === 'writing') return 'El DJ está narrando';
   if (status === 'playing') {
     if (turn?.spotlight === 'gm') return 'Turno del DJ';

@@ -122,20 +122,39 @@ export function viewOf(c: Campaign, pcs: Map<string, Character>, ix: ContentInde
   return view;
 }
 
-export function cardOf(c: Campaign, pcs: Map<string, Character>, userId: string): CampaignCard {
+export function cardOf(
+  c: Campaign,
+  pcs: Map<string, Character>,
+  userId: string,
+  portraits: Record<string, string[]> = {},
+  recap: CampaignCard['recap'] = null,
+): CampaignCard {
+  const pending = c.turn.pending;
   return {
     id: c.id,
     title: c.title,
     cover: c.cover,
     frame: c.frame,
     status: c.status,
-    chapter: { ...c.chapter },
+    chapter: { number: c.chapter.number, title: c.chapter.title },
+    sessionNumber: c.session.number,
+    lastActivityAt: c.session.lastActivityAt,
+    scene: { title: c.scene.title, place: c.scene.place, image: c.scene.image },
+    turn: { status: c.turn.status, spotlight: c.turn.spotlight },
+    pending: pending && {
+      type: pending.type,
+      characterName: pending.type === 'rest' ? null : pcs.get(pending.characterId)?.name ?? null,
+    },
+    recap: recap && { text: recap.text, at: recap.at },
     members: c.members.map((member) => {
       const character = member.characterId ? pcs.get(member.characterId) : undefined;
       return {
         name: member.name,
         avatar: member.avatar,
+        isMe: member.userId === userId,
         characterName: character?.name ?? null,
+        portrait: character ? character.portrait || portraits[character.classId]?.[0] || null : null,
+        level: character?.level ?? null,
       };
     }),
     updatedAt: c.updatedAt,

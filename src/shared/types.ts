@@ -1018,7 +1018,20 @@ export interface CampaignCard {
   frame: string;
   status: CampaignStatus;
   chapter: { number: number; title: string };
-  members: { name: string; avatar: string | null; characterName: string | null }[];
+  members: {
+    name: string;
+    avatar: string | null;
+    isMe: boolean;
+    characterName: string | null;
+    portrait: string | null;
+    level: number | null;
+  }[];
+  sessionNumber: number;
+  lastActivityAt: string;
+  scene: Pick<Scene, 'title' | 'place' | 'image'>;
+  turn: Pick<TurnState, 'status' | 'spotlight'>;
+  pending: { type: Pending['type']; characterName: string | null } | null;
+  recap: Pick<Message, 'text' | 'at'> | null;
   updatedAt: string;
   isOwner: boolean;
 }

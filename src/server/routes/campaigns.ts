@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
+import { clipRecap } from '@/lib/recap';
 import { event } from '../../engine/game.ts';
 import { leave } from '../../engine/leave.ts';
 import { cardOf, viewOf } from '../../engine/view.ts';
@@ -103,6 +104,21 @@ function newCampaign(
   };
 }
 
+// Solo la crónica pública. El resumen de memoria del DJ puede adelantar secretos.
+function lastRecap(context: AppContext, campaign: Campaign): CampaignCard['recap'] {
+  if (campaign.status === 'lobby' || campaign.status === 'preparing') return null;
+  const narrations = context.db.listMessages(campaign.id, { kind: 'gm', limit: 6 });
+  for (const message of narrations.reverse()) {
+    const text = clipRecap(message.text);
+    if (text) return { text, at: message.at };
+  }
+  const scene = clipRecap(campaign.scene.text);
+  if (scene) return { text: scene, at: campaign.scene.startedAt };
+  const chapter = campaign.chapters?.at(-1);
+  const summary = chapter && clipRecap(chapter.summary);
+  return chapter && summary ? { text: summary, at: chapter.closedAt } : null;
+}
+
 export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
   const router = new Hono<AppEnv>();
 
@@ -116,7 +132,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
             .listCharactersByCampaign(campaign.id)
             .map((character) => [character.id, character]),
         );
-        return cardOf(campaign, pcs, user.id);
+        return cardOf(campaign, pcs, user.id, context.content.retratos, lastRecap(context, campaign));
       });
     return c.json(cards);
   });

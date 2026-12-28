@@ -13,6 +13,8 @@ export function passageCard<T extends Entrada>(input: T): T {
   return input;
 }
 
+export const pictureCard = passageCard;
+
 export function isGeneratedPicture(url: string | null | undefined): boolean {
   return typeof url === 'string' && url.startsWith('/generated/');
 }

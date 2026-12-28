@@ -660,13 +660,17 @@ export class Database {
 
   listMessages(
     campaignId: string,
-    options: { before?: number | null; limit?: number; includeUndone?: boolean } = {},
+    options: { before?: number | null; limit?: number; includeUndone?: boolean; kind?: Message['kind'] } = {},
   ): Message[] {
     const limit = Math.max(1, Math.min(500, options.limit ?? 40));
     const includeUndone = options.includeUndone === true;
     const clauses = ['campaign_id = ?'];
     const params: (string | number)[] = [campaignId];
     if (!includeUndone) clauses.push('undone = 0');
+    if (options.kind) {
+      clauses.push('kind = ?');
+      params.push(options.kind);
+    }
     if (options.before !== undefined && options.before !== null) {
       clauses.push('seq < ?');
       params.push(options.before);

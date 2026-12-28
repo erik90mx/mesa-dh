@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ChevronRight, EyeOff, MoreVertical, Pencil, Play } from 'lucide-react';
-import type { CampaignCard, CampaignView, Character } from '../../shared/types.ts';
+import type { CampaignCard } from '../../shared/types.ts';
 import {
   ApiError,
   deleteCampaign,
-  getCampaign,
   getCampaigns,
   goLogin,
   patchCampaign,
@@ -13,8 +11,7 @@ import {
 import { Enlace, go } from '../router.ts';
 import { appConfirm } from '@/components/ui/ConfirmDialog';
 import { GameIcon } from '@/components/ui/GameIcon';
-import { ThemeOrnaments } from '@/components/ThemeOrnaments';
-import { retratoDe } from '../store/content.ts';
+import { MesasInicio } from './MesasInicio.tsx';
 import { useMe } from '../store/me.ts';
 import {
   Boton,
@@ -27,14 +24,7 @@ import {
   SelectorJuego,
   avisar,
 } from '../kit/index.ts';
-import {
-  codigoValido,
-  datosPartida,
-  fechaRelativa,
-  limpiarCodigo,
-  nivelDePartida,
-  turnLabel,
-} from '../textos.ts';
+import { codigoValido, limpiarCodigo } from '../textos.ts';
 import { NOMBRE_JUEGO } from '../../shared/ruta.ts';
 import './Inicio.css';
 
@@ -42,19 +32,6 @@ function mensajeDeError(error: unknown): string {
   if (error instanceof ApiError) return error.message;
   if (error instanceof Error && error.message) return error.message;
   return 'No se pudo completar la acción. Revisa tu red e inténtalo de nuevo.';
-}
-
-function fechaDe(valor: string): string {
-  const texto = fechaRelativa(valor);
-  return texto ? `, ${texto}` : '';
-}
-
-interface MiembroDestacado {
-  id: string;
-  nombre: string;
-  avatar: string | null;
-  personaje: Character | null;
-  nombrePersonaje: string | null;
 }
 
 type GlifoInicio = 'ui-new' | 'ui-key' | 'tab-party' | 'tab-reference';
@@ -89,13 +66,15 @@ function TablonAccion({ glifo, children, principal = false, to, onClick }: Tablo
   );
 }
 
-function TablonesInicio({ vacio = false, onUnirme }: { vacio?: boolean; onUnirme: () => void }) {
+function TablonesInicio({ vacio = false, onUnirme, canCreate }: { vacio?: boolean; onUnirme: () => void; canCreate: boolean }) {
   return (
     <section className="inicio__acciones" aria-label="Acciones">
-      <TablonAccion to="/nueva" glifo="ui-new" principal={vacio}>
-        {vacio ? 'Crear mi primera partida' : 'Nueva partida'}
-      </TablonAccion>
-      <TablonAccion glifo="ui-key" onClick={onUnirme}>
+      {canCreate && (
+        <TablonAccion to="/nueva" glifo="ui-new" principal={vacio}>
+          {vacio ? 'Crear mi primera partida' : 'Nueva partida'}
+        </TablonAccion>
+      )}
+      <TablonAccion glifo="ui-key" onClick={onUnirme} principal={vacio && !canCreate}>
         Unirme con un código
       </TablonAccion>
       <TablonAccion to="/personajes" glifo="tab-party">
@@ -110,12 +89,10 @@ function TablonesInicio({ vacio = false, onUnirme }: { vacio?: boolean; onUnirme
 
 export default function Inicio() {
   const me = useMe();
+  const canCreate = me?.canCreate !== false;
   const [campaigns, setCampaigns] = useState<CampaignCard[] | null>(null);
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [recarga, setRecarga] = useState(0);
-  const [vistaDestacada, setVistaDestacada] = useState<CampaignView | null>(null);
-  const [menuAbierto, setMenuAbierto] = useState<string | null>(null);
-
   const [unirmeAbierto, setUnirmeAbierto] = useState(false);
   const [codigo, setCodigo] = useState('');
   const [errorCodigo, setErrorCodigo] = useState<string | undefined>(undefined);
@@ -141,24 +118,6 @@ export default function Inicio() {
       vivo = false;
     };
   }, [recarga]);
-
-  const destacada = campaigns?.[0] ?? null;
-  const idDestacada = destacada?.id ?? null;
-
-  useEffect(() => {
-    if (!idDestacada) return undefined;
-    let vivo = true;
-    getCampaign(idDestacada)
-      .then((vista) => {
-        if (vivo) setVistaDestacada(vista);
-      })
-      .catch(() => {
-        if (vivo) setVistaDestacada(null);
-      });
-    return () => {
-      vivo = false;
-    };
-  }, [idDestacada]);
 
   const cuenta = me ? (
     <span className="inicio__cuenta">
@@ -210,7 +169,6 @@ export default function Inicio() {
       );
       avisar('Título cambiado.', { tono: 'exito' });
       setRenombrando(null);
-      setMenuAbierto(null);
     } catch (error) {
       setErrorTitulo(mensajeDeError(error));
     } finally {
@@ -223,15 +181,14 @@ export default function Inicio() {
     ocultandoRef.current = true;
     try {
       const confirmado = await appConfirm(
-        `«${card.title || 'Partida sin título'}» desaparecerá de tu lista. Las demás personas de la partida la conservan.`,
+        `«${card.title || 'Partida sin título'}» desaparecerá para todo el grupo. Los personajes quedarán libres.`,
         { title: '¿Ocultar la partida?', actionLabel: 'Ocultar', tone: 'danger' },
       );
       if (!confirmado) return;
       setOcultandoId(card.id);
       await deleteCampaign(card.id);
       setCampaigns((previos) => (previos ? previos.filter((item) => item.id !== card.id) : previos));
-      avisar('La partida se ocultó de tu lista.', { tono: 'exito' });
-      setMenuAbierto(null);
+      avisar('Se ocultó la partida.', { tono: 'exito' });
     } catch (error) {
       avisar(mensajeDeError(error), { tono: 'error' });
     } finally {
@@ -240,32 +197,6 @@ export default function Inicio() {
     }
   };
 
-  const restantes = campaigns ? campaigns.slice(1) : [];
-  const vistaValida = vistaDestacada && vistaDestacada.id === idDestacada ? vistaDestacada : null;
-  const nivel = vistaValida ? nivelDePartida(vistaValida.characters) : 1;
-  const miembrosDestacada: MiembroDestacado[] = !destacada
-    ? []
-    : vistaValida
-      ? vistaValida.members.map((miembro) => {
-          const entrada = miembro.characterId
-            ? vistaValida.characters.find((candidato) => candidato.character.id === miembro.characterId)
-            : undefined;
-          const personaje = entrada?.character ?? null;
-          return {
-            id: miembro.userId,
-            nombre: miembro.name,
-            avatar: miembro.avatar,
-            personaje,
-            nombrePersonaje: personaje?.name ?? null,
-          };
-        })
-      : destacada.members.map((miembro, indice) => ({
-          id: `${miembro.name}-${indice}`,
-          nombre: miembro.name,
-          avatar: miembro.avatar,
-          personaje: null,
-          nombrePersonaje: miembro.characterName,
-        }));
   return (
     <div className="inicio">
       <BosquePintado variante="alto" />
@@ -303,135 +234,22 @@ export default function Inicio() {
               Todavía no hay partidas
             </h2>
             <p className="inicio__vacio-texto">
-              Dos dados deciden todo: uno de Esperanza y uno de Miedo. Tú cuentas qué haces; el DJ responde.
+              Tira un dado de Esperanza y otro de Miedo. Tú cuentas qué haces y el DJ responde.
             </p>
           </section>
-          <TablonesInicio vacio onUnirme={abrirUnirme} />
+          <TablonesInicio vacio onUnirme={abrirUnirme} canCreate={canCreate} />
         </>
       ) : (
         <>
-          {destacada ? (
-            <section className="inicio__destacada" aria-labelledby="inicio-destacada-titulo">
-              <div className="inicio__arte">
-                {destacada.cover ? (
-                  <img
-                    className="inicio__arte-img"
-                    src={destacada.cover}
-                    alt=""
-                    onError={(evento) => {
-                      evento.currentTarget.style.display = 'none';
-                    }}
-                  />
-                ) : null}
-              </div>
-              <div className="inicio__destacada-cuerpo">
-                <h2 id="inicio-destacada-titulo" className="inicio__titulo">
-                  {destacada.title || 'Partida sin título'}
-                </h2>
-                <p className="inicio__datos">
-                  {datosPartida(destacada.chapter, nivel, turnLabel(vistaValida ?? destacada))}
-                </p>
-
-                {miembrosDestacada.length > 0 ? (
-                  <div className="inicio__jugadores">
-                    <span className="inicio__jugadores-etiqueta">Juegan</span>
-                    <ul className="inicio__miembros">
-                      {miembrosDestacada.map((miembro) => {
-                        const nombreRetrato = miembro.personaje ? miembro.personaje.name : miembro.nombre;
-                        const retrato = miembro.personaje
-                          ? retratoDe(miembro.personaje)
-                          : miembro.avatar;
-                        return (
-                          <li key={miembro.id} className="inicio__miembro">
-                            <Retrato
-                              src={retrato}
-                              nombre={nombreRetrato}
-                              alt={`Retrato de ${nombreRetrato}`}
-                              tam={32}
-                            />
-                            <span>
-                              {miembro.nombre}
-                              {miembro.nombrePersonaje ? `, ${miembro.nombrePersonaje}` : ''}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ) : null}
-
-                <div className="inicio__destacada-accion">
-                  <Enlace to={`/partida/${destacada.id}`} className="boton boton--principal">
-                    <Play size={20} strokeWidth={1.75} aria-hidden="true" />
-                    <span>Seguir jugando</span>
-                  </Enlace>
-                </div>
-              </div>
-              <ThemeOrnaments surface="lobby" />
-            </section>
-          ) : null}
-
-          <TablonesInicio onUnirme={abrirUnirme} />
-
-          {restantes.length > 0 ? (
-            <section className="inicio__lista" aria-labelledby="inicio-otras">
-              <h2 id="inicio-otras" className="inicio__subtitulo">
-                Otras partidas
-              </h2>
-              <ul className="inicio__filas">
-                {restantes.map((card) => (
-                  <li key={card.id} className="inicio__fila">
-                    <Enlace to={`/partida/${card.id}`} className="inicio__fila-principal">
-                      <Retrato src={card.cover} nombre={card.title || 'Partida'} alt="" tam={48} />
-                      <span className="inicio__fila-texto">
-                        <span className="inicio__fila-titulo">{card.title || 'Partida sin título'}</span>
-                        <span className="inicio__fila-meta">
-                          Capítulo {card.chapter.number}
-                          {card.chapter.title ? `, ${card.chapter.title}` : ''}
-                        </span>
-                        <span className="inicio__fila-meta">
-                          {turnLabel(card)}
-                          {fechaDe(card.updatedAt)}
-                        </span>
-                      </span>
-                      <ChevronRight className="inicio__fila-flecha" size={20} strokeWidth={1.75} aria-hidden="true" />
-                    </Enlace>
-                    {card.isOwner ? (
-                      <details
-                        className="inicio__menu"
-                        open={menuAbierto === card.id}
-                        onToggle={(evento) => {
-                          const abierto = evento.currentTarget.open;
-                          setMenuAbierto((actual) => (abierto ? card.id : actual === card.id ? null : actual));
-                        }}
-                      >
-                        <summary className="inicio__menu-boton" aria-label={`Opciones de ${card.title || 'la partida'}`}>
-                          <MoreVertical size={20} strokeWidth={1.75} aria-hidden="true" />
-                        </summary>
-                        <div className="inicio__menu-panel">
-                          <Boton
-                            variante="discreto"
-                            icono={<Pencil size={20} strokeWidth={1.75} />}
-                            onClick={() => abrirRenombrar(card)}
-                          >
-                            Cambiar título
-                          </Boton>
-                          <Boton
-                            variante="discreto"
-                            icono={<EyeOff size={20} strokeWidth={1.75} />}
-                            busy={ocultandoId === card.id ? 'Ocultando…' : false}
-                            onClick={() => void ocultar(card)}
-                          >
-                            Ocultar partida
-                          </Boton>
-                        </div>
-                      </details>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          <MesasInicio
+            cards={campaigns}
+            userId={me?.id ?? ''}
+            canCreate={canCreate}
+            hidingId={ocultandoId}
+            onRename={abrirRenombrar}
+            onHide={ocultar}
+          />
+          <TablonesInicio onUnirme={abrirUnirme} canCreate={canCreate} />
         </>
       )}
 

@@ -54,6 +54,12 @@ describe('retoques de vite-motor', () => {
       plugin.transform('const nada = 1;', '/repo/motor/src/app/campaigns/[campaignId]/regionPlaces.ts'),
     ).toThrow(/regionPlaces\.ts.*rgba\(20, 16, 10, 0\.8\)/s);
   });
+
+  test('si cambia el final del menú de D&D, falla antes de ofrecer acciones ajenas en DH', () => {
+    const archivo = porNombre.get('CampaignList.tsx')!;
+    const codigo = fs.readFileSync(archivo, 'utf8').replace('</ContextMenu>', '</OtroMenu>');
+    expect(() => motorApi().transform(codigo, archivo)).toThrow(/CampaignList\.tsx: cambió el bloque/);
+  });
 });
 
 describe('el efecto de ratón, solo con ratón', () => {
