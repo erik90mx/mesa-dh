@@ -22,9 +22,11 @@ export const alcance = (id = ''): string | undefined =>
 export function PageShell(props: ComponentProps<typeof OriginalShell>) {
   return (
     <div className="cuenta-pagina">
-      <Enlace to="/" className="cuenta-volver" aria-label="Volver" title="Volver al inicio">
-        <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
-      </Enlace>
+      <nav aria-label="Volver">
+        <Enlace to="/" className="cuenta-volver" aria-label="Volver" title="Volver al inicio">
+          <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+        </Enlace>
+      </nav>
       <OriginalShell {...props} />
     </div>
   );
