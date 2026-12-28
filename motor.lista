@@ -4,8 +4,10 @@
 /public/assets/themes/woodland/ivy-oak-frame-v2.webp
 /public/assets/themes/woodland/oak-grain-v1.webp
 /public/assets/ui/parchment-body.webp
+/scripts/lib/font-rem.mjs
 /scripts/lib/openai-tool-route.mjs
 /scripts/lib/register-alias.mjs
+/scripts/postcss-font-rem.mjs
 /src/app/AuthForm.tsx
 /src/app/ChangePasswordForm.tsx
 /src/app/admin/AddonParts.tsx
@@ -88,6 +90,7 @@
 /src/app/campaigns/[campaignId]/PanelKit.tsx
 /src/app/campaigns/[campaignId]/PlaceStateChip.tsx
 /src/app/campaigns/[campaignId]/Prose.tsx
+/src/app/campaigns/[campaignId]/PushToTalk.tsx
 /src/app/campaigns/[campaignId]/QuestsPanel.tsx
 /src/app/campaigns/[campaignId]/RealmBar.tsx
 /src/app/campaigns/[campaignId]/RegionLens.tsx
@@ -122,6 +125,7 @@
 /src/app/campaigns/[campaignId]/useChatChime.ts
 /src/app/campaigns/[campaignId]/useFaceChain.ts
 /src/app/campaigns/[campaignId]/useFaceSize.ts
+/src/app/campaigns/[campaignId]/useHoldToDictate.ts
 /src/app/campaigns/[campaignId]/useLeaving.ts
 /src/app/campaigns/[campaignId]/useNarrationAudio.ts
 /src/app/campaigns/[campaignId]/useOverworldView.ts
@@ -164,7 +168,6 @@
 /src/app/workshop/lore/LoreFields.tsx
 /src/app/workshop/world/PaintJobs.tsx
 /src/app/workshop/world/table-place.ts
-/src/components/AboutDialog.tsx
 /src/components/AccountMenu.tsx
 /src/components/AgentConnectLines.tsx
 /src/components/AppBrand.tsx
@@ -180,7 +183,6 @@
 /src/components/DisplayOptions.tsx
 /src/components/EmbeddingLanguageLine.tsx
 /src/components/EmptyState.tsx
-/src/components/HelpDialog.tsx
 /src/components/HelpParts.tsx
 /src/components/KebabMenu.tsx
 /src/components/LanguageBookDialog.tsx
@@ -194,6 +196,7 @@
 /src/components/ReportProblemDialog.tsx
 /src/components/StarOnGitHub.tsx
 /src/components/ThemeOrnaments.tsx
+/src/components/ThemePanel.tsx
 /src/components/UnofficialPackNotice.tsx
 /src/components/addons/AddonFields.tsx
 /src/components/language-books.tsx

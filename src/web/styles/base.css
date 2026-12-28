@@ -41,6 +41,7 @@ body {
   font-family: var(--fuente-titulo);
   font-weight: 600;
   line-height: 1.12;
+  overflow-wrap: break-word;
 }
 
 h1:where(:not(.motor *, .rb-desk *)) {
@@ -180,4 +181,13 @@ h1[tabindex='-1']:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html[data-reduced-motion='reduce'] *,
+html[data-reduced-motion='reduce'] *::before,
+html[data-reduced-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

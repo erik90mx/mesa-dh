@@ -365,7 +365,7 @@ describe('piezas listas', () => {
   });
 
   test('no hay temas que elegir, y olvidar las dotes de D&D cierra la sesión de esta página', () => {
-    expect(renderToStaticMarkup(createElement(AppearancePicker, {}))).toBe('');
+    expect(renderToStaticMarkup(createElement(AppearancePicker, {}))).toContain('Cada juego tiene su propio tema.');
     cuenta.cierres = 0;
     forgetBrowserTableFeats();
     expect(cuenta.cierres).toBe(1);

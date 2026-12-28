@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { ReactNode } from 'react';
 import { coincideRuta, Enlace, useRoute } from './router.ts';
 import { Avisos } from './kit/Avisos.tsx';
@@ -6,6 +6,7 @@ import { ConfirmHost } from '@/components/ui/ConfirmDialog';
 import { Cargando } from './kit/Cargando.tsx';
 import { Red } from './kit/Red.tsx';
 import { Vacio } from './kit/Vacio.tsx';
+import { useThemePanel } from '../puertos/tema.ts';
 import './App.css';
 
 const Inicio = lazy(() => import('./pages/Inicio.tsx'));
@@ -17,6 +18,7 @@ const Personaje = lazy(() => import('./pages/Personaje.tsx'));
 const CrearPersonaje = lazy(() => import('./pages/CrearPersonaje.tsx'));
 const SubirNivel = lazy(() => import('./pages/SubirNivel.tsx'));
 const Libro = lazy(() => import('./libro/Libro.tsx').then((m) => ({ default: m.LibroPagina })));
+const ThemePanel = lazy(() => import('@/components/ThemePanel').then((m) => ({ default: m.ThemePanel })));
 
 function vistaDeRuta(ruta: string): ReactNode {
   if (ruta === '/') return <Inicio />;
@@ -46,6 +48,9 @@ function vistaDeRuta(ruta: string): ReactNode {
 
 export function App() {
   const ruta = useRoute();
+  const { open } = useThemePanel();
+  const [mostrado, setMostrado] = useState(open);
+  if (open && !mostrado) setMostrado(true);
   return (
     <div className="app">
       <main className="app__principal">
@@ -55,6 +60,11 @@ export function App() {
       </main>
       <Avisos />
       <ConfirmHost />
+      {mostrado ? (
+        <Suspense fallback={null}>
+          <ThemePanel />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

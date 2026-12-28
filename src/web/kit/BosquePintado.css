@@ -141,3 +141,7 @@
     display: none;
   }
 }
+
+html[data-reduced-motion='reduce'] .bosque__luz {
+  display: none;
+}

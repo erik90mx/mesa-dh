@@ -36,6 +36,8 @@ export function aplicaTema(): void {
   raiz.style.setProperty('--ui-scale', String(tamano));
   if (leeLetra() === 'plain') raiz.dataset.lettering = 'plain';
   else delete raiz.dataset.lettering;
+  if (tamano >= 1.2) raiz.dataset.letra = 'grande';
+  else delete raiz.dataset.letra;
   layMotionRoot();
   avisa();
 }

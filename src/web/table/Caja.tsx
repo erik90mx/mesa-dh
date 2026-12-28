@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ChangeEvent, FormEvent, KeyboardEvent } from 'react';
+import type { ChangeEvent, FormEvent, KeyboardEvent, RefObject } from 'react';
 import type { Message } from '../../shared/types.ts';
 import { LoaderCircle, MessagesSquare, Send, X } from 'lucide-react';
+import { PushToTalk } from '@/app/campaigns/[campaignId]/PushToTalk';
+import { appendDictation } from '@/lib/dictation';
+import { CapacidadesReales, useCapabilities } from '@/lib/use-capabilities';
 import { BotonIcono } from '../kit/BotonIcono.tsx';
 import { useMesa } from '../store/mesa.tsx';
 import { useSlice } from '../store/table.ts';
@@ -75,6 +78,30 @@ export function mensajeNuevoEnCronica(
       mensaje.userId === envio.userId &&
       mensaje.seq > envio.seqPrevio &&
       mensaje.text.trim() === envio.texto,
+  );
+}
+
+export function agregarDictado(actual: string, dicho: string): string {
+  return appendDictation(actual, dicho, 4000);
+}
+
+function DictadoCaja({
+  disabled,
+  draft,
+  composerRef,
+  onTranscript,
+}: {
+  disabled: boolean;
+  draft: string;
+  composerRef: RefObject<HTMLTextAreaElement | null>;
+  onTranscript: (texto: string) => void;
+}) {
+  const caps = useCapabilities();
+  if (!caps?.stt.configured) return null;
+  return (
+    <div className="caja__dictado">
+      <PushToTalk disabled={disabled} draft={draft} composerRef={composerRef} onTranscript={onTranscript} />
+    </div>
   );
 }
 
@@ -223,6 +250,13 @@ export function Caja() {
     void enviar();
   };
 
+  const agregarAlTexto = (dicho: string): void => {
+    const siguiente = agregarDictado(textoRef.current, dicho);
+    if (siguiente === textoRef.current) return;
+    textoRef.current = siguiente;
+    setTexto(siguiente);
+  };
+
   const usarSugerencia = (sugerencia: string): void => {
     voz.stop();
     textoRef.current = sugerencia;
@@ -305,6 +339,14 @@ export function Caja() {
           onChange={cambiar}
           onKeyDown={teclado}
         />
+        <CapacidadesReales>
+          <DictadoCaja
+            disabled={sending}
+            draft={texto}
+            composerRef={areaRef}
+            onTranscript={agregarAlTexto}
+          />
+        </CapacidadesReales>
         <BotonIcono
           type="submit"
           label={sending ? 'Enviando…' : 'Enviar'}

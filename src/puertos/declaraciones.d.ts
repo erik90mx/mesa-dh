@@ -4,3 +4,9 @@
 declare module "*/openai-tool-route.mjs" {
   export function toolRouteFromError(body: string): "chat" | "chat-no-reasoning" | "responses" | null;
 }
+
+declare module '*/postcss-font-rem.mjs' {
+  import type { Plugin } from 'postcss';
+  function fontRem(): Plugin;
+  export default fontRem;
+}

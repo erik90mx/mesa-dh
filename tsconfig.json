@@ -110,6 +110,11 @@
       "@/components/sheet/SheetGearRow": ["./src/puertos/SheetGearRow.tsx"],
       "@/components/ui/GameIcon": ["./src/puertos/tipos/GameIcon.d.ts"],
       "@/components/ui/InfoDialog": ["./src/puertos/tipos/InfoDialog.d.ts"],
+      "@/components/HowToPlayDialog": ["./src/puertos/ComoJugar.tsx"],
+      "@/components/HelpDialog": ["./src/puertos/Ayuda.tsx"],
+      "@/components/AboutDialog": ["./src/puertos/Acerca.tsx"],
+      "@/lib/use-dictation": ["./src/puertos/dictado.ts"],
+      "@/lib/secure-context": ["./src/puertos/seguridad-microfono.ts"],
       "@/components/ui/IconRail": ["./src/puertos/tipos/IconRail.d.ts"],
       "@/*": ["./motor/src/*"]
     }
