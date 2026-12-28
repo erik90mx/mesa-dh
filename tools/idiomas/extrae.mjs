@@ -199,6 +199,19 @@ function esSql(texto) {
   return /^(?:SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|PRAGMA|WITH|BEGIN|COMMIT|ROLLBACK|VACUUM|ANALYZE|REPLACE|ATTACH|DETACH|REINDEX|SAVEPOINT|RELEASE)\b/.test(texto.trim());
 }
 
+function soloMayusculasSueltas(texto) {
+  const sinHuecos = texto.replace(/\{\d+\}/g, ' ');
+  const runs = sinHuecos.match(/\p{L}+/gu);
+  if (!runs || runs.length === 0) return false;
+  return runs.every(
+    (run) => run.length === 1 && run === run.toUpperCase() && run !== run.toLowerCase(),
+  );
+}
+
+function esPalabraMinusculaSinAcento(texto) {
+  return /^[a-z]+$/u.test(texto.trim());
+}
+
 function esRuta(texto) {
   const t = texto.trim();
   return /^(?:\/|\.{1,2}\/|https?|data:|mailto:|blob:)/i.test(t) || /https?:\/\//i.test(t);
@@ -213,6 +226,7 @@ function valorBloqueado(texto) {
   const t = texto.trim();
   if (!t) return true;
   if (esSql(t)) return true;
+  if (soloMayusculasSueltas(t)) return true;
   if (esRuta(t)) return true;
   if (TECLAS.has(t)) return true;
   if (METODOS_HTTP.has(t.toUpperCase())) return true;
@@ -330,10 +344,6 @@ function combinaPartes(partes) {
 export function analiza(codigo, archivo = 'archivo.tsx') {
   const fuente = codigo;
   const ast = parseSync(archivo, fuente);
-  const primerComentario = (ast.comments ?? [])[0];
-  if (primerComentario && String(primerComentario.value ?? '').trim() === 'idiomas: no en este archivo') {
-    return { frases: [], codigo: fuente };
-  }
   const lineas = [0];
   for (let i = 0; i < fuente.length; i += 1) {
     if (fuente[i] === '\n') lineas.push(i + 1);
@@ -348,6 +358,50 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
     }
     return hi + 1;
   };
+
+  if (/(^|\/)vite-motor\.mjs$/i.test(archivo.replaceAll('\\', '/'))) {
+    const frases = [];
+    const re = /\b_t\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')\s*\)/g;
+    const desescapa = (texto) =>
+      texto
+        .replace(/\\(['"\\])/g, '$1')
+        .replace(/\\n/g, '\n')
+        .replace(/\\r/g, '\r')
+        .replace(/\\t/g, '\t');
+    const extrae = (texto, base) => {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(texto))) {
+        const clave = desescapa(m[1] ?? m[2] ?? '');
+        frases.push({ clave, valores: [], linea: lineaDe(base + m.index), tipo: 'cadena' });
+      }
+    };
+    const visitar = (n) => {
+      if (!n || typeof n !== 'object') return;
+      if (Array.isArray(n)) {
+        for (const x of n) visitar(x);
+        return;
+      }
+      if ((n.type === 'Literal' || n.type === 'StringLiteral') && typeof n.value === 'string' && typeof n.start === 'number') {
+        const antes = frases.length;
+        extrae(fuente.slice(n.start, n.end), n.start);
+        if (frases.length === antes && n.value.includes('_t(')) extrae(n.value, n.start);
+      } else if (n.type === 'TemplateElement' && typeof n.start === 'number') {
+        extrae(fuente.slice(n.start, n.end), n.start);
+      }
+      for (const [k, v] of Object.entries(n)) {
+        if (k === 'type' || k === 'start' || k === 'end' || k === 'loc' || k === 'range' || k === 'raw') continue;
+        if (v && typeof v === 'object') visitar(v);
+      }
+    };
+    visitar(ast.program);
+    return { frases, codigo: fuente };
+  }
+
+  const primerComentario = (ast.comments ?? [])[0];
+  if (primerComentario && String(primerComentario.value ?? '').trim() === 'idiomas: no en este archivo') {
+    return { frases: [], codigo: fuente };
+  }
 
   const comentarios = new Map();
   for (const c of ast.comments ?? []) {
@@ -400,6 +454,8 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
 
   function fraseSimple(texto, node, ctx, tipoForzado) {
     const force = ctx.directive === 'textos';
+    const tipo = tipoForzado ?? ctx.tipo;
+    if (!fuerzaTexto(ctx) && tipo === 'atributo:error' && esPalabraMinusculaSinAcento(texto)) return null;
     const ok = ctx.textPos || fuerzaTexto(ctx)
       ? permitePosicionTexto(texto, force)
       : permiteClave(texto, force);
@@ -408,7 +464,6 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
     const trail = (texto.match(/\s*$/u) ?? [''])[0];
     const clave = texto.slice(lead.length, texto.length - trail.length);
     if (!tieneLetra(clave)) return null;
-    const tipo = tipoForzado ?? ctx.tipo;
     registraFrase(clave, [], lineaDe(node.start), tipo);
     const code = expresionFrase(clave, [], false, lead, trail);
     return code;
@@ -585,7 +640,10 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
       const ok = enTexto
         ? (esJsxFrase ? tieneLetra(dato.clave) : permitePosicionTexto(dato.clave, force))
         : permiteClave(dato.clave, force);
-      if (!ok) { esFrase = false; break; }
+      if (!ok || (!force && tipo === 'atributo:error' && esPalabraMinusculaSinAcento(dato.clave))) {
+        esFrase = false;
+        break;
+      }
     }
     if (!hayAlgo) esFrase = false;
     // Las frases JSX exigen letras en su texto (salvo que una condición las ponga en una rama).
@@ -869,7 +927,7 @@ export function analiza(codigo, archivo = 'archivo.tsx') {
     }
     if (!excluyeArgs) {
       for (const arg of node.arguments ?? []) {
-        const nuevo = transformaNodo(arg, ctx);
+        const nuevo = transformaNodo(arg, { ...ctx, textPos: false, paren: false });
         if (nuevo !== raw(arg)) reps.push({ start: arg.start, end: arg.end, text: nuevo });
       }
     }
@@ -1075,7 +1133,7 @@ export function frases(raiz) {
   const porClave = new Map();
   for (const archivo of archivos) {
     const rel = path.relative(raizAbs, archivo).split(path.sep).join('/');
-    if (rel.startsWith('src/web/motor/') || path.basename(archivo) === 'vite-motor.mjs') continue;
+    if (rel.startsWith('src/web/motor/')) continue;
     const grupo = (rel.startsWith('src/web/') || rel.startsWith('src/puertos/')) ? 'web' : 'mesa';
     const codigo = fs.readFileSync(archivo, 'utf8');
     let resultado;

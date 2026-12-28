@@ -63,6 +63,66 @@ function recuerda<T>(cache: Map<string, T>, clave: string, valor: T): void {
   cache.set(clave, valor);
 }
 
+const SEPARADORES_PIEZA = new Set([': ', ' (', ')', '; ', ' · ', ' — ', ' ×']);
+const RE_PIEZAS = /(: | \(|\)|; | · | — | ×)/u;
+
+function porPiezas(texto: string, traduce: (pieza: string) => Resultado): string | null {
+  const tokens = texto.split(RE_PIEZAS);
+  if (tokens.length === 1) return null;
+  let alguna = false;
+  const salida = tokens
+    .map((token) => {
+      if (!token || SEPARADORES_PIEZA.has(token)) return token;
+      const r = traduce(token);
+      if (r.ok) {
+        alguna = true;
+        return r.valor;
+      }
+      return token;
+    })
+    .join('');
+  return alguna ? salida : null;
+}
+
+function divideFrases(texto: string): Array<{ texto: string; sep: string }> {
+  const partes: Array<{ texto: string; sep: string }> = [];
+  let inicio = 0;
+  let i = 0;
+  while (i < texto.length) {
+    if (
+      texto[i] === '.' &&
+      texto[i + 1] === ' ' &&
+      i + 2 < texto.length &&
+      /[\p{Lu}¿¡]/u.test(texto[i + 2]!)
+    ) {
+      partes.push({ texto: texto.slice(inicio, i + 1), sep: ' ' });
+      inicio = i + 2;
+      i = inicio;
+      continue;
+    }
+    if (texto[i] === '。' && i + 1 < texto.length) {
+      partes.push({ texto: texto.slice(inicio, i + 1), sep: '' });
+      inicio = i + 1;
+      i = inicio;
+      continue;
+    }
+    i += 1;
+  }
+  if (partes.length === 0) return [{ texto, sep: '' }];
+  if (inicio < texto.length) partes.push({ texto: texto.slice(inicio), sep: '' });
+  return partes;
+}
+
+function esNombreConAposicion(texto: string): boolean {
+  const t = texto.trim();
+  const coma = t.indexOf(', ');
+  if (coma <= 0) return false;
+  const izquierda = t.slice(0, coma);
+  const derecha = t.slice(coma + 2);
+  if (!/^\p{Lu}/u.test(izquierda)) return false;
+  return /^(?:\p{Ll}[\p{L}\p{M}'’-]*\s*)+$/u.test(derecha);
+}
+
 function minusculaInicial(texto: string): string {
   return texto.replace(/\p{L}/u, (letra) => letra.toLowerCase());
 }
@@ -150,30 +210,43 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     return io > iy ? { idx: io, tipo: 'o' } : { idx: iy, tipo: 'y' };
   }
 
+  function esConocidoPieza(texto: string): boolean {
+    const t = texto.trim();
+    if (!t) return false;
+    if (nombres.has(t) || tieneClave(t)) return true;
+    const clave = iniciales.get(minusculaInicial(t));
+    return Boolean(clave && clave !== t && !clave.includes('{'));
+  }
+
   function parteLista(texto: string): { items: string[]; tipo: 'y' | 'o' } | null {
-    if (!texto.includes(', ') && !texto.includes(' y ') && !texto.includes(' o ')) return null;
-    if (/[.!?]\s*$/u.test(texto) && !texto.includes(', ')) {
-      return null;
-    }
+    if (RE_PIEZAS.test(texto)) return null;
+    const sep = ultimaConjuncion(texto);
+    if (!sep || sep.idx <= 0) return null;
+    if (/[.!?]\s*$/u.test(texto) && !texto.includes(', ')) return null;
+    const izquierda = texto.slice(0, sep.idx);
+    const derecha = texto.slice(sep.idx + 3);
+    if (!izquierda || !derecha) return null;
     let items: string[];
-    let tipo: 'y' | 'o';
-    if (texto.includes(', ')) {
-      const trozos = texto.split(', ');
-      const ultimo = trozos.pop() ?? '';
-      const sep = ultimaConjuncion(ultimo);
-      if (!sep) return null;
-      items = [...trozos, ultimo.slice(0, sep.idx), ultimo.slice(sep.idx + 3)];
-      tipo = sep.tipo;
+    if (izquierda.includes(', ')) {
+      const trozos = izquierda.split(', ');
+      const aposicion = trozos
+        .slice(1)
+        .some((t) => /^(?:el|la|los|las|un|una|de|del|que|hijo|hija)\b/u.test(t.trim()));
+      if (esConocidoPieza(izquierda) || aposicion) items = [izquierda];
+      else items = trozos;
     } else {
-      const sep = ultimaConjuncion(texto);
-      if (!sep || sep.idx <= 0) return null;
-      items = [texto.slice(0, sep.idx), texto.slice(sep.idx + 3)];
-      tipo = sep.tipo;
+      items = [izquierda];
     }
-    if (items.length < 2) return null;
+    items.push(derecha);
     const limpios = items.map((item) => item.trim());
-    if (limpios.some((item) => !item)) return null;
-    return { items: limpios, tipo };
+    if (limpios.length < 2 || limpios.some((item) => !item)) return null;
+    return { items: limpios, tipo: sep.tipo };
+  }
+
+  function puntoFinalDe(texto: string): { cuerpo: string; punto: string } | null {
+    if (texto.endsWith('。')) return { cuerpo: texto.slice(0, -1), punto: '。' };
+    if (texto.endsWith('.')) return { cuerpo: texto.slice(0, -1), punto: idioma === 'zh' ? '。' : '.' };
+    return null;
   }
 
   function valorConPila(texto: string, pila: Set<string>): Resultado {
@@ -209,12 +282,23 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     }
 
     // 5. Plantilla de las claves de mesa con huecos.
-    const coincidencia = coincidenciaPatron(texto, pila);
+    const coincidencia = esNombreConAposicion(texto) ? null : coincidenciaPatron(texto, pila);
     if (coincidencia) {
       const valores = coincidencia.valores;
       const traducida = rellena(plantilla(coincidencia.clave, catalogo, idioma, valores), valores);
       return { ok: true, valor: traducida };
     }
+
+    // 6. Punto final opcional.
+    const punto = puntoFinalDe(texto);
+    if (punto) {
+      const interno = valorConPila(punto.cuerpo, pila);
+      if (interno.ok) return { ok: true, valor: interno.valor + punto.punto };
+    }
+
+    // 7. Líneas hechas de piezas sin letras fijas propias.
+    const piezas = porPiezas(texto, (token) => valorConPila(token, pila));
+    if (piezas !== null) return { ok: true, valor: piezas };
 
     return { ok: false, valor: texto };
   }
@@ -234,34 +318,34 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     return { ok: false, valor: texto };
   }
 
+  function lineaSimple(texto: string): string {
+    const directo = exactaOPlantilla(texto, new Set());
+    if (directo.ok) return directo.valor;
+    const punto = puntoFinalDe(texto);
+    const base = punto ? punto.cuerpo : texto;
+    if (punto) {
+      const sinPunto = exactaOPlantilla(base, new Set());
+      if (sinPunto.ok) return sinPunto.valor + punto.punto;
+    }
+    const piezas = porPiezas(base, (token) => valorConPila(token, new Set()));
+    if (piezas !== null) return piezas + (punto ? punto.punto : '');
+    return texto;
+  }
+
   function lineaInterno(texto: string): string {
     const directo = exactaOPlantilla(texto, new Set());
     if (directo.ok) return directo.valor;
-    const re = /\. (?=[\p{Lu}¿¡])/gu;
-    let inicio = 0;
-    let hubo = false;
-    const trozos: string[] = [];
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(texto))) {
-      hubo = true;
-      const fin = m.index + 1;
-      trozos.push(texto.slice(inicio, fin));
-      inicio = m.index + 2;
+    const partes = divideFrases(texto);
+    if (partes.length > 1) {
+      return partes
+        .map((parte, i) => {
+          const traducido = lineaSimple(parte.texto);
+          if (i === partes.length - 1) return traducido;
+          return traducido + (idioma === 'zh' ? '' : parte.sep);
+        })
+        .join('');
     }
-    if (!hubo) return texto;
-    trozos.push(texto.slice(inicio));
-    return trozos
-      .map((trozo) => {
-        const r = exactaOPlantilla(trozo, new Set());
-        if (r.ok) return r.valor;
-        if (trozo.endsWith('.')) {
-          const sinPunto = trozo.slice(0, -1);
-          const r2 = exactaOPlantilla(sinPunto, new Set());
-          if (r2.ok) return `${r2.valor}.`;
-        }
-        return trozo;
-      })
-      .join(' ');
+    return lineaSimple(texto);
   }
 
   function linea(texto: string): string {
