@@ -8,7 +8,9 @@ import { App } from './App.tsx';
 import { vigilarImagenes } from './imagenes.ts';
 import { vigilarVersion } from './recarga.ts';
 import { Red } from './kit/Red.tsx';
+import { aplicaTema } from '../puertos/tema.ts';
 
+aplicaTema();
 vigilarImagenes();
 vigilarVersion();
 

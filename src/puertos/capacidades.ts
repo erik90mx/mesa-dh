@@ -1,18 +1,12 @@
-// Capacidades fijas de la mesa: nada del anfitrión se ofrece (null ofrecería todo).
-export type ClientCapabilities = {
-  language?: string;
-  story: { configured: boolean; reachable: boolean; model?: string };
-  utility: { configured: boolean };
-  images: { configured: boolean; reachable: boolean; backend: string; openaiPlace?: string; needsModel?: boolean };
-  tts: { builtin?: boolean; configured: boolean; reachable: boolean; provider?: 'kokoro' | 'openai' | 'off'; place?: string; needsModel?: boolean };
-  stt: { configured: boolean; backend?: 'whisper' | 'builtin' | 'openai' | 'none'; wantsWav?: boolean };
-  voice: { enabled: boolean; mode: string; transcribes?: boolean };
-  features?: Record<string, boolean | undefined>;
-};
+// Lo que ofrece el servidor del D&D. Los paneles de la mesa no usan nada de eso; ajustes,
+// panel y dictado sí, y van dentro de `CapacidadesReales`.
+import { createContext, createElement, useContext, type ReactNode } from 'react';
+import { useCapabilities as delServidor, type ClientCapabilities } from '../../motor/src/lib/use-capabilities.ts';
 
-export type HostFeature = string;
+export * from '../../motor/src/lib/use-capabilities.ts';
 
-const FIJAS: ClientCapabilities = {
+// Todo apagado, y no null: con null el motor supone que sí hay.
+const NADA: ClientCapabilities = {
   language: 'es',
   story: { configured: false, reachable: false },
   utility: { configured: false },
@@ -22,31 +16,12 @@ const FIJAS: ClientCapabilities = {
   voice: { enabled: false, mode: '', transcribes: false },
   features: {},
 };
+const Capacidades = createContext<ClientCapabilities | null>(NADA);
 
-export function useCapabilities(): ClientCapabilities {
-  return FIJAS;
+export function useCapabilities(): ClientCapabilities | null {
+  return useContext(Capacidades);
 }
 
-export function loadCapabilities(): Promise<ClientCapabilities | null> {
-  return Promise.resolve(FIJAS);
-}
-
-export function subscribeCapabilities(_listener: (value: ClientCapabilities | null) => void): () => void {
-  return () => undefined;
-}
-
-export function hostOffers(capabilities: ClientCapabilities | null, feature: HostFeature): boolean {
-  return capabilities === null || capabilities.features?.[feature] === true;
-}
-
-export function offersImages(capabilities: ClientCapabilities | null): boolean {
-  return capabilities === null || capabilities.images.configured;
-}
-
-export function transcribesVoice(capabilities: ClientCapabilities | null): boolean {
-  return capabilities?.voice.transcribes !== false;
-}
-
-export function offersStoryModel(capabilities: ClientCapabilities | null): boolean {
-  return capabilities === null || capabilities.story.configured;
+export function CapacidadesReales({ children }: { children: ReactNode }) {
+  return createElement(Capacidades.Provider, { value: delServidor() }, children);
 }

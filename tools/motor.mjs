@@ -7,11 +7,25 @@ import postcss from "postcss";
 import { descritos, puertos } from "../src/puertos/alias.mjs";
 const R = path.resolve(import.meta.dirname, ".."), M = path.join(R, "motor"), LISTA = path.join(R, "motor.lista"), P = puertos(), D = descritos();
 const EXT = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
-const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "session", "furniture", "menus", "board", "board-parts", "maps", "theme-ornaments", "rulebook"].map((h) => `styles/${h}.css`)];
+const CSS_MOTOR = ["globals.css", ...["kit", "panels", "motion-app", "session", "furniture", "menus", "board", "board-parts", "maps", "theme-ornaments", "rulebook", "world", "account", "appearance"].map((h) => `styles/${h}.css`)];
 // Arte que piden nuestros estilos: se compila con la web y no depende de que el D&D esté encendido.
 const ARTE = [...["oak-grain-v1", "ivy-oak-frame-v2", "autumn-moonflower-corner-v2", "elderwood-canopy-v1"].map((h) => `themes/woodland/${h}`), "ui/parchment-body"].map((h) => `/public/assets/${h}.webp`);
 // El libro del motor viene en cuero y tinta sangre; aquí se tiñe con las variables del bosque.
 const TINTES = {
+  "styles/world.css": { esperanza: "#d4ab3a 212,171,58 227,193,92 244,224,166", corteza: "60,40,10", "corteza-honda": "4,2,12" },
+  "styles/account.css": {
+    flor: "#fdf3d0 #f4e0a6 #fff4c2",
+    marfil: "233,230,244 255,190,170",
+    esperanza: "#f4d37a #d4ab3a #f5b942 212,171,58 245,185,66",
+    "corteza-clara": "#a87a1e 120,113,108",
+    corteza: "#5a3e0c",
+    "corteza-honda": "4,2,12 40,12,10",
+    noche: "#120d1f",
+    estres: "#a5b4fc 129,140,248 99,102,241",
+    otono: "#d9701c",
+    "dado-esperanza-1": "#fdba74 249,115,22",
+    sangre: "#fca5a5 200,70,60 239,68,68 220,80,60 160,40,30 200,60,40",
+  },
   "styles/rulebook.css": {
     "tinta-papel": "#2b1d0e #3a1a0a #3a2a16 #3f2d18 #5a3e20",
     pino: "#5a150b #6e1b10 #4a1208 #5a1a0c 110,27,16 90,21,11",
@@ -73,7 +87,11 @@ function candidatos(base) {
 function resolver(tipo, desde, spec, a, tipos) {
   const enMotor = (b) => { if (b.startsWith("../")) return null; for (const c of candidatos(b)) if (tipo === "m" ? existe(c, a) : fs.existsSync(path.join(R, c))) return [tipo, c]; return null; };
   if (spec.startsWith("@/")) { if (P.has(spec) || (tipos && D.has(spec))) return null; for (const c of candidatos(`src/${spec.slice(2)}`)) if (existe(c, a)) return ["m", c]; return null; }
-  return spec.startsWith(".") ? enMotor(path.posix.normalize(path.posix.join(path.posix.dirname(desde), spec))) : null;
+  if (!spec.startsWith(".")) return null;
+  const rel = path.posix.normalize(path.posix.join(path.posix.dirname(desde), spec));
+  // Un puerto que envuelve el original por ruta relativa también lo cuenta como pieza del motor.
+  if (tipo !== "m" && rel.startsWith("motor/")) { const c = candidatos(rel.slice("motor/".length)).find((x) => existe(x, a)); return c ? ["m", c] : null; }
+  return enMotor(rel);
 }
 function recorrer(raices, tipos) {
   const a = arbol(), vistos = new Set(raices.map((r) => `p:${r}`)), motor = new Set(), cola = raices.map((r) => ["p", r]);
@@ -242,11 +260,13 @@ export function genera() {
   const es = JSON.parse(leerMotor("src/lib/i18n/es.json") ?? "{}");
   const catalogo = catalogoTraducido(es, codigoPorArchivo);
   escribe(path.join(dir, "textos.gen.json"), `${JSON.stringify(catalogo, null, 2)}\n`);
-  const usadas = new Set([...fuente.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
+  // Cuentan también las clases del motor que nombran nuestras pantallas.
+  const nuestro = raices.map((r) => fs.readFileSync(path.join(R, r), "utf8")).join("\n");
+  const usadas = new Set([...`${fuente}\n${nuestro}`.matchAll(/["`]([^"`\n]*)["`]/g)].flatMap((m) => m[1].split(/\s+/)));
   // Clases armadas con plantilla (`rb-h${n}`): vale cualquiera que empiece igual.
   const prefijos = [...usadas].map((u) => u.match(/^([\w-]*-[\w-]*)\$\{/)?.[1] ?? "").filter((p) => p.length > 3);
   const usa = (k) => usadas.has(k) || prefijos.some((p) => k.startsWith(p));
-  const css = CSS_MOTOR.map((h) => recortarCss(tenir(leerMotor(`src/app/${h}`) ?? "", TINTES[h]), usa)).join("\n");
+  const css = CSS_MOTOR.map((h) => tenir(recortarCss(leerMotor(`src/app/${h}`) ?? "", usa), TINTES[h])).join("\n");
   escribe(path.join(dir, "estilos.gen.css"), `${css}\n`);
   const sinDefinir = variablesSinDefinir(css, fuente);
   if (sinDefinir.length) console.warn(`[motor] variables sin definir: ${sinDefinir.join(", ")}`);

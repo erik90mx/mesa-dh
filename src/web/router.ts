@@ -1,6 +1,6 @@
 // Rutas por historial bajo RUTA_BASE. El foco y la posición de lectura se cuidan aquí.
 import { createElement, useEffect, useRef, useSyncExternalStore } from 'react';
-import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, MouseEvent, ReactNode, Ref } from 'react';
 import { RUTA_BASE } from '../shared/ruta.ts';
 
 export { RUTA_BASE };
@@ -159,7 +159,7 @@ function suscribir(oyente: () => void): () => void {
 }
 
 export function useRoute(): string {
-  const ruta = useSyncExternalStore<string>(suscribir, leerRuta, () => '/');
+  const ruta = useSyncExternalStore<string>(suscribir, leerRuta, leerRuta);
   const anterior = useRef(ruta);
 
   useEffect(() => {
@@ -170,6 +170,13 @@ export function useRoute(): string {
   }, [ruta]);
 
   return ruta;
+}
+
+const leerBusqueda = (): string => (typeof window === 'undefined' ? '' : window.location.search);
+
+/** Lo que va tras el `?` de la dirección, con su signo. Cambia aunque la ruta sea la misma. */
+export function useBusqueda(): string {
+  return useSyncExternalStore<string>(suscribir, leerBusqueda, leerBusqueda);
 }
 
 export function go(path: string, opciones: OpcionesNavegacion = {}): void {
@@ -220,6 +227,7 @@ export function coincideRuta(patron: string, ruta: string): Record<string, strin
 export interface EnlaceProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   to: string;
   replace?: boolean;
+  ref?: Ref<HTMLAnchorElement>;
   children?: ReactNode;
 }
 

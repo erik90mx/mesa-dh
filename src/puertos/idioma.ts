@@ -35,6 +35,20 @@ export function useLocale() {
   return "es" as const;
 }
 
+export type LocaleChoice = "auto" | "en" | "fr" | "es" | "de" | "zh" | "tr" | "ru";
+
+export function readLocaleChoice(): LocaleChoice {
+  return "auto";
+}
+
+export function useLocaleChoice(): LocaleChoice {
+  return "auto";
+}
+
+export function writeLocaleChoice(_choice: LocaleChoice): void {}
+
+export function setServerLocale(_locale: unknown): void {}
+
 export function odmLocaleHeaders(): Record<string, string> {
   return {};
 }
