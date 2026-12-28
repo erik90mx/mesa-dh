@@ -701,22 +701,19 @@
 /* Peligro: borde y título en --sangre. */
 .cuenta .danger-zone {
   border-color: var(--sangre) !important;
-  background-color: var(--panel) !important;
-  background-image:
+  background:
     repeating-linear-gradient(
       135deg,
       var(--sangre) 0 10px,
       var(--sangre-hondo) 10px 20px
-    ),
+    ) top left / 100% 5px no-repeat,
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--sangre) 16%, var(--transparente)),
       color-mix(in srgb, var(--sangre) 4%, var(--transparente)) 55%,
       var(--transparente)
-    ) !important;
-  background-size: 100% 5px, 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: top left !important;
+    ),
+    var(--panel) !important;
   box-shadow: var(--talla) !important;
 }
 

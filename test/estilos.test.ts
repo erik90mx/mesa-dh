@@ -15,3 +15,18 @@ test('ningún estilo fuera de styles/ trae un color suelto', () => {
     });
   expect(sueltos).toEqual([]);
 });
+
+/** --panel, --tablon y compañía son pintura (velo y veta), no un color: borrarles la imagen, o pedirlos como color, deja la pieza transparente. */
+test('ningún fondo pintado se borra a sí mismo', () => {
+  const sinNotas = (ruta: string) => readFileSync(join(web, ruta), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const pinturas = [...sinNotas('styles/tokens.css').matchAll(/(--[\w-]+):\s*[^;]*(?:gradient|url)\(/g)].map((ficha) => ficha[1]!);
+  expect(pinturas).toContain('--panel');
+  const pintura = `var\\((?:${[...new Set(pinturas)].join('|')})\\)`;
+  const borrada = new RegExp(`background-color:\\s*${pintura}|background:[^;]*${pintura}[\\s\\S]*background-image:\\s*none`);
+  const transparentes = readdirSync(web, { recursive: true, encoding: 'utf8' })
+    .filter((ruta) => ruta.endsWith('.css') && !/^motor[\\/]/.test(ruta))
+    .flatMap((ruta) => [...sinNotas(ruta).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter((regla) => borrada.test(regla[2]!))
+      .map((regla) => `${ruta}: ${regla[1]!.trim().split('\n').pop()}`));
+  expect(transparentes).toEqual([]);
+});

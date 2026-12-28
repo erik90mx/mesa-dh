@@ -228,16 +228,24 @@
   background: var(--tablon-vivo) !important;
 }
 
-.bell-item > :is(span, a) > span:first-child {
-  display: block;
-  color: var(--hueso);
-}
-
-.bell-item > :is(span, a) > span:last-child {
-  display: block;
+.bell-item span.min-w-0 > span:last-child {
   margin-top: 2px;
   color: var(--niebla) !important;
   font-size: var(--tam-13) !important;
+}
+
+/* Sin novedades: el letrero manda y la explicación acompaña. */
+.bell-panel > div > p {
+  color: var(--niebla);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-15);
+  line-height: 1.35;
+}
+
+.bell-panel > div > img + p {
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
 }
 
 .bell-panel [class*='rounded-full'][class*='overflow-hidden'] {

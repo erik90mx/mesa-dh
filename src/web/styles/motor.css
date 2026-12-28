@@ -244,7 +244,10 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   background: none !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) .panel,
+/* Musgo tallado. --panel es pintura (velo y veta), no un color: poner después
+   background-image: none lo dejaría transparente. Un menú que flota, como la
+   lista de la campana, se viste entero en menus.css. */
+:is(.motor, [role='dialog'], [role='alertdialog']) .panel:where(:not([role='menu'])),
 :is(.motor, [role='dialog'], [role='alertdialog']) [class*='border-stone-800'][class*='bg-stone-950/40'],
 :is(.motor, [role='dialog'], [role='alertdialog']) .border-dashed.border-stone-800,
 :is([role='dialog'], [role='alertdialog']) .rounded-lg.border {
@@ -252,25 +255,24 @@ div:has(> .reactEasyCrop_Container) { background: var(--noche); border-radius: v
   border-radius: var(--bisel-ficha) !important;
   corner-shape: bevel;
   background: var(--panel) !important;
-  background-image: none !important;
   box-shadow: none !important;
 }
 
 /* Dorados de adorno fuera: solo el botón principal y lo elegido conservan el acento. */
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):where(:not(.mesa__barra *, .mesa__rail *, [aria-checked='true'], [aria-checked='true'] *)) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='text-amber-'], [class*=' text-amber-']):not(.theme-key-primary):not(.theme-key-primary *):not(.count-pop):where(:not(.mesa__barra *, .mesa__rail *, .bell-panel *, [aria-checked='true'], [aria-checked='true'] *)) {
   color: var(--hueso) !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *)) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='border-amber-'], [class*=' border-amber-']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *, .bell-panel *)) {
   border-color: var(--linea) !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *)) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-amber-'], [class*=' bg-amber-']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *, .bell-panel *)) {
   background-color: var(--musgo) !important;
   background-image: none !important;
 }
 
-:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *)) {
+:is(.motor, [role='dialog'], [role='alertdialog']) :is([class^='bg-gradient'], [class*=' bg-gradient'], [class^='shadow-glow'], [class*=' shadow-glow']):not(.theme-key-primary):not(.theme-key-primary *):where(:not(.mesa__barra *, .mesa__rail *, .bell-panel *)) {
   background-image: none !important;
   box-shadow: none !important;
 }
