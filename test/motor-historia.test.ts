@@ -196,10 +196,15 @@ describe('historia del motor', () => {
       delete doc.region;
       db.saveCampaign(doc);
     });
-    const empty = await (await getMotor(app, `/campaigns/${campaign.id}/overworld`)).json();
+    // De antes del mapa: los lugares visibles salen ya puestos, igual cada vez, y leer no guarda nada.
+    const vieja = await (await getMotor(app, `/campaigns/${campaign.id}/overworld`)).json();
+    const otraVez = await (await getMotor(app, `/campaigns/${campaign.id}/overworld`)).json();
     const expectedSeed = fnv1a(`region:${campaign.id}`);
-    expect(empty.locations).toEqual([]);
-    expect(empty.map).toMatchObject({
+    const visibles = db.getCampaign(campaign.id)!.journal.filter((nota) => nota.kind === 'place' && !nota.secret);
+    expect(vieja.locations.map((lugar: { id: string }) => lugar.id).sort()).toEqual(visibles.map((nota) => nota.id).sort());
+    expect(otraVez).toEqual(vieja);
+    expect(db.getCampaign(campaign.id)!.region).toBeUndefined();
+    expect(vieja.map).toMatchObject({
       seed: expectedSeed,
       width: 96,
       height: 72,
@@ -210,8 +215,8 @@ describe('historia del motor', () => {
       backdropPath: '',
       params: { seaLevel: 0.5, mountains: 0.5, forests: 0.5, aridity: 0.5, coastline: 0.5, cold: 0.5 },
     });
-    expect(empty.map.terrain).toBe(
-      generateOverworldTerrain(expectedSeed, 96, 72, empty.map.params),
+    expect(vieja.map.terrain).toBe(
+      generateOverworldTerrain(expectedSeed, 96, 72, vieja.map.params),
     );
   });
 

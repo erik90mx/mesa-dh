@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import type { AppEnv } from '../auth.ts';
 import type { AppContext } from '../context.ts';
 import { conPeticion } from '../../puertos/peticion.ts';
+import { ensureRegion } from '../../engine/region.ts';
 import { isErrorResponse, requireMember } from '@/lib/campaign-api';
 import * as notesRoute from '@/app/api/campaigns/[campaignId]/notes/route';
 import * as noteRoute from '@/app/api/campaigns/[campaignId]/notes/[noteId]/route';
@@ -32,6 +33,8 @@ export function createMotorRoutes(context: AppContext): Hono<AppEnv> {
     const campaignId = c.req.param('campaignId') ?? '';
     const member = await requireMember(campaignId);
     if (isErrorResponse(member)) return { failure: member as Response } as const;
+    // Una partida de antes del mapa aún no tiene región. Sale igual cada vez, así que leer no guarda nada.
+    ensureRegion(member.campaign);
     return { member } as const;
   }
 
