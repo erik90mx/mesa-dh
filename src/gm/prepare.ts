@@ -8,7 +8,7 @@ import { pickNames } from './names.ts';
 import { cleanProse } from './prose.ts';
 
 export const INITIAL_PLAY =
-  'Empieza la partida. Abre la escena inicial con `escena`, nárrala y detente justo cuando los personajes tengan que decidir: la primera jugada y la primera tirada son de ellos.';
+  'Empieza la partida. Abre la escena inicial con `escena`, nárrala y detente justo cuando los personajes tengan que decidir: la primera jugada y la primera tirada son de ellos. Anota también la misión que los trae aquí, con sus metas.';
 
 export const PREPARE_ERROR = 'No se pudo preparar la partida. Inténtalo de nuevo.';
 
