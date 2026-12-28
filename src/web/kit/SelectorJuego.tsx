@@ -1,5 +1,3 @@
-import { useId } from 'react';
-import { NOTA_SELECTOR } from '../../shared/ruta.ts';
 import { Enlace } from '../router.ts';
 import './SelectorJuego.css';
 
@@ -9,17 +7,11 @@ export interface SelectorJuegoProps {
   actual?: Juego;
   onElegir?: (juego: Juego) => void;
   className?: string;
-  nota?: boolean;
 }
 
-export function SelectorJuego({ actual = 'dh', onElegir, className = '', nota = true }: SelectorJuegoProps) {
-  const idCompatible = useId();
+export function SelectorJuego({ actual = 'dh', onElegir, className = '' }: SelectorJuegoProps) {
   return (
-    <nav
-      className={`selector-juego${className ? ` ${className}` : ''}`}
-      aria-label="Juego"
-      aria-describedby={nota ? idCompatible : undefined}
-    >
+    <nav className={`selector-juego${className ? ` ${className}` : ''}`} aria-label="Juego">
       <a
         className={`selector-juego__parte${actual === 'dnd' ? ' selector-juego__parte--activa' : ''}`}
         href="/"
@@ -42,11 +34,6 @@ export function SelectorJuego({ actual = 'dh', onElegir, className = '', nota = 
       >
         DH
       </Enlace>
-      {nota ? (
-        <p id={idCompatible} className="selector-juego__compatible">
-          {NOTA_SELECTOR}
-        </p>
-      ) : null}
     </nav>
   );
 }

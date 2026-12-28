@@ -15,17 +15,12 @@
       pregunta: espanol ? "¿Qué quieren jugar?" : "What do you want to play?",
       actual: "D&D 5e",
       otro: "DH",
-      compatible: espanol
-        ? "DH: compatible con Daggerheart™"
-        : "DH: compatible with Daggerheart™",
     };
 
     const ID_ESTILO = "dh-juegos-estilo";
     const CSS = `
 .dh-juegos{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;width:100%;margin:.75rem 0;margin-right:auto;font-family:var(--font-display),serif;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ts-ink-soft);background:var(--ts-panel-bottom);border:1px solid var(--ts-hairline);border-radius:.5rem;overflow:hidden}
 .dh-juegos-parte{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 .75rem;color:inherit;text-decoration:none;white-space:nowrap}
-.dh-juegos-compatible{grid-column:1/-1;min-width:0;margin:0;padding:.5rem .75rem;color:var(--ts-ink-soft,currentColor);font-family:var(--font-ui),system-ui,sans-serif;font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none;line-height:1.3;overflow-wrap:anywhere}
-.dh-juegos-cc .dh-juegos-compatible{color:var(--color-stone-300,currentColor)}
 .dh-juegos-parte:hover{color:var(--ts-gold)}
 .dh-juegos-parte[aria-current="true"]{background:var(--ts-gold);color:#141018;font-weight:700;cursor:default}
 .dh-juegos-parte[aria-current="true"]:hover{color:#141018}
@@ -54,8 +49,6 @@
       (doc.head || doc.documentElement).appendChild(estilo);
     };
 
-    let siguienteCompatible = 1;
-
     const llenarNav = (nav, destino) => {
       nav.setAttribute("aria-label", textos.etiqueta);
       let actual = nav.querySelector('[data-dh-juegos="actual"]');
@@ -80,19 +73,6 @@
       otro.setAttribute("href", destino);
       otro.removeAttribute("aria-current");
       ponerTexto(otro, textos.otro);
-      let compatible = nav.querySelector('[data-dh-juegos="compatible"]');
-      if (!compatible) {
-        compatible = doc.createElement("span");
-        compatible.setAttribute("data-dh-juegos", "compatible");
-      }
-      if (!compatible.id) compatible.id = "dh-juegos-compatible-" + siguienteCompatible++;
-      compatible.className = "dh-juegos-compatible";
-      ponerTexto(compatible, textos.compatible);
-      nav.setAttribute("aria-describedby", compatible.id);
-      if (otro.nextSibling !== compatible) {
-        if (otro.parentNode === nav) nav.insertBefore(compatible, otro.nextSibling);
-        else nav.appendChild(compatible);
-      }
     };
 
     const crearNav = (destino, marca) => {

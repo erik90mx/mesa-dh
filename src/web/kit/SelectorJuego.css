@@ -41,14 +41,3 @@
   background: var(--oro);
   color: var(--tinta);
 }
-
-.selector-juego__compatible {
-  grid-column: 1 / -1;
-  min-width: 0;
-  margin: 0;
-  padding: var(--espacio-1) var(--espacio-3) var(--espacio-2);
-  color: var(--niebla);
-  font-size: var(--tam-13);
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}

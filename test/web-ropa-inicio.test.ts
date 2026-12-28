@@ -34,15 +34,13 @@ describe('Encabezado', () => {
 });
 
 describe('Inicio', () => {
-  test('empieza con el bosque alto, el selector sin nota y el nombre en h1 enfocable', () => {
+  test('empieza con el bosque alto, el selector y solo el nombre, en h1 enfocable', () => {
     const html = renderToStaticMarkup(createElement(Inicio));
     expect(html.startsWith('<div class="inicio"><div class="bosque bosque--alto"')).toBe(true);
     expect(html).toContain('class="inicio__arriba"');
     expect(html).toContain('selector-juego inicio__selector');
-    expect(html).not.toContain('selector-juego__compatible');
-    expect(html).toContain(
-      '<header class="inicio__nombre"><h1 tabindex="-1">Mesa DH</h1><p class="inicio__compatible">Compatible con Daggerheart™</p></header>',
-    );
+    expect(html).toContain('<header class="inicio__nombre"><h1 tabindex="-1">Mesa DH</h1></header>');
+    expect(html).not.toContain('Daggerheart');
     expect(html.indexOf('bosque--alto')).toBeLessThan(html.indexOf('inicio__arriba'));
     expect(html.indexOf('inicio__arriba')).toBeLessThan(html.indexOf('inicio__nombre'));
   });

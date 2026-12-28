@@ -42,12 +42,6 @@
   white-space: nowrap;
 }
 
-.inicio__nombre {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-2);
-}
-
 .inicio__nombre h1 {
   margin: 0;
   font-family: var(--fuente-gotica);
@@ -56,13 +50,6 @@
   line-height: 0.92;
   color: var(--flor);
   text-shadow: var(--sombra-letra);
-}
-
-.inicio__compatible {
-  margin: 0;
-  color: var(--flor);
-  font-size: var(--tam-13);
-  line-height: 1.35;
 }
 
 .inicio__estado {

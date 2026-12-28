@@ -35,7 +35,7 @@ import {
   nivelDePartida,
   turnLabel,
 } from '../textos.ts';
-import { COMPATIBLE, NOMBRE_JUEGO } from '../../shared/ruta.ts';
+import { NOMBRE_JUEGO } from '../../shared/ruta.ts';
 import './Inicio.css';
 
 function mensajeDeError(error: unknown): string {
@@ -270,12 +270,11 @@ export default function Inicio() {
     <div className="inicio">
       <BosquePintado variante="alto" />
       <div className="inicio__arriba">
-        <SelectorJuego nota={false} className="inicio__selector" />
+        <SelectorJuego className="inicio__selector" />
         {cuenta}
       </div>
       <header className="inicio__nombre">
         <h1 tabIndex={-1}>{NOMBRE_JUEGO}</h1>
-        <p className="inicio__compatible">{COMPATIBLE}</p>
       </header>
 
       {errorCarga && campaigns === null ? (

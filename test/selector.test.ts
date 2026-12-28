@@ -163,6 +163,12 @@ function comprobarCitas(next: string): void {
   }
 }
 
+test('el selector dice solo el nombre de cada juego', () => {
+  const codigo = readFileSync(new URL('../public/selector.js', import.meta.url), 'utf8');
+  expect(codigo).toContain('otro: "DH"');
+  expect(codigo).not.toMatch(/daggerheart/i);
+});
+
 test('aplica el cargador y es idempotente', () => {
   const { raiz, next } = crearMini();
   try {

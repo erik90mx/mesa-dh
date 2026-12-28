@@ -6,5 +6,3 @@ export const RUTA_MOTOR = `${RUTA_BASE}/api/motor`;
 
 /** Nombre del juego. «DH» es como lo abrevia su comunidad: la licencia del SRD no deja usar «Daggerheart» en títulos, solo como texto descriptivo. */
 export const NOMBRE_JUEGO = 'Mesa DH';
-export const COMPATIBLE = 'Compatible con Daggerheart™';
-export const NOTA_SELECTOR = 'DH: compatible con Daggerheart™';

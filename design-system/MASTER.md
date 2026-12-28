@@ -39,7 +39,7 @@ Cada superficie es de uno de estos materiales. Son variables con el valor comple
 
 ## Nombre
 
-El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comunidad. «Daggerheart» nunca va en un título, en la pestaña ni en el icono: aparece como dato, en la frase «Compatible con Daggerheart™» (13 px, `--niebla`), pegada al nombre en el inicio y en el selector, y en los créditos del libro de reglas.
+El juego se llama **Mesa DH**; en espacios cortos, **DH**, como le dice la comunidad. «Daggerheart» nunca va en un título, en la pestaña ni en el icono: aparece como dato, en el libro de reglas: «Compatible con Daggerheart™» bajo su título y el crédito de la licencia en la última página. El inicio y el selector no la llevan: se infiere.
 
 ## Color
 
@@ -151,11 +151,11 @@ Solo variables en los componentes; ningún color suelto. Un solo tema, nocturno.
 
 ## Selector de juego
 
-Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos: arriba del inicio, y como primera pregunta al crear partida. Tablón con la parte activa en `--oro`. Debajo, "DH: compatible con Daggerheart™". La parte activa va rellena. Un toque cambia de juego. En las páginas de D&D usa las variables de esa app, no estas.
+Interruptor de dos partes, "D&D 5e" y "DH", en el mismo sitio en los dos juegos: arriba del inicio, y como primera pregunta al crear partida. Tablón con la parte activa en `--oro`. La parte activa va rellena. Un toque cambia de juego. En las páginas de D&D usa las variables de esa app, no estas.
 
 ## Pantallas
 
-**Inicio.** Selector y cuenta en el primer renglón; el bosque pintado con su puerta encendida y, encima, el nombre en Gotisch 80 (128 en computadora); la última partida en su marco de hiedra, con su arte, dónde quedó y un botón "Seguir jugando", visible sin desplazar en un celular de 860 de alto; cuatro tablones con icono pintado: "Nueva partida", "Unirme con un código", "Mis personajes", "Libro de reglas"; las demás partidas en lista. Vacío: una frase que explica el juego, "Compatible con Daggerheart™" y el botón "Crear mi primera partida".
+**Inicio.** Selector y cuenta en el primer renglón; el bosque pintado con su puerta encendida y, encima, el nombre en Gotisch 80 (128 en computadora); la última partida en su marco de hiedra, con su arte, dónde quedó y un botón "Seguir jugando", visible sin desplazar en un celular de 860 de alto; cuatro tablones con icono pintado: "Nueva partida", "Unirme con un código", "Mis personajes", "Libro de reglas"; las demás partidas en lista. Vacío: una frase que explica el juego y el botón "Crear mi primera partida".
 
 **Nueva partida.** Una sola pantalla: selector de juego, marco (tarjetas con arte), "Tu idea" opcional, y plegado "Algo que no quieras ver en la historia". Botón "Crear partida".
 
