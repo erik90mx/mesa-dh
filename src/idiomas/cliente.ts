@@ -62,4 +62,5 @@ export function ponNombres(idiomaDeLaMesa: Idioma, nombres: Nombres): void {
 /** Falso en lo normal, español leyendo español: no hay nada que tocar. */
 export const hayQueLeer = (): boolean => IDIOMA !== 'es' || mesa !== 'es';
 export const leeLinea = (texto: string): string => (hayQueLeer() ? lector.linea(texto) : texto);
+export const leeNombre = (texto: string): string => (hayQueLeer() ? lector.nombre(texto) : texto);
 export const leeValor = (texto: string): string => (hayQueLeer() ? lector.valor(texto) : texto);

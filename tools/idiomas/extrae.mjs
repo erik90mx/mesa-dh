@@ -32,6 +32,8 @@ const TECLAS = new Set(['Enter', 'Escape', 'Tab', 'Space', 'Backspace', 'Delete'
 const METODOS_HTTP = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']);
 const NOMBRES_ERROR = new Set(['Error', 'EvalError', 'RangeError', 'ReferenceError', 'SyntaxError', 'TypeError', 'URIError', 'AggregateError', 'AbortError', 'ApiError']);
 const PALABRA = /^[¿¡]?[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+[.…:!?]?$/u;
+/** Siglas que sí cambian con el idioma: PV, HP, LP… */
+const SIGLAS = new Set(['PV']);
 const CON_LETRA = /\p{L}/u;
 
 const CAMPOS_TIPO = new Set([
@@ -247,7 +249,7 @@ function permiteClave(texto, force) {
   if (valorBloqueado(t)) return false;
   const partes = t.split(/\s+/u).filter(Boolean);
   if (partes.length >= 2) return true;
-  return PALABRA.test(t);
+  return SIGLAS.has(t) || PALABRA.test(t);
 }
 
 function permitePosicionTexto(texto, force) {

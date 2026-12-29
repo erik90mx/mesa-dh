@@ -44,6 +44,15 @@ describe('lector de líneas', () => {
     expect(l.valor('Fuerza baja')).toBe('Low strength');
   });
 
+  test('nombre: exacto o numerado; lo que escribió alguien no se toca', () => {
+    const l = creaLector('en', base, new Map([['Bandido', 'Bandit'], ['Sal', 'Salt']]));
+    expect(l.nombre('Bandido')).toBe('Bandit');
+    expect(l.nombre('Bandido 2')).toBe('Bandit 2');
+    expect(l.nombre('Sal y ceniza')).toBe('Sal y ceniza');
+    expect(l.nombre('Fuerza')).toBe('Fuerza');
+    expect(l.valor('Bandido 2')).toBe('Bandit 2');
+  });
+
   test('valor: lista A, B y C / A, B o C por partes con enLista', () => {
     const nombres = new Map([['Ana', 'Ann'], ['Beto', 'Bert'], ['Caro', 'Carol']]);
     const l = creaLector('en', base, nombres);

@@ -32,6 +32,7 @@ vi.mock('../src/idiomas/cliente.ts', () => {
     hayQueLeer: () => control.hayQueLeer,
     leeValor: (texto: string) =>
       control.nombres.get(texto) ?? control.valores.get(texto) ?? texto,
+    leeNombre: (texto: string) => control.nombres.get(texto) ?? texto,
     leeLinea: (texto: string) => control.lineas.get(texto) ?? texto,
     ponNombres: (_mesa: string, nombres: ReadonlyMap<string, string>) => {
       control.ponNombres.push([_mesa, new Map(nombres)]);
@@ -263,7 +264,11 @@ function characterView(): CharacterView {
   const character = makeCharacter({
     id: 'pc1',
     name: 'Kael',
-    story: { background: [], connections: [], notes: 'mi historia' },
+    story: {
+      background: [{ q: '¿De dónde vienes?', a: '¿De dónde vienes?' }],
+      connections: [{ q: 'Pregunta mía', a: 'mía', withId: null }],
+      notes: 'mi historia',
+    },
     conditions: [
       { id: 'restrained', name: 'Apresado', until: 'Hasta que se quite', from: 'Kael', scene: false },
     ],
@@ -518,7 +523,7 @@ describe('la mesa traducida', () => {
       vi.fn(async (url: string) => {
         urls.push(String(url));
         return new Response(
-          JSON.stringify({ Bandido: 'Bandit', Espada: 'Épée', Apresado: 'Emprisonné' }),
+          JSON.stringify({ Bandido: 'Bandit', Espada: 'Épée', Apresado: 'Emprisonné', '¿De dónde vienes?': "D'où viens-tu ?" }),
           { status: 200 },
         );
       }),
@@ -550,7 +555,11 @@ describe('la mesa traducida', () => {
 
     const personaje = vista.characters[0]!;
     expect(personaje.character.name).toBe('Kael');
-    expect(personaje.character.story).toBe(estado.view!.characters[0]!.character.story);
+    expect(personaje.character.story).toEqual({
+      background: [{ q: "D'où viens-tu ?", a: '¿De dónde vienes?' }],
+      connections: [{ q: 'Pregunta mía', a: 'mía', withId: null }],
+      notes: 'mi historia',
+    });
     expect(personaje.character.conditions[0]!.name).toBe('Emprisonné');
     expect(personaje.character.items[0]!.name).toBe('Épée');
     expect(personaje.sheet.attacks[0]!.name).toBe('Épée');

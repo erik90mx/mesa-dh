@@ -35,6 +35,9 @@ function anota(cuentas: Cuentas, desde: unknown, hasta: unknown): void {
   opciones.set(hasta, (opciones.get(hasta) ?? 0) + 1);
 }
 
+/** Campos con frases sueltas que acaban guardadas en una mesa o en un personaje. */
+const CAMPOS_DE_FRASES = ['advantageOn', 'disadvantageOn', 'questions', 'connections'] as const;
+
 function recorrePar(
   desde: unknown,
   hasta: unknown,
@@ -61,7 +64,7 @@ function recorrePar(
     anota(cuentas, desde.text, hasta.text);
   }
 
-  for (const campo of ['advantageOn', 'disadvantageOn'] as const) {
+  for (const campo of CAMPOS_DE_FRASES) {
     const valorDesde = desde[campo];
     const valorHasta = hasta[campo];
     if (typeof valorDesde === 'string' && typeof valorHasta === 'string') {
@@ -87,8 +90,7 @@ function recorrePar(
     if (
       clave === 'name' ||
       clave === 'text' ||
-      clave === 'advantageOn' ||
-      clave === 'disadvantageOn'
+      (CAMPOS_DE_FRASES as readonly string[]).includes(clave)
     ) {
       continue;
     }

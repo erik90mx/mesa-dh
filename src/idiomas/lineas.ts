@@ -10,6 +10,8 @@ export interface Lector {
   linea(texto: string): string;
   /** Un nombre, una etiqueta o un valor suelto. */
   valor(texto: string): string;
+  /** Un nombre o un texto del contenido, exacto; lo demás lo escribió alguien y no se toca. */
+  nombre(texto: string): string;
 }
 
 interface Patron {
@@ -263,9 +265,19 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     }
   }
 
+  function nombreDe(texto: string): string | undefined {
+    const directo = nombres.get(texto);
+    if (directo !== undefined) return directo;
+    // Los adversarios repetidos llevan su número: «Bandido 2».
+    const numerado = /^(.+) (\d+)$/u.exec(texto);
+    const base = numerado ? nombres.get(numerado[1]!) : undefined;
+    return numerado && base !== undefined ? `${base} ${numerado[2]}` : undefined;
+  }
+
   function valorSinCache(texto: string, pila: Set<string>): Resultado {
     // 1. Nombre exacto del contenido.
-    if (nombres.has(texto)) return { ok: true, valor: nombres.get(texto)! };
+    const nombre = nombreDe(texto);
+    if (nombre !== undefined) return { ok: true, valor: nombre };
 
     // 2. Clave exacta del catálogo.
     if (tieneClave(texto)) return { ok: true, valor: traduceExacta(texto) };
@@ -273,11 +285,6 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     // 3. La misma frase cambiando solo la mayúscula inicial (se conserva la del texto).
     const inicial = buscaInicial(texto);
     if (inicial) return { ok: true, valor: inicial.valor };
-
-    // Los adversarios repetidos llevan su número: «Bandido 2».
-    const numerado = /^(.+) (\d+)$/u.exec(texto);
-    const base = numerado ? nombres.get(numerado[1]!) : undefined;
-    if (numerado && base !== undefined) return { ok: true, valor: `${base} ${numerado[2]}` };
 
     // 4. Listas: A, B y C / A, B o C, por partes, con enLista.
     const lista = parteLista(texto);
@@ -361,5 +368,5 @@ export function creaLector(idioma: Idioma, catalogo: Catalogo, nombres: Nombres 
     return resultado;
   }
 
-  return { valor, linea };
+  return { valor, linea, nombre: (texto) => nombreDe(texto) ?? texto };
 }

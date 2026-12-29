@@ -109,13 +109,14 @@ interface ContextoFrases {
 }
 
 const GRAVEDADES = new Set(['Mayor', 'Menor', 'Grave']);
+/** En la app se dice «personaje» con todas sus letras; la sigla (PC, PJ, SC, OK) es de las reglas. */
 const FIJOS_ES: Record<IdiomaFrase, Array<[string, string]>> = {
-  en: [['partida', 'campaign'], ['mesa', 'table'], ['DJ', 'GM']],
-  fr: [['partida', 'campagne'], ['mesa', 'table'], ['DJ', 'MJ']],
-  de: [['partida', 'Kampagne'], ['mesa', 'Spieltisch'], ['DJ', 'SL']],
-  zh: [['partida', '战役'], ['mesa', '跑团桌'], ['DJ', 'GM']],
-  tr: [['partida', 'kampanya'], ['mesa', 'masa'], ['DJ', 'OY']],
-  ru: [['partida', 'кампания'], ['mesa', 'игровой стол'], ['DJ', 'Мастер']],
+  en: [['partida', 'campaign'], ['mesa', 'table'], ['DJ', 'GM'], ['personaje', 'character']],
+  fr: [['partida', 'campagne'], ['mesa', 'table'], ['DJ', 'MJ'], ['personaje', 'personnage']],
+  de: [['partida', 'Kampagne'], ['mesa', 'Spieltisch'], ['DJ', 'SL'], ['personaje', 'Charakter']],
+  zh: [['partida', '战役'], ['mesa', '跑团桌'], ['DJ', 'GM'], ['personaje', '角色']],
+  tr: [['partida', 'kampanya'], ['mesa', 'masa'], ['DJ', 'OY'], ['personaje', 'karakter']],
+  ru: [['partida', 'кампания'], ['mesa', 'игровой стол'], ['DJ', 'Мастер'], ['personaje', 'персонаж']],
 };
 
 const FIJOS_EN: Record<IdiomaFrase, Array<[string, string]>> = {

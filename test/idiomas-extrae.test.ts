@@ -18,6 +18,11 @@ describe('extracción de frases', () => {
     expect(r.codigo).toContain("<p>{_t('{0} de {1} listas', [n, m])}</p>");
   });
 
+  test('la sigla de los puntos de vida es frase; las claves internas no', () => {
+    const r = analiza("export const x = { res: 'hp', etiqueta: 'PV', tipo: 'pv' };", '/repo/src/web/x.ts');
+    expect(r.frases.map((frase) => frase.clave)).toEqual(['PV']);
+  });
+
   test('con un elemento JSX en un hueco usa _r y procesa el hueco', () => {
     const codigo = 'const x = <p>Hola <b>mundo</b></p>;';
     const r = analiza(codigo, '/repo/src/web/X.tsx');

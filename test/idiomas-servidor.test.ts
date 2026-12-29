@@ -322,7 +322,7 @@ function miniPack(): ContentPack {
 }
 
 const textosEs = {
-  cls: { name: 'Guardián', text: 'Texto clase' },
+  cls: { name: 'Guardián', text: 'Texto clase', questions: ['¿Pregunta de clase?'], connections: ['¿Vínculo de clase?'] },
   hope: { name: 'Esperanza', text: 'Texto esperanza' },
   feat: { name: 'Escudo', text: 'Texto rasgo' },
   sub: { name: 'Subclase ES' },
@@ -536,6 +536,8 @@ describe('rutas de contenido, marcos y nombres', () => {
     expect(map['Old advantage']).toBe('Nueva ventaja');
     expect(map['Bear text 1']).toBe('Texto oso 1');
     expect(map['Env text']).toBe('Texto entorno');
+    expect(map['Class question?']).toBe('¿Pregunta de clase?');
+    expect(map['Class link?']).toBe('¿Vínculo de clase?');
     expect(map.Ambush).toBe('Emboscada');
     expect(map.Surprise).toBe('Sorpresa');
     expect(map['Class text']).toBeUndefined();

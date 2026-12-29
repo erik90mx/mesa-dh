@@ -21,7 +21,7 @@ import type {
 import type { ContentIndex } from '../../engine/content.ts';
 import { sheetOf } from '../../engine/sheet.ts';
 import { IDIOMA } from '../../idiomas/cliente.ts';
-import { hayQueLeer, leeLinea, leeValor, ponNombres } from '../../idiomas/cliente.ts';
+import { hayQueLeer, leeLinea, leeNombre, leeValor, ponNombres } from '../../idiomas/cliente.ts';
 import type { Idioma } from '../../idiomas/idioma.ts';
 import { pedir } from '../api.ts';
 import { contenidoListo, indiceDeContenido, suscribirContenido } from './content.ts';
@@ -332,6 +332,21 @@ export function traduceCondicion(condicion: ActiveCondition): ActiveCondition {
   };
 }
 
+/** Las preguntas salen del contenido; las respuestas las escribió quien juega. */
+function traduceHistoria(story: Character['story']): Character['story'] {
+  let cambio = false;
+  const lee = <T extends { q: string }>(lista: T[]): T[] =>
+    lista.map((entrada) => {
+      const q = leeNombre(entrada.q);
+      if (q === entrada.q) return entrada;
+      cambio = true;
+      return { ...entrada, q };
+    });
+  const background = lee(story.background);
+  const connections = lee(story.connections);
+  return cambio ? { ...story, background, connections } : story;
+}
+
 export function traduceCharacter(character: Character): Character {
   let cambio = false;
   let conditions = character.conditions;
@@ -375,9 +390,11 @@ export function traduceCharacter(character: Character): Character {
       cambio = true;
     }
   }
-  if (!cambio) return character;
+  const story = traduceHistoria(character.story);
+  if (!cambio && story === character.story) return character;
   return {
     ...character,
+    story,
     ...(conditions !== character.conditions ? { conditions } : {}),
     ...(effects !== character.effects ? { effects } : {}),
     ...(items !== character.items ? { items } : {}),
@@ -385,9 +402,9 @@ export function traduceCharacter(character: Character): Character {
 }
 
 export function traduceAdversario(adversario: AdversaryView): AdversaryView {
-  let cambio = false;
-  const name = val(adversario.name);
-  if (name !== adversario.name) cambio = true;
+  const name = leeNombre(adversario.name);
+  const text = leeNombre(adversario.text);
+  let cambio = name !== adversario.name || text !== adversario.text;
   let conditions = adversario.conditions;
   if (adversario.conditions.length > 0) {
     let cambioCondiciones = false;
@@ -404,7 +421,8 @@ export function traduceAdversario(adversario: AdversaryView): AdversaryView {
   if (!cambio) return adversario;
   return {
     ...adversario,
-    ...(name !== adversario.name ? { name } : {}),
+    name,
+    text,
     ...(conditions !== adversario.conditions ? { conditions } : {}),
   };
 }
