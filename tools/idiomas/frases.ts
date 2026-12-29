@@ -1714,7 +1714,7 @@ export async function ejecutarFrases(opciones: OpcionesFrases): Promise<Resultad
 }
 
 interface ArgsFrases {
-  idioma: IdiomaFrase;
+  idiomas: readonly IdiomaFrase[];
   frasesArchivo?: string;
   app: boolean;
   motor: boolean;
@@ -1751,8 +1751,8 @@ function parsearArgsFrases(argv: string[]): ArgsFrases {
     else if (arg === '--paralelo') paralelo = Number(siguiente());
     else if (arg.startsWith('--paralelo=')) paralelo = Number(arg.slice('--paralelo='.length));
   }
-  if (!esIdiomaFrase(idioma)) {
-    throw new Error(`Falta o no es válido --idioma (${IDIOMAS_FRASES.join(', ')})`);
+  if (idioma && !esIdiomaFrase(idioma)) {
+    throw new Error(`No es válido --idioma (${IDIOMAS_FRASES.join(', ')})`);
   }
   if (!Number.isFinite(paralelo) || paralelo < 1) paralelo = 1;
   if (!app && !motor && !libro) {
@@ -1761,7 +1761,7 @@ function parsearArgsFrases(argv: string[]): ArgsFrases {
     libro = true;
   }
   return {
-    idioma,
+    idiomas: idioma ? [idioma as IdiomaFrase] : IDIOMAS_FRASES,
     frasesArchivo,
     app,
     motor,
@@ -1773,16 +1773,18 @@ function parsearArgsFrases(argv: string[]): ArgsFrases {
 
 async function ejecutarCli(): Promise<void> {
   const args = parsearArgsFrases(process.argv.slice(2));
-  const resultado = await ejecutarFrases({
-    idioma: args.idioma,
-    frasesArchivo: args.frasesArchivo,
-    app: args.app,
-    motor: args.motor,
-    libro: args.libro,
-    rehacer: args.rehacer,
-    paralelo: args.paralelo,
-  });
-  if (resultado.faltan > 0 || resultado.lotesFallidos > 0) process.exitCode = 1;
+  for (const idioma of args.idiomas) {
+    const resultado = await ejecutarFrases({
+      idioma,
+      frasesArchivo: args.frasesArchivo,
+      app: args.app,
+      motor: args.motor,
+      libro: args.libro,
+      rehacer: args.rehacer,
+      paralelo: args.paralelo,
+    });
+    if (resultado.faltan > 0 || resultado.lotesFallidos > 0) process.exitCode = 1;
+  }
 }
 
 const esMain = (() => {

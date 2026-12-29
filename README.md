@@ -1,6 +1,6 @@
 # Mesa DH
 
-Mesa de rol en español con DJ de IA, **compatible con Daggerheart™**. Creas tu personaje, juntas a tu grupo y el DJ narra; las reglas, los dados y el daño los lleva el programa, no el modelo.
+Mesa de rol con DJ de IA, **compatible con Daggerheart™**, en siete idiomas: español, inglés, francés, alemán, chino simplificado, turco y ruso. Creas tu personaje, juntas a tu grupo y el DJ narra; las reglas, los dados y el daño los lleva el programa, no el modelo.
 
 Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master): misma dirección, misma cuenta, mismos ajustes, y en el inicio eliges qué jugar.
 
@@ -14,7 +14,7 @@ Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master
 - Mapa de la región que se dibuja solo con los lugares que visitan.
 - Historia: capítulos, códice, misiones, cronología y hechos. Grupo con vínculos, notas compartidas y chat entre jugadores.
 - Hoja con el cuerpo del personaje: qué lleva en la mano, qué trae puesto y qué va en la mochila. Se toca o se arrastra.
-- Libro de reglas que se abre y se hojea: 636 páginas en español con índice, buscador y separadores, desde el inicio o a media partida.
+- Libro de reglas que se abre y se hojea: 636 páginas en español, y también en los otros seis idiomas, con índice, buscador y separadores, desde el inicio o a media partida.
 - Descansos, cuentas regresivas, movimientos de muerte y subida de nivel, resueltos por un motor de reglas con pruebas.
 - DJ que pide tiradas, mueve adversarios, lleva notas y recuerda la partida.
 - Voz del DJ, dictado, retratos propios y varias personas en la misma mesa.
@@ -57,7 +57,7 @@ Para verlo sin cuenta ni modelo, con partidas de muestra: `npm run maqueta`.
 | `src/server/`, `src/web/` | Servidor (Hono, SQLite) y página (React) |
 | `content/` | Reglas y textos del juego, con otra licencia |
 
-Más en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Las pruebas: `npm run check && npm run lint && npm test`.
+Más en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) y, sobre las traducciones, en [docs/IDIOMAS.md](docs/IDIOMAS.md). Las pruebas: `npm run check && npm run lint && npm test`.
 
 ## Licencias
 

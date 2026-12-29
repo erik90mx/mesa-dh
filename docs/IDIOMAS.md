@@ -38,4 +38,4 @@ El servidor y el motor escriben en español. Quien lee lo recibe traducido al mo
 
 ## Al cambiar textos
 
-`npm run idiomas` dice qué frases nuevas faltan en cada idioma. `npm run idiomas -- --traduce` las completa con el modelo de `LLM_BASE_URL`, `LLM_MODEL` y `LLM_API_KEY`; lo ya traducido no se vuelve a pedir. `test/idiomas-*.test.ts` revisa que cada traducción conserve sus valores.
+`npm run idiomas` dice qué falta en cada idioma. Si además encuentra `LLM_BASE_URL`, `LLM_MODEL` y `LLM_API_KEY` en el entorno, lo traduce con ese modelo; lo ya traducido no se vuelve a pedir. `-- --idioma de` lo limita a un idioma, y `--app`, `--motor` y `--libro` a una parte. El libro recuerda lo traducido por sección en `datos/idiomas/`, que no va en git: sin esa carpeta, `--libro` lo pide todo de nuevo. `test/idiomas-*.test.ts` revisa que cada traducción conserve sus valores.
