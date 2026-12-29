@@ -3,7 +3,7 @@
 Her eylem, biri Umut diğeri Korku olan iki on iki yüzlü zarla çözülür. Bunları toplayın, uygun niteliği ekleyin ve toplamı Zorluk ile karşılaştırın. Eşitlerseniz ya da geçerseniz başarırsınız.
 
 > **Bir örnek**
-> Umut'tan 9, Korku'tan 4 atıyorsunuz ve Çeviklik değeriniz +2. Toplam 15: Zorluk 14'e karşı başarırsınız. Umut kazandığı için ayrıca 1 Umut kazanırsınız.
+> Umut'tan 9, Korku'dan 4 atıyorsunuz ve Çeviklik değeriniz +2. Toplam 15: Zorluk 14'e karşı başarırsınız. Umut kazandığı için ayrıca 1 Umut kazanırsınız.
 
 ## Zarlar {#dados}
 
@@ -15,7 +15,7 @@ Toplamı hesaplayın ve hangi zarın daha yüksek geldiğini de belirleyin. İki
 
 ## Korku {#miedo}
 
-Korku zarı Umut zarını geçtiğinde, başarsan bile OY 1 Korku kazanır. OK başına 1 ile başlar ve 12'ye kadar çıkar. OY bunu kesmek, hasımları harekete geçirmek veya sahneyi zorlaştırmak için harcar. [Umut ve Korku](page:esperanza-y-miedo) bölümüne bakın.
+Korku zarı Umut zarını geçtiğinde, başarsanız bile OY 1 Korku kazanır. OK başına 1 ile başlar ve 12'ye kadar çıkar. OY bunu kesmek, hasımları harekete geçirmek veya sahneyi zorlaştırmak için harcar. [Umut ve Korku](page:esperanza-y-miedo) bölümüne bakın.
 
 ## Hasar {#dano}
 
@@ -31,15 +31,15 @@ Kısa bir dinlenmede 2 eylem seçersiniz: 1d4 + kademeniz kadar CP veya Stres iy
 
 ## Ölüm {#muerte}
 
-Son CP'ni işaretlediğinde seçersin: Şan, vedalaşmadan önce son bir kritik eylem; Ölümden Kaçınma, seni bilinçsiz bırakır ve sana bir yara izi verebilir; ya da Her Şeyi Riske Atma, Umut'un seni ayağa kaldırdığı ve Korku'nun seni götürdüğü bir zar atışı. [Ölüm](page:muerte) sayfasına bak.
+Son CP'nizi işaretlediğinizde seçersiniz: Şan, vedalaşmadan önce son bir kritik eylem; Ölümden Kaçınma, sizi bilinçsiz bırakır ve size bir yara izi verebilir; ya da Her Şeyi Riske Atma, Umut'un sizi ayağa kaldırdığı ve Korku'nun sizi götürdüğü bir zar atışı. [Ölüm](page:muerte) bölümüne bakın.
 
 # Bu masa nasıl işler {#esta-mesa}
 
-Burada bir yapay zekâ OY'u yönetir. Sen karakterinin ne yaptığını yazarsın ya da söylersin; OY ne olduğunu anlatır, zar atışlarını ister ve hesapları tutar. Kurallar bu kitaptakilerdir.
+Burada oyunu yapay zekâ bir OY yönetir. Siz karakterinizin ne yaptığını yazarsınız ya da söylersiniz; OY ne olduğunu anlatır, zar atışlarını ister ve hesapları tutar. Kurallar bu kitaptakilerdir.
 
 ## Konuşmak ve zar atmak {#hablar}
 
-Ne yapmaya çalıştığını kendi sözlerinle anlat. Zar atmak gerekirse, nitelik, biliniyorsa Zorluk ve ekleyebilecekleriniz: bir Deneyim, avantaj ya da birinin yardımı ile birlikte bir düğme görünür. Zarlar sunucuda atılır, böylece kimse onları değiştiremez.
+Ne yapmaya çalıştığınızı kendi sözlerinizle anlatın. Zar atmak gerekirse bir düğme görünür: nitelik, biliniyorsa Zorluk ve ekleyebilecekleriniz (bir Deneyim, avantaj ya da birinin yardımı) üzerinde yazar. Zarlar sunucuda atılır, böylece kimse onları değiştiremez.
 
 ## Tahta {#tablero}
 
