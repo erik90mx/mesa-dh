@@ -55,7 +55,7 @@
     "Speech service unreachable. Is odm-stt running on this server?": "语音服务无法连接。odm-stt是否正在此服务器上运行？",
     "Take your seat": "进入大厅",
     "The Dungeon Master's Guide, as far as the SRD opens it: hazards to run and every magic item.": "用于主持游戏：GM的原则与行动、难度、场景和战斗。",
-    "The Game Master has not spoken yet. Step in and the first scene is yours.": "GM还没有开口。你介入，第一个场景就归你。",
+    "The Game Master has not spoken yet. Step in and the first scene is yours.": "GM还没有讲述第一个场景。",
     "The Monster Manual, as far as the SRD opens it: every stat block, the beasts, and the people of the world.": "对手与环境：它们的属性块、层级、攻击和特性，可直接用于跑团桌。",
     "The Player's Handbook, as far as the SRD opens it: making a hero, playing the game, and every spell.": "用于游玩：创建角色、掷骰、选择职业和传承，并使用领域卡和装备。",
     "The backend every player's campaign runs on. A campaign can still pick its model, but only an admin's own campaigns can point at another address or key.": "所有战役（D&D和DH）运行所用的后端。D&D战役仍可选择其模型，但只有管理员自己的战役才能指向其他地址或密钥。",
