@@ -4,7 +4,7 @@ Mesa de rol con DJ de IA, **compatible con Daggerheart™**, en siete idiomas: e
 
 Vive junto a [Open Game Master](https://github.com/Lebbitheplow/open-game-master): misma dirección, misma cuenta, mismos ajustes, y en el inicio eliges qué jugar.
 
-> *English:* a Spanish-language virtual table with an AI game master, compatible with Daggerheart™. It runs next to an Open Game Master server, shares its accounts and reuses its parts as a git submodule. Unofficial fan project; see [NOTICE.md](NOTICE.md).
+> *English:* a virtual table with an AI game master, compatible with Daggerheart™, in seven languages, English included. It runs next to an Open Game Master server, shares its accounts, AI, voice and settings, and reuses its parts as a git submodule. Unofficial fan project; see [NOTICE.md](NOTICE.md). The code and the documentation are in Spanish.
 
 ## Qué trae
 
