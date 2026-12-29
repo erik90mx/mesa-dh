@@ -124,6 +124,19 @@ npm run motor:lista && npm run check && npm test && npm run build
 git add motor motor.lista && git commit
 ```
 
+## Dentro del proyecto original
+
+La rama `dh` de [la copia de Open Game Master](https://github.com/erik90mx/open-game-master/tree/dh) trae este juego en una carpeta `dh/`, sin submódulo: usa las piezas de `../src`. Esa carpeta no se edita allá; se escribe desde aquí:
+
+```bash
+node tools/original/exporta.mjs <carpeta de Open Game Master>
+cd <carpeta de Open Game Master>/dh && npm install && npm run content && npm run check && npm run lint && npm test && npm run build
+```
+
+- Solo viajan archivos que git ya conoce: hay que guardar los cambios antes de exportar.
+- Las reglas no viajan, por su licencia. `npm run content` las baja de este repositorio, en el commit y con el SHA-256 que anota `content/fuente.json`; por eso los cambios de `content/` se suben aquí antes de exportar.
+- Lo que allá es distinto está en `tools/original/cambios.mjs` (texto exacto y cuántas veces aparece; si no calza, la exportación se detiene) y en `tools/original/extra/` (presentación, créditos y `.gitignore` de esa carpeta).
+
 ## Probar sin tocar nada real
 
 ```bash
