@@ -257,7 +257,10 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
           path === `${RUTA_BASE}/api/rulebook` ||
           new RegExp(`^${RUTA_BASE}/api/rulebook/pages/[^/]+$`).test(path);
         const keepCache =
-          (rutaLibro || /\/voice\/[^/]+$/.test(path) || /\/portraits\/[^/]+$/.test(path)) &&
+          (rutaLibro ||
+            /\/voice\/[^/]+$/.test(path) ||
+            /\/portraits\/[^/]+$/.test(path) ||
+            path.endsWith('/events')) &&
           c.res.headers.has('Cache-Control');
         if (!keepCache) {
           c.res.headers.set('Cache-Control', 'no-store');
@@ -317,7 +320,13 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
         try {
           const parsed = new URL(origin);
           const host = c.req.header('host') || new URL(c.req.url).host;
-          sameHost = parsed.host === host;
+          // Detrás del proxy, Host es el interno y X-Forwarded-Host el público. Es seguro
+          // aceptar el primero de esa cabecera porque un sitio ajeno no puede añadirla a una
+          // petición del navegador sin ganar antes el preflight CORS, que aquí no se concede.
+          const reenviado = (c.req.header('x-forwarded-host') ?? '').split(',')[0]?.trim();
+          sameHost =
+            parsed.host === host ||
+            (reenviado !== undefined && reenviado !== '' && parsed.host === reenviado);
         } catch {
           sameHost = false;
         }
@@ -396,7 +405,6 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
     c.header('Cache-Control', 'no-cache');
     return c.body(readFileSync(selectorPath, 'utf8'));
   });
-  app.get(RUTA_BASE, (c) => c.redirect(`${RUTA_BASE}/`));
 
   let indexCache: { mtimeMs: number; size: number; html: string } | null = null;
   const readIndex = (): string | null => {
@@ -434,6 +442,7 @@ export function createApp(deps: AppDeps = {}): Hono<AppEnv> {
   };
 
   app.all(`${RUTA_BASE}/api/*`, (c) => c.json({ error: 'No encontrado' }, 404));
+  app.get(RUTA_BASE, servePage);
   app.get(`${RUTA_BASE}/`, servePage);
   app.get(`${RUTA_BASE}/index.html`, servePage);
   app.use(

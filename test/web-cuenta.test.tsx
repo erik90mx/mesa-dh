@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { MOTOR } from '../src/puertos/alias.mjs';
 import { motorApi } from '../src/puertos/vite-motor.mjs';
 import { aDh } from '../src/puertos/rutas.ts';
 import Link from '../src/puertos/enlace.tsx';
@@ -10,8 +11,6 @@ import { useT, useTp } from '../src/puertos/idioma.ts';
 import { Amigos, Ajustes, Panel } from '../src/web/pages/Cuenta.tsx';
 import SettingsPage from '@/app/settings/page';
 import AdminPage from '@/app/admin/page';
-
-const RAIZ = path.resolve(import.meta.dirname, '..');
 
 const sesion = vi.hoisted(() => ({
   valor: { loading: false, me: null as { id: string; username: string; avatar: null; isAdmin: boolean } | null, error: null },
@@ -34,7 +33,7 @@ afterEach(() => {
 });
 
 function archivo(final: string): string {
-  const dir = path.join(RAIZ, 'motor', 'src');
+  const dir = path.join(MOTOR, 'src');
   const pila = [dir];
   while (pila.length) {
     const actual = pila.pop()!;

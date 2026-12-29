@@ -414,7 +414,7 @@ describe('mensajes, SSE y deshacer', () => {
     });
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toContain('text/event-stream');
-    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get('cache-control')).toBe('no-store, no-transform');
     const reader = response.body!.getReader();
     const decoder = new TextDecoder();
     let buffer = '';

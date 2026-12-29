@@ -18,7 +18,7 @@
     "build": "vite build",
     "start": "node --import ./src/puertos/registro.mjs src/server/main.ts",
     "maqueta": "node --import ./src/puertos/registro.mjs tools/maqueta.ts",
-    "check": "node tools/motor.mjs genera && tsc --noEmit",
+    "check": "node tools/genera.mjs && tsc --noEmit",
     "lint": "oxlint",
     "test": "vitest run",
     "validar": "node --import ./src/puertos/registro.mjs tools/validar.ts",

@@ -584,6 +584,11 @@ describe('página, rechazos y avisos', () => {
     expect(fr.headers.get('cache-control')).toBe('no-cache');
     expect(fr.headers.get('content-type')).toContain('text/html');
 
+    const sinDiagonal = await app.request('/dh', { headers: { 'x-odm-locale': 'fr' } });
+    expect(sinDiagonal.status).toBe(200);
+    expect(await sinDiagonal.text()).toContain('<html lang="fr-FR">');
+    expect(sinDiagonal.headers.get('content-type')).toContain('text/html');
+
     const fallback = await app.request('/dh/partida/abc', {
       headers: { cookie: 'odm_locale=de' },
     });

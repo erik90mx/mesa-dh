@@ -1,5 +1,7 @@
 // Reescribe las rutas de campaña de los paneles del motor a la ruta de este servidor
 // y ajusta la presentación del mapa que vive en su canvas (sin tocar motor/).
+import { MOTOR } from './alias.mjs';
+const DEL_MOTOR = `${MOTOR.replace(/\\/g, '/')}/src/`;
 const PREFIJO = '/api/campaigns/';
 // Sus estilos ya vienen, teñidos y recortados, en estilos.gen.css: el original pisaría nuestra ropa.
 const ESTILO_CRUDO = /^import "@\/app\/styles\/[^"]+\.css";\n/gm;
@@ -237,7 +239,7 @@ export function motorApi(rutaMotor = '/dh/api/motor') {
     enforce: 'pre',
     transform(code, id) {
       const archivo = String(id).split('?')[0].replace(/\\/g, '/');
-      if (!/(^|\/)motor\/src\//.test(archivo)) return null;
+      if (!archivo.startsWith(DEL_MOTOR) && !/(^|\/)motor\/src\//.test(archivo)) return null;
       let salida = code.replace(ESTILO_CRUDO, '');
       if (salida.includes(PREFIJO)) salida = salida.split(PREFIJO).join(destino);
       salida = aplicarRetoques(salida, archivo, base);

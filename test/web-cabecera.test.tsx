@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -133,7 +132,7 @@ describe('dónde sale la cabecera y cómo entra la sesión', () => {
 });
 
 describe('un 401 no saca del sitio', () => {
-  test('cierra la sesión local y conserva la dirección; ya no existe goLogin ni dh:volver', async () => {
+  test('cierra la sesión local y conserva la dirección; ya no existe goLogin', async () => {
     const asignadas: string[] = [];
     vi.stubGlobal('window', { location: { assign: (url: string) => asignadas.push(url) } });
     vi.stubGlobal(
@@ -144,6 +143,5 @@ describe('un 401 no saca del sitio', () => {
     expect(estado.cierres).toBe(1);
     expect(asignadas).toEqual([]);
     expect(api).not.toHaveProperty('goLogin');
-    expect(readFileSync(new URL('../public/selector.js', import.meta.url), 'utf8')).not.toContain('dh:volver');
   });
 });

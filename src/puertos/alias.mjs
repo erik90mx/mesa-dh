@@ -8,6 +8,11 @@ export function leerPaths() {
   return JSON.parse(fs.readFileSync(path.join(RAIZ, "tsconfig.json"), "utf8")).compilerOptions?.paths ?? {};
 }
 
+// Carpeta absoluta del motor. En este repositorio es `motor/`; exportado al
+// proyecto original, `paths["@/*"]` apunta a `../src/*` y sale la raíz vecina.
+const destinoMotor = leerPaths()["@/*"]?.[0] ?? "./motor/src/*";
+export const MOTOR = path.resolve(RAIZ, destinoMotor.slice(0, -"/src/*".length));
+
 // Un destino .d.ts solo lo mira TypeScript: describe una pieza del motor sin obligarlo a
 // revisar todo lo que ella importa. Al correr se carga la pieza de verdad.
 const soloTipos = (destinos) => destinos[0].endsWith(".d.ts");

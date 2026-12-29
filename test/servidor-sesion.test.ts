@@ -113,6 +113,28 @@ describe('sesión y cabeceras', () => {
       body: JSON.stringify({ frame: 'libre', premise: '' }),
     });
     expect(accepted.status).toBe(200);
+
+    const forwarded = await app.request('/dh/api/campaigns', {
+      method: 'POST',
+      headers: authHeaders('tok-ana', {
+        origin: 'https://mesa.example',
+        'x-forwarded-host': 'mesa.example, proxy.interno',
+        'content-type': 'application/json',
+      }),
+      body: JSON.stringify({ frame: 'libre', premise: '' }),
+    });
+    expect(forwarded.status).toBe(200);
+
+    const forwardedMismatch = await app.request('/dh/api/campaigns', {
+      method: 'POST',
+      headers: authHeaders('tok-beto', {
+        origin: 'https://evil.example',
+        'x-forwarded-host': 'mesa.example',
+        'content-type': 'application/json',
+      }),
+      body: JSON.stringify({ frame: 'libre', premise: '' }),
+    });
+    expect(forwardedMismatch.status).toBe(403);
   });
 
   test('cabeceras y contenido gzip con ETag', async () => {

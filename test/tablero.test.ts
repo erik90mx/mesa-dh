@@ -948,7 +948,7 @@ describe('DJ y servidor con tablero', () => {
         body: JSON.stringify({ text: 'Voy hacia allí.', aside: false, square: { x: 12, y: 4 } }),
       });
       expect(say.status).toBe(202);
-      await waitFor(() => app.llm.requests.length >= 2);
+      await waitFor(() => app.llm.requests.length >= 3); // plan, apertura y esta respuesta
       const request = app.llm.requests[app.llm.requests.length - 1]!;
       const userText = request.messages
         .filter((message) => message.role === 'user')

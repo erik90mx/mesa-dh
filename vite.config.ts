@@ -7,7 +7,7 @@ import { aliasVite } from './src/puertos/alias.mjs';
 import { motorApi, soloRaton } from './src/puertos/vite-motor.mjs';
 import { idiomas } from './tools/idiomas/vite.mjs';
 import fontRem from './motor/scripts/postcss-font-rem.mjs';
-import { genera } from './tools/motor.mjs';
+import { genera } from './tools/genera.mjs';
 
 genera();
 

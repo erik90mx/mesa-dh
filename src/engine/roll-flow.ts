@@ -851,9 +851,7 @@ export function resolveRoll(
 
   const difficulties = targetIds.map((id) => targetDifficulty(g, id));
   const primaryDifficulty =
-    pending.difficulty ??
-    (difficulties.length > 0 ? difficulties[0] ?? null : null) ??
-    defaultDifficulty(g);
+    pending.difficulty ?? difficulties[0] ?? defaultDifficulty(g);
 
   let roll = rollDuality(
     {

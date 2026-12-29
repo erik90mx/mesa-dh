@@ -4,11 +4,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { PaginaLibroRespuesta } from '../src/shared/libro.ts';
+import { MOTOR } from '../src/puertos/alias.mjs';
 import { motorApi } from '../src/puertos/vite-motor.mjs';
 import { PagePrep } from '../src/puertos/PagePrep.tsx';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
-const REGLA = path.join(RAIZ, 'motor/src/components/rulebook');
+const REGLA = path.join(MOTOR, 'src/components/rulebook');
 
 const sonda = vi.hoisted(() => ({ props: null as Record<string, unknown> | null }));
 

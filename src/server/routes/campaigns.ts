@@ -480,7 +480,7 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
     const initialPage = context.table.pageMessages(id, null, 40);
 
     c.header('X-Accel-Buffering', 'no');
-    return streamSSE(c, async (stream) => {
+    const respuesta = streamSSE(c, async (stream) => {
       let chain: Promise<void> = Promise.resolve();
       let unsubscribe: (() => void) | null = null;
       let finish: (() => void) | null = null;
@@ -536,6 +536,8 @@ export function createCampaignRoutes(context: AppContext): Hono<AppEnv> {
       await wait;
       await chain;
     });
+    respuesta.headers.set('Cache-Control', 'no-store, no-transform');
+    return respuesta;
   });
 
   return router;

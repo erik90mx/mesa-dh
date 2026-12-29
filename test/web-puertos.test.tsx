@@ -4,7 +4,8 @@ import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { calcularLista, genera } from '../tools/motor.mjs';
+import { calcularLista, genera } from '../tools/genera.mjs';
+import { MOTOR } from '../src/puertos/alias.mjs';
 import { aDh, deDh } from '../src/puertos/rutas.ts';
 import Link from '../src/puertos/enlace.tsx';
 import { go } from '../src/web/router.ts';
@@ -348,7 +349,7 @@ describe('alcance de cada ajuste', () => {
   // Si el motor agrega una sección, alguien tiene que decidir a quién le sirve.
   test('ninguna sección del panel ni de los ajustes queda sin alcance', () => {
     const fuentes = ['app/admin', 'app/settings'].flatMap((dir) =>
-      fs.readdirSync(path.join(RAIZ, 'motor/src', dir)).map((nombre) => path.join(RAIZ, 'motor/src', dir, nombre)),
+      fs.readdirSync(path.join(MOTOR, 'src', dir)).map((nombre) => path.join(MOTOR, 'src', dir, nombre)),
     );
     const ids = fuentes.flatMap((ruta) => {
       const salida = motorApi().transform(fs.readFileSync(ruta, 'utf8'), ruta)?.code ?? fs.readFileSync(ruta, 'utf8');

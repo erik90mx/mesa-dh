@@ -2,9 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import postcss from 'postcss';
+import { MOTOR } from '../src/puertos/alias.mjs';
 import { motorApi, RETOQUES, soloRaton } from '../src/puertos/vite-motor.mjs';
-
-const RAIZ = path.resolve(import.meta.dirname, '..');
 
 function archivos(dir: string, salida: string[] = []): string[] {
   for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -27,7 +26,7 @@ function contar(texto: string, buscado: string): number {
   }
 }
 
-const DEL_MOTOR = archivos(path.join(RAIZ, 'motor', 'src'));
+const DEL_MOTOR = archivos(path.join(MOTOR, 'src'));
 const porNombre = { get: (final: string) => DEL_MOTOR.find((ruta) => ruta.endsWith(`/${final}`)) };
 
 describe('retoques de vite-motor', () => {

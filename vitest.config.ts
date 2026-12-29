@@ -3,7 +3,7 @@ import { aliasVite } from './src/puertos/alias.mjs';
 import { motorApi } from './src/puertos/vite-motor.mjs';
 import { idiomas } from './tools/idiomas/vite.mjs';
 import { RUTA_MOTOR } from './src/shared/ruta.ts';
-import { genera } from './tools/motor.mjs';
+import { genera } from './tools/genera.mjs';
 
 genera();
 
