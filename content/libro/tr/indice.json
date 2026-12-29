@@ -3,7 +3,7 @@
     {
       "id": "jugar",
       "numeral": "I",
-      "titulo": "Oynamak için",
+      "titulo": "Oyuncular için",
       "resumen": "Karakter oluşturma, zar atma ve seçebileceğiniz her şey.",
       "capitulos": [
         "primeros-pasos",
@@ -19,8 +19,8 @@
     {
       "id": "dirigir",
       "numeral": "II",
-      "titulo": "Yönetmek için",
-      "resumen": "OY'nin neler yapabildiği ve bir gün siz yönetirseniz size neyin yarayacağı.",
+      "titulo": "Yönetenler için",
+      "resumen": "OY'nin neler yapabildiği ve bir gün siz yönetirseniz işinize yarayacaklar.",
       "capitulos": [
         "dirigir"
       ]
@@ -29,7 +29,7 @@
       "id": "criaturas",
       "numeral": "III",
       "titulo": "Hasımlar ve ortamlar",
-      "resumen": "Yola çıkabilecek her şeyin jetonları. Dikkat: burada sırlar var.",
+      "resumen": "Yolunuza çıkabilecek her şeyin istatistik blokları. Dikkat: burada sırlar var.",
       "capitulos": [
         "adversarios",
         "entornos"
@@ -41,13 +41,13 @@
       "id": "primeros-pasos",
       "numeral": "I",
       "titulo": "İlk adımlar",
-      "resumen": "Bugün oturup oynamak için tam da gereken."
+      "resumen": "Bugün oturup oynamaya yetecek kadarı."
     },
     {
       "id": "crear",
       "numeral": "II",
-      "titulo": "Karakter oluştur",
-      "resumen": "Sınıftan bağlantılara, dokuz adımda."
+      "titulo": "Karakter oluşturma",
+      "resumen": "Sınıftan bağlara, dokuz adımda."
     },
     {
       "id": "reglas",
@@ -82,75 +82,75 @@
     {
       "id": "bestias",
       "numeral": "VIII",
-      "titulo": "Canavar Formları",
-      "resumen": "Bir druid, kademeye göre neye dönüşebilir."
+      "titulo": "Hayvan formları",
+      "resumen": "Bir druidin kademeye göre dönüşebileceği formlar."
     },
     {
       "id": "dirigir",
       "numeral": "IX",
-      "titulo": "Bir kampanya yönetmek",
+      "titulo": "Bir oyunu yönetmek",
       "resumen": "İlkeler, hamleler, Korku, Zorluklar ve sahneler."
     },
     {
       "id": "adversarios",
       "numeral": "X",
       "titulo": "Hasımlar",
-      "resumen": "Nasıl okunacakları, nasıl bir çatışma kurulacağı ve tüm jetonları."
+      "resumen": "Nasıl okunacakları, nasıl savaş kurulacağı ve tüm istatistik blokları."
     },
     {
       "id": "entornos",
       "numeral": "XI",
       "titulo": "Ortamlar",
-      "resumen": "Ayrıca oynayan yerler ve olaylar."
+      "resumen": "Oyuna katılan yerler ve olaylar."
     },
     {
       "id": "creditos",
       "numeral": "XII",
-      "titulo": "Katkılar ve lisans",
-      "resumen": "Her şey nereden geliyor."
+      "titulo": "Emeği geçenler ve lisans",
+      "resumen": "Her şeyin kaynağı."
     }
   ],
   "rapidos": [
     {
-      "etiqueta": "Tiradas",
+      "etiqueta": "Zar atışları",
       "pagina": "tiradas",
       "ancla": "resultados"
     },
     {
-      "etiqueta": "Esperanza y Miedo",
+      "etiqueta": "Umut ve Korku",
       "pagina": "esperanza-y-miedo"
     },
     {
-      "etiqueta": "Ventaja",
+      "etiqueta": "Avantaj",
       "pagina": "ventaja"
     },
     {
-      "etiqueta": "Estados",
+      "etiqueta": "Durumlar",
       "pagina": "estados"
     },
     {
-      "etiqueta": "Umbrales de daño",
+      "etiqueta": "Hasar eşikleri",
       "pagina": "salud",
       "ancla": "umbrales"
     },
     {
-      "etiqueta": "Distancias",
+      "etiqueta": "Menziller",
       "pagina": "distancias"
     },
     {
-      "etiqueta": "Estrés",
+      "etiqueta": "Stres",
       "pagina": "estres"
     },
     {
-      "etiqueta": "Descansos",
+      "etiqueta": "Dinlenmeler",
       "pagina": "descansos"
     },
     {
-      "etiqueta": "Muerte",
+      "etiqueta": "Ölüm",
       "pagina": "muerte"
     },
     {
-      "etiqueta": "Subir de nivel",
+      "etiqueta": "Seviye atlama",
       "pagina": "subir-de-nivel"
     }
   ]

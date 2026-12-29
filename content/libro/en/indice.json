@@ -3,8 +3,8 @@
     {
       "id": "jugar",
       "numeral": "I",
-      "titulo": "To play",
-      "resumen": "Create a character, roll the dice and everything you can choose.",
+      "titulo": "For players",
+      "resumen": "Create a character, roll the dice, and everything you can choose.",
       "capitulos": [
         "primeros-pasos",
         "crear",
@@ -19,8 +19,8 @@
     {
       "id": "dirigir",
       "numeral": "II",
-      "titulo": "To GM",
-      "resumen": "What the GM knows how to do, and what's useful to you if you ever run a game yourself.",
+      "titulo": "For the GM",
+      "resumen": "What the GM knows how to do, and what will help you if you ever run a game yourself.",
       "capitulos": [
         "dirigir"
       ]
@@ -29,7 +29,7 @@
       "id": "criaturas",
       "numeral": "III",
       "titulo": "Adversaries and environments",
-      "resumen": "Stat blocks for everything that can come out on the road. Watch out: there are secrets here.",
+      "resumen": "Stat blocks for everything that may cross your path. Careful: there are secrets here.",
       "capitulos": [
         "adversarios",
         "entornos"
@@ -41,7 +41,7 @@
       "id": "primeros-pasos",
       "numeral": "I",
       "titulo": "Getting started",
-      "resumen": "Just enough to sit down and play today."
+      "resumen": "Just what you need to sit down and play today."
     },
     {
       "id": "crear",
@@ -70,13 +70,13 @@
     {
       "id": "cartas",
       "numeral": "VI",
-      "titulo": "Domain Cards",
+      "titulo": "Domain cards",
       "resumen": "The ten domains and all their cards, by level."
     },
     {
       "id": "equipo",
       "numeral": "VII",
-      "titulo": "Gear",
+      "titulo": "Equipment",
       "resumen": "Weapons, armor, items, consumables, and gold."
     },
     {
@@ -88,69 +88,69 @@
     {
       "id": "dirigir",
       "numeral": "IX",
-      "titulo": "Running a campaign",
-      "resumen": "Principles, moves, Fear, Difficulties and scenes."
+      "titulo": "Running a game",
+      "resumen": "Principles, moves, Fear, Difficulties, and scenes."
     },
     {
       "id": "adversarios",
       "numeral": "X",
       "titulo": "Adversaries",
-      "resumen": "How to read them, how to build a combat, and all their stat blocks."
+      "resumen": "How to read them, how to build a fight, and all their stat blocks."
     },
     {
       "id": "entornos",
       "numeral": "XI",
       "titulo": "Environments",
-      "resumen": "Places and events that also play."
+      "resumen": "Places and events that also have a part to play."
     },
     {
       "id": "creditos",
       "numeral": "XII",
       "titulo": "Credits and license",
-      "resumen": "Where each thing comes from."
+      "resumen": "Where everything comes from."
     }
   ],
   "rapidos": [
     {
-      "etiqueta": "Tiradas",
+      "etiqueta": "Rolls",
       "pagina": "tiradas",
       "ancla": "resultados"
     },
     {
-      "etiqueta": "Esperanza y Miedo",
+      "etiqueta": "Hope and Fear",
       "pagina": "esperanza-y-miedo"
     },
     {
-      "etiqueta": "Ventaja",
+      "etiqueta": "Advantage",
       "pagina": "ventaja"
     },
     {
-      "etiqueta": "Estados",
+      "etiqueta": "Conditions",
       "pagina": "estados"
     },
     {
-      "etiqueta": "Umbrales de daño",
+      "etiqueta": "Damage thresholds",
       "pagina": "salud",
       "ancla": "umbrales"
     },
     {
-      "etiqueta": "Distancias",
+      "etiqueta": "Ranges",
       "pagina": "distancias"
     },
     {
-      "etiqueta": "Estrés",
+      "etiqueta": "Stress",
       "pagina": "estres"
     },
     {
-      "etiqueta": "Descansos",
+      "etiqueta": "Rests",
       "pagina": "descansos"
     },
     {
-      "etiqueta": "Muerte",
+      "etiqueta": "Death",
       "pagina": "muerte"
     },
     {
-      "etiqueta": "Subir de nivel",
+      "etiqueta": "Leveling up",
       "pagina": "subir-de-nivel"
     }
   ]

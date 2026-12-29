@@ -3,7 +3,7 @@
     {
       "id": "jugar",
       "numeral": "I",
-      "titulo": "开始游戏",
+      "titulo": "玩家篇",
       "resumen": "创建角色、掷骰子，以及所有你可以选择的内容。",
       "capitulos": [
         "primeros-pasos",
@@ -19,8 +19,8 @@
     {
       "id": "dirigir",
       "numeral": "II",
-      "titulo": "用于主持",
-      "resumen": "GM会做的事，以及哪天你自己主持时能用上的东西。",
+      "titulo": "主持篇",
+      "resumen": "GM会做的事，以及哪天你自己主持时用得上的内容。",
       "capitulos": [
         "dirigir"
       ]
@@ -29,7 +29,7 @@
       "id": "criaturas",
       "numeral": "III",
       "titulo": "对手与环境",
-      "resumen": "所有可能出现在路上的东西的指示物。注意：这里有秘密。",
+      "resumen": "路上可能遇到的一切的数据块。注意：这里有秘密。",
       "capitulos": [
         "adversarios",
         "entornos"
@@ -41,18 +41,18 @@
       "id": "primeros-pasos",
       "numeral": "I",
       "titulo": "入门",
-      "resumen": "刚好够你今天坐下来玩。"
+      "resumen": "今天坐下来就能玩，只需知道这些。"
     },
     {
       "id": "crear",
       "numeral": "II",
       "titulo": "创建角色",
-      "resumen": "从职业到人际关系，共九个步骤。"
+      "resumen": "从职业到羁绊，共九步。"
     },
     {
       "id": "reglas",
       "numeral": "III",
-      "titulo": "玩法",
+      "titulo": "如何游玩",
       "resumen": "掷骰、希望与恐惧、战斗、休息、死亡与等级。"
     },
     {
@@ -65,92 +65,92 @@
       "id": "herencia",
       "numeral": "V",
       "titulo": "传承",
-      "resumen": "血统、社群与转化。"
+      "resumen": "血统、社群与变身。"
     },
     {
       "id": "cartas",
       "numeral": "VI",
-      "titulo": "领域卡牌",
-      "resumen": "十个领域及其全部卡牌，按等级。"
+      "titulo": "领域卡",
+      "resumen": "十个领域及其全部卡牌，按等级排列。"
     },
     {
       "id": "equipo",
       "numeral": "VII",
       "titulo": "装备",
-      "resumen": "武器、盔甲、物品、消耗品和金币。"
+      "resumen": "武器、护甲、物品、消耗品和金币。"
     },
     {
       "id": "bestias",
       "numeral": "VIII",
       "titulo": "野兽形态",
-      "resumen": "德鲁伊按层级可变成什么。"
+      "resumen": "德鲁伊各层级能变成什么。"
     },
     {
       "id": "dirigir",
       "numeral": "IX",
-      "titulo": "主持战役",
+      "titulo": "主持游戏",
       "resumen": "原则、动作、恐惧、难度和场景。"
     },
     {
       "id": "adversarios",
       "numeral": "X",
       "titulo": "对手",
-      "resumen": "如何阅读它们、如何构建战斗以及它们的所有数据块。"
+      "resumen": "如何阅读、如何搭建战斗，以及全部数据块。"
     },
     {
       "id": "entornos",
       "numeral": "XI",
       "titulo": "环境",
-      "resumen": "同样参与游戏的地点与事件。"
+      "resumen": "地点与事件也会参与游戏。"
     },
     {
       "id": "creditos",
       "numeral": "XII",
       "titulo": "鸣谢与许可",
-      "resumen": "每样东西从哪里来。"
+      "resumen": "内容来源。"
     }
   ],
   "rapidos": [
     {
-      "etiqueta": "Tiradas",
+      "etiqueta": "掷骰",
       "pagina": "tiradas",
       "ancla": "resultados"
     },
     {
-      "etiqueta": "Esperanza y Miedo",
+      "etiqueta": "希望与恐惧",
       "pagina": "esperanza-y-miedo"
     },
     {
-      "etiqueta": "Ventaja",
+      "etiqueta": "优势",
       "pagina": "ventaja"
     },
     {
-      "etiqueta": "Estados",
+      "etiqueta": "状态",
       "pagina": "estados"
     },
     {
-      "etiqueta": "Umbrales de daño",
+      "etiqueta": "伤害阈值",
       "pagina": "salud",
       "ancla": "umbrales"
     },
     {
-      "etiqueta": "Distancias",
+      "etiqueta": "距离",
       "pagina": "distancias"
     },
     {
-      "etiqueta": "Estrés",
+      "etiqueta": "压力",
       "pagina": "estres"
     },
     {
-      "etiqueta": "Descansos",
+      "etiqueta": "休息",
       "pagina": "descansos"
     },
     {
-      "etiqueta": "Muerte",
+      "etiqueta": "死亡",
       "pagina": "muerte"
     },
     {
-      "etiqueta": "Subir de nivel",
+      "etiqueta": "升级",
       "pagina": "subir-de-nivel"
     }
   ]

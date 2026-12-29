@@ -44,20 +44,20 @@ When you “roll with a trait,” that trait's modifier is added to the roll tot
 
 Choose your **weapon or weapons:**
 
-- Choose from the tier 1 weapon tables a **primary two-handed weapon** or a **primary one-handed weapon and a secondary one-handed weapon.** Then equip your selection by recording it in the Active Weapon field of your character sheet.
-- At level 1, your **Proficiency** is 1; write this number in the Proficiency field of your character sheet, then calculate and record your **damage roll** by combining your Proficiency value with the **damage dice** of your equipped weapon or weapons. *Example: If your Proficiency is 1 and your weapon's damage dice are d6+1, your damage roll is 1d6+1. Proficiency only determines how many damage dice you roll and does not affect any fixed damage modifier.*
+- Choose from the tier 1 weapon tables a **primary two-handed weapon** or a **primary one-handed weapon and a secondary one-handed weapon.** Then equip your selection by noting it in the Active Weapon field of your character sheet.
+- At level 1, your **Proficiency** is 1; write this number in the Proficiency field of your character sheet, then calculate and note your **damage roll** by combining your Proficiency value with the **damage dice** of your equipped weapon or weapons. *Example: If your Proficiency is 1 and your weapon's damage dice are d6+1, your damage roll is 1d6+1. Proficiency only determines how many damage dice you roll and does not affect any fixed damage modifier.*
 
-Choose and equip a set of **armor** from the tier 1 armor table, then record its details in the **Active Armor** field of your character sheet.
+Choose and equip a set of **armor** from the tier 1 armor table, then note its details in the **Active Armor** field of your character sheet.
 
-- Add your character's level to the **Base Thresholds** of your equipped armor and record the total of both numbers in the corresponding fields. When you create your character, your level is 1.
-- Record your **Armor Score** in the field in the upper left of your character sheet. Your Armor Score equals the **base score** of your equipped armor plus any permanent bonus your character has to their Armor Score from other abilities, special features, or effects.
+- Add your character's level to the **base thresholds** of your equipped armor and note the total of both numbers in the corresponding fields. When creating the character, your level is 1.
+- Note your **Armor Score** in the field at the upper left of your character sheet. Your Armor Score equals the **base score** of your equipped armor plus any permanent bonus your character has to their Armor Score from other abilities, special features, or effects.
 
 Add the following items to the **Inventory** fields of your character sheet:
 
-- A torch, 50 feet of rope, basic supplies, and a handful of gold (mark a box in the left column of your character sheet titled “Gold > Handfuls”)
-- EITHER a minor health potion (recover 1d4 Hit Points) OR a minor stamina potion (remove 1d4 Stress)
-- One of the specific items for your class that appear in your character guide
-- If applicable, the specific item for your class that you chose to carry your spells
+- A torch, 50 feet of rope, basic provisions, and a handful of gold (mark a box in the left column of your character sheet titled “Gold > Handfuls”)
+- OR a minor health potion (recover 1d4 Hit Points) OR a minor stamina potion (remove 1d4 Stress)
+- One of the class-specific items that appear in your character guide
+- If applicable, the class-specific item you chose to carry your spells
 - Any other item approved by the GM that you want to have at the start of the game
 
 ## 6. Create your background {#trasfondo}

@@ -4,7 +4,7 @@
       "id": "jugar",
       "numeral": "I",
       "titulo": "Zum Spielen",
-      "resumen": "Einen SC erstellen, würfeln und alles, was du wählen kannst.",
+      "resumen": "Einen Charakter erstellen, würfeln und alles, was du wählen kannst.",
       "capitulos": [
         "primeros-pasos",
         "crear",
@@ -20,7 +20,7 @@
       "id": "dirigir",
       "numeral": "II",
       "titulo": "Zum Leiten",
-      "resumen": "Was die SL kann und was dir nützt, wenn du eines Tages selbst leitest.",
+      "resumen": "Was der SL kann und was dir hilft, wenn du eines Tages selbst leitest.",
       "capitulos": [
         "dirigir"
       ]
@@ -29,7 +29,7 @@
       "id": "criaturas",
       "numeral": "III",
       "titulo": "Widersacher und Umgebungen",
-      "resumen": "Die Token für alles, was auf den Weg kommen kann. Achtung: hier gibt es Geheimnisse.",
+      "resumen": "Die Statblocks für alles, was euch begegnen kann. Vorsicht: Hier gibt es Geheimnisse.",
       "capitulos": [
         "adversarios",
         "entornos"
@@ -41,12 +41,12 @@
       "id": "primeros-pasos",
       "numeral": "I",
       "titulo": "Erste Schritte",
-      "resumen": "Genau das Richtige, um dich heute zum Spielen hinzusetzen."
+      "resumen": "Genau das, was du brauchst, um heute loszuspielen."
     },
     {
       "id": "crear",
       "numeral": "II",
-      "titulo": "Charakter erstellen",
+      "titulo": "Einen Charakter erstellen",
       "resumen": "Von der Klasse zu den Verbindungen, in neun Schritten."
     },
     {
@@ -82,20 +82,20 @@
     {
       "id": "bestias",
       "numeral": "VIII",
-      "titulo": "Bestienformen",
-      "resumen": "Was ein Druide werden kann, nach Rang."
+      "titulo": "Tiergestalten",
+      "resumen": "Worin sich ein Druide verwandeln kann, nach Rang."
     },
     {
       "id": "dirigir",
       "numeral": "IX",
-      "titulo": "Eine Kampagne leiten",
-      "resumen": "Prinzipien, Bewegungen, Furcht, Schwierigkeiten und Szenen."
+      "titulo": "Ein Spiel leiten",
+      "resumen": "Prinzipien, SL-Züge, Furcht, Schwierigkeiten und Szenen."
     },
     {
       "id": "adversarios",
       "numeral": "X",
       "titulo": "Widersacher",
-      "resumen": "Wie man sie liest, wie man einen Kampf aufbaut und alle seine Tokens."
+      "resumen": "Wie man sie liest, wie man einen Kampf aufbaut, und alle ihre Statblocks."
     },
     {
       "id": "entornos",
@@ -106,51 +106,51 @@
     {
       "id": "creditos",
       "numeral": "XII",
-      "titulo": "Credits und Lizenz",
-      "resumen": "Woher jede Sache kommt."
+      "titulo": "Danksagung und Lizenz",
+      "resumen": "Woher alles stammt."
     }
   ],
   "rapidos": [
     {
-      "etiqueta": "Tiradas",
+      "etiqueta": "Würfe",
       "pagina": "tiradas",
       "ancla": "resultados"
     },
     {
-      "etiqueta": "Esperanza y Miedo",
+      "etiqueta": "Hoffnung und Furcht",
       "pagina": "esperanza-y-miedo"
     },
     {
-      "etiqueta": "Ventaja",
+      "etiqueta": "Vorteil",
       "pagina": "ventaja"
     },
     {
-      "etiqueta": "Estados",
+      "etiqueta": "Zustände",
       "pagina": "estados"
     },
     {
-      "etiqueta": "Umbrales de daño",
+      "etiqueta": "Schadensschwellen",
       "pagina": "salud",
       "ancla": "umbrales"
     },
     {
-      "etiqueta": "Distancias",
+      "etiqueta": "Reichweiten",
       "pagina": "distancias"
     },
     {
-      "etiqueta": "Estrés",
+      "etiqueta": "Stress",
       "pagina": "estres"
     },
     {
-      "etiqueta": "Descansos",
+      "etiqueta": "Rasten",
       "pagina": "descansos"
     },
     {
-      "etiqueta": "Muerte",
+      "etiqueta": "Tod",
       "pagina": "muerte"
     },
     {
-      "etiqueta": "Subir de nivel",
+      "etiqueta": "Stufenaufstieg",
       "pagina": "subir-de-nivel"
     }
   ]

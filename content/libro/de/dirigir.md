@@ -431,14 +431,14 @@ In der Erzählung ist ein Schlüsselmoment einer, der den Verlauf der Geschichte
 
 Gestalte die Hindernisse, denen die SC gegenüberstehen, rund um die Frage: „Was hilft dabei, die Geschichte zu erzählen?“ Gegner, Umgebungen und Gefahren sind Werkzeuge, um die Spannung zu erhöhen und Drama zu erzeugen. Stelle sicher, dass Kämpfe genutzt werden, um den Spielern mehr Informationen über die laufende Geschichte zu geben und dabei die Welt, die Handlung oder die Charaktere zu enthüllen.
 
-## Auch der Kampf erzählt die Geschichte {#combate}
+## Auch der Kampf erzählt Geschichte {#combate}
 
-Dynamische Schlachten erzeugen Spannung, indem sie die Spieler zwingen, zwischen ihren verschiedenen Zielen zu wählen, die Motivationen und Schwächen ihrer SC ins Spiel bringen und den Schmelztiegel schaffen, in dem die Spieler ihre SC zu legendären Helden schmieden. Wenn du Kampfbegegnungen vorbereitest:
+Dynamische Schlachten erzeugen Spannung, indem sie die Spieler zwingen, zwischen ihren verschiedenen Zielen zu wählen, die Motivationen und Schwächen ihrer SC ins Spiel bringen und den Schmelztiegel schaffen, den die Spieler nutzen, um ihre SC zu legendären Helden zu schmieden. Wenn du Kampfbegegnungen vorbereitest:
 
 - Bedenke die narrative Funktion der Schlacht
-- Lass die Bewegungen der Widersacher auf ihren Motiven beruhen
+- Basiere die Bewegungen der Widersacher auf ihren Motiven
 - Nutze dynamische Umgebungen, um das Schlachtfeld zum Leben zu erwecken
-- Füge Feinde hinzu, die mit den besonderen Merkmalen und besonderen Fähigkeiten der SC interagieren können
+- Füge Gegner hinzu, die mit den besonderen Merkmalen und den besonderen Fähigkeiten der SC interagieren können
 
 ## Belohnungen {#recompensas}
 

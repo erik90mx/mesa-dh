@@ -433,9 +433,9 @@ Karakterlerin karşılaştığı engelleri şu soru etrafında kurgulayın: “H
 
 ## Çatışma da hikâyeyi anlatır {#combate}
 
-Dinamik savaşlar, oyuncuları çeşitli hedefleri arasında seçim yapmaya zorlayarak, OK'lerinin motivasyonlarını ve zayıflıklarını ortaya koyarak ve oyuncuların OK'lerini efsanevi kahramanlara dönüştürmek için kullandığı potayı yaratarak gerilim yaratır. Çatışma karşılaşmaları hazırlarken:
+Dinamik çatışmalar, oyuncuları farklı hedefleri arasında seçim yapmaya zorlayarak, OK'lerinin motivasyonlarını ve zayıflıklarını devreye sokarak ve oyuncuların OK'lerini efsanevi kahramanlar olarak şekillendirmek için kullandığı potayı yaratarak gerilim yaratır. Çatışma karşılaşmaları hazırlarken:
 
-- Savaşın anlatısal işlevini dikkate alın
+- Çatışmanın anlatısal işlevini göz önünde bulundurun
 - Hasımların hareketlerini güdülerine dayandırın
 - Savaş alanına hayat vermek için dinamik ortamlar kullanın
 - OK'lerin özel özellikleri ve özel yetenekleriyle etkileşebilecek düşmanlar ekleyin

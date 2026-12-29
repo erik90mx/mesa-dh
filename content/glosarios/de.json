@@ -1,5 +1,5 @@
 {
-  "notas": "- Address the player as \"du\"; imperative for instructions (\"Gib 2 Hoffnung aus\", \"Markiere 1 Stress\").\n- Dice stay as \"2d8+3\", \"d20\" (never W8); numbers in digits stay in digits.\n- Ranges with \"Reichweite\": \"in Nahkampfreichweite\", \"in sehr naher Reichweite\", \"in naher Reichweite\", \"in weiter Reichweite\", \"in sehr weiter Reichweite\".\n- German quotes „…“. No gender asterisks: \"Spieler\", \"SC\".\n- LP and Stress are marked and removed: \"markiere 1 LP\", \"entferne 1 Stress\".",
+  "notas": "- Address the player as \"du\"; imperative for instructions (\"Gib 2 Hoffnung aus\", \"Markiere 1 Stress\").\n- Dice stay as \"2d8+3\", \"d20\" (never W8); numbers in digits stay in digits.\n- Ranges with \"Reichweite\": \"in Nahkampfreichweite\", \"in sehr naher Reichweite\", \"in naher Reichweite\", \"in weiter Reichweite\", \"in sehr weiter Reichweite\".\n- German quotes „…“. No gender asterisks: \"Spieler\", \"SC\".\n- LP and Stress are marked and removed: \"markiere 1 LP\", \"entferne 1 Stress\".\n- \"SL\" is masculine throughout: der SL, den SL, dem SL, des SL.",
   "terminos": {
     "Hope": "Hoffnung",
     "Fear": "Furcht",

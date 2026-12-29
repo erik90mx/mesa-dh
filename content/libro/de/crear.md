@@ -44,21 +44,21 @@ Wenn du „mit einem Attribut würfelst“, wird der Modifikator dieses Attribut
 
 Wähle deine **Waffe oder Waffen:**
 
-- Wähle aus den Waffentabellen für Rang 1 eine **zweihändige Hauptwaffe** oder eine **einhändige Hauptwaffe und eine einhändige Nebenwaffe.** Rüste dann deine Auswahl aus, indem du sie in das Feld Aktive Waffe deines Charakterbogens einträgst.
-- Auf Stufe 1 ist deine **Kompetenz** 1; schreibe diese Zahl in das Feld Kompetenz deines Charakterbogens, berechne dann deinen **Schadenswurf** und trage ihn ein, indem du deinen Kompetenzwert mit den **Schadenswürfeln** deiner ausgerüsteten Waffe oder Waffen kombinierst. *Beispiel: Wenn deine Kompetenz 1 ist und die Schadenswürfel deiner Waffe d6+1 sind, ist dein Schadenswurf 1d6+1. Die Kompetenz bestimmt nur, wie viele Schadenswürfel du wirfst, und hat keinen Einfluss auf einen festen Schadensmodifikator.*
+- Wähle aus den Waffentabellen für Rang 1 eine **zweihändige Hauptwaffe** oder eine **einhändige Hauptwaffe und eine einhändige Nebenwaffe.** Rüste dann deine Auswahl aus und notiere sie im Feld Aktive Waffe deines Charakterbogens.
+- Auf Stufe 1 ist deine **Kompetenz** 1; schreibe diese Zahl in das Feld Kompetenz deines Charakterbogens, berechne dann deinen **Schadenswurf** und notiere ihn, indem du deinen Kompetenzwert mit den **Schadenswürfeln** deiner ausgerüsteten Waffe oder Waffen kombinierst. *Beispiel: Wenn deine Kompetenz 1 ist und die Schadenswürfel deiner Waffe d6+1 sind, ist dein Schadenswurf 1d6+1. Die Kompetenz bestimmt nur, wie viele Schadenswürfel du würfelst, und beeinflusst keinen festen Schadensmodifikator.*
 
-Wähle eine **Rüstung** aus der Rüstungstabelle für Rang 1 und rüste sie aus, dann trage ihre Details in das Feld **Aktive Rüstung** deines Charakterbogens ein.
+Wähle eine **Rüstung** aus der Rüstungstabelle für Rang 1 und rüste sie aus, notiere dann ihre Details im Feld **Aktive Rüstung** deines Charakterbogens.
 
-- Addiere die Stufe deines SC zu den **Basisschwellen** deiner ausgerüsteten Rüstung und trage die Summe beider Zahlen in die entsprechenden Felder ein. Bei der Charaktererstellung ist deine Stufe 1.
-- Trage deinen **Rüstungswert** in das Feld oben links auf deinem Charakterbogen ein. Dein Rüstungswert entspricht dem **Basiswert** deiner ausgerüsteten Rüstung plus jeglichem dauerhaften Bonus, den dein SC durch andere Fähigkeiten, besondere Merkmale oder Effekte auf seinen Rüstungswert erhält.
+- Addiere die Stufe deines SC zu den **Basis-Schwellenwerten** deiner ausgerüsteten Rüstung und notiere die Summe beider Zahlen in den entsprechenden Feldern. Bei der Charaktererstellung ist deine Stufe 1.
+- Notiere deinen **Rüstungswert** im Feld oben links auf deinem Charakterbogen. Dein Rüstungswert entspricht dem **Basiswert** deiner ausgerüsteten Rüstung plus jedem dauerhaften Bonus, den dein SC durch andere Fähigkeiten, besondere Merkmale oder Effekte auf seinen Rüstungswert hat.
 
-Füge die folgenden Gegenstände zu den Feldern **Inventar** deines Charakterbogens hinzu:
+Füge die folgenden Gegenstände den **Inventar**-Feldern deines Charakterbogens hinzu:
 
-- Eine Fackel, 50 Fuß Seil, einfache Vorräte und eine Handvoll Gold (markiere ein Kästchen in der linken Spalte deines Charakterbogens mit dem Titel „Gold > Handvoll“)
-- ODER einen kleinen Heiltrank (stellt 1d4 LP wieder her) ODER einen kleinen Ausdauertrank (entfernt 1d4 Stress)
+- Eine Fackel, 50 Fuß Seil, Grundproviant und eine Handvoll Gold (markiere ein Kästchen in der linken Spalte deines Charakterbogens mit dem Titel „Gold > Handvoll“)
+- ENTWEDER einen kleinen Heiltrank (stellt 1d4 LP wieder her) ODER einen kleinen Ausdauertrank (entfernt 1d4 Stress)
 - Einen der klassenspezifischen Gegenstände, die in deinem Charakterleitfaden aufgeführt sind
-- Falls zutreffend, den klassenspezifischen Gegenstand, den du gewählt hast, um deine Zauber zu tragen
-- Jeden anderen Gegenstand, den der SL genehmigt und den du zu Spielbeginn haben möchtest
+- Falls zutreffend, den klassenspezifischen Gegenstand, den du zum Tragen deiner Zauber gewählt hast
+- Jeden anderen Gegenstand, der vom SL genehmigt wurde und den du zu Beginn des Spiels haben möchtest
 
 ## 6. Erstelle deinen Hintergrund {#trasfondo}
 

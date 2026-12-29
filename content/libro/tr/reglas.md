@@ -218,24 +218,24 @@ Bu genel kuralın bir istisnası vardır. Bir oyuncu Müttefike Yardım Et'i kul
 
 ## Umut {#esperanza}
 
-Her OK, OK oluştururken 2 Umut ile başlar ve oyun boyunca daha fazla kazanır. Bir OK aynı anda en fazla 6 Umut'a sahip olabilir ve Umut oturumlar arasında korunur.
+Her OK, OK oluştururken 2 Umut ile başlar ve oyun boyunca daha fazlasını kazanır. Bir OK aynı anda en fazla 6 Umut'a sahip olabilir ve Umut oturumlar arasında korunur.
 
 Oyuncular şunlar için Umut harcayabilir:
 
-- **Bir Müttefike Yardım Etme:** Eylem zarı atan bir müttefike yardım ettiğinizde, bunu nasıl yaptığınızı açıklayın ve bir avantaj zarı atın. Birden fazla oyuncu, hareket eden oyuncuya yardım etmek için Umut harcayabilir, ancak o oyuncu final toplamına yalnızca en yüksek sonucu ekler.
-- **Bir Deneyim Kullanma:** İlgili bir zarda bir Deneyim kullandığınızda, değiştiricisini sonuca ekleyin. Birden fazla Deneyim kullanmak için birkaç Umut puanı harcayabilirsiniz.
-- **Takım Zarı Başlatma:** Takım Zarı başlatmak için 3 Umut harcayın; bu, iki OK'nin eylemlerini etkileyici bir sinerji gösterisinde birleştirir. Takım Zarı yaptığınızda, iki oyuncu da eylem zarlarını atar ve ardından sonuca hangi sonuç kümesini uygulayacaklarını seçer.
-- **Bir Umut Özelliğini Etkinleştirme:** Bir Umut Özelliği, onu etkinleştirmek için belirli bir miktarda Umut harcamanıza izin veren (veya bunu gerektiren) herhangi bir etkidir. **Sınıf Umut özellikleri**, OK sayfanızda ayrıntılı olarak verilen ve etkinleştirmek için 3 Umut harcanması gereken her sınıfın özel özellikleridir.
+- **Bir Müttefike Yardım Etmek:** Bir eylem zarı atan bir müttefike yardım ettiğinizde, bunu nasıl yaptığınızı açıklayın ve bir avantaj zarı atın. Birden fazla oyuncu, eylemde bulunan oyuncuya yardım etmek için Umut harcayabilir, ancak bu oyuncu son toplamına yalnızca en yüksek sonucu ekler.
+- **Bir Deneyim Kullanmak:** İlgili bir zarda bir Deneyim kullandığınızda, değiştiricisini sonuca ekleyin. Birden fazla Deneyim kullanmak için birden fazla Umut puanı harcayabilirsiniz.
+- **Takım Zarı Başlatmak:** Bir Takım Zarı başlatmak için 3 Umut harcayın; bu, iki OK'nin eylemlerini etkileyici bir sinerji gösterisinde birleştirir. Bir Takım Zarı yaptığınızda, iki oyuncu da eylem zarlarını atar ve ardından sonuca hangi sonuç kümesini uygulayacaklarını seçer.
+- **Bir Umut Özelliğini Etkinleştirmek:** Bir Umut Özelliği, etkinleştirmek için belirli bir miktarda Umut harcamanıza izin veren (veya bunu sizden isteyen) herhangi bir etkidir. **sınıf Umut Özellikleri**, her sınıfın OK sayfanızda ayrıntılı olarak verilen ve etkinleştirmek için 3 Umut harcanan özel özellikleridir.
 
-**Not:** *Bir Umut Özelliği kullandığınızda, o eylem için Umut'la zar attıysanız, o zardan kazandığınız Umut bu özellikte harcanabilir (veya birkaç Umut puanı harcanmasını gerektiriyorsa ona ayrılabilir).*
+**Nota:** *Bir Umut Özelliği kullandığınızda, o eylem için Umut ile zar attıysanız, o zardan kazandığınız Umut bu özellikte harcanabilir (veya birkaç Umut puanı harcanmasını gerektiriyorsa ona ayrılabilir).*
 
 ## Korku {#miedo}
 
-Bir oyuncu Korku ile zar attığında OY her seferinde 1 Korku kazanır ve Korku'yu istediği zaman bir OY hamlesi yapmak veya geliştirmek ya da bir Korku Özelliği kullanmak için harcayabilir. OY aynı anda en fazla 12 Korku'ya sahip olabilir. Korku oturumlar arasında korunur.
+OY, bir oyuncu Korku ile zar attığında 1 Korku kazanır ve Korku'yu istediği zaman bir OY hamlesi yapmak veya geliştirmek ya da bir Korku özelliği kullanmak için harcayabilir. OY aynı anda en fazla 12 Korku'ya sahip olabilir. Korku oturumlar arasında korunur.
 
 # Kaçınma, can puanı ve hasar {#salud}
 
-Oyun, savaş içinde ve dışında aynı ortak anlatım akışına dayansa da fiziksel çatışmalar saldırmak, manevra yapmak ve hasar almakla ilgili çeşitli temel mekaniklere daha fazla dayanır.
+Oyun, savaş içinde ve dışında aynı işbirlikçi anlatım akışına dayansa da, fiziksel çatışmalar saldırmak, manevra yapmak ve hasar almakla ilgili birkaç kilit mekaniğe daha fazla dayanır.
 
 ## Kaçınma {#evasion}
 
@@ -426,21 +426,21 @@ Uzun bir dinlenmenin sonunda, dinlenme başına veya uzun dinlenme başına sın
 
 ## Dinlenmenin sonuçları {#consecuencias-del-descanso}
 
-Bir kısa dinlenmede OY 1d4 Korku kazanır. Bir uzun dinlenmede, 1d4 + OK sayısı kadar Korku kazanır ve seçtiği **uzun vadeli bir geri sayımı** azaltabilir.
+Kısa dinlenmede OY 1d4 Korku kazanır. Uzun dinlenmede, 1d4 + OK sayısı kadar Korku kazanır ve istediği **uzun vadeli geri sayımı** azaltabilir.
 
 # Ölüm {#muerte}
 
 Bir OK son CP'sini işaretlediğinde, aşağıdaki seçeneklerden birini seçerek bir **Ölüm Hamlesi** yapmalıdır:
 
-- **Şan:** OK'unuz ölümü kucaklar ve bir Şan patlamasıyla ayrılır. Son bir eylem yapın. Bu, otomatik bir kritik başarıya sahiptir (OY'un onayıyla) ve ardından ölüm perdesini geçersiniz.
-- **Ölümden Kaçınma:** OK'unuz ölümden kaçınır ve sonuçlarla yüzleşir. Geçici olarak bilincini kaybeder ve ardından durumun nasıl kötüleştiğini tarif etmek için OY ile çalışırsınız. Bilinci kapalıyken OK'unuz hareket edemez veya eylem gerçekleştiremez ve bir saldırının hedefi olamaz. Bir müttefik OK'unuzun işaretlenmiş CP'lerinden 1 veya daha fazlasını geri kazandığında ya da grup bir uzun dinlenmeyi bitirdiğinde bilincini geri kazanır. OK'unuz bilincini kaybettikten sonra Umut zarınızı atın. Değeri OK'unuzun seviyesine eşit veya daha düşükse bir yara izi kazanır: kalıcı olarak bir Umut kutusunun üzerini çizin ve yara izinin kalıcı anlatısal etkisini ve mümkünse nasıl giderilebileceğini belirlemek için OY ile çalışın. Son Umut kutunuzun üzerini bir kez bile çizerseniz OK'unuzun yolculuğu sona erer.
-- **Her Şeyi Riske Atma:** İkilik Zarlarınızı atın. Umut zarı daha büyükse OK'unuz ayakta kalır ve Umut zarının değerine eşit miktarda CP veya Stres geri kazanır (Umut zarının değerini istediğiniz gibi CP ve Stres arasında bölebilirsiniz). Korku zarı daha büyükse OK'unuz ölüm perdesini geçer. İkilik Zarları eşit sonuçlar gösterirse OK'unuz ayakta kalır, tüm CP'lerini geri kazanır ve tüm Stres'ini kaldırır.
+- **Şan:** OK'unuz ölümü kucaklar ve bir şan patlamasıyla gider. Son bir eylem yapın. Bu eylem otomatik olarak kritik başarıdır (OY'un onayıyla) ve ardından ölüm perdesini geçersiniz.
+- **Ölümden Kaçınma:** OK'unuz ölümden kaçınır ve sonuçlarla yüzleşir. Geçici olarak bilincini kaybeder ve ardından durumun nasıl kötüleştiğini betimlemek için OY ile birlikte çalışırsınız. Bilinci kapalıyken OK'unuz hareket edemez veya eylem yapamaz ve bir saldırının hedefi olamaz. Bir müttefik OK'unuzun işaretlenmiş CP'lerinden 1 veya daha fazlasını geri kazandığında ya da grup uzun bir dinlenmeyi tamamladığında bilincine kavuşur. OK'unuz bilincini kaybettikten sonra Umut zarınızı atın. Değeri OK'unuzun seviyesine eşit veya daha düşükse bir yara izi kazanır: kalıcı olarak bir Umut kutusunu çizin ve kalıcı anlatısal etkisini ve mümkünse nasıl geri getirilebileceğini belirlemek için OY ile çalışın. Son Umut kutunuzu bir gün çizerseniz, OK'unuzun yolculuğu sona erer.
+- **Her Şeyi Riske Atma:** İkilik Zarlarınızı atın. Umut zarı daha yüksekse OK'unuz ayakta kalır ve Umut zarının değeri kadar CP veya Stres geri kazanır (Umut zarının değerini CP ve Stres arasında istediğiniz gibi bölebilirsiniz). Korku zarı daha yüksekse OK'unuz ölüm perdesini geçer. İkilik Zarları eşit sonuçlar gösterirse OK'unuz ayakta kalır, tüm CP'lerini geri kazanır ve tüm Stresini giderir.
 
 OK'unuz ölürse, bir sonraki oturumdan önce grubun geri kalanının mevcut seviyesinde yeni bir OK oluşturmak için OY ile çalışın.
 
 # Diğer kurallar {#otras-reglas}
 
-*Aşağıdaki kurallar oyunun birçok yönü için geçerlidir.*
+*Aşağıdaki kurallar oyunun birçok yönüne uygulanır.*
 
 ## Yukarı yuvarlama {#redondear-hacia-arriba}
 

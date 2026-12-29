@@ -44,21 +44,21 @@ Quand tu « lances avec un trait », le modificateur de ce trait s'ajoute au tot
 
 Choisis ton **arme ou tes armes :**
 
-- Choisis dans les tables d'armes de palier 1 une **arme principale à deux mains** ou une **arme principale à une main et une arme secondaire à une main.** Équipe ensuite ta sélection en l'inscrivant dans le champ Arme active de ta fiche de personnage.
-- Au niveau 1, ta **Compétence** est 1 ; inscris ce nombre dans le champ Compétence de ta fiche de personnage, puis calcule et note ton **jet de dégâts** en combinant ta valeur de Compétence avec les **dés de dégâts** de ton arme ou de tes armes équipées. *Exemple : Si ta Compétence est 1 et que les dés de dégâts de ton arme sont d6+1, ton jet de dégâts est 1d6+1. La Compétence détermine seulement combien de dés de dégâts tu lances et n'affecte aucun modificateur fixe de dégâts.*
+- Choisis dans les tables d'armes de palier 1 une **arme principale à deux mains** ou une **arme principale à une main et une arme secondaire à une main.** Puis équipe ta sélection en l'inscrivant dans le champ Arme active de ta fiche de personnage.
+- Au niveau 1, ta **Compétence** est 1 ; écris ce nombre dans le champ Compétence de ta fiche de personnage, puis calcule et note ton **jet de dégâts** en combinant ta valeur de Compétence avec les **dés de dégâts** de ton arme ou de tes armes équipées. *Exemple : Si ta Compétence est 1 et que les dés de dégâts de ton arme sont d6+1, ton jet de dégâts est 1d6+1. La Compétence détermine seulement combien de dés de dégâts tu lances et n'affecte aucun modificateur fixe de dégâts.*
 
-Choisis et équipe une **armure** de la table des armures de palier 1, puis note ses détails dans le champ **Armure active** de ta fiche de personnage.
+Choisis et équipe un ensemble d'**armure** de la table d'armures de palier 1, puis note ses détails dans le champ **Armure active** de ta fiche de personnage.
 
 - Ajoute le niveau de ton personnage aux **Seuils de base** de ton armure équipée et note le total des deux nombres dans les champs correspondants. Lors de la création du personnage, ton niveau est 1.
-- Note ta **valeur d'armure** dans le champ en haut à gauche de ta fiche de personnage. Ta valeur d'armure est égale à la **valeur de base** de ton armure équipée plus tout bonus permanent que ton personnage possède à sa valeur d'armure grâce à d'autres capacités, capacités spéciales ou effets.
+- Note ta **valeur d'armure** dans le champ en haut à gauche de ta fiche de personnage. Ta valeur d'armure est égale à la **valeur de base** de ton armure équipée plus tout bonus permanent que ton personnage a à sa valeur d'armure grâce à d'autres capacités, traits spéciaux ou effets.
 
-Ajoute les objets suivants aux champs d'**Inventaire** de ta fiche de personnage :
+Ajoute les objets suivants aux champs **Inventaire** de ta fiche de personnage :
 
-- Une torche, 50 pieds de corde, des provisions de base et une poignée d'or (coche une case dans la colonne de gauche de ta fiche de personnage intitulée “Or > Poignées”)
-- OU BIEN une potion de soin mineure (récupère 1d4 PV) OU une potion d'endurance mineure (retire 1d4 de Stress)
+- Une torche, 50 pieds de corde, des provisions de base et une poignée d'or (coche une case dans la colonne de gauche de ta fiche de personnage intitulée « Or > Poignées »)
+- OU BIEN une potion mineure de santé (récupère 1d4 PV) OU une potion mineure d'endurance (retire 1d4 de Stress)
 - Un des objets spécifiques de ta classe qui figurent dans ton guide de personnage
 - Le cas échéant, l'objet spécifique de ta classe que tu as choisi pour porter tes sorts
-- Tout autre objet approuvé par le MJ que tu veux avoir au début du jeu
+- Tout autre objet approuvé par le MJ que tu veux avoir au début de la partie
 
 ## 6. Crée ton historique {#trasfondo}
 

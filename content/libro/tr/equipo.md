@@ -26,7 +26,7 @@ Bir silahın **menzili**, onunla saldırdığınızda saldırgan ile hedefi aras
 
 ### Hasar {#dano}
 
-Bir silahın **hasarı**, onunla isabet ettiğinizde atacağınız hasar zarının boyutunu belirtir; Yeterliliğinize eşit sayıda zar atarsınız. Hasar sabit bir değiştirici içeriyorsa, bu sayı atılan toplam hasara eklenir, ancak Yeterliliğiniz tarafından değiştirilmez veya etkilenmez.
+Bir silahın **hasarı**, onunla isabet ettiğinizde attığınız hasar zarlarının boyutunu belirtir; Yeterliliğinize eşit sayıda zar atarsınız. Hasar sabit bir değiştirici içeriyorsa, bu sayı atılan toplam hasara eklenir; ancak bu sayı Yeterliliğiniz tarafından değiştirilmez veya etkilenmez.
 
 ### Hasar türü {#tipo-de-dano}
 

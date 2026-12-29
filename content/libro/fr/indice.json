@@ -20,7 +20,7 @@
       "id": "dirigir",
       "numeral": "II",
       "titulo": "Pour mener",
-      "resumen": "Ce que le MJ sait faire, et ce qui te sert si un jour tu diriges.",
+      "resumen": "Ce que le MJ sait faire, et ce qui te servira si un jour tu mènes.",
       "capitulos": [
         "dirigir"
       ]
@@ -29,7 +29,7 @@
       "id": "criaturas",
       "numeral": "III",
       "titulo": "Adversaires et environnements",
-      "resumen": "Les jetons de tout ce qui peut surgir sur le chemin. Attention : il y a des secrets ici.",
+      "resumen": "Les blocs de statistiques de tout ce qui peut croiser ta route. Attention : il y a des secrets ici.",
       "capitulos": [
         "adversarios",
         "entornos"
@@ -46,8 +46,8 @@
     {
       "id": "crear",
       "numeral": "II",
-      "titulo": "Créer un PJ",
-      "resumen": "De la classe aux connexions, en neuf étapes."
+      "titulo": "Créer un personnage",
+      "resumen": "De la classe aux liens, en neuf étapes."
     },
     {
       "id": "reglas",
@@ -82,26 +82,26 @@
     {
       "id": "bestias",
       "numeral": "VIII",
-      "titulo": "Formes de bête",
-      "resumen": "En quoi un druide peut se transformer, par palier."
+      "titulo": "Formes animales",
+      "resumen": "Ce en quoi un druide peut se transformer, par palier."
     },
     {
       "id": "dirigir",
       "numeral": "IX",
-      "titulo": "Mener une campagne",
-      "resumen": "Principes, mouvements, Peur, Difficultés et scènes."
+      "titulo": "Mener une partie",
+      "resumen": "Principes, actions du MJ, Peur, Difficultés et scènes."
     },
     {
       "id": "adversarios",
       "numeral": "X",
       "titulo": "Adversaires",
-      "resumen": "Comment les lire, comment construire un combat et tous ses jetons."
+      "resumen": "Comment les lire, comment monter un combat, et tous leurs blocs de statistiques."
     },
     {
       "id": "entornos",
       "numeral": "XI",
       "titulo": "Environnements",
-      "resumen": "Des lieux et des événements qui jouent aussi."
+      "resumen": "Des lieux et des événements qui jouent aussi leur rôle."
     },
     {
       "id": "creditos",
@@ -112,45 +112,45 @@
   ],
   "rapidos": [
     {
-      "etiqueta": "Tiradas",
+      "etiqueta": "Jets",
       "pagina": "tiradas",
       "ancla": "resultados"
     },
     {
-      "etiqueta": "Esperanza y Miedo",
+      "etiqueta": "Espoir et Peur",
       "pagina": "esperanza-y-miedo"
     },
     {
-      "etiqueta": "Ventaja",
+      "etiqueta": "Avantage",
       "pagina": "ventaja"
     },
     {
-      "etiqueta": "Estados",
+      "etiqueta": "États",
       "pagina": "estados"
     },
     {
-      "etiqueta": "Umbrales de daño",
+      "etiqueta": "Seuils de dégâts",
       "pagina": "salud",
       "ancla": "umbrales"
     },
     {
-      "etiqueta": "Distancias",
+      "etiqueta": "Distances",
       "pagina": "distancias"
     },
     {
-      "etiqueta": "Estrés",
+      "etiqueta": "Stress",
       "pagina": "estres"
     },
     {
-      "etiqueta": "Descansos",
+      "etiqueta": "Repos",
       "pagina": "descansos"
     },
     {
-      "etiqueta": "Muerte",
+      "etiqueta": "Mort",
       "pagina": "muerte"
     },
     {
-      "etiqueta": "Subir de nivel",
+      "etiqueta": "Monter de niveau",
       "pagina": "subir-de-nivel"
     }
   ]

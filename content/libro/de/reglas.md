@@ -111,23 +111,23 @@ Der Spieler, der handelt, wirft seinen gesamten Würfelpool und verkündet die E
 
 ### 5. Löse das Ergebnis auf {#5-resuelve-el-resultado}
 
-Der aktive Spieler und die SL arbeiten zusammen, mit den Vorschlägen und der Unterstützung des restlichen Spieltischs, um das Ergebnis der Aktion aufzulösen.
+Der aktive Spieler und der SL arbeiten zusammen, mit den Vorschlägen und der Unterstützung des restlichen Spieltischs, um das Ergebnis der Aktion aufzulösen.
 
-## Wann die SL Züge macht {#movimientos-dj}
+## Wann der SL Züge macht {#movimientos-dj}
 
-Die SL macht ebenfalls Züge. Sie sollte einen Zug in Betracht ziehen, wenn ein Spieler eine der folgenden Dinge tut:
+Der SL macht ebenfalls Züge. Er sollte einen Zug in Betracht ziehen, wenn ein Spieler eine der folgenden Dinge tut:
 
 - Furcht bei einem Aktionswurf würfelt.
 - Bei einem Aktionswurf scheitert.
 - Etwas tut, das Folgen hätte.
 - Der SL eine goldene Gelegenheit gibt.
-- Die SL ansieht, um zu sehen, was als Nächstes passiert.
+- Den SL ansieht, um zu sehen, was als Nächstes passiert.
 
 Wenn der Zug der SL endet, kehrt der Fokus zu den SC zurück.
 
-Viele Widersacher und Umgebungen haben **Merkmale der Furcht**, besonders mächtige oder wirkungsvolle Züge, für deren Aktivierung die SL Furcht ausgeben muss.
+Viele Widersacher und Umgebungen haben **Merkmale der Furcht**, besonders mächtige oder wirkungsvolle Züge, für deren Aktivierung der SL Furcht ausgeben muss.
 
-**Hinweis:** *Diese Furcht kommt zu jeder Furcht hinzu, die die SL zuvor ausgegeben hat, um den Fokus zu übernehmen oder eine andere Aktion oder Fähigkeit zu aktivieren.*
+**Hinweis:** *Diese Furcht kommt zu jeder Furcht hinzu, die der SL zuvor ausgegeben hat, um den Fokus zu übernehmen oder eine andere Aktion oder Fähigkeit zu aktivieren.*
 
 ### Aktionen der Widersacher {#acciones-adversarios}
 
@@ -218,24 +218,24 @@ Es gibt eine Ausnahme von dieser allgemeinen Regel. Wenn ein Spieler Einem Verb�
 
 ## Hoffnung {#esperanza}
 
-Jeder SC beginnt bei der Erstellung mit 2 Hoffnung und gewinnt im Spiel mehr dazu. Ein SC kann höchstens 6 Hoffnung gleichzeitig haben, und Hoffnung bleibt zwischen Sitzungen erhalten.
+Jeder SC beginnt beim Erstellen des SC mit 2 Hoffnung und gewinnt im Spielverlauf mehr dazu. Ein SC kann höchstens 6 Hoffnung gleichzeitig haben, und Hoffnung bleibt zwischen Sitzungen erhalten.
 
 Spieler können Hoffnung ausgeben, um:
 
-- **Einem Verbündeten helfen:** Wenn du einem Verbündeten hilfst, der einen Aktionswurf macht, beschreibe, wie du hilfst, und würfle einen Vorteilswürfel. Mehrere Spieler können Hoffnung ausgeben, um dem handelnden Spieler zu helfen, aber dieser Spieler addiert nur das höchste Ergebnis zu seinem Endergebnis.
+- **Einem Verbündeten helfen:** Wenn du einem Verbündeten hilfst, der einen Aktionswurf macht, beschreibe, wie du hilfst, und wirf einen Vorteilswürfel. Mehrere Spieler können Hoffnung ausgeben, um dem handelnden Spieler zu helfen, aber dieser Spieler addiert nur das höchste Ergebnis zu seinem Endergebnis.
 - **Eine Erfahrung einsetzen:** Wenn du eine Erfahrung bei einem relevanten Wurf einsetzt, addiere ihren Modifikator zum Ergebnis. Du kannst mehrere Hoffnungspunkte ausgeben, um mehrere Erfahrungen einzusetzen.
-- **Einen Teamwurf starten:** Gib 3 Hoffnung aus, um einen Teamwurf zu starten, der die Aktionen von zwei SC zu einem eindrucksvollen Akt der Synergie kombiniert. Wenn du einen Teamwurf machst, machen beide Spieler ihre Aktionswürfe und wählen dann, welche Ergebnismenge sie auf den Ausgang anwenden.
-- **Ein Hoffnungsmerkmal aktivieren:** Ein Hoffnungsmerkmal ist jeder Effekt, der dir erlaubt (oder von dir verlangt), eine bestimmte Menge Hoffnung auszugeben, um es zu aktivieren. Die **Klassen-Hoffnungsmerkmale** sind besondere Merkmale jeder Klasse, die auf deinem Charakterbogen aufgeführt sind und deren Aktivierung 3 Hoffnung kostet.
+- **Einen Teamwurf starten:** Gib 3 Hoffnung aus, um einen Teamwurf zu starten, der die Aktionen zweier SC zu einem beeindruckenden Akt der Synergie kombiniert. Wenn du einen Teamwurf machst, machen beide Spieler ihre Aktionswürfe und wählen dann, welche Ergebnismenge sie auf den Ausgang anwenden.
+- **Ein Hoffnungsmerkmal aktivieren:** Ein Hoffnungsmerkmal ist jeder Effekt, der es dir erlaubt (oder von dir verlangt), eine bestimmte Menge Hoffnung auszugeben, um es zu aktivieren. Die **Klassen-Hoffnungsmerkmale** sind besondere Merkmale jeder Klasse, die auf deinem Charakterbogen beschrieben sind und 3 Hoffnung kosten, um sie zu aktivieren.
 
-**Hinweis:** *Wenn du ein Hoffnungsmerkmal einsetzt und für diese Aktion mit Hoffnung gewürfelt hast, kann die Hoffnung, die du mit diesem Wurf gewinnst, für dieses Merkmal ausgegeben (oder dafür vorgesehen) werden, wenn dafür mehrere Hoffnungspunkte ausgegeben werden müssen.*
+**Hinweis:** *Wenn du ein Hoffnungsmerkmal einsetzt und bei dieser Aktion mit Hoffnung gewürfelt hast, kann die Hoffnung, die du mit diesem Wurf gewinnst, für dieses Merkmal ausgegeben werden (oder darauf angerechnet werden, wenn es das Ausgeben mehrerer Hoffnungspunkte erfordert).*
 
 ## Furcht {#miedo}
 
-Der SL erhält 1 Furcht, jedes Mal wenn ein Spieler mit Furcht würfelt, und kann Furcht jederzeit ausgeben, um einen Zug des SL auszuführen oder zu verbessern oder um ein Furcht-Merkmal zu verwenden. Der SL kann bis zu 12 Furcht auf einmal haben. Die Furcht bleibt zwischen den Sitzungen erhalten.
+Der SL erhält 1 Furcht, jedes Mal wenn ein Spieler mit Furcht würfelt, und kann Furcht jederzeit ausgeben, um einen SL-Zug auszuführen oder zu verbessern oder um ein Furcht-Merkmal zu verwenden. Der SL kann höchstens 12 Furcht gleichzeitig haben. Furcht bleibt zwischen den Sitzungen erhalten.
 
-# Ausweichen, Lebenspunkte und Schaden {#salud}
+# Ausweichen, LP und Schaden {#salud}
 
-Obwohl das Spiel auf demselben Ablauf gemeinsamen Erzählens innerhalb und außerhalb des Kampfes basiert, hängen körperliche Konflikte stärker von mehreren Schlüsselmechaniken im Zusammenhang mit Angreifen, Manövrieren und Schadennehmen ab.
+Obwohl das Spiel im und außerhalb des Kampfes auf demselben Ablauf gemeinsamen Erzählens basiert, hängen physische Konflikte stärker von mehreren Schlüsselmechaniken ab, die mit Angreifen, Manövrieren und Schaden nehmen zusammenhängen.
 
 ## Ausweichen {#evasion}
 
@@ -393,7 +393,7 @@ Sofern nicht anders angegeben, kann ein Zustand nicht mehr als einmal auf ein Zi
 
 ## Temporäre Etiketten und besondere Zustände {#especiales}
 
-Das **temporäre** Etikett kennzeichnet einen Zustand oder Effekt, den die betroffene Kreatur mit einer Aktion entfernen kann. Wenn ein betroffener SC eine Aktion ausführt, um einen temporären Zustand oder Effekt zu entfernen, erfordert dies normalerweise einen erfolgreichen Aktionswurf mit einem passenden Attribut. Wenn ein betroffener Widersacher eine Aktion ausführt, um einen temporären Zustand oder Effekt zu entfernen, gibt die SL dem Widersacher den Fokus und beschreibt, wie er es tut; dies erfordert keinen Wurf, verbraucht aber den Fokus dieses Widersachers.
+Das **temporäre** Etikett kennzeichnet einen Zustand oder Effekt, den die betroffene Kreatur mit einer Aktion entfernen kann. Wenn ein betroffener SC eine Aktion ausführt, um einen temporären Zustand oder Effekt zu entfernen, erfordert dies normalerweise einen erfolgreichen Aktionswurf mit einem passenden Attribut. Wenn ein betroffener Widersacher eine Aktion ausführt, um einen temporären Zustand oder Effekt zu entfernen, gibt der SL dem Widersacher den Fokus und beschreibt, wie er es tut; dies erfordert keinen Wurf, verbraucht aber den Fokus dieses Widersachers.
 
 **Besondere Zustände** werden nur entfernt, wenn bestimmte Voraussetzungen erfüllt sind, etwa eine bestimmte Aktion abzuschließen oder einen bestimmten Gegenstand zu benutzen. Die Voraussetzungen sind im Text des Effekts angegeben, der den Zustand auslöst.
 
@@ -426,17 +426,17 @@ Am Ende einer langen Rast werden besondere Merkmale oder Effekte mit einer begre
 
 ## Folgen der Rast {#consecuencias-del-descanso}
 
-Bei einer kurzen Rast erhält der SL 1d4 Furcht. Bei einer langen Rast erhält er Furcht in Höhe von 1d4 + der Anzahl der SC und kann nach Belieben einen **langfristigen Countdown** herunterzählen.
+Bei einer kurzen Rast gewinnt der SL 1d4 Furcht. Bei einer langen Rast gewinnt er Furcht in Höhe von 1d4 + der Anzahl der SC und kann einen **langfristigen Countdown** nach seiner Wahl herunterzählen.
 
 # Tod {#muerte}
 
-Wenn ein SC seinen letzten LP markiert, muss er eine **Todesaktion** durchführen und dabei eine der folgenden Optionen wählen:
+Wenn ein SC seinen letzten LP markiert, muss er eine **Todesaktion** ausführen und eine der folgenden Optionen wählen:
 
-- **Ruhm:** Dein SC umarmt den Tod und geht in einem Ausbruch von Ruhm. Führe eine letzte Aktion aus. Sie ist ein automatischer kritischer Erfolg (mit Zustimmung des SL), und danach überschreitest du den Schleier des Todes.
-- **Dem Tod entgehen:** Dein SC entgeht dem Tod und stellt sich den Konsequenzen. Er fällt vorübergehend bewusstlos und dann arbeitest du mit dem SL zusammen, um zu beschreiben, wie sich die Situation verschlimmert. Während er bewusstlos ist, kann dein SC sich weder bewegen noch handeln und kann nicht Ziel eines Angriffs sein. Er erlangt das Bewusstsein zurück, wenn ein Verbündeter 1 oder mehr der markierten LP deines SC zurückgewinnt oder wenn die Gruppe eine lange Rast beendet. Nachdem dein SC bewusstlos geworden ist, wirfst du deinen Hoffnungswürfel. Wenn sein Wert gleich oder niedriger als die Stufe deines SC ist, erhält er eine Narbe: Streiche permanent ein Hoffnungsfeld und arbeite mit dem SL zusammen, um seine dauerhafte narrative Wirkung zu bestimmen und wie sie, falls möglich, wiederhergestellt werden kann. Wenn du jemals dein letztes Hoffnungsfeld streichst, endet die Reise deines SC.
-- **Alles aufs Spiel setzen:** Wirf deine Dualitätswürfel. Wenn der Hoffnungswürfel höher ist, bleibt dein SC auf den Beinen und erhält eine Anzahl LP oder Stress in Höhe des Werts des Hoffnungswürfels (du kannst den Wert des Hoffnungswürfels nach Belieben zwischen LP und Stress aufteilen). Wenn der Furchtwürfel höher ist, überschreitet dein SC den Schleier des Todes. Wenn die Dualitätswürfel gleiche Ergebnisse zeigen, bleibt dein SC auf den Beinen und stellt alle seine LP wieder her und entfernt seinen gesamten Stress.
+- **Ruhm:** Dein SC umarmt den Tod und geht in einem Ausbruch von Ruhm. Führe eine letzte Aktion aus. Diese hat einen automatischen kritischen Erfolg (mit Zustimmung des SL) und danach überschreitest du den Schleier des Todes.
+- **Dem Tod entgehen:** Dein SC entgeht dem Tod und stellt sich den Konsequenzen. Er fällt vorübergehend bewusstlos und dann arbeitest du mit dem SL zusammen, um zu beschreiben, wie sich die Lage verschlimmert. Solange er bewusstlos ist, kann dein SC sich weder bewegen noch handeln und nicht Ziel eines Angriffs sein. Er erlangt das Bewusstsein wieder, wenn ein Verbündeter 1 oder mehr der markierten LP deines SC wiederherstellt oder wenn die Gruppe eine lange Rast beendet. Nachdem dein SC bewusstlos geworden ist, wirf deinen Hoffnungswürfel. Wenn sein Wert gleich oder niedriger als die Stufe deines SC ist, erhält er eine Narbe: streiche dauerhaft ein Hoffnungsfeld und arbeite mit dem SL zusammen, um seine dauerhafte narrative Auswirkung und wie sie, falls möglich, wiederhergestellt werden kann, zu bestimmen. Wenn du jemals dein letztes Hoffnungsfeld streichst, endet die Reise deines SC.
+- **Alles aufs Spiel setzen:** Wirf deine Dualitätswürfel. Wenn der Hoffnungswürfel höher ist, bleibt dein SC auf den Beinen und stellt eine Menge LP oder Stress in Höhe des Werts des Hoffnungswürfels wieder her (du kannst den Wert des Hoffnungswürfels nach Belieben auf LP und Stress aufteilen). Wenn der Furchtwürfel höher ist, überschreitet dein SC den Schleier des Todes. Wenn die Dualitätswürfel gleiche Ergebnisse zeigen, bleibt dein SC auf den Beinen, stellt alle seine LP wieder her und entfernt seinen gesamten Stress.
 
-Wenn dein SC stirbt, arbeite vor der nächsten Session mit dem SL zusammen, um einen neuen SC auf der aktuellen Stufe der übrigen Gruppe zu erstellen.
+Wenn dein SC stirbt, arbeite vor der nächsten Session mit dem SL zusammen, um einen neuen SC auf der aktuellen Stufe der restlichen Gruppe zu erstellen.
 
 # Weitere Regeln {#otras-reglas}
 

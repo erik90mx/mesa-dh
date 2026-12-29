@@ -433,10 +433,10 @@ Construis les obstacles que les personnages affrontent autour de la question : �
 
 ## Le combat raconte aussi l'histoire {#combate}
 
-Les batailles dynamiques créent du suspense en obligeant les joueurs à choisir entre leurs différents objectifs, en mettant en jeu les motivations et les faiblesses de leurs personnages, et en créant le creuset que les joueurs utilisent pour forger leurs personnages en héros légendaires. Lorsque tu prépares des rencontres de combat :
+Les batailles dynamiques créent le suspense en obligeant les joueurs à choisir entre leurs différents objectifs, en mettant en jeu les motivations et les faiblesses de leurs personnages, et en créant le creuset dont les joueurs se servent pour forger leurs personnages en héros légendaires. Quand tu prépares des rencontres de combat :
 
 - Considère la fonction narrative de la bataille
-- Base les mouvements des adversaires sur leurs motivations
+- Fonde les déplacements des adversaires sur leurs motifs
 - Utilise des environnements dynamiques pour donner vie au champ de bataille
 - Ajoute des ennemis capables d'interagir avec les traits spéciaux et les capacités spéciales des personnages
 

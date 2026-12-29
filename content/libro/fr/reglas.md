@@ -218,24 +218,24 @@ Il existe une exception à cette règle générale. Quand un joueur utilise Aide
 
 ## Espoir {#esperanza}
 
-Chaque PJ commence avec 2 d'Espoir à la création du personnage et en gagne davantage au fil du jeu. Un PJ peut avoir un maximum de 6 d'Espoir à la fois, et l'Espoir est conservé entre les sessions.
+Chaque PJ commence avec 2 Espoirs à la création du PJ et en gagne d'autres au fil du jeu. Un PJ peut avoir un maximum de 6 Espoirs à la fois, et les Espoirs sont conservés entre les sessions.
 
-Les joueurs peuvent dépenser de l'Espoir pour :
+Les joueurs peuvent dépenser des Espoirs pour :
 
-- **Aider un allié :** Quand tu aides un allié qui fait un jet d'action, décris comment tu fais et lance un dé d'avantage. Plusieurs joueurs peuvent dépenser de l'Espoir pour aider le joueur qui agit, mais ce joueur n'ajoute que le résultat le plus élevé à son total final.
+- **Aider un allié :** Quand tu aides un allié qui fait un jet d'action, décris comment tu t'y prends et lance un dé d'avantage. Plusieurs joueurs peuvent dépenser des Espoirs pour aider le joueur qui agit, mais ce joueur n'ajoute que le résultat le plus élevé à son total final.
 - **Utiliser une Expérience :** Quand tu utilises une Expérience sur un jet pertinent, ajoute son modificateur au résultat. Tu peux dépenser plusieurs points d'Espoir pour utiliser plusieurs Expériences.
-- **Lancer un jet en équipe :** Dépense 3 d'Espoir pour lancer un jet en équipe, qui combine les actions de deux PJ en un acte impressionnant de synergie. Quand tu fais un jet en équipe, les deux joueurs font leurs jets d'action puis choisissent quel ensemble de résultats appliquer au dénouement.
-- **Activer une capacité d'Espoir :** Une capacité d'Espoir est tout effet qui te permet (ou t'oblige) de dépenser une quantité spécifique d'Espoir pour l'activer. Les **capacités d'Espoir de classe** sont des capacités spéciales de chaque classe, détaillées sur ta feuille de personnage, qui coûtent 3 d'Espoir à activer.
+- **Lancer un jet en équipe :** Dépense 3 Espoirs pour lancer un jet en équipe, qui combine les actions de deux PJ en un acte impressionnant de synergie. Quand tu fais un jet en équipe, les deux joueurs font leurs jets d'action, puis choisissent quel ensemble de résultats appliquer au dénouement.
+- **Activer une capacité d'Espoir :** Une capacité d'Espoir est tout effet qui te permet (ou t'oblige) de dépenser une quantité précise d'Espoirs pour l'activer. Les **capacités d'Espoir de classe** sont des capacités spéciales propres à chaque classe, détaillées sur ta feuille de personnage, qui coûtent 3 Espoirs à activer.
 
-**Note :** *Quand tu utilises une capacité d'Espoir, si tu as lancé avec de l'Espoir pour cette action, l'Espoir que tu gagnes avec ce jet peut être dépensé dans cette capacité (ou y être affecté, si elle demande de dépenser plusieurs points d'Espoir).*
+**Note :** *Quand tu utilises une capacité d'Espoir, si tu as lancé avec de l'Espoir pour cette action, l'Espoir que tu gagnes avec ce jet peut être dépensé pour cette capacité (ou lui être affecté, si elle demande de dépenser plusieurs points d'Espoir).*
 
 ## Peur {#miedo}
 
-Le MJ gagne 1 Peur chaque fois qu'un joueur lance avec Peur et peut dépenser de la Peur à tout moment pour faire ou améliorer une action du MJ ou pour utiliser une capacité de Peur. Le MJ peut avoir jusqu'à 12 Peur à la fois. La Peur se conserve entre les sessions.
+Le MJ gagne 1 Peur chaque fois qu'un joueur lance avec Peur et peut dépenser de la Peur à tout moment pour faire ou améliorer une action du MJ ou pour utiliser une capacité de Peur. Le MJ peut avoir jusqu'à 12 Peur à la fois. La Peur est conservée entre les sessions.
 
 # Esquive, points de vie et dégâts {#salud}
 
-Bien que le jeu repose sur le même flux de narration collaborative en combat et en dehors, les conflits physiques dépendent davantage de plusieurs mécaniques clés liées à l'attaque, à la manœuvre et aux dégâts subis.
+Bien que le jeu repose sur le même flux de narration collaborative en et hors combat, les conflits physiques dépendent davantage de plusieurs mécaniques clés liées au fait d'attaquer, de manœuvrer et de subir des dégâts.
 
 ## Esquive {#evasion}
 
@@ -426,17 +426,17 @@ Un **repos long** est le moment où les PJ campent et se détendent ou dorment p
 
 ## Conséquences du repos {#consecuencias-del-descanso}
 
-Lors d'un repos court, le MJ gagne 1d4 de Peur. Lors d'un repos long, il gagne un nombre de Peur égal à 1d4 + le nombre de PJ, et peut décrémenter un **compte à rebours à long terme** de son choix.
+Lors d'un repos court, le MJ gagne 1d4 de Peur. Lors d'un repos long, il gagne un montant de Peur égal à 1d4 + le nombre de PJ, et peut décrémenter un **compte à rebours à long terme** de son choix.
 
 # Mort {#muerte}
 
-Quand un PJ marque son dernier PV, il doit effectuer un **mouvement de mort** en choisissant l'une des options suivantes :
+Lorsqu'un PJ marque son dernier PV, il doit faire un **mouvement de mort** en choisissant l'une des options suivantes :
 
-- **Gloire :** Ton PJ embrasse la mort et s'en va dans un éclat de gloire. Fais une dernière action. Celle-ci obtient un succès critique automatique (avec l'approbation du MJ), puis tu franchis le voile de la mort.
-- **Éviter la mort :** Ton PJ évite la mort et affronte les conséquences. Il tombe inconscient temporairement, puis tu travailles avec le MJ pour décrire comment la situation empire. Tant qu'il est inconscient, ton PJ ne peut ni se déplacer ni agir, et il ne peut pas être la cible d'une attaque. Il recouvre connaissance lorsqu'un allié récupère au moins 1 des PV marqués de ton PJ ou lorsque le groupe termine un repos long. Après que ton PJ est tombé inconscient, lance ton dé d'Espoir. Si sa valeur est égale ou inférieure au niveau de ton PJ, il gagne une cicatrice : barre définitivement une case d'Espoir et travaille avec le MJ pour déterminer son impact narratif durable et comment, si possible, il peut être restauré. Si un jour tu barres ta dernière case d'Espoir, le voyage de ton PJ prend fin.
-- **Tout risquer :** Lance tes dés de Dualité. Si le dé d'Espoir est le plus élevé, ton PJ reste debout et récupère une quantité de PV ou de Stress égale à la valeur du dé d'Espoir (tu peux répartir la valeur du dé d'Espoir entre PV et Stress comme tu préfères). Si le dé de Peur est le plus élevé, ton PJ franchit le voile de la mort. Si les dés de Dualité montrent des résultats égaux, ton PJ reste debout, récupère tous ses PV et efface tout son Stress.
+- **Gloire :** Ton personnage embrasse la mort et s'en va dans une explosion de gloire. Fais une dernière action. Celle-ci obtient un succès critique automatique (avec l'approbation du MJ), puis tu franchis le voile de la mort.
+- **Éviter la mort :** Ton personnage évite la mort et en affronte les conséquences. Il tombe temporairement inconscient, puis tu travailles avec le MJ pour décrire comment la situation empire. Tant qu'il est inconscient, ton personnage ne peut ni se déplacer ni agir, et il ne peut pas être la cible d'une attaque. Il reprend conscience lorsqu'un allié récupère 1 ou plus des PV marqués de ton personnage ou lorsque le groupe termine un repos long. Après que ton personnage est tombé inconscient, lance ton dé d'Espoir. Si son résultat est inférieur ou égal au niveau de ton personnage, il gagne une cicatrice : coche définitivement une case d'Espoir et travaille avec le MJ pour déterminer son impact narratif durable et comment, si possible, il peut être restauré. Si un jour tu coches ta dernière case d'Espoir, le voyage de ton personnage prend fin.
+- **Tout risquer :** Lance tes dés de dualité. Si le dé d'Espoir est le plus élevé, ton personnage reste debout et récupère un nombre de PV ou de Stress égal à la valeur du dé d'Espoir (tu peux répartir la valeur du dé d'Espoir entre PV et Stress comme tu préfères). Si le dé de Peur est le plus élevé, ton personnage franchit le voile de la mort. Si les dés de dualité montrent des résultats égaux, ton personnage reste debout, récupère tous ses PV et efface tout son Stress.
 
-Si ton PJ meurt, travaille avec le MJ avant la prochaine session pour créer un nouveau PJ au niveau actuel du reste du groupe.
+Si ton personnage meurt, travaille avec le MJ avant la prochaine session pour créer un nouveau personnage au niveau actuel du reste du groupe.
 
 # Autres règles {#otras-reglas}
 

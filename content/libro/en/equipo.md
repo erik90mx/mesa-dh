@@ -26,7 +26,7 @@ A weapon's **range** indicates the maximum distance between the attacker and the
 
 ### Damage {#dano}
 
-The **damage** of a weapon indicates the size of the damage dice you roll when you hit with it; you roll a number of dice equal to your Proficiency. If the damage includes a fixed modifier, that number is added to the total damage rolled, but it isn't altered or affected by your Proficiency.
+A weapon's **damage** indicates the size of the damage dice you roll when you hit with it; you roll a number of dice equal to your Proficiency. If the damage includes a fixed modifier, that number is added to the total damage rolled, but it is not altered or affected by your Proficiency.
 
 ### Damage type {#tipo-de-dano}
 

@@ -26,7 +26,7 @@ Die **Reichweite** einer Waffe gibt die maximale Entfernung zwischen Angreifer u
 
 ### Schaden {#dano}
 
-Der **Schaden** einer Waffe gibt die Größe der Schadenswürfel an, die du würfelst, wenn du mit ihr triffst; du würfelst eine Anzahl Würfel gleich deiner Kompetenz. Enthält der Schaden einen festen Modifikator, wird diese Zahl zum gesamten gewürfelten Schaden addiert, aber nicht verändert und nicht von deiner Kompetenz beeinflusst.
+Der **Schaden** einer Waffe gibt die Größe der Schadenswürfel an, die du wirfst, wenn du mit ihr triffst; du wirfst eine Anzahl Würfel in Höhe deiner Kompetenz. Enthält der Schaden einen festen Modifikator, wird diese Zahl zum insgesamt gewürfelten Schaden addiert, aber sie wird nicht verändert und nicht von deiner Kompetenz beeinflusst.
 
 ### Schadensart {#tipo-de-dano}
 

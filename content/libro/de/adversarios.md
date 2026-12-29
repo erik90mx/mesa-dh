@@ -57,7 +57,7 @@ Zum Beispiel: Akrobatik, Jagd von oben, Navigation, Hinterhaltsmeister, Einschü
 
 ## Merkmale {#rasgos}
 
-Es gibt drei Arten von Merkmalen des Widersachers: **Aktionen, Reaktionen** und **Passivmerkmale**. Hinweis: Der Stress jedes Widersachers wird separat geführt. Wenn ein Merkmal erfordert, dass die SL Stress ausgibt, um es zu aktivieren, muss dieser Stress von dem Widersacher stammen, dessen Merkmal aktiviert wird. Wenn ein Merkmal eine Furcht-Voraussetzung hat, muss diese zusätzlich zu bereits ausgegebener Furcht ausgegeben werden; zum Beispiel, um die SC zu unterbrechen und den Fokus auf den Widersacher zu lenken.
+Es gibt drei Arten von Merkmalen des Widersachers: **Aktionen, Reaktionen** und **Passivmerkmale**. Hinweis: Der Stress jedes Widersachers wird separat geführt. Wenn ein Merkmal erfordert, dass der SL Stress ausgibt, um es zu aktivieren, muss dieser Stress von dem Widersacher stammen, dessen Merkmal aktiviert wird. Wenn ein Merkmal eine Furcht-Voraussetzung hat, muss diese zusätzlich zu bereits ausgegebener Furcht ausgegeben werden; zum Beispiel, um die SC zu unterbrechen und den Fokus auf den Widersacher zu lenken.
 
 - **Aktionen:** ein Spezialangriff oder eine andere einzigartige Aktion, die der Widersacher ausführen kann, wenn er den Fokus hat.
 - **Reaktionen:** Spezialeffekte, die eintreten, wenn ihr Auslöser erfüllt ist, unabhängig davon, ob der Widersacher den Fokus hat.

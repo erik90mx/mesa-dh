@@ -37,11 +37,11 @@
   },
   "06UapZuaA5S6fAKl": {
     "name": "Sammler",
-    "text": "Als zusätzliche Rastaktion, die du wählen kannst, würfle einen d6, um zu sehen, was du sammelst. Arbeite mit der SL zusammen, um es zu beschreiben, und füge es deinem Inventar als Verbrauchsgegenstand hinzu. Deine Gruppe kann bis zu fünf gesammelte Verbrauchsgegenstände gleichzeitig tragen.\n\n- Ein besonderes Lebensmittel (2 Stress entfernen)\n- Eine schöne Reliquie (2 Hoffnung erhalten)\n- Eine arkane Rune (+2 auf einen Zauberwurf)\n- Ein Heilfläschchen (2 LP entfernen)\n- Ein Glücksbringer (einen beliebigen Würfel neu würfeln)\n- Wähle eine der obigen Optionen."
+    "text": "Als zusätzliche Rastaktion, die du wählen kannst, würfle einen d6, um zu sehen, was du sammelst. Arbeite mit dem SL zusammen, um es zu beschreiben, und füge es deinem Inventar als Verbrauchsgegenstand hinzu. Deine Gruppe kann bis zu fünf gesammelte Verbrauchsgegenstände gleichzeitig tragen.\n\n- Ein besonderes Lebensmittel (2 Stress entfernen)\n- Eine schöne Reliquie (2 Hoffnung erhalten)\n- Eine arkane Rune (+2 auf einen Zauberwurf)\n- Ein Heilfläschchen (2 LP entfernen)\n- Ein Glücksbringer (einen beliebigen Würfel neu würfeln)\n- Wähle eine der obigen Optionen."
   },
   "06UapZuaA5S6fAKl:feature": {
     "name": "Sammler",
-    "text": "Als zusätzliche Rastaktion, die du wählen kannst, würfle einen d6, um zu sehen, was du sammelst. Arbeite mit der SL zusammen, um es zu beschreiben, und füge es deinem Inventar als Verbrauchsgegenstand hinzu. Deine Gruppe kann bis zu fünf gesammelte Verbrauchsgegenstände gleichzeitig tragen.\n\n- Ein besonderes Lebensmittel (2 Stress entfernen)\n- Eine schöne Reliquie (2 Hoffnung erhalten)\n- Eine arkane Rune (+2 auf einen Zauberwurf)\n- Ein Heilfläschchen (2 LP entfernen)\n- Ein Glücksbringer (einen beliebigen Würfel neu würfeln)\n- Wähle eine der obigen Optionen."
+    "text": "Als zusätzliche Rastaktion, die du wählen kannst, würfle einen d6, um zu sehen, was du sammelst. Arbeite mit dem SL zusammen, um es zu beschreiben, und füge es deinem Inventar als Verbrauchsgegenstand hinzu. Deine Gruppe kann bis zu fünf gesammelte Verbrauchsgegenstände gleichzeitig tragen.\n\n- Ein besonderes Lebensmittel (2 Stress entfernen)\n- Eine schöne Reliquie (2 Hoffnung erhalten)\n- Eine arkane Rune (+2 auf einen Zauberwurf)\n- Ein Heilfläschchen (2 LP entfernen)\n- Ein Glücksbringer (einen beliebigen Würfel neu würfeln)\n- Wähle eine der obigen Optionen."
   },
   "06jHWdf2bSKNU7Gj": {
     "name": "Leichentuch des Seelenführers",
@@ -1189,7 +1189,7 @@
   "32kkC16eXBpiRxkh": {
     "name": "Ruhe und Erholung",
     "questions": "Was ist an diesem Ort so entspannend? Erinnert er dich an einen Ort, an dem du schon einmal warst?",
-    "text": "Die Gruppe befindet sich an einem Ort, an dem die Sorgen und Konflikte der Außenwelt dahinschmelzen. Wenn die SC hier rasten, erhalten sie eine zusätzliche Rastaktion, die SL erhält keine Furcht, und keine langfristigen Countdowns schreiten voran."
+    "text": "Die Gruppe befindet sich an einem Ort, an dem die Sorgen und Konflikte der Außenwelt dahinschmelzen. Wenn die SC hier rasten, erhalten sie eine zusätzliche Rastaktion, der SL erhält keine Furcht, und keine langfristigen Countdowns schreiten voran."
   },
   "32nYyMaeDWaakSxz": {
     "name": "Legendäre Handarmbrust"
@@ -1374,7 +1374,7 @@
   },
   "3XLbwx3rBXathr8y": {
     "name": "Albtraum-Met",
-    "text": "Du kannst diesen Trank trinken, um die tiefste Furcht der nächsten Person zu erfahren, der du in die Augen blickst. Wenn du das tust, erhält die SL eine Furcht."
+    "text": "Du kannst diesen Trank trinken, um die tiefste Furcht der nächsten Person zu erfahren, der du in die Augen blickst. Wenn du das tust, erhält der SL eine Furcht."
   },
   "3YzhBn75pkj2eaEq": {
     "name": "Größeres Gespenst",
@@ -1577,7 +1577,7 @@
   },
   "46cGBFkE9Kziv7FS": {
     "name": "Letzter Griff",
-    "text": "Du bist festgesetzt, bis du dich mit einem erfolgreichen Stärkewurf befreist. Wenn du Hoffnung ausgibst, erhält die SL 1 Furcht."
+    "text": "Du bist festgesetzt, bis du dich mit einem erfolgreichen Stärkewurf befreist. Wenn du Hoffnung ausgibst, erhält der SL 1 Furcht."
   },
   "46qqHZuEI7P7ZXt8": {
     "name": "Stein der Omen",
@@ -6679,11 +6679,11 @@
   },
   "HufF5KzuNfEb9RTi": {
     "name": "Sie anstacheln",
-    "text": "Beschreibe, wie du ein Ziel in naher Reichweite verspottest, und lege dann einen **Präsenzwurf** gegen es ab. Bei einem Erfolg muss das Ziel 1 Stress markieren, und wenn die SL ihm das nächste Mal den Fokus gibt, muss es dich mit einem Angriff zum Ziel machen, den es mit Nachteil ausführt."
+    "text": "Beschreibe, wie du ein Ziel in naher Reichweite verspottest, und lege dann einen **Präsenzwurf** gegen es ab. Bei einem Erfolg muss das Ziel 1 Stress markieren, und wenn der SL ihm das nächste Mal den Fokus gibt, muss es dich mit einem Angriff zum Ziel machen, den es mit Nachteil ausführt."
   },
   "HufF5KzuNfEb9RTi:feature": {
     "name": "Sie anstacheln",
-    "text": "Beschreibe, wie du ein Ziel in naher Reichweite verspottest, und lege dann einen **Präsenzwurf** gegen es ab. Bei einem Erfolg muss das Ziel 1 Stress markieren, und wenn die SL ihm das nächste Mal den Fokus gibt, muss es dich mit einem Angriff zum Ziel machen, den es mit Nachteil ausführt."
+    "text": "Beschreibe, wie du ein Ziel in naher Reichweite verspottest, und lege dann einen **Präsenzwurf** gegen es ab. Bei einem Erfolg muss das Ziel 1 Stress markieren, und wenn der SL ihm das nächste Mal den Fokus gibt, muss es dich mit einem Angriff zum Ziel machen, den es mit Nachteil ausführt."
   },
   "HutJQ9HGtr1Eoibp": {
     "attack": "Tierangriff",
@@ -8259,11 +8259,11 @@
   },
   "MCgNRlh0s5XUPCfl": {
     "name": "Hieb des Schnitters",
-    "text": "Einmal pro lange Rast kannst du **1 Hoffnung ausgeben**, um einen Angriffswurf abzulegen. Die SL sagt dir, gegen welche Ziele in Reichweite er erfolgreich wäre. Wähle eines dieser Ziele und zwinge es, 5 LP zu markieren."
+    "text": "Einmal pro lange Rast kannst du **1 Hoffnung ausgeben**, um einen Angriffswurf abzulegen. Der SL sagt dir, gegen welche Ziele in Reichweite er erfolgreich wäre. Wähle eines dieser Ziele und zwinge es, 5 LP zu markieren."
   },
   "MCgNRlh0s5XUPCfl:feature": {
     "name": "Hieb des Schnitters",
-    "text": "Einmal pro lange Rast kannst du **1 Hoffnung ausgeben**, um einen Angriffswurf abzulegen. Die SL sagt dir, gegen welche Ziele in Reichweite er erfolgreich wäre. Wähle eines dieser Ziele und zwinge es, 5 LP zu markieren."
+    "text": "Einmal pro lange Rast kannst du **1 Hoffnung ausgeben**, um einen Angriffswurf abzulegen. Der SL sagt dir, gegen welche Ziele in Reichweite er erfolgreich wäre. Wähle eines dieser Ziele und zwinge es, 5 LP zu markieren."
   },
   "MDGd5nTyjjL9NGb2": {
     "name": "Gestaltwandler",
@@ -8931,11 +8931,11 @@
   },
   "O38MQMhJWdZnXi6b": {
     "name": "Kenne deinen Feind",
-    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage die SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool der SL zu entfernen."
+    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage den SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool der SL zu entfernen."
   },
   "O38MQMhJWdZnXi6b:feature": {
     "name": "Kenne deinen Feind",
-    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage die SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool der SL zu entfernen."
+    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage den SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool der SL zu entfernen."
   },
   "O3LiAiXLVHbVAhiB": {
     "name": "Atemsalbe"
@@ -9922,7 +9922,7 @@
   "Qc1Mm8cdNfb0fcDg": {
     "name": "Prozess vor Geschworenen",
     "questions": "Welche SC werden vor Gericht gestellt? Wessen werden sie beschuldigt? Welche möglichen Strafen würde ein Schuldspruch nach sich ziehen?",
-    "text": "Am Ende des Verfahrens stimmt eine Jury darüber ab, ob die Gruppe freigesprochen oder verurteilt wird. Wenn das Gericht eröffnet wird, lasse die Staatsanwaltschaft ihren Fall gegen die SC darlegen und starte einen Countdown (9). Er zählt herunter, wenn ein SC einen Aktionswurf macht. Wenn er auslöst, würfeln die SC und die SL ihre Richtspruchwürfel. Wenn das Gesamtergebnis der Gruppe das der SL erreicht oder übersteigt, spricht die Jury sie frei."
+    "text": "Am Ende des Verfahrens stimmt eine Jury darüber ab, ob die Gruppe freigesprochen oder verurteilt wird. Wenn das Gericht eröffnet wird, lasse die Staatsanwaltschaft ihren Fall gegen die SC darlegen und starte einen Countdown (9). Er zählt herunter, wenn ein SC einen Aktionswurf macht. Wenn er auslöst, würfeln die SC und der SL ihre Richtspruchwürfel. Wenn das Gesamtergebnis der Gruppe das der SL erreicht oder übersteigt, spricht die Jury sie frei."
   },
   "QdoKFfErTEgx6326": {
     "name": "Kampfkünstler",
@@ -10337,7 +10337,7 @@
   },
   "S03wpIyK6S6qENlu": {
     "name": "Gewicht der Göttlichkeit",
-    "text": "Wenn du bei einem Wurf scheiterst, musst du 1 Stress markieren oder die SL erhält 1 Furcht."
+    "text": "Wenn du bei einem Wurf scheiterst, musst du 1 Stress markieren oder der SL erhält 1 Furcht."
   },
   "S0O1eZWhSWCeBD57": {
     "name": "Schwarzblut-Ranke"
@@ -11575,11 +11575,11 @@
   },
   "VOIgm2j2Ijszwc5m": {
     "name": "Buch der Vyola",
-    "text": "**Gedächtnis eindringen:** Mache einen **Zauberwurf** gegen ein Ziel in weiter Reichweite. Bei einem Erfolg dringst du in den Geist des Ziels ein und stellst der SL eine Frage. Die SL beschreibt alle Erinnerungen, die das Ziel in Bezug auf die Antwort hat.\n\n**Geteilte Klarheit:** Einmal pro langer Rast kannst du **1 Hoffnung ausgeben**, um zwei willige Kreaturen auszuwählen. Wenn eine von ihnen Stress markieren würde, können sie zwischen sich beiden wählen, wer ihn markiert. Dieser Zauber hält bis zu ihrer nächsten Rast an."
+    "text": "**Gedächtnis eindringen:** Mache einen **Zauberwurf** gegen ein Ziel in weiter Reichweite. Bei einem Erfolg dringst du in den Geist des Ziels ein und stellst dem SL eine Frage. Der SL beschreibt alle Erinnerungen, die das Ziel in Bezug auf die Antwort hat.\n\n**Geteilte Klarheit:** Einmal pro langer Rast kannst du **1 Hoffnung ausgeben**, um zwei willige Kreaturen auszuwählen. Wenn eine von ihnen Stress markieren würde, können sie zwischen sich beiden wählen, wer ihn markiert. Dieser Zauber hält bis zu ihrer nächsten Rast an."
   },
   "VOIgm2j2Ijszwc5m:feature": {
     "name": "Buch der Vyola",
-    "text": "**Gedächtnis eindringen:** Mache einen **Zauberwurf** gegen ein Ziel in weiter Reichweite. Bei einem Erfolg dringst du in den Geist des Ziels ein und stellst der SL eine Frage. Die SL beschreibt alle Erinnerungen, die das Ziel in Bezug auf die Antwort hat.\n\n**Geteilte Klarheit:** Einmal pro langer Rast kannst du **1 Hoffnung ausgeben**, um zwei willige Kreaturen auszuwählen. Wenn eine von ihnen Stress markieren würde, können sie zwischen sich beiden wählen, wer ihn markiert. Dieser Zauber hält bis zu ihrer nächsten Rast an."
+    "text": "**Gedächtnis eindringen:** Mache einen **Zauberwurf** gegen ein Ziel in weiter Reichweite. Bei einem Erfolg dringst du in den Geist des Ziels ein und stellst dem SL eine Frage. Der SL beschreibt alle Erinnerungen, die das Ziel in Bezug auf die Antwort hat.\n\n**Geteilte Klarheit:** Einmal pro langer Rast kannst du **1 Hoffnung ausgeben**, um zwei willige Kreaturen auszuwählen. Wenn eine von ihnen Stress markieren würde, können sie zwischen sich beiden wählen, wer ihn markiert. Dieser Zauber hält bis zu ihrer nächsten Rast an."
   },
   "VOOND5icbz1WxUUD": {
     "name": "Enthüllen"
@@ -13423,11 +13423,11 @@
   },
   "aC43NiFQLpOADyjO": {
     "name": "Vorahnung",
-    "text": "Du kannst arkane Energie kanalisieren, um Visionen der Zukunft zu erhalten. Einmal pro langer Rast kannst du, unmittelbar nachdem die SL die Konsequenzen eines von dir abgelegten Wurfs mitgeteilt hat, den Zug und die Konsequenzen zurücknehmen, als wären sie nie geschehen, und stattdessen einen anderen Zug machen."
+    "text": "Du kannst arkane Energie kanalisieren, um Visionen der Zukunft zu erhalten. Einmal pro langer Rast kannst du, unmittelbar nachdem der SL die Konsequenzen eines von dir abgelegten Wurfs mitgeteilt hat, den Zug und die Konsequenzen zurücknehmen, als wären sie nie geschehen, und stattdessen einen anderen Zug machen."
   },
   "aC43NiFQLpOADyjO:feature": {
     "name": "Vorahnung",
-    "text": "Du kannst arkane Energie kanalisieren, um Visionen der Zukunft zu erhalten. Einmal pro langer Rast kannst du, unmittelbar nachdem die SL die Konsequenzen eines von dir abgelegten Wurfs mitgeteilt hat, den Zug und die Konsequenzen zurücknehmen, als wären sie nie geschehen, und stattdessen einen anderen Zug machen."
+    "text": "Du kannst arkane Energie kanalisieren, um Visionen der Zukunft zu erhalten. Einmal pro langer Rast kannst du, unmittelbar nachdem der SL die Konsequenzen eines von dir abgelegten Wurfs mitgeteilt hat, den Zug und die Konsequenzen zurücknehmen, als wären sie nie geschehen, und stattdessen einen anderen Zug machen."
   },
   "aCRmnQ5n7FrbQykj": {
     "name": "Furcht ausgeben"
@@ -14747,11 +14747,11 @@
   },
   "df4iRqQzRntrF6Qw": {
     "name": "Buch von Illiat",
-    "text": "**Schlummer:** Lege einen **Zauberwurf** gegen ein Ziel in sehr naher Reichweite ab. Bei einem Erfolg ist es *Schlafend*, bis es Schaden erleidet oder die SL in ihrem Zug **1 Furcht** ausgibt, um diesen Zustand zu entfernen.\n\n**Arkanes Sperrfeuer:** Einmal pro Rast **gib beliebig viele Hoffnung aus** und schieße magische Geschosse, die ein Ziel deiner Wahl in naher Reichweite treffen. Würfle eine Anzahl **d6** gleich der ausgegebenen Hoffnung und füge dem Ziel so viel magischen Schaden zu.\n\n**Telepathie:** **1 Hoffnung ausgeben**, um eine mentale Kommunikationslinie mit einem Ziel zu öffnen, das du sehen kannst. Diese Verbindung hält bis zu deiner nächsten Rast oder bis du Telepathie erneut wirkst."
+    "text": "**Schlummer:** Lege einen **Zauberwurf** gegen ein Ziel in sehr naher Reichweite ab. Bei einem Erfolg ist es *Schlafend*, bis es Schaden erleidet oder der SL in seinem Zug **1 Furcht** ausgibt, um diesen Zustand zu entfernen.\n\n**Arkanes Sperrfeuer:** Einmal pro Rast **gib beliebig viele Hoffnung aus** und schieße magische Geschosse, die ein Ziel deiner Wahl in naher Reichweite treffen. Würfle eine Anzahl **d6** gleich der ausgegebenen Hoffnung und füge dem Ziel so viel magischen Schaden zu.\n\n**Telepathie:** **1 Hoffnung ausgeben**, um eine mentale Kommunikationslinie mit einem Ziel zu öffnen, das du sehen kannst. Diese Verbindung hält bis zu deiner nächsten Rast oder bis du Telepathie erneut wirkst."
   },
   "df4iRqQzRntrF6Qw:feature": {
     "name": "Buch von Illiat",
-    "text": "**Schlummer:** Lege einen **Zauberwurf** gegen ein Ziel in sehr naher Reichweite ab. Bei einem Erfolg ist es *Schlafend*, bis es Schaden erleidet oder die SL in ihrem Zug **1 Furcht** ausgibt, um diesen Zustand zu entfernen.\n\n**Arkanes Sperrfeuer:** Einmal pro Rast **gib beliebig viele Hoffnung aus** und schieße magische Geschosse, die ein Ziel deiner Wahl in naher Reichweite treffen. Würfle eine Anzahl **d6** gleich der ausgegebenen Hoffnung und füge dem Ziel so viel magischen Schaden zu.\n\n**Telepathie:** **1 Hoffnung ausgeben**, um eine mentale Kommunikationslinie mit einem Ziel zu öffnen, das du sehen kannst. Diese Verbindung hält bis zu deiner nächsten Rast oder bis du Telepathie erneut wirkst."
+    "text": "**Schlummer:** Lege einen **Zauberwurf** gegen ein Ziel in sehr naher Reichweite ab. Bei einem Erfolg ist es *Schlafend*, bis es Schaden erleidet oder der SL in seinem Zug **1 Furcht** ausgibt, um diesen Zustand zu entfernen.\n\n**Arkanes Sperrfeuer:** Einmal pro Rast **gib beliebig viele Hoffnung aus** und schieße magische Geschosse, die ein Ziel deiner Wahl in naher Reichweite treffen. Würfle eine Anzahl **d6** gleich der ausgegebenen Hoffnung und füge dem Ziel so viel magischen Schaden zu.\n\n**Telepathie:** **1 Hoffnung ausgeben**, um eine mentale Kommunikationslinie mit einem Ziel zu öffnen, das du sehen kannst. Diese Verbindung hält bis zu deiner nächsten Rast oder bis du Telepathie erneut wirkst."
   },
   "dgH3fW9FTYLaIDvS": {
     "attack": "Schlag",
@@ -14825,7 +14825,7 @@
   },
   "dn84Mz9qZxt25RXv": {
     "name": "Avatar des Schreckens",
-    "text": "Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn die SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
+    "text": "Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
   },
   "dnSlfFgkd1LPKYJK": {
     "name": "Die Einheimischen sammeln",
@@ -15695,7 +15695,7 @@
   "gJSHFvGHs6oVBQtI": {
     "name": "Modenschau",
     "questions": "Wie ist die Mode in dieser Gegend? Woher beziehen die SC ihre neuen strandbezogenen Artikel und Accessoires?",
-    "text": "Wenn die Gruppe sich auf ihren ersten Tag am Strand vorbereitet, lass jeden Spieler beschreiben, wie sein SC seine Kleidung anpasst, damit sie besser zur Umgebung passt. Die SL gibt dem SC mit dem frischesten Aussehen einen **d6**-Frischwürfel, der ausgegeben werden kann, um ihn einem beliebigen Aktions- oder Reaktionswurf hinzuzufügen."
+    "text": "Wenn die Gruppe sich auf ihren ersten Tag am Strand vorbereitet, lass jeden Spieler beschreiben, wie sein SC seine Kleidung anpasst, damit sie besser zur Umgebung passt. Der SL gibt dem SC mit dem frischesten Aussehen einen **d6**-Frischwürfel, der ausgegeben werden kann, um ihn einem beliebigen Aktions- oder Reaktionswurf hinzuzufügen."
   },
   "gJWoUSTGwVsJwPmK": {
     "name": "Säureform",
@@ -15803,7 +15803,7 @@
   },
   "gfZTHSgwYSDKsePW": {
     "name": "Schlummer",
-    "text": "Schlafend, bis es Schaden erleidet oder die SL in ihrem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen."
+    "text": "Schlafend, bis es Schaden erleidet oder der SL in seinem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen."
   },
   "ggCol5LQ2ZpeQjly": {
     "name": "Aschenwolke",
@@ -15884,11 +15884,11 @@
   },
   "gwmYasmfgXZ7tFS6": {
     "name": "Stille",
-    "text": "Lege einen **Zauberwurf** gegen ein Ziel in naher Reichweite ab. Bei einem Erfolg **Gib 1 Hoffnung aus**, um unterdrückende Magie um das Ziel zu beschwören, die alles in sehr naher Reichweite um das Ziel einschließt und dem Ziel folgt, wenn es sich bewegt.\n\nDas Ziel und alles im Bereich sind *Stumm*, bis die SL in ihrem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen, du Stille erneut wirkst oder du großen Schaden erleidest. Solange sie *Stumm* sind, können sie keine Geräusche machen und keine Zauber wirken."
+    "text": "Lege einen **Zauberwurf** gegen ein Ziel in naher Reichweite ab. Bei einem Erfolg **Gib 1 Hoffnung aus**, um unterdrückende Magie um das Ziel zu beschwören, die alles in sehr naher Reichweite um das Ziel einschließt und dem Ziel folgt, wenn es sich bewegt.\n\nDas Ziel und alles im Bereich sind *Stumm*, bis der SL in seinem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen, du Stille erneut wirkst oder du großen Schaden erleidest. Solange sie *Stumm* sind, können sie keine Geräusche machen und keine Zauber wirken."
   },
   "gwmYasmfgXZ7tFS6:feature": {
     "name": "Stille",
-    "text": "Lege einen **Zauberwurf** gegen ein Ziel in naher Reichweite ab. Bei einem Erfolg **Gib 1 Hoffnung aus**, um unterdrückende Magie um das Ziel zu beschwören, die alles in sehr naher Reichweite um das Ziel einschließt und dem Ziel folgt, wenn es sich bewegt.\n\nDas Ziel und alles im Bereich sind *Stumm*, bis die SL in ihrem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen, du Stille erneut wirkst oder du großen Schaden erleidest. Solange sie *Stumm* sind, können sie keine Geräusche machen und keine Zauber wirken."
+    "text": "Lege einen **Zauberwurf** gegen ein Ziel in naher Reichweite ab. Bei einem Erfolg **Gib 1 Hoffnung aus**, um unterdrückende Magie um das Ziel zu beschwören, die alles in sehr naher Reichweite um das Ziel einschließt und dem Ziel folgt, wenn es sich bewegt.\n\nDas Ziel und alles im Bereich sind *Stumm*, bis der SL in seinem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen, du Stille erneut wirkst oder du großen Schaden erleidest. Solange sie *Stumm* sind, können sie keine Geräusche machen und keine Zauber wirken."
   },
   "gx22MpD8fWoi8klZ": {
     "name": "Fliegend",
@@ -16196,7 +16196,7 @@
   },
   "hjeRnWtIMLCvBcuj": {
     "name": "Frisch",
-    "text": "Die SL gibt dem SC mit dem frischesten Aussehen einen **d6**-Frischwürfel, der ausgegeben werden kann, um ihn einem beliebigen Aktions- oder Reaktionswurf hinzuzufügen."
+    "text": "Der SL gibt dem SC mit dem frischesten Aussehen einen **d6**-Frischwürfel, der ausgegeben werden kann, um ihn einem beliebigen Aktions- oder Reaktionswurf hinzuzufügen."
   },
   "hjuqvsMB7KNLNvjg": {
     "name": "Stress markieren"
@@ -17235,11 +17235,11 @@
   },
   "kdFoLo3KXwn4LqTG": {
     "name": "Die Stellung halten",
-    "text": "Beschreibe die defensive Haltung, die du einnimmst, und **1 Hoffnung ausgeben**. Wenn ein Widersacher sich in sehr nahe Reichweite bewegt, wird er in Nahkampfreichweite gezogen und ist *Festgesetzt*.\n\nDieser Zustand hält an, bis du dich bewegst oder einen Wurf mit Furcht scheiterst, oder bis die SL in ihrem Zug 2 Furcht ausgibt, um ihn zu entfernen."
+    "text": "Beschreibe die defensive Haltung, die du einnimmst, und **1 Hoffnung ausgeben**. Wenn ein Widersacher sich in sehr nahe Reichweite bewegt, wird er in Nahkampfreichweite gezogen und ist *Festgesetzt*.\n\nDieser Zustand hält an, bis du dich bewegst oder einen Wurf mit Furcht scheiterst, oder bis der SL in seinem Zug 2 Furcht ausgibt, um ihn zu entfernen."
   },
   "kdFoLo3KXwn4LqTG:feature": {
     "name": "Die Stellung halten",
-    "text": "Beschreibe die defensive Haltung, die du einnimmst, und **1 Hoffnung ausgeben**. Wenn ein Widersacher sich in sehr nahe Reichweite bewegt, wird er in Nahkampfreichweite gezogen und ist *Festgesetzt*.\n\nDieser Zustand hält an, bis du dich bewegst oder einen Wurf mit Furcht scheiterst, oder bis die SL in ihrem Zug 2 Furcht ausgibt, um ihn zu entfernen."
+    "text": "Beschreibe die defensive Haltung, die du einnimmst, und **1 Hoffnung ausgeben**. Wenn ein Widersacher sich in sehr nahe Reichweite bewegt, wird er in Nahkampfreichweite gezogen und ist *Festgesetzt*.\n\nDieser Zustand hält an, bis du dich bewegst oder einen Wurf mit Furcht scheiterst, oder bis der SL in seinem Zug 2 Furcht ausgibt, um ihn zu entfernen."
   },
   "keCiREQB3vd49k0U": {
     "name": "Sockel",
@@ -17268,11 +17268,11 @@
   },
   "kja5qvh4rdeDBB96": {
     "name": "Desintegrationswelle",
-    "text": "Lege einen **Zauberwurf (18)** ab. Einmal pro langer Rast bei Erfolg teilt dir die SL mit, welche Widersacher in weiter Reichweite eine Schwierigkeit von 18 oder niedriger haben. **Einen Stress markieren** für jeden, den du mit diesem Zauber treffen willst. Sie werden getötet und können mit keinerlei Mitteln ins Leben zurückkehren."
+    "text": "Lege einen **Zauberwurf (18)** ab. Einmal pro langer Rast bei Erfolg teilt dir der SL mit, welche Widersacher in weiter Reichweite eine Schwierigkeit von 18 oder niedriger haben. **Einen Stress markieren** für jeden, den du mit diesem Zauber treffen willst. Sie werden getötet und können mit keinerlei Mitteln ins Leben zurückkehren."
   },
   "kja5qvh4rdeDBB96:feature": {
     "name": "Desintegrationswelle",
-    "text": "Lege einen **Zauberwurf (18)** ab. Einmal pro langer Rast bei Erfolg teilt dir die SL mit, welche Widersacher in weiter Reichweite eine Schwierigkeit von 18 oder niedriger haben. **Einen Stress markieren** für jeden, den du mit diesem Zauber treffen willst. Sie werden getötet und können mit keinerlei Mitteln ins Leben zurückkehren."
+    "text": "Lege einen **Zauberwurf (18)** ab. Einmal pro langer Rast bei Erfolg teilt dir der SL mit, welche Widersacher in weiter Reichweite eine Schwierigkeit von 18 oder niedriger haben. **Einen Stress markieren** für jeden, den du mit diesem Zauber treffen willst. Sie werden getötet und können mit keinerlei Mitteln ins Leben zurückkehren."
   },
   "kk2cwy2BB3qVqEYK": {
     "name": "Brutal",
@@ -18975,7 +18975,7 @@
   },
   "pZ5YpjKidaj48IYF": {
     "name": "Stumm",
-    "text": "Unterdrückende Magie um das Ziel, die alles in sehr naher Reichweite um das Ziel einschließt und dem Ziel folgt, wenn es sich bewegt. Das Ziel und alles im Bereich sind Stumm, bis die SL in ihrem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen, du Stille erneut wirkst oder du großen Schaden erleidest. Solange sie Stumm sind, können sie keine Geräusche machen und keine Zauber wirken."
+    "text": "Unterdrückende Magie um das Ziel, die alles in sehr naher Reichweite um das Ziel einschließt und dem Ziel folgt, wenn es sich bewegt. Das Ziel und alles im Bereich sind Stumm, bis der SL in seinem Zug 1 Furcht ausgibt, um diesen Zustand zu entfernen, du Stille erneut wirkst oder du großen Schaden erleidest. Solange sie Stumm sind, können sie keine Geräusche machen und keine Zauber wirken."
   },
   "pZCrWd7zLTarvEQK": {
     "name": "Schützend",
@@ -19519,11 +19519,11 @@
   },
   "r6NekgZkMcHz2OUq": {
     "name": "Avatar des Terrors",
-    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn die SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
+    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
   },
   "r6NekgZkMcHz2OUq:feature": {
     "name": "Avatar des Terrors",
-    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn die SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
+    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
   },
   "r6cIIiBlorTe28Ol": {
     "name": "Herbeirufen"
@@ -19929,7 +19929,7 @@
   },
   "sNBuI2xIZAI4RgZy": {
     "name": "Mitternacht-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Mitternacht stammen, erhältst du folgende Vorteile:\n\n- Einmal pro Rast, wenn du 0 Hoffnung hast und die SL 1 Furcht erhalten würde, kannst du stattdessen 1 Hoffnung erhalten.\n- Wenn du einen erfolgreichen Angriff ausführst, kannst du **1 Stress markieren**, um das Ergebnis deines Furchtwürfels zu deinem Schadenswurf hinzuzufügen."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Mitternacht stammen, erhältst du folgende Vorteile:\n\n- Einmal pro Rast, wenn du 0 Hoffnung hast und der SL 1 Furcht erhalten würde, kannst du stattdessen 1 Hoffnung erhalten.\n- Wenn du einen erfolgreichen Angriff ausführst, kannst du **1 Stress markieren**, um das Ergebnis deines Furchtwürfels zu deinem Schadenswurf hinzuzufügen."
   },
   "sPtaHnm0uxvSDpgi": {
     "name": "Dämonische Natur",
@@ -20350,11 +20350,11 @@
   },
   "tTExFWUt2DoImpat": {
     "name": "Verhängnisvoller Hieb",
-    "text": "Wenn ein Ziel durch einen Angriff von dir eine beliebige Anzahl LP markiert, kannst du **eine Hoffnung ausgeben**, um ihm Kraft zu entziehen. Die SL verliert 1 Furcht."
+    "text": "Wenn ein Ziel durch einen Angriff von dir eine beliebige Anzahl LP markiert, kannst du **eine Hoffnung ausgeben**, um ihm Kraft zu entziehen. Der SL verliert 1 Furcht."
   },
   "tTExFWUt2DoImpat:feature": {
     "name": "Verhängnisvoller Hieb",
-    "text": "Wenn ein Ziel durch einen Angriff von dir eine beliebige Anzahl LP markiert, kannst du **eine Hoffnung ausgeben**, um ihm Kraft zu entziehen. Die SL verliert 1 Furcht."
+    "text": "Wenn ein Ziel durch einen Angriff von dir eine beliebige Anzahl LP markiert, kannst du **eine Hoffnung ausgeben**, um ihm Kraft zu entziehen. Der SL verliert 1 Furcht."
   },
   "tWHtWiFPG1twBJBo": {
     "name": "Furcht ausgeben"
@@ -20691,11 +20691,11 @@
   },
   "uSyGKVxOJcnp28po": {
     "name": "Mitternacht-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Mitternacht stammen, erhältst du folgende Vorteile:\n\n- Einmal pro Rast, wenn du 0 Hoffnung hast und die SL 1 Furcht erhalten würde, kannst du stattdessen 1 Hoffnung erhalten.\n- Wenn du einen erfolgreichen Angriff ausführst, kannst du **1 Stress markieren**, um das Ergebnis deines Furchtwürfels zu deinem Schadenswurf hinzuzufügen."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Mitternacht stammen, erhältst du folgende Vorteile:\n\n- Einmal pro Rast, wenn du 0 Hoffnung hast und der SL 1 Furcht erhalten würde, kannst du stattdessen 1 Hoffnung erhalten.\n- Wenn du einen erfolgreichen Angriff ausführst, kannst du **1 Stress markieren**, um das Ergebnis deines Furchtwürfels zu deinem Schadenswurf hinzuzufügen."
   },
   "uSyGKVxOJcnp28po:feature": {
     "name": "Mitternacht-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Mitternacht stammen, erhältst du folgende Vorteile:\n\n- Einmal pro Rast, wenn du 0 Hoffnung hast und die SL 1 Furcht erhalten würde, kannst du stattdessen 1 Hoffnung erhalten.\n- Wenn du einen erfolgreichen Angriff ausführst, kannst du **1 Stress markieren**, um das Ergebnis deines Furchtwürfels zu deinem Schadenswurf hinzuzufügen."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Mitternacht stammen, erhältst du folgende Vorteile:\n\n- Einmal pro Rast, wenn du 0 Hoffnung hast und der SL 1 Furcht erhalten würde, kannst du stattdessen 1 Hoffnung erhalten.\n- Wenn du einen erfolgreichen Angriff ausführst, kannst du **1 Stress markieren**, um das Ergebnis deines Furchtwürfels zu deinem Schadenswurf hinzuzufügen."
   },
   "uSyHzVERPRRQif2S": {
     "name": "Fortgeschrittener Zauberdolch"
@@ -20803,11 +20803,11 @@
   },
   "umRWvKMoyzLPL64a": {
     "name": "Grauen-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass die SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat der SL erhalten."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass der SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat der SL erhalten."
   },
   "umRWvKMoyzLPL64a:feature": {
     "name": "Grauen-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass die SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat der SL erhalten."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass der SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat der SL erhalten."
   },
   "un9btM1mN53JHIgV": {
     "name": "Stress markieren"
@@ -21992,7 +21992,7 @@
   },
   "y82y3nUStyL8DIJL": {
     "name": "Die Stellung halten",
-    "text": "Wenn ein Widersacher sich in sehr nahe Reichweite bewegt, wird er in Nahkampfreichweite gezogen und ist *Festgesetzt*.\n\nDieser Zustand hält an, bis du dich bewegst oder einen Wurf mit Furcht scheiterst, oder bis die SL in ihrem Zug 2 Furcht ausgibt, um ihn zu entfernen."
+    "text": "Wenn ein Widersacher sich in sehr nahe Reichweite bewegt, wird er in Nahkampfreichweite gezogen und ist *Festgesetzt*.\n\nDieser Zustand hält an, bis du dich bewegst oder einen Wurf mit Furcht scheiterst, oder bis der SL in seinem Zug 2 Furcht ausgibt, um ihn zu entfernen."
   },
   "yA10Wf90HYb0DTbK": {
     "name": "Pakt des Endlosen",
@@ -22062,11 +22062,11 @@
   },
   "yL2qrSWmTwXVOySH": {
     "name": "Dunkles Flüstern",
-    "text": "Du kannst in die Gedanken jeder Person sprechen, mit der du körperlichen Kontakt hattest. Sobald du einen Kanal zu ihr geöffnet hast, kann sie in deine Gedanken zurücksprechen. Zusätzlich kannst du **1 Stress markieren**, um einen **Zauberwurf** gegen sie abzulegen. Bei einem Erfolg kannst du die SL eine der folgenden Fragen stellen und eine Antwort erhalten:\n\n- Wo befinden sie sich?\n- Was tun sie?\n- Wovor haben sie Angst?\n- Was schätzen sie in der Welt am meisten?"
+    "text": "Du kannst in die Gedanken jeder Person sprechen, mit der du körperlichen Kontakt hattest. Sobald du einen Kanal zu ihr geöffnet hast, kann sie in deine Gedanken zurücksprechen. Zusätzlich kannst du **1 Stress markieren**, um einen **Zauberwurf** gegen sie abzulegen. Bei einem Erfolg kannst du dem SL eine der folgenden Fragen stellen und eine Antwort erhalten:\n\n- Wo befinden sie sich?\n- Was tun sie?\n- Wovor haben sie Angst?\n- Was schätzen sie in der Welt am meisten?"
   },
   "yL2qrSWmTwXVOySH:feature": {
     "name": "Dunkles Flüstern",
-    "text": "Du kannst in die Gedanken jeder Person sprechen, mit der du körperlichen Kontakt hattest. Sobald du einen Kanal zu ihr geöffnet hast, kann sie in deine Gedanken zurücksprechen. Zusätzlich kannst du **1 Stress markieren**, um einen **Zauberwurf** gegen sie abzulegen. Bei einem Erfolg kannst du die SL eine der folgenden Fragen stellen und eine Antwort erhalten:\n\n- Wo befinden sie sich?\n- Was tun sie?\n- Wovor haben sie Angst?\n- Was schätzen sie in der Welt am meisten?"
+    "text": "Du kannst in die Gedanken jeder Person sprechen, mit der du körperlichen Kontakt hattest. Sobald du einen Kanal zu ihr geöffnet hast, kann sie in deine Gedanken zurücksprechen. Zusätzlich kannst du **1 Stress markieren**, um einen **Zauberwurf** gegen sie abzulegen. Bei einem Erfolg kannst du dem SL eine der folgenden Fragen stellen und eine Antwort erhalten:\n\n- Wo befinden sie sich?\n- Was tun sie?\n- Wovor haben sie Angst?\n- Was schätzen sie in der Welt am meisten?"
   },
   "yLsPSAceq9zCOWbV": {
     "name": "Aktivieren"

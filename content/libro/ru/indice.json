@@ -3,8 +3,8 @@
     {
       "id": "jugar",
       "numeral": "I",
-      "titulo": "Для игры",
-      "resumen": "Создать персонажа, бросить кости и всё, что можно выбрать.",
+      "titulo": "Для игроков",
+      "resumen": "Создание персонажа, броски костей и всё, что можно выбрать.",
       "capitulos": [
         "primeros-pasos",
         "crear",
@@ -19,8 +19,8 @@
     {
       "id": "dirigir",
       "numeral": "II",
-      "titulo": "Как вести игру",
-      "resumen": "То, что умеет Мастер, и то, что пригодится вам, если однажды вы будете вести игру сами.",
+      "titulo": "Для Мастера",
+      "resumen": "Что умеет Мастер и что пригодится вам, если однажды вы сами поведёте игру.",
       "capitulos": [
         "dirigir"
       ]
@@ -28,8 +28,8 @@
     {
       "id": "criaturas",
       "numeral": "III",
-      "titulo": "Противники и окружение",
-      "resumen": "Блоки статистики всего, что может встретиться на пути. Внимание: здесь есть секреты.",
+      "titulo": "Противники и окружения",
+      "resumen": "Блоки статистики всего, что может встретиться на пути. Осторожно: здесь есть секреты.",
       "capitulos": [
         "adversarios",
         "entornos"
@@ -41,12 +41,12 @@
       "id": "primeros-pasos",
       "numeral": "I",
       "titulo": "Первые шаги",
-      "resumen": "Как раз чтобы сесть играть сегодня."
+      "resumen": "Ровно столько, чтобы сесть и играть сегодня."
     },
     {
       "id": "crear",
       "numeral": "II",
-      "titulo": "Создать персонажа игрока",
+      "titulo": "Создание персонажа",
       "resumen": "От класса к связям, в девять шагов."
     },
     {
@@ -65,12 +65,12 @@
       "id": "herencia",
       "numeral": "V",
       "titulo": "Наследие",
-      "resumen": "Происхождения, сообщества и трансформации."
+      "resumen": "Происхождения, сообщества и превращения."
     },
     {
       "id": "cartas",
       "numeral": "VI",
-      "titulo": "Карты домена",
+      "titulo": "Карты доменов",
       "resumen": "Десять доменов и все их карты, по уровням."
     },
     {
@@ -82,75 +82,75 @@
     {
       "id": "bestias",
       "numeral": "VIII",
-      "titulo": "Формы зверя",
+      "titulo": "Звериные облики",
       "resumen": "Во что может превратиться друид, по рангам."
     },
     {
       "id": "dirigir",
       "numeral": "IX",
-      "titulo": "Вести кампанию",
-      "resumen": "Принципы, ходы, Страх, Сложности и сцены."
+      "titulo": "Как вести игру",
+      "resumen": "Принципы, приёмы, Страх, Сложности и сцены."
     },
     {
       "id": "adversarios",
       "numeral": "X",
       "titulo": "Противники",
-      "resumen": "Как их читать, как составить бой и все их блоки статистики."
+      "resumen": "Как их читать, как составить бой, и все их блоки статистики."
     },
     {
       "id": "entornos",
       "numeral": "XI",
       "titulo": "Окружения",
-      "resumen": "Места и события, которые тоже играют."
+      "resumen": "Места и события, которые тоже участвуют в игре."
     },
     {
       "id": "creditos",
       "numeral": "XII",
-      "titulo": "Титры и лицензия",
-      "resumen": "Откуда что берётся."
+      "titulo": "Авторы и лицензия",
+      "resumen": "Откуда что взято."
     }
   ],
   "rapidos": [
     {
-      "etiqueta": "Tiradas",
+      "etiqueta": "Броски",
       "pagina": "tiradas",
       "ancla": "resultados"
     },
     {
-      "etiqueta": "Esperanza y Miedo",
+      "etiqueta": "Надежда и Страх",
       "pagina": "esperanza-y-miedo"
     },
     {
-      "etiqueta": "Ventaja",
+      "etiqueta": "Преимущество",
       "pagina": "ventaja"
     },
     {
-      "etiqueta": "Estados",
+      "etiqueta": "Состояния",
       "pagina": "estados"
     },
     {
-      "etiqueta": "Umbrales de daño",
+      "etiqueta": "Пороги урона",
       "pagina": "salud",
       "ancla": "umbrales"
     },
     {
-      "etiqueta": "Distancias",
+      "etiqueta": "Дистанции",
       "pagina": "distancias"
     },
     {
-      "etiqueta": "Estrés",
+      "etiqueta": "Стресс",
       "pagina": "estres"
     },
     {
-      "etiqueta": "Descansos",
+      "etiqueta": "Отдых",
       "pagina": "descansos"
     },
     {
-      "etiqueta": "Muerte",
+      "etiqueta": "Смерть",
       "pagina": "muerte"
     },
     {
-      "etiqueta": "Subir de nivel",
+      "etiqueta": "Повышение уровня",
       "pagina": "subir-de-nivel"
     }
   ]

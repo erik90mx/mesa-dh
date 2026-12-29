@@ -218,24 +218,24 @@ There is an exception to this general rule. When a player uses Help an Ally, the
 
 ## Hope {#esperanza}
 
-Each PC starts with 2 Hope at character creation and gains more throughout the game. A PC can have a maximum of 6 Hope at a time, and Hope carries over between sessions.
+Each PC starts with 2 Hope at character creation and gains more as you play. A PC can have a maximum of 6 Hope at a time, and Hope carries over between sessions.
 
 Players can spend Hope to:
 
 - **Help an Ally:** When you help an ally making an action roll, describe how you do it and roll an advantage die. Multiple players can spend Hope to help the acting player, but that player adds only the highest result to their final total.
 - **Use an Experience:** When you use an Experience on a relevant roll, add its modifier to the result. You can spend multiple Hope to use multiple Experiences.
-- **Start a Tag Team Roll:** Spend 3 Hope to start a Tag Team Roll, which combines the actions of two PCs in an impressive act of synergy. When you make a Tag Team Roll, both players make their action rolls and then choose which set of results to apply to the outcome.
-- **Activate a Hope Feature:** A Hope Feature is any effect that lets (or requires) you to spend a specific amount of Hope to activate it. **Class Hope features** are special features for each class, detailed on your character sheet, that cost 3 Hope to activate.
+- **Start a Tag Team Roll:** Spend 3 Hope to start a Tag Team Roll, which combines the actions of two PCs into an impressive act of synergy. When you make a Tag Team Roll, both players make their action rolls and then choose which set of results to apply to the outcome.
+- **Activate a Hope Feature:** A Hope Feature is any effect that allows you (or requires you) to spend a specific amount of Hope to activate it. **Class Hope features** are special features for each class, detailed on your character sheet, that cost 3 Hope to activate.
 
-**Note:** *When you use a Hope Feature, if you rolled with Hope for that action, the Hope you gain from that roll can be spent on that feature (or set aside for it, if it requires spending multiple Hope).*
+**Note:** *When you use a Hope Feature, if you rolled with Hope for that action, the Hope you gain from that roll can be spent on that feature (or put toward it, if it requires spending multiple Hope).*
 
 ## Fear {#miedo}
 
-The GM gains 1 Fear each time a player rolls with Fear and can spend Fear at any time to make or improve a GM move or to use a Fear Feature. The GM can have up to 12 Fear at a time. Fear carries over between sessions.
+The GM gains 1 Fear each time a player rolls with Fear and can spend Fear at any time to make or improve a GM move or to use a Fear feature. The GM can have up to 12 Fear at a time. Fear carries over between sessions.
 
 # Evasion, Hit Points, and Damage {#salud}
 
-Although the game is built on the same flow of collaborative storytelling inside and outside combat, physical conflicts rely more on several key mechanics related to attacking, maneuvering, and taking damage.
+Although the game relies on the same flow of collaborative storytelling inside and outside combat, physical conflicts lean more on several key mechanics related to attacking, maneuvering, and taking damage.
 
 ## Evasion {#evasion}
 
@@ -426,17 +426,17 @@ At the end of a long rest, special features or effects with a limited number of 
 
 ## Rest consequences {#consecuencias-del-descanso}
 
-On a short rest, the GM gains 1d4 Fear. On a long rest, they gain Fear equal to 1d4 + the number of PCs, and can tick down one **long-term countdown** of their choice.
+During a short rest, the GM gains 1d4 Fear. During a long rest, they gain Fear equal to 1d4 + the number of PCs, and can tick down a **long-term countdown** of their choice.
 
 # Death {#muerte}
 
-When a PC marks their last Hit Point, they must make a **Death Move** by choosing one of the following options:
+When a PC marks their last Hit Point, they must make a **Death Move**, choosing one of the following options:
 
 - **Blaze of Glory:** Your PC embraces death and goes out in a blaze of glory. Take one last action. It is an automatic critical success (with the GM's approval), and then you cross the veil of death.
-- **Avoid Death:** Your PC avoids death and faces the consequences. They fall unconscious temporarily, then you work with the GM to describe how the situation worsens. While unconscious, your PC can't move or act, and can't be the target of an attack. They regain consciousness when an ally recovers 1 or more of your PC's marked Hit Points or when the party finishes a long rest. After your PC falls unconscious, roll your Hope Die. If its value is equal to or less than your PC's level, they gain a scar: permanently mark a Hope slot and work with the GM to determine its lasting narrative impact and how, if possible, it can be restored. If you ever mark your last Hope slot, your PC's journey ends.
-- **Risk It All:** Roll your Duality Dice. If the Hope Die is higher, your PC stays on their feet and recovers a number of Hit Points or Stress equal to the Hope Die's value (you can split the Hope Die's value between Hit Points and Stress as you like). If the Fear Die is higher, your PC crosses the veil of death. If the Duality Dice show matching results, your PC stays on their feet and recovers all Hit Points and clears all Stress.
+- **Avoid Death:** Your PC avoids death and faces the consequences. They temporarily fall unconscious, and then you work with the GM to describe how the situation gets worse. While unconscious, your PC can't move or act, and can't be the target of an attack. They regain consciousness when an ally recovers 1 or more of your PC's marked Hit Points or when the party finishes a long rest. After your PC falls unconscious, roll your Hope Die. If its value is equal to or less than your PC's level, they gain a scar: permanently cross out a Hope slot and work with the GM to determine its lasting narrative impact and how, if possible, it can be restored. If you ever cross out your last Hope slot, your PC's journey ends.
+- **Risk It All:** Roll your Duality Dice. If the Hope Die is higher, your PC stays on their feet and recovers a number of Hit Points or Stress equal to the Hope Die's value (you can split the Hope Die's value between Hit Points and Stress however you like). If the Fear Die is higher, your PC crosses the veil of death. If the Duality Dice show matching results, your PC stays on their feet and recovers all their Hit Points and clears all their Stress.
 
-If your PC dies, work with the GM before the next session to create a new PC at the rest of the party's current level.
+If your PC dies, work with the GM before the next session to create a new PC at the current level of the rest of the party.
 
 # Other rules {#otras-reglas}
 

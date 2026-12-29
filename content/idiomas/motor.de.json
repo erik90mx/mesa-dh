@@ -55,7 +55,7 @@
     "Speech service unreachable. Is odm-stt running on this server?": "Sprachdienst nicht erreichbar. Läuft odm-stt auf diesem Server?",
     "Take your seat": "Zur Lobby",
     "The Dungeon Master's Guide, as far as the SRD opens it: hazards to run and every magic item.": "Fürs Leiten: die Prinzipien und Züge der SL, Schwierigkeiten, Szenen und Kämpfe.",
-    "The Game Master has not spoken yet. Step in and the first scene is yours.": "Die SL hat die erste Szene noch nicht erzählt.",
+    "The Game Master has not spoken yet. Step in and the first scene is yours.": "Der SL hat die erste Szene noch nicht erzählt.",
     "The Monster Manual, as far as the SRD opens it: every stat block, the beasts, and the people of the world.": "Widersacher und Umgebungen: ihre Werteblöcke, Ränge, Angriffe und Merkmale, bereit für den Spieltisch.",
     "The Player's Handbook, as far as the SRD opens it: making a hero, playing the game, and every spell.": "Fürs Spielen: Erstelle einen Charakter, würfle, wähle eine Klasse und Herkunft und nutze Domänenkarten und Ausrüstung.",
     "The backend every player's campaign runs on. A campaign can still pick its model, but only an admin's own campaigns can point at another address or key.": "Das Backend, auf dem jede Kampagne läuft, D&D und DH. Eine D&D-Kampagne kann weiter ihr Modell wählen, aber nur die Kampagnen eines Admins können auf eine andere Adresse oder einen anderen Schlüssel zeigen.",
@@ -83,7 +83,7 @@
     "Used for the test, and whenever a campaign asks for a voice this server does not have. Blank = {blank}.": "Wird für den Test, zum Anhören der SL in DH und immer verwendet, wenn eine D&D-Kampagne eine Stimme verlangt, die dieser Server nicht hat. Leer = {blank}.",
     "Used for the test. Blank = af_heart. Campaigns pick their own from the server's list, or type one.": "Wird für den Test und zum Anhören der SL in DH verwendet. Leer = af_heart. D&D-Kampagnen wählen ihre eigene aus der Serverliste oder tippen eine ein.",
     "Weapons, a wand, staff or rod": "Die Waffe, mit der du angreifst",
-    "What the GM and the system wrote. What players wrote stays as they wrote it.": "Was die SL und das System geschrieben haben. Was Spieler geschrieben haben, bleibt, wie sie es geschrieben haben.",
+    "What the GM and the system wrote. What players wrote stays as they wrote it.": "Was der SL und das System geschrieben haben. Was Spieler geschrieben haben, bleibt, wie sie es geschrieben haben.",
     "What the world's own pages say: articles, hidden truths and notes, secrets, dated events, stubs and the names on the atlas.": "Was die eigenen Seiten der Welt sagen: Artikel, versteckte Wahrheiten und Notizen, Geheimnisse, datierte Ereignisse, Stubs und die Namen auf dem Atlas.",
     "Your account, the campaigns you created, your characters and your pictures are erased immediately.": "Dein Konto, die von dir erstellten D&D-Kampagnen, deine Charaktere und deine Bilder werden sofort gelöscht. Deine DH-Kampagnen werden damit nicht gelöscht.",
     "{count} of {max} ready": "Mit Charakter · {count} von {max}"

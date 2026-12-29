@@ -44,21 +44,21 @@ OK'nizin fiziksel, zihinsel ve sosyal yeterliliğini temsil eden altı niteliği
 
 **Silahınızı veya silahlarınızı** seçin:
 
-- Kademe 1 silah tablolarından bir **iki elli ana silah** veya bir **tek elli ana silah ve tek elli ikincil silah** seçin. Ardından seçiminizi karakter sayfanızın Etkin Silah alanına yazarak kuşanın.
-- 1. seviyede **Yeterliliğiniz** 1'dir; bu sayıyı karakter sayfanızın Yeterlilik alanına yazın, ardından Yeterlilik değerinizi kuşandığınız silahın veya silahların **hasar zarlarıyla** birleştirerek **hasar atışınızı** hesaplayın ve not edin. *Örnek: Yeterliliğiniz 1 ve silahınızın hasar zarları d6+1 ise hasar atışınız 1d6+1'dir. Yeterlilik yalnızca kaç hasar zarı atacağınızı belirler ve hiçbir sabit hasar değiştiricisini etkilemez.*
+- 1. kademe silah tablolarından bir **iki elli ana silah** veya **tek elli bir ana silah ve tek elli bir ikincil silah** seçin. Ardından seçiminizi OK sayfanızdaki Aktif Silah alanına not ederek kuşanın.
+- 1. seviyede **Yeterliliğiniz** 1'dir; bu sayıyı OK sayfanızdaki Yeterlilik alanına yazın, ardından Yeterlilik değerinizi kuşandığınız silah veya silahların **hasar zarları**yla birleştirerek **hasar zarınızı** hesaplayın ve not edin. *Örnek: Yeterliliğiniz 1 ise ve silahınızın hasar zarları d6+1 ise, hasar zarınız 1d6+1'dir. Yeterlilik yalnızca kaç hasar zarı atacağınızı belirler ve hiçbir sabit hasar değiştiricisini etkilemez.*
 
-Kademe 1 zırh tablosundan bir **zırh** seti seçip kuşanın, ardından ayrıntılarını karakter sayfanızın **Etkin Zırh** alanına not edin.
+1. kademe zırh tablosundan bir **zırh** takımı seçip kuşanın, ardından ayrıntılarını OK sayfanızdaki **Aktif Zırh** alanına not edin.
 
-- Karakterinizin seviyesini kuşandığınız zırhın **temel eşiklerine** ekleyin ve her iki sayının toplamını ilgili alanlara not edin. Karakter oluştururken seviyeniz 1'dir.
-- **Zırh puanınızı** karakter sayfanızın sol üst kısmındaki alana not edin. Zırh puanınız, kuşandığınız zırhın **temel değeri** ile karakterinizin diğer yetenekler, özel özellikler veya etkilerden dolayı zırh puanına eklenen kalıcı herhangi bir bonusun toplamına eşittir.
+- OK'inizin seviyesini kuşandığınız zırhın **Temel Eşikler**ine ekleyin ve iki sayının toplamını ilgili alanlara not edin. OK oluştururken seviyeniz 1'dir.
+- **Zırh puanınızı** OK sayfanızın sol üst kısmındaki alana not edin. Zırh puanınız, kuşandığınız zırhın **temel değeri** ile OK'inizin diğer yetenekler, özel özellikler veya etkiler nedeniyle zırh puanına kazandığı kalıcı herhangi bir bonusun toplamına eşittir.
 
-Aşağıdaki nesneleri karakter sayfanızın **Envanter** alanlarına ekleyin:
+Aşağıdaki eşyaları OK sayfanızın **Envanter** alanlarına ekleyin:
 
-- Bir meşale, 50 fit halat, temel erzak ve bir avuç altın (karakter sayfanızın “Altın > Avuçlar” başlıklı sol sütunundaki bir kutucuğu işaretleyin)
-- YA küçük bir sağlık iksiri (1d4 CP geri verir) YA DA küçük bir dayanıklılık iksiri (1d4 Stres giderir)
-- Karakter rehberinizde yer alan sınıfınıza özgü nesnelerden biri
-- Uygunsa, büyülerinizi taşımak için seçtiğiniz sınıfınıza özgü nesne
-- Oyunun başlangıcında sahip olmak istediğiniz OY tarafından onaylanmış herhangi bir diğer nesne
+- Bir meşale, 50 fit ip, temel erzak ve bir avuç altın (OK sayfanızın sol sütununda “Altın > Avuçlar” başlıklı bir kutuyu işaretleyin)
+- YA DA bir küçük sağlık iksiri (1d4 CP yeniler) VEYA bir küçük dayanıklılık iksiri (1d4 Stres giderir)
+- OK kılavuzunuzda yer alan sınıfınıza özgü eşyalardan biri
+- Uygunsa, büyülerinizi taşımak için seçtiğiniz sınıfınıza özgü eşya
+- Oyun başında sahip olmak istediğiniz, OY tarafından onaylanmış başka herhangi bir eşya
 
 ## 6. Geçmişinizi oluşturun {#trasfondo}
 

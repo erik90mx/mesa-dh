@@ -26,7 +26,7 @@ La **portée** d'une arme indique la distance maximale entre l'attaquant et sa c
 
 ### Dégâts {#dano}
 
-Les **dégâts** d'une arme indiquent la taille des dés de dégâts que tu lances lorsque tu touches avec elle ; tu lances un nombre de dés égal à ta Compétence. Si les dégâts incluent un modificateur fixe, ce nombre s'ajoute aux dégâts totaux lancés, mais il n'est ni modifié ni affecté par ta Compétence.
+Les **dégâts** d'une arme indiquent la taille des dés de dégâts que tu lances quand tu touches avec elle ; tu lances un nombre de dés égal à ta Compétence. Si les dégâts incluent un modificateur fixe, ce nombre s'ajoute aux dégâts totaux lancés, mais il n'est ni modifié ni affecté par ta Compétence.
 
 ### Type de dégâts {#tipo-de-dano}
 

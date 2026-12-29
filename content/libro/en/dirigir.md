@@ -433,12 +433,12 @@ Build the obstacles the PCs face around the question: “What helps tell the sto
 
 ## Combat Also Tells the Story {#combate}
 
-Dynamic battles create suspense by forcing players to choose between their various objectives, bringing their characters' motivations and weaknesses into play, and creating the crucible players use to forge their characters into legendary heroes. When you prepare combat encounters:
+Dynamic battles create suspense by forcing players to choose between their various objectives, putting their characters' motivations and weaknesses at stake, and creating the crucible players use to forge their characters into legendary heroes. When you prepare combat encounters:
 
 - Consider the narrative role of the battle
-- Base adversary movements on their motives
+- Base the adversaries' moves on their motives
 - Use dynamic environments to bring the battlefield to life
-- Add enemies that can interact with the characters' special features and special abilities
+- Add enemies that can interact with the PCs' special traits and special abilities
 
 ## Rewards {#recompensas}
 
