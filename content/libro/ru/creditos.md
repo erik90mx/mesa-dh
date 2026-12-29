@@ -4,12 +4,12 @@ Mesa DH — фанатский некоммерческий проект. Он �
 
 ## Правила {#reglas}
 
-This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. All rights reserved, under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.daggerheart.com. The material has been modified: translated into Spanish and converted into structured data, building on previous modifications by Foundryborne, erizocosmico and JHerrin00.
+This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. All rights reserved, under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.daggerheart.com. The material has been modified: translated into Spanish, French, German, Chinese, Turkish and Russian, and converted into structured data, building on previous modifications by Foundryborne, erizocosmico and JHerrin00.
 
 - Лицензия DPCGL: https://darringtonpress.com/license
 - Документ правил на английском: https://www.daggerheart.com/srd
 
-Текст этой книги был переведён на испанский язык, разбит на главы и сокращён там, где речь шла о печатных листах. За рамками осталось приложение с дополнительными механиками для долгих кампаний.
+Текст этой книги переведён на несколько языков, разбит на главы и сокращён там, где речь шла о печатных листах. Приложение с дополнительными правилами для долгих кампаний не вошло.
 
 ## Книга и иллюстрации {#libro}
 

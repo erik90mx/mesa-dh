@@ -4,12 +4,12 @@ Mesa DH est un projet de fans, à but non lucratif. Il n'est pas officiel et n'e
 
 ## Les règles {#reglas}
 
-This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. All rights reserved, under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.daggerheart.com. The material has been modified: translated into Spanish and converted into structured data, building on previous modifications by Foundryborne, erizocosmico and JHerrin00.
+This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. All rights reserved, under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.daggerheart.com. The material has been modified: translated into Spanish, French, German, Chinese, Turkish and Russian, and converted into structured data, building on previous modifications by Foundryborne, erizocosmico and JHerrin00.
 
 - Licence DPCGL : https://darringtonpress.com/license
 - Document de règles en anglais : https://www.daggerheart.com/srd
 
-Le texte de ce livre a été traduit en espagnol, organisé en chapitres et résumé là où il parlait de Lames imprimées. Une annexe de mécaniques optionnelles pour les campagnes longues a été exclue.
+Le texte de ce livre a été traduit en plusieurs langues, organisé en chapitres et résumé là où il parlait de feuilles imprimées. Une annexe de mécaniques optionnelles pour les longues campagnes a été laissée de côté.
 
 ## Le livre et l'art {#libro}
 

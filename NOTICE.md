@@ -8,7 +8,7 @@
 
 - **Qué es:** material público del juego (Public Game Content), creado por Darrington Press. Se encuentra en https://www.daggerheart.com/srd.
 - **Licencia:** Darrington Press Community Gaming License (DPCGL), en https://darringtonpress.com/license. No es MIT: quien copie `content/` queda sujeto a ella.
-- **Sí se modificó.** Aquí el material está convertido a datos (JSON) y traducido al español. Hubo cambios previos de otras personas: ver la tabla.
+- **Sí se modificó.** Aquí el material está convertido a datos (JSON) y traducido al español, francés, alemán, chino, turco y ruso. Hubo cambios previos de otras personas: ver la tabla.
 - Ocho armas vienen del Daggerheart System Reference Document 1.0, © Critical Role, LLC., con la misma licencia.
 - No incluye arte, logotipos, mapas ni texto de los libros de venta.
 
