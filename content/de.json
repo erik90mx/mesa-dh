@@ -3531,7 +3531,7 @@
   },
   "9QkZSeuEKgXtlpHc": {
     "name": "Gewaltiger Schritt",
-    "text": "Du kannst dich bis in weite Reichweite bewegen, ohne zu würfeln. Aufgrund deiner Größe ignorierst du schwieriges Gelände (nach Ermessen der SL)."
+    "text": "Du kannst dich bis in weite Reichweite bewegen, ohne zu würfeln. Aufgrund deiner Größe ignorierst du schwieriges Gelände (nach Ermessen des SL)."
   },
   "9SO2ov36lFH2YV0S": {
     "name": "Schlangenkrone",
@@ -4139,11 +4139,11 @@
   },
   "B4choj481tqajWb9": {
     "name": "Gedankenspäher",
-    "text": "Du kannst in die Gedanken anderer blicken. **Gib 1 Hoffnung aus**, um die vagen Oberflächengedanken eines Ziels in weiter Reichweite zu lesen. Lege einen **Zauberwurf** gegen das Ziel ab, um nach tieferen, verborgeneren Gedanken zu suchen.\n\nBei einem Wurf mit Furcht kann das Ziel nach Ermessen der SL bemerken, dass du seine Gedanken liest."
+    "text": "Du kannst in die Gedanken anderer blicken. **Gib 1 Hoffnung aus**, um die vagen Oberflächengedanken eines Ziels in weiter Reichweite zu lesen. Lege einen **Zauberwurf** gegen das Ziel ab, um nach tieferen, verborgeneren Gedanken zu suchen.\n\nBei einem Wurf mit Furcht kann das Ziel nach Ermessen des SL bemerken, dass du seine Gedanken liest."
   },
   "B4choj481tqajWb9:feature": {
     "name": "Gedankenspäher",
-    "text": "Du kannst in die Gedanken anderer blicken. **Gib 1 Hoffnung aus**, um die vagen Oberflächengedanken eines Ziels in weiter Reichweite zu lesen. Lege einen **Zauberwurf** gegen das Ziel ab, um nach tieferen, verborgeneren Gedanken zu suchen.\n\nBei einem Wurf mit Furcht kann das Ziel nach Ermessen der SL bemerken, dass du seine Gedanken liest."
+    "text": "Du kannst in die Gedanken anderer blicken. **Gib 1 Hoffnung aus**, um die vagen Oberflächengedanken eines Ziels in weiter Reichweite zu lesen. Lege einen **Zauberwurf** gegen das Ziel ab, um nach tieferen, verborgeneren Gedanken zu suchen.\n\nBei einem Wurf mit Furcht kann das Ziel nach Ermessen des SL bemerken, dass du seine Gedanken liest."
   },
   "B5HXqYRJiL3xMNKT": {
     "name": "Glyphe der Nacht",
@@ -6871,7 +6871,7 @@
   },
   "IOWBzweDFPoAHtQW": {
     "name": "Pakt des Patrons",
-    "text": "Du hast dich einer übernatürlichen Wesenheit – wie einem Gott, einer Fee oder einem Dämon – im Austausch für Macht verschrieben. Schreibe ihren Namen auf deinen Charakterbogen und arbeite dann mit deiner SL zusammen, um ihren Einflussbereich zu bestimmen (wie Natur, Chaos, Weisheit, Unfug, Liebe, Krieg, Gerechtigkeit oder Tod). Bevor du einen Aktionswurf machst, der mit dem Einflussbereich deines Patrons zusammenhängt, kannst du **eine Gunst ausgeben**, um ihre Hilfe anzurufen, deinen Patron-Würfel würfeln und sein Ergebnis zur Gesamtsumme addieren. Dein Patron-Würfel beginnt bei einem **d6** und erhöht sich auf einen **d8** auf Stufe 5."
+    "text": "Du hast dich einer übernatürlichen Wesenheit – wie einem Gott, einer Fee oder einem Dämon – im Austausch für Macht verschrieben. Schreibe ihren Namen auf deinen Charakterbogen und arbeite dann mit deinem SL zusammen, um ihren Einflussbereich zu bestimmen (wie Natur, Chaos, Weisheit, Unfug, Liebe, Krieg, Gerechtigkeit oder Tod). Bevor du einen Aktionswurf machst, der mit dem Einflussbereich deines Patrons zusammenhängt, kannst du **eine Gunst ausgeben**, um ihre Hilfe anzurufen, deinen Patron-Würfel würfeln und sein Ergebnis zur Gesamtsumme addieren. Dein Patron-Würfel beginnt bei einem **d6** und erhöht sich auf einen **d8** auf Stufe 5."
   },
   "IOpIRkeP2rPc8QoX": {
     "name": "Horde",
@@ -7793,7 +7793,7 @@
   },
   "Kz85MBLkNbcZB3Us": {
     "name": "Unerledigte Angelegenheit",
-    "text": "Arbeite mit deiner SL zusammen, um zu entscheiden, welcher Zweck oder welches Verlangen dich an das Sterbliche Reich bindet. Wenn du dies erfüllst, durchquerst du den Schleier des Todes."
+    "text": "Arbeite mit deinem SL zusammen, um zu entscheiden, welcher Zweck oder welches Verlangen dich an das Sterbliche Reich bindet. Wenn du dies erfüllst, durchquerst du den Schleier des Todes."
   },
   "KzEDeofyjxeg3pV5": {
     "name": "Als Angriff verwenden"
@@ -8931,11 +8931,11 @@
   },
   "O38MQMhJWdZnXi6b": {
     "name": "Kenne deinen Feind",
-    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage den SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool der SL zu entfernen."
+    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage den SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool des SL zu entfernen."
   },
   "O38MQMhJWdZnXi6b:feature": {
     "name": "Kenne deinen Feind",
-    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage den SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool der SL zu entfernen."
+    "text": "Wenn du eine Kreatur beobachtest, kannst du einen **Instinktwurf** gegen sie ablegen. Bei einem Erfolg **Gib 1 Hoffnung aus** und frage den SL nach einer Informationsgruppe über das Ziel aus den folgenden Optionen:\n\n- Die nicht markierten LP und den Stress des Ziels.\n- Die Schwierigkeit und die Schadensschwellen des Ziels.\n- Die Taktik und die Schadenswürfel für Standardangriffe des Ziels.\n- Die Merkmale und Erfahrungen des Ziels.\n\nZusätzlich kannst du bei einem Erfolg **1 Stress markieren**, um 1 Furcht aus dem Furchtpool des SL zu entfernen."
   },
   "O3LiAiXLVHbVAhiB": {
     "name": "Atemsalbe"
@@ -9431,7 +9431,7 @@
   "PMiyh1YfhcMCnEre": {
     "name": "Fallen",
     "questions": "Welche Arten von Fallen und Gefahren füllen diesen Dungeon? Was verrät ihre Konstruktion über ihre Erbauer? Wurde eine von ihnen vor der Ankunft der Gruppe ausgelöst?",
-    "text": "Wenn ein SC bei einem Aktionswurf zum Navigieren durch den Dungeon scheitert, aktiviere eine Falle oder Gefahr wie eine Stachelgrube, einen Gang mit schwingenden Klingen oder einen verschlossenen Raum, der sich langsam mit Wasser füllt. Die Gruppe muss bei einem Gruppenwurf erfolgreich sein, um sie zu deaktivieren, zu entschärfen oder ihr zu entkommen. Bei einem Fehlschlag erleidet jeder an dem Gruppenwurf beteiligte SC **2d6+3** physischen oder magischen Schaden (Wahl der SL)."
+    "text": "Wenn ein SC bei einem Aktionswurf zum Navigieren durch den Dungeon scheitert, aktiviere eine Falle oder Gefahr wie eine Stachelgrube, einen Gang mit schwingenden Klingen oder einen verschlossenen Raum, der sich langsam mit Wasser füllt. Die Gruppe muss bei einem Gruppenwurf erfolgreich sein, um sie zu deaktivieren, zu entschärfen oder ihr zu entkommen. Bei einem Fehlschlag erleidet jeder an dem Gruppenwurf beteiligte SC **2d6+3** physischen oder magischen Schaden (Wahl des SL)."
   },
   "POQepSxCro9T9OYT": {
     "name": "Unhandlich",
@@ -9922,7 +9922,7 @@
   "Qc1Mm8cdNfb0fcDg": {
     "name": "Prozess vor Geschworenen",
     "questions": "Welche SC werden vor Gericht gestellt? Wessen werden sie beschuldigt? Welche möglichen Strafen würde ein Schuldspruch nach sich ziehen?",
-    "text": "Am Ende des Verfahrens stimmt eine Jury darüber ab, ob die Gruppe freigesprochen oder verurteilt wird. Wenn das Gericht eröffnet wird, lasse die Staatsanwaltschaft ihren Fall gegen die SC darlegen und starte einen Countdown (9). Er zählt herunter, wenn ein SC einen Aktionswurf macht. Wenn er auslöst, würfeln die SC und der SL ihre Richtspruchwürfel. Wenn das Gesamtergebnis der Gruppe das der SL erreicht oder übersteigt, spricht die Jury sie frei."
+    "text": "Am Ende des Verfahrens stimmt eine Jury darüber ab, ob die Gruppe freigesprochen oder verurteilt wird. Wenn das Gericht eröffnet wird, lasse die Staatsanwaltschaft ihren Fall gegen die SC darlegen und starte einen Countdown (9). Er zählt herunter, wenn ein SC einen Aktionswurf macht. Wenn er auslöst, würfeln die SC und der SL ihre Richtspruchwürfel. Wenn das Gesamtergebnis der Gruppe das des SL erreicht oder übersteigt, spricht die Jury sie frei."
   },
   "QdoKFfErTEgx6326": {
     "name": "Kampfkünstler",
@@ -14825,7 +14825,7 @@
   },
   "dn84Mz9qZxt25RXv": {
     "name": "Avatar des Schreckens",
-    "text": "Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
+    "text": "Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat des SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
   },
   "dnSlfFgkd1LPKYJK": {
     "name": "Die Einheimischen sammeln",
@@ -17715,7 +17715,7 @@
   },
   "lwH3E0Zyf4gbVOd0": {
     "name": "Spitzenjäger",
-    "text": "Bevor du einen Angriffswurf gegen deinen Fokus machst, kannst du 1 Hoffnung ausgeben. Bei einem erfolgreichen Angriff entfernst du 1 Furcht aus dem Furchtvorrat der SL."
+    "text": "Bevor du einen Angriffswurf gegen deinen Fokus machst, kannst du 1 Hoffnung ausgeben. Bei einem erfolgreichen Angriff entfernst du 1 Furcht aus dem Furchtvorrat des SL."
   },
   "lwtLR9xWsREAonue": {
     "name": "Anvisiert"
@@ -19519,11 +19519,11 @@
   },
   "r6NekgZkMcHz2OUq": {
     "name": "Avatar des Terrors",
-    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
+    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat des SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
   },
   "r6NekgZkMcHz2OUq:feature": {
     "name": "Avatar des Terrors",
-    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat der SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
+    "text": "**Markiere 1 Stress**, um dich in eine von Furcht angetriebene Kreatur zu verwandeln. Solange du in dieser Gestalt bist, erhältst du einen **1d6**-Bonus auf deine Schadenswürfe für jede Furcht im Vorrat des SL. Zusätzlich erhältst du 1 Hoffnung, wenn der SL eine Furcht ausgibt, um einen Widersacher in sehr naher Reichweite in den Fokus zu rücken.\n\nBevor du einen Aktionswurf ablegst, musst du 1 Hoffnung ausgeben. Wenn du das nicht kannst, kehrst du in deine normale Gestalt zurück."
   },
   "r6cIIiBlorTe28Ol": {
     "name": "Herbeirufen"
@@ -20518,7 +20518,7 @@
   },
   "tyGB6wRKjYdIBK1i": {
     "name": "Ätherisches Antlitz",
-    "text": "Dein übernatürliches Antlitz flößt Ehrfurcht und Furcht ein. Während du fliegst, hast du Vorteil auf Präsenzwürfe. Wenn du bei einem Präsenzwurf mit Hoffnung erfolgreich bist, kannst du 1 Furcht aus dem Furchtvorrat der SL entfernen, anstatt Hoffnung zu erhalten."
+    "text": "Dein übernatürliches Antlitz flößt Ehrfurcht und Furcht ein. Während du fliegst, hast du Vorteil auf Präsenzwürfe. Wenn du bei einem Präsenzwurf mit Hoffnung erfolgreich bist, kannst du 1 Furcht aus dem Furchtvorrat des SL entfernen, anstatt Hoffnung zu erhalten."
   },
   "tyGgOqQzDSIypoMz": {
     "name": "Provozierender Schlag",
@@ -20803,11 +20803,11 @@
   },
   "umRWvKMoyzLPL64a": {
     "name": "Grauen-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass der SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat der SL erhalten."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass der SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat des SL erhalten."
   },
   "umRWvKMoyzLPL64a:feature": {
     "name": "Grauen-Berührt",
-    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass der SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat der SL erhalten."
+    "text": "Wenn mindestens 4 Domänenkarten in deiner Auswahl aus der Domäne Grauen stammen, erhältst du folgende Vorteile:\n\n- Wenn du mit Furcht erfolgreich bist, kannst du **2 Stress markieren**, um zu verhindern, dass der SL 1 Furcht erhält.\n- Einmal pro Rast kannst du bei einem Aktionswurf einen Bonus auf den Wurf in Höhe der Anzahl an Furcht im Vorrat des SL erhalten."
   },
   "un9btM1mN53JHIgV": {
     "name": "Stress markieren"
@@ -22508,11 +22508,11 @@
   },
   "zcldCuqOg3dphUVI": {
     "name": "Nachtterror",
-    "text": "Einmal pro langer Rast wähle beliebige Ziele in sehr naher Reichweite aus, die dich als albtraumhaften Schrecken wahrnehmen. Die Ziele müssen einen Reaktionswurf (16) bestehen, sonst werden sie vorübergehend *Entsetzt*. Solange sie *Entsetzt* sind, sind sie *Verwundbar*. Stiehl der SL eine Anzahl Furcht in Höhe der Anzahl Ziele, die *Entsetzt* sind (bis zur Anzahl Furcht im Pool der SL). Würfle eine Anzahl **d6** in Höhe der Anzahl gestohlener Furcht und füge jedem *Entsetzten* Ziel den Gesamtschaden zu. Verwirf die gestohlene Furcht."
+    "text": "Einmal pro langer Rast wähle beliebige Ziele in sehr naher Reichweite aus, die dich als albtraumhaften Schrecken wahrnehmen. Die Ziele müssen einen Reaktionswurf (16) bestehen, sonst werden sie vorübergehend *Entsetzt*. Solange sie *Entsetzt* sind, sind sie *Verwundbar*. Stiehl dem SL eine Anzahl Furcht in Höhe der Anzahl Ziele, die *Entsetzt* sind (bis zur Anzahl Furcht im Pool des SL). Würfle eine Anzahl **d6** in Höhe der Anzahl gestohlener Furcht und füge jedem *Entsetzten* Ziel den Gesamtschaden zu. Verwirf die gestohlene Furcht."
   },
   "zcldCuqOg3dphUVI:feature": {
     "name": "Nachtterror",
-    "text": "Einmal pro langer Rast wähle beliebige Ziele in sehr naher Reichweite aus, die dich als albtraumhaften Schrecken wahrnehmen. Die Ziele müssen einen Reaktionswurf (16) bestehen, sonst werden sie vorübergehend *Entsetzt*. Solange sie *Entsetzt* sind, sind sie *Verwundbar*. Stiehl der SL eine Anzahl Furcht in Höhe der Anzahl Ziele, die *Entsetzt* sind (bis zur Anzahl Furcht im Pool der SL). Würfle eine Anzahl **d6** in Höhe der Anzahl gestohlener Furcht und füge jedem *Entsetzten* Ziel den Gesamtschaden zu. Verwirf die gestohlene Furcht."
+    "text": "Einmal pro langer Rast wähle beliebige Ziele in sehr naher Reichweite aus, die dich als albtraumhaften Schrecken wahrnehmen. Die Ziele müssen einen Reaktionswurf (16) bestehen, sonst werden sie vorübergehend *Entsetzt*. Solange sie *Entsetzt* sind, sind sie *Verwundbar*. Stiehl dem SL eine Anzahl Furcht in Höhe der Anzahl Ziele, die *Entsetzt* sind (bis zur Anzahl Furcht im Pool des SL). Würfle eine Anzahl **d6** in Höhe der Anzahl gestohlener Furcht und füge jedem *Entsetzten* Ziel den Gesamtschaden zu. Verwirf die gestohlene Furcht."
   },
   "zdFjT5qchP9X4TjA": {
     "name": "Verzaubertes Chakram"

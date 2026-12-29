@@ -922,7 +922,7 @@
     "−2 por dos o más solitarios": "−2 pour deux solitaires ou plus"
   },
   "web": {
-    "\"Sacar\", en \"Más acciones\" o en Mis personajes, lo regresa a tu lista con su nivel y su equipo. La partida sigue guardada, aunque juegues a solas.": "« Sortir », dans « Plus d’actions » ou dans Mes personnages, le renvoie dans ta liste avec son niveau et son équipement. La campagne reste enregistrée, même si tu joues en solo.",
+    "\"Sacar\", en \"Más acciones\" o en Mis personajes, lo regresa a tu lista con su nivel y su equipo. La partida sigue guardada, aunque juegues a solas.": "« Retirer », dans « Plus d'actions » ou dans Mes personnages, le renvoie dans ta liste avec son niveau et son équipement. La campagne reste enregistrée, même si tu joues en solo.",
     "(obligatorio)": "(obligatoire)",
     ", acierta a {0}": ", touche {0}",
     ", acierta a {0} y falla a {1}": ", touche {0} et rate {1}",
@@ -1062,8 +1062,8 @@
       "other": "Chapitre {0}, {1}"
     },
     "Capítulos": "Chapitres",
-    "Capítulos, códice, misiones, cronología, hechos y cuentas.": "Chapitres, codex, missions, chronologie, faits et compteurs.",
-    "Capítulos, códice, misiones, cronología, hechos y cuentas. Se llena solo con lo que pasa.": "Chapitres, codex, quêtes, chronologie, faits et comptes. Se remplit tout seul avec ce qui se passe.",
+    "Capítulos, códice, misiones, cronología, hechos y cuentas.": "Chapitres, codex, quêtes, chronologie, faits et comptes à rebours.",
+    "Capítulos, códice, misiones, cronología, hechos y cuentas. Se llena solo con lo que pasa.": "Chapitres, codex, quêtes, chronologie, faits et comptes à rebours. Tout se remplit tout seul au fil de la partie.",
     "Cargando": "Chargement",
     "Cargando anteriores…": "Chargement des précédents…",
     "Cargando capítulos…": "Chargement des chapitres…",
@@ -1132,7 +1132,7 @@
     "Crónica de la partida": "Chronique de la campagne",
     "Cuando algo puede salir mal, tiras dos dados de doce caras: uno de Esperanza y uno de Miedo. Se suman, y el más alto dice de qué lado cayó la suerte.": "Quand quelque chose peut mal tourner, tu lances deux dés à douze faces : un d'Espoir et un de Peur. On les additionne, et le plus élevé indique de quel côté a penché la fortune.",
     "Cuando el DJ empieza a escribir, lee lo que se dijo hasta ese momento y contesta una sola vez para toda la mesa. Pónganse de acuerdo antes y luego manden una acción cada quien.": "Quand le MJ commence à écrire, il lit ce qui a été dit jusque-là et répond une seule fois pour toute la table. Mettez-vous d'accord avant, puis envoyez chacun une action.",
-    "Cuando el DJ pide una tirada, aparece qué se tira y contra qué número. Toca \"Tirar\" y los dados deciden.": "Quand le MJ demande un jet, ce qui se lance et le nombre à atteindre s'affichent. Touche « Tirer » et les dés décident.",
+    "Cuando el DJ pide una tirada, aparece qué se tira y contra qué número. Toca \"Tirar\" y los dados deciden.": "Quand le MJ demande un jet, ce qui se lance et le nombre à atteindre s'affichent. Touche « Lancer » et les dés décident.",
     "Cuenta, amigos, novedades, bloqueos, tamaño de letra y la configuración del servidor: inteligencia artificial, voz y permisos.": "Compte, amis, nouveautés, blocages, taille de police et configuration du serveur : intelligence artificielle, voix et autorisations.",
     "Cuentas": "Comptes à rebours",
     "Cuerpo a cuerpo con {0}.": "Au corps à corps avec {0}.",

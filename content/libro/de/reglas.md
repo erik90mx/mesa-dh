@@ -123,7 +123,7 @@ Der SL macht ebenfalls Züge. Er sollte einen Zug in Betracht ziehen, wenn ein S
 - Der SL eine goldene Gelegenheit gibt.
 - Den SL ansieht, um zu sehen, was als Nächstes passiert.
 
-Wenn der Zug der SL endet, kehrt der Fokus zu den SC zurück.
+Wenn der Zug des SL endet, kehrt der Fokus zu den SC zurück.
 
 Viele Widersacher und Umgebungen haben **Merkmale der Furcht**, besonders mächtige oder wirkungsvolle Züge, für deren Aktivierung der SL Furcht ausgeben muss.
 
@@ -420,7 +420,7 @@ Eine **lange Rast** ist, wenn die SC campen und sich mehrere Stunden innerhalb d
 - **Allen Stress abbauen:** Entferne allen Stress.
 - **Gesamte Rüstung reparieren:** Entferne alle Rüstungsslots von deiner Rüstung oder der eines Verbündeten.
 - **Vorbereiten:** Beschreibe, wie du dich für das Abenteuer des nächsten Tages vorbereitest, und erhältst dann 1 Hoffnung. Wenn du Vorbereiten mit einem oder mehreren Mitgliedern deiner Gruppe wählst, erhält jeder 2 Hoffnung.
-- **An einem Projekt arbeiten:** Mit Zustimmung der SL kann ein SC sich einem langfristigen Projekt widmen, etwa einem alten Text entschlüsseln oder eine neue Waffe herstellen. Wenn ein SC zum ersten Mal ein neues Projekt beginnt, weise ihm einen Countdown zu. Jedes Mal, wenn ein SC die Aktion An einem Projekt arbeiten ausführt, rückt der Countdown seines Projekts automatisch vor oder er legt einen Aktionswurf ab, um ihn vorzurücken (nach Wahl der SL).
+- **An einem Projekt arbeiten:** Mit Zustimmung des SL kann ein SC sich einem langfristigen Projekt widmen, etwa einem alten Text entschlüsseln oder eine neue Waffe herstellen. Wenn ein SC zum ersten Mal ein neues Projekt beginnt, weise ihm einen Countdown zu. Jedes Mal, wenn ein SC die Aktion An einem Projekt arbeiten ausführt, rückt der Countdown seines Projekts automatisch vor oder er legt einen Aktionswurf ab, um ihn vorzurücken (nach Wahl des SL).
 
 Am Ende einer langen Rast werden besondere Merkmale oder Effekte mit einer begrenzten Anzahl an Nutzungen pro Rast oder pro langer Rast erneuert, und besondere Merkmale oder Effekte, die bis zu deiner nächsten Rast oder bis zu deiner nächsten langen Rast dauern, enden.
 
